@@ -5,7 +5,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import {
   ALPINE_BACKGROUND, alpineModuleLayout, canonicalHash, canonicalJson,
   createLevelV2, parseLevelV2, parseResolvedPlaytest, parsePublicStage, parsePublicPlayGrant, runtimeSupportForLevel, THEME_AUTHORING_COMPONENTS,
-  validateLevelV2, validateSnapshotV2, WORKSHOP_RUNTIME_PROFILES, WORKSHOP_RUNTIME_SUPPORT,
+  validateLevelV2, validateSnapshotV2, WORKSHOP_RUNTIME_PROFILES, WORKSHOP_RUNTIME_SUPPORT, SHARED_THEME_COMPONENTS,
 } from '../dist/index.js';
 
 const fixture = name => JSON.parse(readFileSync(new URL(`../fixtures/v2/${name}.json`, import.meta.url), 'utf8'));
@@ -76,9 +76,11 @@ test('module layout covers every row exactly once with bottom-anchored alternati
 });
 
 test('reviewed profiles have exact theme component unions, preserve Paper support and fail closed for backgrounds', () => {
-  const counts = { 'glowworm-gouache-v1': 15, 'alpine-gouache-v1': 14, 'round-door-gouache-v1': 11 };
+  const counts = { 'glowworm-gouache-v1': 27, 'alpine-gouache-v1': 28, 'round-door-gouache-v1': 22 };
   for (const [pack, kinds] of Object.entries(THEME_AUTHORING_COMPONENTS)) {
     assert.equal(kinds.length, counts[pack]);
+    assert.equal(new Set(kinds).size, kinds.length);
+    for (const kind of SHARED_THEME_COMPONENTS) assert.ok(kinds.includes(kind));
     const profile = runtimeSupportForLevel({ assetPackId: pack });
     assert.deepEqual(Object.keys(profile.components).sort(), [...kinds].sort());
     assert.equal(Object.hasOwn(profile.components, 'colourLens'), false);
@@ -98,14 +100,33 @@ test('reviewed profiles have exact theme component unions, preserve Paper suppor
     width: 1, height: 3, rotation: 0, parameters: { initiallyOpen: false }, binding: null, activation: null, track: [],
   }] };
   assert.deepEqual(validateLevelV2(unreviewed, 'playable'), []);
-  assert.ok(validateSnapshotV2(unreviewed, WORKSHOP_RUNTIME_SUPPORT).some(issue => issue.code === 'RUNTIME_COMPONENT'));
+  assert.deepEqual(validateSnapshotV2(unreviewed, WORKSHOP_RUNTIME_SUPPORT), []);
   assert.deepEqual(validateSnapshotV2({ ...unreviewed, assetPackId: 'round-door-gouache-v1', themeId: 'round-door-pastoral' }, WORKSHOP_RUNTIME_SUPPORT), []);
+});
+
+test('six shared mechanisms retain their authored identity across all scenes and reject unreviewed clients', async () => {
+  for (const entry of fixture('theme-shared-mechanisms')) {
+    const document = parseLevelV2(entry.document, 'playable');
+    assert.equal(canonicalJson(document), entry.canonical);
+    assert.equal(await canonicalHash(document), entry.sha256);
+    assert.deepEqual(validateSnapshotV2(document, WORKSHOP_RUNTIME_SUPPORT), []);
+    const current = runtimeSupportForLevel(document);
+    const old = { ...current, components: Object.fromEntries(Object.entries(current.components).filter(([kind]) => !SHARED_THEME_COMPONENTS.includes(kind))) };
+    assert.equal(validateSnapshotV2(document, old).filter(issue => issue.code === 'RUNTIME_COMPONENT').length, 6);
+    assert.equal(document.channels.find(channel => channel.id === document.entities.find(entity => entity.kind === 'resonanceSwitch').binding).source, 'motionPulse');
+    assert.equal(document.channels.find(channel => channel.id === document.entities.find(entity => entity.kind === 'rhythmLock').binding).source, 'audioPulse');
+    assert.ok(document.links.some(link => link.from === 'shared-resonanceSwitch' && link.to === 'shared-gate' && link.input === 'toggle'));
+    assert.ok(document.links.some(link => link.from === 'shared-rhythmLock' && link.to === 'shared-windField' && link.input === 'enabled'));
+    assert.equal(document.links.some(link => link.to === 'shared-gate' && link.input === 'open'), false, 'A held false open input must not cancel the fixture’s shake toggle.');
+    assert.equal(Object.hasOwn(current.components, 'pitchBloom'), false);
+    assert.equal(Object.hasOwn(current.components, 'pressureLift'), false);
+  }
 });
 
 test('all scene snapshots pass QR/public gates with immutable identity and reject changed background content', async () => {
   const testFixture = JSON.parse(readFileSync(new URL('../fixtures/playtests/v2.json', import.meta.url), 'utf8'));
   const publicFixture = JSON.parse(readFileSync(new URL('../fixtures/public-play/v2.json', import.meta.url), 'utf8'));
-  for (const entry of fixture('theme-authoring')) {
+  for (const entry of [...fixture('theme-authoring'), ...fixture('theme-shared-mechanisms')]) {
     const { document, sha256 } = entry;
     const metadata = { title: document.title, assetPackId: document.assetPackId, contentHash: sha256 };
     const resolved = structuredClone(testFixture.resolved);
@@ -113,7 +134,7 @@ test('all scene snapshots pass QR/public gates with immutable identity and rejec
     const accepted = await parseResolvedPlaytest(resolved, WORKSHOP_RUNTIME_SUPPORT, Date.parse(testFixture.clock));
     const stage = structuredClone(publicFixture.stage);
     stage.document = structuredClone(document);
-    stage.version.sources = [];
+    stage.version.sources = [...new Set(document.channels.map(channel => channel.source))].sort();
     Object.assign(stage.version.snapshot, metadata);
     assert.deepEqual(await parsePublicStage(stage, WORKSHOP_RUNTIME_SUPPORT), stage);
     const grant = { ...structuredClone(stage), resultGrant: publicFixture.grant.resultGrant };

@@ -662,10 +662,24 @@ List<LevelIssue> _validateLevelV2(
     } else {
       exact(
         parameters,
-        definition.parameters.keys.toList(),
+        definition
+            .parametersForVersion(
+              entity['definitionVersion'] is int
+                  ? entity['definitionVersion'] as int
+                  : 1,
+            )
+            .keys
+            .toList(),
         '$path.parameters',
       );
-      for (final entry in definition.parameters.entries) {
+      for (final entry
+          in definition
+              .parametersForVersion(
+                entity['definitionVersion'] is int
+                    ? entity['definitionVersion'] as int
+                    : 1,
+              )
+              .entries) {
         final parameter = entry.value! as Map;
         final current = parameters[entry.key];
         final valid = switch (parameter['type']) {

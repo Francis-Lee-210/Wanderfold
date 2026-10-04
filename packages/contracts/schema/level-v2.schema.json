@@ -3735,8 +3735,7 @@
                 "const": "slideZone"
               },
               "definitionVersion": {
-                "type": "integer",
-                "enum": [1]
+                "const": 1
               },
               "x": {
                 "type": "integer",
@@ -3770,6 +3769,114 @@
                     "type": "integer",
                     "minimum": 240,
                     "maximum": 520
+                  }
+                }
+              },
+              "binding": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "activation": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x","y","width","height"],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1364
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1023
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1365
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1024
+                  }
+                }
+              },
+              "track": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["x","y"],
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1364
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1023
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id","kind","definitionVersion","x","y","width","height","rotation","parameters","binding","activation","track"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "slideZone"
+              },
+              "definitionVersion": {
+                "const": 2
+              },
+              "x": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1364
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 128
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "rotation": {
+                "const": 0
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["speed","direction"],
+                "properties": {
+                  "speed": {
+                    "type": "integer",
+                    "minimum": 240,
+                    "maximum": 520
+                  },
+                  "direction": {
+                    "enum": ["left","right","both"]
                   }
                 }
               },

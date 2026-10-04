@@ -155,3 +155,73 @@ scores without any rain or wind layer. Camp's warm melody and the summit score
 remain unchanged. Existing asset paths and region hashes remain stable. The
 recording-compatible playback route, Music/Sound effects separation and
 physical microphone acceptance requirements above remain in force.
+
+## 2026-10-04 ordinary shared-mechanism amendment
+
+The user approved opening gate, railPlatform, windField, stabilityBridge,
+resonanceSwitch and rhythmLock to all eight Cave, Alpine and Round Door scenes.
+This explicitly expands their authoring unions to 21, 20 and 16 and their
+independently reviewed execution profiles. Rail/wind allow V1 and V2; the other
+four allow V1. Canonical definitions, input families, parameters, interfaces,
+pack IDs and historical snapshot hashes retain their existing identities.
+
+Web and Flutter each use a shared six-kind theme painter in ordinary maps and
+previews. Source atlases carry crops/provenance; runtime state owns open/closed,
+blocked, moving, charge, disappearance, cooldown and beat feedback. Current
+rail positions drive culling. Alpine ordinary paths replace the six Paper
+fallbacks once; official stage paths keep their painters. Round Door reuses its
+existing stone arch and iron gate. Supplemental textures load only when their
+mapped roles are needed. Release matching clients/assets before the production
+API advertises these combinations. See [verification and remaining device
+acceptance](../evidence/2026-10-04-shared-theme-mechanisms/README.md).
+
+## 2026-10-04 universal traversal amendment
+
+The user approved nine existing traversal kinds in every Cave, Alpine and
+Round Door scene: `flameVent`, `slideZone`, `compassBridge`, `fallZone`,
+`tiltElevator`, `spikeUp`, `spikeDown`, `spikeLeft` and `spikeRight`. Their full
+authoring unions are now 27, 28 and 22 respectively; the previous six shared
+mechanisms remain available. Paper Theatre's 42-item authoring palette retains
+its membership, while its execution manifest gains flame, slide, fall and
+elevator support. Keep authoring and execution profiles independently explicit.
+Reviewed profiles accept slide, compass, elevator and spike versions 1/2;
+flame and fall remain version 1. Asset pack IDs, snapshot protocol envelopes,
+community/report lifecycle and ordinary-map resource limits remain unchanged.
+This supersedes earlier narrower ordinary-map capability statements only for
+these nine kinds. Official campaign composition and controllers remain separate.
+
+A new `slideZone` uses definition version 2 with exact parameters `{speed,
+direction}`; `direction` is `left`, `right` or `both` and defaults to `both`.
+Version 1 retains the exact `{speed}` key set and its original rightward branch.
+A version-aware parameter resolver is shared by TypeScript validation/defaults,
+JSON Schema, Dart catalogue validation and Details. The footprint, speed range,
+`tiltX` source and authored activation contract stay unchanged. The selected
+**Upgrade slide controls** command adds version 2 with `direction: right`,
+preserving route intent and all other authored fields as one undoable edit.
+Imports, opens, restores and theme changes never migrate slides. Historical
+fixtures and the official Glowworm generator explicitly retain version 1,
+preserving fixed snapshot hashes.
+
+Slide V2 separates crouched posture from signed drive. A usable neutral sample
+with absolute tilt below 120 prepares the gesture. Fifteen fixed ticks of the
+same allowed sign above 420 start it; signed tilt above 220 maintains it.
+Neutral/opposite/invalid input ends drive. Reversal needs a fresh neutral and a
+new dwell. A blocked standing body keeps the 8-pixel half-height, preserves its
+feet and decelerates with zero drive. Jump input edges remain unchanged.
+Explicit tilt targeting wins; otherwise retain the overlapping owner until
+exit, then use authored order. Owner changes clear drive, candidate and dwell
+behind a slide-only freshness barrier, leaving independent lamp/bridge input
+available. Transport/station priority stays in force. Pause, discarded input,
+retry and checkpoint restore clear gesture state; no gesture clocks or owner
+are saved. Desktop snapshots expose `slideDriveDirection` and `slideOwnerId`
+alongside posture/facing so presentation can distinguish movement from crouch.
+Fall and Alpine hazard overlap use the effective traveller body, including its
+crouched size, while retaining the existing authored hazard rules.
+
+The themed Web/Flutter presentations consume authoritative flame phases,
+compass angle/quality/lock, elevator position/docking, spike geometry and slide
+owner/drive state. Cosmetic arrows or painted boundaries never grant collision,
+control or success. Release matching clients and their atlases before the
+production API advertises the expanded profiles. Local contracts, runtime,
+render and protocol checks are separate from production rollout and physical
+sensor acceptance; this amendment does not claim either is complete.

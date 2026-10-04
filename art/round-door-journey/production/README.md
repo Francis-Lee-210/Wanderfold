@@ -8,7 +8,7 @@ The user retained classic high-fantasy silhouettes, short curly-haired barefoot 
 
 All images use the built-in image generation tool. `sources.json` records exact tool output paths, prompts, reference files and current/archive status; `toolReferences`, where present, records original external paths before byte-identical reference copies were placed in the repository. Unknown model metadata stays null. `measure-art.py` only reads pixels to measure alpha and anchors. Generated pixels are not recolored, repainted, composited or resized by scripts. Runtime crops and transforms are declared in manifests.
 
-There are 45 preserved generation masters, 28 current native masters / 113 logical sprites and 7 generic Web masters / 38 sprites after the square return-portal and volcanic-spike revision. Superseded named movie-like character masters are removed from runtime export directories; history remains under `masters/` with archived status. Exact counts are checked by the build scripts.
+There are 46 preserved generation masters, 29 current native masters / 123 logical sprites and 14 generic Web masters / 68 sprites after the shared mechanics revision. Superseded named movie-like character masters are removed from runtime export directories; history remains under `masters/` with archived status. Exact counts are checked by the build scripts.
 
 M01 watermill and M02 orchard deliveries now form the playable pre-cloak region. M03 thermal/glide, M04 pressure transfer, M05 lava tide and M06 basalt rockfall are implemented and checked in the volcanic course. M07–M08 now share a complete rescue route with counterweights, three voice-only backward echo diversions, an initial protective grate and a final upper shelf over bounded ground fire and far-bank reversal of the same folding bridge. The feast foreground has a separate cottage/pergola layer with connected lantern suspension; checkpoint lamps have painted ground supports. `review/` contains actual painter captures, not proof of device input, performance or user acceptance.
 
@@ -45,3 +45,40 @@ Latest R46–R50 handoff: implementation rollback point `eacb8b8`; 937 native te
 R51 reuses the unchanged `water-face` from `painted-fluids-v1` for both orchard jumping ditches and the controlled watermill basin. Mirrored source repeats drift continuously behind an animated irregular surface, with small moving highlights. Terrain supplies the banks and occlusion. Reduced motion freezes the current while keeping the wavy silhouette. No new raster generation, map, physics or save-identity change. The review set now has 64 current stage captures, including two times, reduced motion and the second ditch. See Milestone K for checks and delivery.
 
 R51 delivery: static analysis and the complete mobile suite passed (937 tests, 1 existing skip). The local preview and signed 322.2 MB iPhone package were rebuilt; installation and launch succeeded. The unchanged source maps, manifest and reused water PNG match both bundles. Full evidence is in revision-log Milestone K; phone appearance remains user acceptance.
+
+## Shared themed mechanics
+
+[`masters/shared-mechanisms-v1.png`](masters/shared-mechanisms-v1.png) is one new
+1536×1024 native RGBA output from built-in `image_gen.imagegen`. Its exact
+request is [`prompts/shared-mechanisms-v1.txt`](prompts/shared-mechanisms-v1.txt).
+The `sources.json` row and generated `measurements.json` record the tool source,
+hashes, local style references, native alpha and reviewed crops. Four
+`shared-*` sprites provide a village deck, resonance stone, rhythm lock box and
+rail fitting; four `volcanic-shared-*` variants use basalt, scorched timber and
+iron. `shared-gate-frame` and `shared-gate-leaf` alias the unchanged approved
+`rescue-gate-v1` crops.
+
+The new master and exports preserve the original bytes without pixel edits.
+Its `deferred: true` metadata keeps official scenes from decoding it unless
+requested. It adds 6 MiB of source RGBA when used. The original shared-six exports were 29 Mobile
+masters / 123 logical sprites and 14 Web masters / 68 sprites, with 46 preserved
+generation masters. The read-only measurement script resolves historical
+machine paths through the already recorded reference hashes; old provenance
+paths and measurements remain unchanged.
+
+## Universal traversal
+
+`universal-components-v1` is one unchanged 1536×1024 built-in imagegen RGBA
+output. Its exact prompt, existing village/volcanic style references, hashes
+and seven isolated-object crop measurements are retained. Village vents,
+wood/iron rings and supported stakes have corresponding basalt/iron variants;
+the crouched traveller retains the cream angular hood and sage cloak. Four
+spike directions rotate the canonical upward fang.
+
+`universal-flames-v1` is a byte-identical deferred reuse of `flame-frames-v1`,
+with its original six cells and measured ink bounds/anchors. Warning, active
+fire and cooling are separate authoritative phases. Exporters never repaint
+or remove alpha pixels. The two deferred additions cost 12 MiB of source RGBA
+when requested. Current exports are 31 Mobile masters / 143 sprites and 16 Web
+masters / 88 sprites; 48 provenance masters remain recorded. Historical story
+sprites, scene entrances and measurements stay intact.

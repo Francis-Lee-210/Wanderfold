@@ -6,6 +6,7 @@ import 'package:journalocracy_mobile/gameplay/alpine/alpine_module_cache.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_scene.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_scene.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/ordinary_gouache_scene.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_map_scene.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/flame_mechanics.dart';
@@ -136,14 +137,6 @@ void main() {
   });
 
   test('ordinary round-door maps render both scenes without official story ownership', () async {
-    final assets = await GouacheAssets.load(
-      root: 'assets/art/round-door',
-      assetIds: roundDoorMapAssetIds,
-      maxDecodeWidth: 256,
-      chapterCues: true,
-    );
-    addTearDown(assets.dispose);
-    expect(assets.images.keys, contains('cue-signs-v2'));
     for (final theme in ['round-door-pastoral', 'round-door-volcanic']) {
       final room = V2Room();
       room.data['assetPackId'] = 'round-door-gouache-v1';
@@ -162,6 +155,12 @@ void main() {
         'width': 3,
         'height': 1,
       };
+      final assets = await loadOrdinaryGouacheAssets(
+        room.level,
+        maxDecodeWidth: 256,
+      );
+      addTearDown(assets.dispose);
+      expect(assets.images.keys, contains('cue-signs-v2'));
       final world = LevelSimulation.fromV2(room.level);
       for (var tick = 0; tick < 1200; tick++) {
         world.step(PlayerInputFrame.idle);

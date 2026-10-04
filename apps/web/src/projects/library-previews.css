@@ -1,0 +1,13 @@
+.saved-preview-placeholder { min-height: 162px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 18px; border-bottom: 1px solid var(--paper-border); color: var(--paper-muted); font-size: 12px; text-align: center; }
+.library-page .stage-card { overflow: hidden; }
+.library-page .stage-card-content { padding: 23px; }
+.library-page .stage-card .static-map-preview canvas { border-radius: 0; }
+.library-page .stage-meta { line-height: 1.6; }
+.library-page .new-stage { align-items: end; }
+.library-page .new-stage .theme-fields .static-map-preview { grid-column: 1 / -1; width: min(100%, 280px); margin-top: 4px; }
+.library-page .new-stage .map-preview-failure button,
+.library-page .saved-preview-placeholder button { white-space: normal; }
+@media (max-width: 700px) {
+  .library-page .new-stage { grid-template-columns: minmax(0, 1fr); }
+  .library-page .new-stage > button[type='submit'] { justify-self: start; }
+}

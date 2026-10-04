@@ -22,7 +22,7 @@ function open(seed?: LevelDocumentV2) {
   const draft = new BrowserDraft(store, async action => action(), seed ? { document: seed, baseRevision: null } : undefined)
   render(<Workshop draft={draft} />)
   fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
-
+  fireEvent.click(screen.getByRole('button', { name: /^Theme and scene/ }))
   return { model: draft.model, draft, store }
 }
 function chooseComponent(label: string) {
@@ -846,7 +846,8 @@ describe('Workshop input and persistence integration', () => {
   it('moves the ferry and boarding area when its first track point is edited in the inspector', () => {
     const { model } = open()
     chooseComponent('Sway ferry'); clickCell(6, 10)
-    expect(screen.getByText(/return the phone to neutral/)).toBeInTheDocument()
+    expect(screen.getByText(/Board, centre briefly, then tilt toward the next shore/)).toBeInTheDocument()
+    fireEvent.click(document.querySelector('.inspector-advanced > summary')!)
     const pointOne = screen.getByLabelText('Point 1 column')
     fireEvent.change(pointOne, { target: { value: '7' } }); fireEvent.blur(pointOne)
     const ferry = model.getSnapshot().document.entities.find(entity => entity.kind === 'ferryPlatform')!
@@ -914,13 +915,15 @@ describe('Workshop input and persistence integration', () => {
     const { model } = open()
     chooseComponent('Folding bridge'); clickCell(8, 10)
     const bridge = model.getSnapshot().document.entities.find(item => item.kind === 'foldingBridge')!
+    fireEvent.click(document.querySelector('.inspector-advanced > summary')!)
     const length = screen.getByLabelText('Bridge length')
     fireEvent.change(length, { target: { value: '6' } }); fireEvent.blur(length)
     selectPaperOption(screen.getByLabelText('Fold direction'), 'left')
     expect(model.getSnapshot().document.entities.find(item => item.id === bridge.id)).toMatchObject({ width: 6, parameters: { foldDirection: 'left' } })
     fireEvent.click(screen.getByRole('button', { name: 'Select tool' })); clickCell(13, 5)
     expect(model.getSnapshot().selectedIds).toEqual([bridge.id])
-    expect(screen.getByText(/Put the activation area on a solid shore/)).toBeInTheDocument()
+    expect(screen.getByText(/The gold area is where the traveller uses this sensor/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Place Marked shore on map' })).toBeInTheDocument()
   })
   it('copies a tile region, pastes it at a clicked destination and can undo a fresh sheet', () => {
     const { model } = open()
@@ -1022,7 +1025,7 @@ describe('theme and scene authoring', () => {
     chooseTheme('glowworm-gouache-v1', 'glowworm-cave')
     expect(model.getSnapshot().document.themeId).toBe('glowworm-cave')
     expect(screen.queryByRole('tab', { name: 'Device experiments' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('tab', { name: 'Sensor stations' })).not.toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Sensor stations' })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'colony' } })
     expect(screen.getByRole('button', { name: /^Guiding light colony/ })).toBeInTheDocument()
     selectPaperOption(screen.getByLabelText('Scene'), 'glowworm-outdoor')

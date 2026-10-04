@@ -636,6 +636,8 @@ class DesktopPlaytestEngine {
           ? null
           : {
               'sliding': simulation.cavern!.sliding,
+              'slideDriveDirection': simulation.cavern!.slideDriveDirection,
+              'slideOwnerId': simulation.cavern!.slideOwnerId,
               'facing': simulation.cavern!.facing,
               'lampSeconds': simulation.cavern!.lampSeconds,
               'lampRadius': simulation.cavern!.lampRadius,

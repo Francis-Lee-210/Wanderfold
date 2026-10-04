@@ -19,7 +19,7 @@ function canvas() {
 const wholeView = { left: 0, top: 0, right: 1024, bottom: 1024 }
 const runtime: Pick<DesktopState, 'player' | 'cavern' | 'alpine'> = {
   player: { x: 164, y: 168, velocityX: 360, velocityY: 0, grounded: true },
-  cavern: { sliding: false, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] },
+  cavern: { sliding: false, slideDriveDirection: 0, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] },
   alpine: { climbing: false, resisting: false, ropeTaut: false, hammerSeconds: 0, confirmed: [], anchor: null, storm: null, hazards: [] },
 }
 
@@ -81,10 +81,10 @@ describe('native Paper journey artwork', () => {
       expect(fills).toEqual([`${paperPack.palette.teal}0C`])
       return strokes
     }
-    const active = { ...runtime, cavern: { ...runtime.cavern!, sliding: kind === 'slideZone' }, alpine: { ...runtime.alpine!, climbing: kind === 'climbWall' } }
+    const active = { ...runtime, cavern: { ...runtime.cavern!, sliding: kind === 'slideZone', slideDriveDirection: 1 as const, slideOwnerId: kind }, alpine: { ...runtime.alpine!, climbing: kind === 'climbWall' } }
     expect(colours(runtime)).not.toContain(paperPack.palette.gold)
     expect(colours(active)).toContain(paperPack.palette.gold)
-    expect(colours({ ...active, player: { ...active.player, x: 950, y: 950 } })).not.toContain(paperPack.palette.gold)
+    expect(colours({ ...active, player: { ...active.player, x: 950, y: 950 }, cavern: { ...active.cavern, slideDriveDirection: 0, slideOwnerId: null } })).not.toContain(paperPack.palette.gold)
   })
 
   it('points slide chevrons forward/right and draws no sloped supporting surface', () => {
@@ -94,7 +94,7 @@ describe('native Paper journey artwork', () => {
     vi.mocked(ctx.moveTo).mockImplementation((x, y) => { points.push([x, y]) })
     vi.mocked(ctx.lineTo).mockImplementation((x, y) => { points.push([x, y]) })
     vi.mocked(ctx.fill).mockImplementation(() => { polygons.push(points) })
-    drawPaperJourney(ctx, entity('slideZone'), wholeView)
+    drawPaperJourney(ctx, entity('slideZone', { definitionVersion: 1, parameters: componentDefaults('slideZone', 1) }), wholeView)
     expect(polygons.length).toBeGreaterThan(1)
     for (const polygon of polygons) {
       expect(polygon).toHaveLength(4)

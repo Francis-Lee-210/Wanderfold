@@ -16,6 +16,10 @@ import '../community/community.css'
 import '../ui/dialog-layout.css'
 import './saved-versions.css'
 
+function verifyCapturedHash(saved: SavedVersion, contentHash?: string) {
+  if (contentHash && saved.contentHash !== contentHash) throw new Error('The Saved Version does not match the acknowledged saved map. The original request is preserved; retry to confirm its fixed content.')
+}
+
 export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRestored, returnFocus }: { remote: RemoteDraft; sync: SyncState; sessionValid: boolean; onClose: () => void; onRestored: (draft: ServerDraft) => void; returnFocus: () => HTMLElement | null }) {
   const [api] = useState(() => new SavedVersionsApi(localApi.forAccount(remote.owner)))
   const [attempts] = useState(() => new VersionAttempts(remote.owner, remote.id, versionTabStorage()))
@@ -92,12 +96,24 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
   const pending = attempts.value
   const blocked = !sessionValid || accessLost || busy || !loaded
   const recovery = remote.draft.getSnapshot()
-  const mayCapture = !blocked && (pending?.kind === 'capture' || (!pending && !sync.dirty && sync.kind === 'ready' && recovery.kind !== 'conflict' && name.trim().length > 0))
+  const mayCaptureSaved = !blocked && (pending?.kind === 'capture' || (!pending && sync.kind === 'ready' && recovery.kind !== 'conflict' && name.trim().length > 0))
+  const maySaveAndCapture = !blocked && !pending && !['saving', 'conflict'].includes(sync.kind) && recovery.kind !== 'conflict' && name.trim().length > 0
+  const saveFirst = sync.dirty && !pending
+  const mayCapture = saveFirst ? maySaveAndCapture : mayCaptureSaved
 
-  function capture() {
-    if (!mayCapture) return
+  function capture(includeEdits = saveFirst) {
+    if (includeEdits ? !maySaveAndCapture : !mayCaptureSaved) return
     void run(async current => {
-      const attempt = attempts.keep({ kind: 'capture', input: { requestId: crypto.randomUUID(), expectedRevision: remote.getSnapshot().revision, name: name.trim(), notes: notes.trim() } })
+      let revision = remote.getSnapshot().revision
+      let contentHash: string | undefined
+      if (!attempts.value) {
+        const acknowledged = includeEdits ? await remote.saveForContinuation() : remote.confirmedRevision()
+        if (!current()) return
+        if (!remote.matchesConfirmedRevision(acknowledged, includeEdits)) throw new Error('The draft changed before version creation. Your name, notes and edits are preserved; try again.')
+        revision = acknowledged.revision
+        contentHash = acknowledged.contentHash
+      }
+      const attempt = attempts.keep({ kind: 'capture', contentHash, input: { requestId: crypto.randomUUID(), expectedRevision: revision, name: name.trim(), notes: notes.trim() } })
       if (attempt.kind !== 'capture') throw new Error('Resolve the pending request first.')
       let saved: SavedVersion
       try { saved = await api.capture(remote.id, attempt.input) }
@@ -109,6 +125,7 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
         throw failure
       }
       if (!current()) return
+      verifyCapturedHash(saved, attempt.contentHash)
       attempts.clear(); setSelected(saved); setDocuments(previous => ({ ...previous, [saved.id]: saved })); setName(''); setNotes(''); setCaptureOpen(false)
       await load(current)
       if (current()) setNotice(`Saved “${saved.name}” from revision ${saved.sourceRevision}. Later edits cannot change it.`)
@@ -119,18 +136,21 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     if (!await remote.draft.flush() || remote.draft.getSnapshot().kind === 'conflict') throw new Error('Browser recovery could not safely preserve your edits. Keep editing, export JSON, and resolve the storage conflict before restoring.')
     if (!current()) return
     if (saveFirst) {
-      await remote.save()
+      const acknowledged = await remote.saveForContinuation()
       if (!current()) return
-      if (remote.getSnapshot().dirty || remote.getSnapshot().kind !== 'ready') throw new Error('The Working Draft was not saved. Your edits remain open; resolve the save error before restoring.')
+      if (!remote.matchesConfirmedRevision(acknowledged)) throw new Error('The Working Draft was not saved. Your edits remain open; resolve the save error before restoring.')
+      const localRevision = remote.draft.model.getSnapshot().revision
       // A mutable draft save would be overwritten by restore. Capture a named
       // backup as well, so choosing preservation really retains those edits.
-      const backupAttempt = attempts.keep({ kind: 'capture', input: { requestId: crypto.randomUUID(), expectedRevision: remote.getSnapshot().revision, name: `Before restoring ${selected.name}`.slice(0, 80), notes: `Preserved the open edits before restoring Saved Version ${selected.id}.` } })
+      const backupAttempt = attempts.keep({ kind: 'capture', contentHash: acknowledged.contentHash, input: { requestId: crypto.randomUUID(), expectedRevision: acknowledged.revision, name: `Before restoring ${selected.name}`.slice(0, 80), notes: `Preserved the open edits before restoring Saved Version ${selected.id}.` } })
       if (backupAttempt.kind !== 'capture') throw new Error('Resolve the pending request first.')
       const backup = await api.capture(remote.id, backupAttempt.input)
       if (!current()) return
+      verifyCapturedHash(backup, backupAttempt.contentHash)
       attempts.clear()
       setItems(previous => [backup, ...previous.filter(row => row.id !== backup.id)])
       setDocuments(previous => ({ ...previous, [backup.id]: backup }))
+      if (remote.draft.model.getSnapshot().revision !== localRevision || !remote.matchesConfirmedRevision(acknowledged)) throw new Error('The draft changed while creating its backup. The backup is saved and your new edits are preserved; save a new backup before restoring.')
     }
     const state = remote.getSnapshot()
     if (state.kind !== 'ready' && attempts.value?.kind !== 'restore') throw new Error('Resolve the Working Draft save state before restoring.')
@@ -183,8 +203,8 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     {!sessionValid && <p role="alert">Account access changed. Close this panel and check your session.</p>}
     {attempts.warning && <p className="community-warning">{attempts.warning}</p>}
     {(recovery.kind === 'conflict' || recovery.kind === 'error') && <p role="alert">Browser recovery needs attention. Export JSON and resolve the storage problem before restoring.</p>}
-    <div className="saved-versions-draft"><p><strong>Working Draft · saved revision {sync.revision}</strong><span>{pending?.kind === 'capture' ? `The pending request keeps saved revision ${pending.input.expectedRevision}. Retry Save version to confirm the original copy.` : sync.dirty ? 'Your editor has unsaved edits. Save draft first to include them in a named version.' : sync.kind !== 'ready' ? 'Resolve the database save state before saving a new version.' : 'This saved revision can be kept as a fixed version, including an unfinished map.'}</span></p>{sync.dirty && <button disabled={busy && !accessLost} onClick={onClose}>Return to editor to save</button>}</div>
-    {captureOpen && <form id="saved-version-form" className="saved-version-form" onSubmit={event => { event.preventDefault(); capture() }}><fieldset disabled={blocked || !!pending}><legend>Save a named version</legend><label>Version name<input maxLength={80} required value={name} onChange={event => setName(event.target.value)} /></label><label>Notes (optional)<textarea rows={2} maxLength={1000} value={notes} onChange={event => setNotes(event.target.value)} /></label></fieldset><button className="primary-button" disabled={!mayCapture}>{pending?.kind === 'capture' ? 'Retry Save version' : 'Save version'}</button></form>}
+    <div className="saved-versions-draft"><p><strong>Working Draft · saved revision {sync.revision}</strong><span>{pending?.kind === 'capture' ? `The pending request keeps saved revision ${pending.input.expectedRevision}. Retry Save version to confirm the original copy.` : sync.dirty ? 'Include your unsaved edits with Save draft and create version, or explicitly use the current saved revision below.' : sync.kind !== 'ready' ? 'Resolve the database save state before saving a new version.' : 'This saved revision can be kept as a fixed version, including an unfinished map.'}</span></p></div>
+    {captureOpen && <form id="saved-version-form" className="saved-version-form" onSubmit={event => { event.preventDefault(); capture() }}><fieldset disabled={blocked || !!pending}><legend>Save a named version</legend><label>Version name<input maxLength={80} required value={name} onChange={event => setName(event.target.value)} /></label><label>Notes (optional)<textarea rows={2} maxLength={1000} value={notes} onChange={event => setNotes(event.target.value)} /></label></fieldset><div className="saved-version-capture-actions"><button className="primary-button" disabled={!mayCapture}>{pending?.kind === 'capture' ? 'Retry Save version' : saveFirst ? 'Save draft and create version' : 'Save version'}</button>{saveFirst && <button type="button" disabled={!mayCaptureSaved} onClick={() => capture(false)}>Use saved revision {sync.revision}</button>}</div>{saveFirst && <p className="saved-version-capture-note">Using saved revision {sync.revision} keeps the server copy and excludes your unsaved edits.</p>}</form>}
     {pending && <div className="community-warning"><p>A {pending.kind} request is awaiting acknowledgement. Retry the original request; its request ID prevents duplicate writes.</p><button disabled={blocked} onClick={() => { attempts.clear(); setConfirm(false); setNotice('Retry cleared locally. Any completed server action remains in history; refresh before continuing.') }}>Clear pending retry</button></div>}
     <div className="saved-versions-layout"><section className="saved-versions-history" aria-label="Version history"><div className="saved-versions-section-heading"><h3>Version history</h3><button disabled={busy || !sessionValid || accessLost} onClick={() => { void run(current => load(current)) }}>Refresh history</button></div>{!loaded && !error && <p role="status">Loading Saved Versions…</p>}{loaded && !items.length && <p className="saved-versions-empty">No Saved Versions yet. Choose Save a named version to keep the current saved revision.</p>}
       <ul>{items.map(item => <li key={item.id}><button disabled={blocked || !!pending} aria-pressed={selected?.id === item.id} onClick={() => { setSelected(documents[item.id]); setConfirm(false) }}>{documents[item.id] && <TileThumbnail document={documents[item.id].document} title={item.name} />}<strong>{item.name}</strong><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time><span>From revision {item.sourceRevision}</span>{item.notes && <span>{item.notes}</span>}</button></li>)}</ul>

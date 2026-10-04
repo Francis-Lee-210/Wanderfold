@@ -18,6 +18,7 @@ export class MountainImageCache {
   constructor(decode: Decode, changed: (error?: Error) => void, budget = MOUNTAIN_CACHE_BYTES) { this.decode=decode; this.changed=changed; this.budget=budget }
   get bytes() { return this.total }
   get size() { return this.entries.size }
+  peek(id: string) { return this.entries.get(id)?.image }
   get(id: string) { const entry = this.entries.get(id); if (entry) entry.touched = ++this.tick; return entry?.image }
   private release(entry: Entry) { if (!entry.released) { entry.released = true; this.total -= entry.bytes } }
   private remove(id: string) {
@@ -81,6 +82,17 @@ const cache = new MountainImageCache(async (file, signal) => {
 let pack: ModulePack | null = null, pending: Promise<void> | null = null
 const roleNames = { top: 'top', bottom: 'bottom', middleA: 'middle-a', middleB: 'middle-b', connector: 'connector' }
 export const alpineModuleTheme = (level: LevelDocumentV2) => level.themeId === 'alpine-rain' ? 'rain' : level.themeId === 'alpine-storm' ? 'storm' : level.themeId === 'alpine-cliff' ? 'cliff' : 'snow'
+
+/** Read-only readiness for a full-map static illustration; no LRU touches. */
+export function alpineModulesReady(level: LevelDocumentV2) {
+  if (level.alpineBackground !== ALPINE_BACKGROUND) return true
+  if (!pack) return false
+  const theme = alpineModuleTheme(level)
+  return alpineModuleLayout(level.dimensions.height).every(module => {
+    const sprite = pack!.sprites[`${theme}-${roleNames[module.role]}`]
+    return !!sprite && !!cache.peek(sprite.asset)
+  })
+}
 
 function load() {
   return pending ??= fetch('/art/alpine-mountain-modules/manifest.json').then(async response => {

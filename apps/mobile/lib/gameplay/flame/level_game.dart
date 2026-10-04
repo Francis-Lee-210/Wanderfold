@@ -18,10 +18,8 @@ import 'level_paper_scene.dart';
 import '../campus/campus_appearance.dart';
 import '../campus/campus_scene.dart';
 import '../glowworm/gouache_assets.dart';
-import '../glowworm/gouache_scene.dart';
-import '../alpine/alpine_scene.dart';
+import '../glowworm/ordinary_gouache_scene.dart';
 import '../alpine/alpine_module_cache.dart';
-import '../round_door/round_door_map_scene.dart';
 
 class LevelGame extends FlameGame {
   LevelGame({
@@ -153,20 +151,7 @@ class LevelGame extends FlameGame {
     if (documentV2?.assetPackId == 'glowworm-gouache-v1' ||
         documentV2?.assetPackId == 'alpine-gouache-v1' ||
         documentV2?.assetPackId == 'round-door-gouache-v1') {
-      final assets = await GouacheAssets.load(
-        assetIds: documentV2!.assetPackId == 'round-door-gouache-v1'
-            ? roundDoorMapAssetIds
-            : null,
-        chapterCues: true,
-        root: documentV2!.assetPackId == 'alpine-gouache-v1'
-            ? 'assets/art/alpine'
-            : documentV2!.assetPackId == 'round-door-gouache-v1'
-            ? 'assets/art/round-door'
-            : 'assets/art/glowworm',
-        extraRoot: documentV2!.alpineBackground == null
-            ? null
-            : 'assets/art/alpine-mountain-modules',
-      );
+      final assets = await loadOrdinaryGouacheAssets(documentV2!);
       if (_removed) {
         assets.dispose();
       } else {
@@ -210,30 +195,15 @@ class LevelGame extends FlameGame {
   @override
   void render(Canvas canvas) {
     if (_gouache case final assets?) {
-      if (documentV2!.assetPackId == 'alpine-gouache-v1') {
-        AlpineScene(
-          assets: assets,
-          world: simulation,
-          reducedMotion: reducedMotion,
-          modules: _mountainModules,
-        ).paint(canvas, Size(canvasSize.x, canvasSize.y));
-        return;
-      }
-      if (documentV2!.assetPackId == 'round-door-gouache-v1') {
-        RoundDoorMapScene(
-          assets: assets,
-          world: simulation,
-          reducedMotion: reducedMotion,
-        ).paint(canvas, Size(canvasSize.x, canvasSize.y));
-        return;
-      }
-      GouacheScene(
-        assets: assets,
-        world: simulation,
+      paintOrdinaryGouacheScene(
+        canvas,
+        Size(canvasSize.x, canvasSize.y),
+        assets,
+        simulation,
         reducedMotion: reducedMotion,
-        outdoor: ordinaryCaveOutdoors(documentV2!),
-        time: simulation.elapsedSeconds,
-      ).paint(canvas, Size(canvasSize.x, canvasSize.y));
+        modules: _mountainModules,
+        activeTargetId: controlTargetId,
+      );
     } else {
       super.render(canvas);
     }

@@ -22,7 +22,7 @@ function canvas() {
 }
 const wholeView = { left: 0, top: 0, right: 1024, bottom: 1024 }
 const alpine: NonNullable<DesktopState['alpine']> = { climbing: false, resisting: false, ropeTaut: false, hammerSeconds: 0, confirmed: [], anchor: null, storm: null, hazards: [] }
-const runtime = { elapsedSeconds: 0, alpine, cavern: { sliding: false, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
+const runtime = { elapsedSeconds: 0, alpine, cavern: { sliding: false, slideDriveDirection: 0 as const, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
 beforeEach(() => vi.clearAllMocks())
 
 describe('native Paper hazard artwork', () => {

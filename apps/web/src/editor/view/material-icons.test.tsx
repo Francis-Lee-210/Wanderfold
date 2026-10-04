@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { COMPONENT_KINDS, DECORATION_KINDS, TERRAIN_KINDS } from '@journalocracy/contracts'
+import { COMPONENT_KINDS, DECORATION_KINDS, TERRAIN_KINDS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
 import { MATERIAL_ICON_IDS, MaterialIcon, type MaterialIconId } from './material-icons'
 
 function svg(id: MaterialIconId) {
@@ -10,6 +10,23 @@ function svg(id: MaterialIconId) {
 }
 
 describe('shared material palette icons', () => {
+  it('uses self-contained theme artwork for shared mechanisms and universal traversal in every scene', () => {
+    for (const [themeId, { assetPackId }] of Object.entries(LEVEL_THEMES)) {
+      for (const kind of [...SHARED_THEME_COMPONENTS, ...UNIVERSAL_TRAVERSAL_COMPONENTS]) {
+        const theme = { assetPackId, themeId } as Parameters<typeof MaterialIcon>[0]['theme']
+        const markup = renderToStaticMarkup(<MaterialIcon id={`component:${kind}`} theme={theme} />)
+        const root = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement
+        expect(root.getAttribute('data-theme-icon')).toBe(themeId)
+        expect(root.getAttribute('data-material-icon')).toBe(`component:${kind}`)
+        expect(root.getAttribute('aria-hidden')).toBe('true')
+        expect(root.querySelectorAll('path, circle').length).toBeGreaterThan(1)
+        expect(root.querySelector('image, use, text, script, [href], [tabindex]')).toBeNull()
+        expect(markup).not.toBe(svg(`component:${kind}`).markup)
+      }
+    }
+    const theme = { assetPackId: 'alpine-gouache-v1' as const, themeId: 'alpine-snow' as const }
+    expect(renderToStaticMarkup(<MaterialIcon id="component:goal" theme={theme} />)).toBe(svg('component:goal').markup)
+  })
   it('covers the entire catalogue, including the import-only compass and both clearing choices', () => {
     const expected = [
       ...COMPONENT_KINDS.map(kind => `component:${kind}`),

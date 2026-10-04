@@ -1,0 +1,15 @@
+Use case: stylized-concept
+Asset type: transparent supplemental sprite atlas for Beyond the Round Door, a side-scrolling hand-painted platform game.
+Primary request: Create ONE new 1536 by 1024 pixel RGBA atlas with exactly eight isolated functional game scenery objects, in a strict 4-column by 2-row grid. Match the existing visible village-props-v2, volcanic-props-v2 and rescue-gate-v1 style references: opaque gouache pigment facets, broad chunky carved stone, worn ochre timber, dark antique iron and brass. No new gate is needed.
+Perspective: strict side elevation, front face straight on, with only shallow painted top facets. Each complete object centered in its own equal 384 by 512 pixel cell and contained inside that cell with at least 35 pixels of empty transparent gutter. No ground plate, background or external cast shadow. Decks have level horizontal walkable tops, grounded boxes/stones have flat bases.
+Top row uses VILLAGE material: warm weathered oak, antique brass, pale rough limestone with small olive moss patches.
+Top row cell 1: a short horizontal DECK, about 300 pixels wide by 115 high, oak planks tied by two narrow brass end brackets with a limestone lower edge; no floating barrels, ropes, posts or wheels.
+Top row cell 2: a squat limestone RESONANCE STONE, about 230 by 310 pixels, a hollow vertical oval cavity with deep muted teal interior and two small brass accent bands.
+Top row cell 3: a squat timber/brass RHYTHM LOCK BOX, about 300 by 200 pixels, three small round ivory inlays across the front and one central mechanical clasp.
+Top row cell 4: a compact RAIL END FITTING, an antique brass bearing plate bolted into a limestone end support, a short horizontal timber/metal socket.
+Bottom row uses VOLCANIC material: dark blue-violet/charcoal basalt with a few dull rust-red mineral veins, scorched brown timber, dark antique iron with warm brass bolts. These are SAFE unlit mechanical objects, no flames, molten rock or magical glow.
+Bottom row cell 1: short horizontal volcanic DECK, basalt-faced thin level platform with iron end bands and a charred timber top.
+Bottom row cell 2: volcanic RESONANCE STONE, a squat basalt stone with hollow vertical oval cavity, deep muted teal interior and iron bands.
+Bottom row cell 3: volcanic RHYTHM LOCK BOX, squat charred timber and iron box, three small round pale ivory inlays across front and central clasp.
+Bottom row cell 4: volcanic RAIL END FITTING, iron bearing plate mounted on dark basalt end support, short horizontal track socket.
+Constraints: truly transparent alpha background, every pixel outside objects fully transparent, no halos, glow, fog, gradients, vignette, shadows, labels, letters, numerals, arrows, characters or UI border. No unrelated props. Exactly eight distinct isolated objects. No origami/paper props, no vector icon look, no photorealistic or glossy 3D rendering. Preserve broad matte opaque gouache texture and clear silhouettes.

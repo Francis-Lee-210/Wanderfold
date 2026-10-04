@@ -3,24 +3,29 @@ import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from '../desktop-playtest/types'
 import type { TerrainTheme } from './gouache-pack'
 import { drawGouacheTerrain, drawGouacheFill, type TerrainArt } from './gouache-terrain'
+import { loadSharedMechanismImages, sharedMechanismAssets } from './themed-mechanism-assets'
+import type { GateOpening } from './themed-mechanism-assets'
+import type { SharedArtworkRequest } from './themed-mechanism-assets'
 
-interface Pack { sceneFeet: Record<string,number>; scenePivots: Record<string,number>; files: Record<string, { file: string }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme> }
+interface Pack { sceneFeet: Record<string,number>; scenePivots: Record<string,number>; files: Record<string, { file: string; deferred?: boolean }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme>; sharedGateOpenings?: Record<string, GateOpening>; inkBounds?: Record<string, readonly [number, number, number, number]> }
 let pack: Pack | null = null
 let pending: Promise<void> | null = null
 const images = new Map<string, HTMLImageElement>()
 let rockSource: HTMLCanvasElement | null = null
-export function loadAlpinePack(): Promise<void> {
+export function loadAlpinePack(includeSharedMechanisms: SharedArtworkRequest = false): Promise<void> {
   if (typeof Image === 'undefined') return Promise.resolve()
-  return pending ??= fetch('/art/alpine/manifest.json').then(async response => {
+  const base = pending ??= fetch('/art/alpine/manifest.json').then(async response => {
     if (!response.ok) throw new Error('Alpine artwork unavailable')
     const metadata = await response.json() as Pack
     // Official-only scenic actors and plates do not belong to the editor.
-    await Promise.all(Object.entries(metadata.files).filter(([id]) => !/camp|summit|^stage-/.test(id)).map(([id, file]) => new Promise<void>((resolve, reject) => {
+    const supplemental = sharedMechanismAssets(metadata)
+    await Promise.all(Object.entries(metadata.files).filter(([id]) => !supplemental.has(id) && !/camp|summit|^stage-/.test(id)).map(([id, file]) => new Promise<void>((resolve, reject) => {
       const image = new Image(); image.onload = () => { images.set(id,image); resolve() }
       image.onerror = () => reject(new Error(`Artwork missing: ${id}`)); image.src = `/art/alpine/${file.file}`
     })))
     pack = metadata
   }).catch(error => { pending = null; throw error })
+  return includeSharedMechanisms ? base.then(() => loadSharedMechanismImages(pack!, images, '/art/alpine', includeSharedMechanisms)) : base
 }
 export function alpineSprite(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number): boolean {
   const sprite = pack?.sprites[name], image = sprite && images.get(sprite.asset)
@@ -41,6 +46,13 @@ export function alpineHero(ctx:CanvasRenderingContext2D,pose:string) {
   const r=pack?.sprites[pose]?.rect;if(!r)return
   const unit=57.344/r[2],feet=pack?.sceneFeet[pose]??(pose.includes('torch')||pose.includes('climb')||pose.includes('hammer')?494:484),pivot=pack?.scenePivots[pose]??r[2]/2
   alpineSprite(ctx,pose,-pivot*unit,-feet*unit,r[2]*unit,r[3]*unit)
+}
+export function alpineGateOpening(rainy = false) { return pack?.sharedGateOpenings?.[`${rainy ? 'rain-' : ''}shared-gate-frame`] }
+export function alpineInkSprite(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, width: number, height: number): boolean {
+  const s = pack?.sprites[name], b = pack?.inkBounds?.[name]
+  if (!s || !b) return alpineSprite(ctx, name, x, y, width, height)
+  const sx = width / (b[2] - b[0]), sy = height / (b[3] - b[1])
+  return alpineSprite(ctx, name, x - b[0] * sx, y - b[1] * sy, s.rect[2] * sx, s.rect[3] * sy)
 }
 const art: TerrainArt = { sprite: alpineSprite, source: name => pack?.sprites[name]?.rect, theme: name => pack?.terrainThemes[name] }
 export const alpineMaterial = (level: LevelDocumentV2) => level.themeId === 'alpine-rain' ? 'wet-rock' : level.themeId === 'alpine-cliff' ? 'ice-rock' : 'snow-rock'

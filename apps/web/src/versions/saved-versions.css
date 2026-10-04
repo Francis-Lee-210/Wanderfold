@@ -9,5 +9,10 @@
 .saved-versions-layout li button[aria-pressed="true"] { outline: 2px solid #726245; }
 .saved-version-thumbnail { width: 100%; max-height: 110px; }
 .saved-version-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.saved-version-capture-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.saved-version-capture-actions button { white-space: normal; }
+.saved-version-capture-actions button:not(.primary-button) { border: 1px solid var(--paper-border, #C1C9B8); }
+.saved-version-capture-note { margin: 10px 0 0; font-size: 12px; color: var(--paper-muted, #526864); }
 .saved-versions-layout section { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .saved-versions-layout { grid-template-columns: 1fr; } }

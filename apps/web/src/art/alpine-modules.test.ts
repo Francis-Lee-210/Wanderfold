@@ -31,4 +31,12 @@ describe('bounded mountain image cache', () => {
     cache.ensure(wanted); await settle(); expect(cache.bytes).toBe(0); expect(changed).toHaveBeenCalledWith(expect.any(Error))
     cache.ensure(wanted); await settle(); expect(cache.get('a')).toBeDefined(); cache.dispose()
   })
+  it('reads static readiness without extending an image lifetime in the LRU', async () => {
+    const cache = new MountainImageCache(async () => image(), vi.fn(), 80000)
+    cache.ensure(new Map([['a', file('a')], ['b', file('b')]])); await settle()
+    expect(cache.peek('a')).toBeDefined()
+    cache.ensure(new Map([['c', file('c')]])); await settle()
+    expect(cache.peek('a')).toBeUndefined(); expect(cache.peek('b')).toBeDefined()
+    cache.dispose()
+  })
 })

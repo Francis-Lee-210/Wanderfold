@@ -10,9 +10,9 @@ import { LocalApi } from './api'
 import { ProjectEditor } from './ProjectEditor'
 
 vi.mock('../editor/Workshop', () => ({
-  Workshop: ({ draft, navigation, primaryActions, fileActions, shareActions }: { draft: BrowserDraft; navigation: ReactNode; primaryActions?: ReactNode; fileActions?: ReactNode; shareActions?: ReactNode }) => {
+  Workshop: ({ draft, navigation, primaryActions, fileActions, playActions, shareActions }: { draft: BrowserDraft; navigation: ReactNode; primaryActions?: ReactNode; fileActions?: ReactNode; playActions?: ReactNode; shareActions?: ReactNode }) => {
     useEffect(() => draft.start(), [draft])
-    return <>{navigation}{primaryActions}{fileActions}{shareActions}</>
+    return <>{navigation}{primaryActions}{fileActions}{playActions}{shareActions}</>
   },
 }))
 vi.mock('../playtests/PlaytestPanel', () => ({ PlaytestPanel: ({ recoveryFailed }: { recoveryFailed: boolean }) => <div role="dialog">Playtest recovery failed: {String(recoveryFailed)}</div> }))
@@ -24,7 +24,7 @@ afterEach(() => { cleanup(); localStorage.clear() })
 
 it('opens history panels with an explicit warning after browser recovery cannot flush', async () => {
   const view = render(<ProjectEditor account={account} record={record} onBack={() => {}} onOpen={() => {}} leaveGuardRef={{ current: null }} sessionValid />)
-  fireEvent.click(screen.getByRole('button', { name: 'Phone playtest & results' }))
+  fireEvent.click(screen.getByRole('button', { name: 'On phone' }))
   expect(await screen.findByText('Playtest recovery failed: true')).toBeInTheDocument()
   view.unmount()
   render(<ProjectEditor account={account} record={record} onBack={() => {}} onOpen={() => {}} leaveGuardRef={{ current: null }} sessionValid />)
@@ -40,7 +40,8 @@ it('keeps discard cancellation disabled through a delayed reload and clears reco
   const get = vi.spyOn(LocalApi.prototype, 'get').mockImplementation(() => new Promise(yes => { resolve = yes }))
   const onOpen = vi.fn()
   render(<ProjectEditor account={account} record={record} onBack={() => {}} onOpen={onOpen} leaveGuardRef={{ current: null }} sessionValid />)
-  fireEvent.click(await screen.findByRole('button', { name: 'Reload database version' }))
+  fireEvent.click(await screen.findByText('Save details'))
+  fireEvent.click(screen.getByRole('button', { name: 'Reload database version' }))
   fireEvent.click(screen.getByRole('button', { name: 'Discard changes and reload' }))
   await waitFor(() => expect(get).toHaveBeenCalledOnce())
   const keepEditing = screen.getByRole('button', { name: 'Keep editing' })
@@ -60,7 +61,8 @@ it('preserves the recovery copy when the confirmed database reload fails', async
   let reject!: (error: Error) => void
   vi.spyOn(LocalApi.prototype, 'get').mockImplementation(() => new Promise((_resolve, no) => { reject = no }))
   render(<ProjectEditor account={account} record={record} onBack={() => {}} onOpen={() => {}} leaveGuardRef={{ current: null }} sessionValid />)
-  fireEvent.click(await screen.findByRole('button', { name: 'Reload database version' }))
+  fireEvent.click(await screen.findByText('Save details'))
+  fireEvent.click(screen.getByRole('button', { name: 'Reload database version' }))
   fireEvent.click(screen.getByRole('button', { name: 'Discard changes and reload' }))
   await waitFor(() => expect(screen.getByRole('button', { name: 'Keep editing' })).toBeDisabled())
   await act(async () => { reject(new Error('Database unavailable')) })

@@ -10,3 +10,15 @@
  .workshop .project-bar > button:not(.project-back) { display: none; }
  .workshop .first-level,.workshop .first-level-toggle { display: none; }
 }
+
+/* The new Play choice shares the existing paper control surface. */
+.editor-action-play { position: relative; flex: none; }
+.editor-action-play > summary { list-style: none; cursor: pointer; padding: 9px 14px; border: 1px solid var(--paper-border); border-radius: 3px; font: inherit; }
+.editor-action-play > summary::-webkit-details-marker { display: none; }
+.editor-action-play > summary::after { content: '⌄'; margin-left: 14px; }
+.editor-action-play > summary:hover,
+.editor-action-play[open] > summary { background: #e7e8d9; border-color: #526864; }
+.editor-action-play > summary:focus-visible { outline: 2px solid #35565b; outline-offset: 3px; }
+.editor-action-play .editor-action-menu { position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; width: 210px; padding: 5px; background: #fffbf2; border: 1px solid #8b9b8e; border-radius: 3px; box-shadow: 4px 5px 0 #223c4210, 0 12px 28px #223c4215; }
+.editor-action-play .editor-action-menu > button { width: 100%; text-align: left; white-space: normal; border: 0; padding: 12px; }
+.editor-action-play .editor-action-menu > button:hover:not(:disabled) { background: #eee9dc; color: #254e43; }

@@ -1,7 +1,8 @@
 .guide-help-anchor { position: relative; display: inline-flex; vertical-align: middle; margin-left: .4rem; }
 .guide-help-button { display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid #55736c; border-radius: 50%; background: #f6eedf; color: #223c42; font-weight: 700; }
-.guide-short-hint { position: absolute; top: calc(100% + .35rem); right: 0; width: min(17rem, 75vw); padding: .6rem .8rem; background: #223c42; color: #fff8eb; border-radius: .35rem; box-shadow: 0 4px 16px #223c4222; z-index: 90; font: 400 .8rem/1.45 system-ui, sans-serif; white-space: normal; overflow-wrap: anywhere; pointer-events: none; opacity: 0; visibility: hidden; }
-.guide-help-anchor:hover .guide-short-hint, .guide-help-anchor:focus-within .guide-short-hint { opacity: 1; visibility: visible; }
+.guide-short-hint { position: fixed; top: 0; left: 0; right: auto; width: min(17rem, 75vw); padding: .6rem .8rem; background: #223c42; color: #fff8eb; border-radius: .35rem; box-shadow: 0 4px 16px #223c4222; z-index: 90; font: 400 .8rem/1.45 system-ui, sans-serif; white-space: normal; overflow-wrap: anywhere; pointer-events: none; opacity: 0; visibility: hidden; }
+.guide-short-hint:not(.is-visible) { display: none; }
+.guide-short-hint.is-visible { opacity: 1; visibility: visible; }
 .guide-help-button:focus-visible, .guide-sidebar :focus-visible, .learn-page :focus-visible, .guide-checklist :focus-visible { outline: 3px solid #ab7c27; outline-offset: 3px; }
 .guide-sidebar { position: fixed; right: 0; top: 0; bottom: 0; z-index: 100; width: min(30rem, 100vw); background: #faf5e9; color: #223c42; border-left: 1px solid #bdc9bc; box-shadow: -12px 0 40px #223c4222; display: flex; flex-direction: column; text-align: left; }
 .guide-sidebar > header, .guide-checklist header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1.2rem; border-bottom: 1px solid #bdc9bc; }
@@ -97,3 +98,5 @@
  .learn-article .guide-content { font-size: 14px; }
  .learn-article .guide-art { margin-block: 25px; }
 }
+
+.guide-art-avalanche text { font-size: 16px; }

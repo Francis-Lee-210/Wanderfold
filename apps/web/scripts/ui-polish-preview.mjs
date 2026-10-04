@@ -2,6 +2,7 @@ import { createServer as createHttpServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { createServer as createViteServer } from 'vite'
 import { installUiBrowserFixture } from './ui-browser-fixture.mjs'
+import { readFile } from 'node:fs/promises'
 
 // A disposable preview for visual review. It never connects to a real API.
 const webPort = Number(process.env.UI_PREVIEW_PORT ?? 5198)
@@ -9,7 +10,11 @@ const apiPort = Number(process.env.UI_PREVIEW_API_PORT ?? 5199)
 const origin = `http://127.0.0.1:${webPort}`
 const apiOrigin = `http://127.0.0.1:${apiPort}`
 let handleRoute
-await installUiBrowserFixture({ route: async (_pattern, handler) => { handleRoute = handler } }, origin, { role: process.env.UI_PREVIEW_ROLE ?? 'author' })
+const scene = process.env.UI_PREVIEW_SCENE
+const fixtures = scene ? JSON.parse(await readFile(new URL('../../../packages/contracts/fixtures/v2/theme-universal-components.json', import.meta.url), 'utf8')) : null
+const document = fixtures?.find(entry => (entry.document.themeId ?? 'paper-theatre') === scene)?.document
+if (scene && !document) throw new Error('UI_PREVIEW_SCENE must name one of the nine universal component fixtures')
+await installUiBrowserFixture({ route: async (_pattern, handler) => { handleRoute = handler } }, origin, { role: process.env.UI_PREVIEW_ROLE ?? 'author', ...(document ? {document} : {}) })
 const api = createHttpServer(async (incoming, response) => {
   try {
     let body = ''

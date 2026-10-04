@@ -12,6 +12,12 @@ asset packs. The user approved the adjustment; it is applied to the dedicated
 test and local app databases, and all 98 API integration tests pass. Production
 application remains part of the pending release. See [theme editor
 verification](../../docs/evidence/2026-10-03-theme-editor/README.md).
+The 4 October extension explicitly supports gate, railPlatform (V1/V2),
+windField (V1/V2), stabilityBridge, resonanceSwitch and rhythmLock in all eight
+scenes. All six are exercised by the shared immutable-version fixture through
+temporary PIN/token, moderation, public grants and owner receipts. The existing
+format, pack IDs and HTTP endpoints remain compatible. See [current checks and
+release ordering](../../docs/evidence/2026-10-04-shared-theme-mechanisms/README.md).
 
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared

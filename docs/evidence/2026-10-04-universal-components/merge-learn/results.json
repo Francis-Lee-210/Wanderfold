@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-10-04T05:27:38.331Z",
+  "base": "44e6fdc",
+  "previousHead": "ee9ce40",
+  "environment": "Isolated guest transport fixtures; no account service or app database",
+  "browsers": [
+    {
+      "name": "chromium",
+      "checks": [
+        "Deep link and merged guidance: mechanism-avalanche",
+        "Deep link and merged guidance: mechanism-climbWall",
+        "Deep link and merged guidance: tools",
+        "Deep link and merged guidance: mechanism-fallZone",
+        "Deep link and merged guidance: mechanism-slideZone",
+        "Snowball search and keyboard chapter selection focus the article",
+        "390px chapter drawer, search, focus and overflow"
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "webkit",
+      "checks": [
+        "Deep link and merged guidance: mechanism-avalanche",
+        "Deep link and merged guidance: mechanism-climbWall",
+        "Deep link and merged guidance: tools",
+        "Deep link and merged guidance: mechanism-fallZone",
+        "Deep link and merged guidance: mechanism-slideZone",
+        "Snowball search and keyboard chapter selection focus the article",
+        "390px chapter drawer, search, focus and overflow"
+      ],
+      "pageErrors": []
+    }
+  ],
+  "finishedAt": "2026-10-04T05:27:41.721Z"
+}

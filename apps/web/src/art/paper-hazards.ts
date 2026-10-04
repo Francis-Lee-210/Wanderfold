@@ -175,11 +175,11 @@ function blizzard(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: Pape
   ctx.restore()
 }
 
-function fallReach(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView) {
+function fallReach(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView, runtime = false) {
   const b = bounds(entity), w = b.right - b.left, h = b.bottom - b.top
-  ctx.save(); clip(ctx, b); regionGuide(ctx, b, C.coralShade, false)
+  ctx.save(); clip(ctx, b); if (!runtime) regionGuide(ctx, b, C.coralShade, false)
   // A warning wash and open chevrons: no floor and no invented death plane.
-  for (let band = 0; band < 4; band++) {
+  for (let band = 0; !runtime && band < 4; band++) {
     ctx.fillStyle = `${C.coral}${['03', '07', '0C', '14'][band]}`
     ctx.fillRect(b.left, b.top + h * band / 4, w, h / 4)
   }
@@ -210,7 +210,7 @@ export function drawPaperHazard(ctx: CanvasRenderingContext2D, entity: LevelEnti
       if (front && overlaps(front, view)) fallingFront(ctx, front, entity.kind === 'avalanche')
       break
     case 'blizzard': blizzard(ctx, entity, view, runtime); break
-    case 'fallZone': fallReach(ctx, entity, view); break
+    case 'fallZone': fallReach(ctx, entity, view, !!runtime); break
   }
   ctx.restore()
   return true

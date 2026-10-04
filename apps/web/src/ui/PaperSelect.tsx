@@ -11,6 +11,7 @@ type Props = {
   onChange: (event: { target: { value: string } }) => void
   children: ReactNode
   disabled?: boolean
+  autoFocus?: boolean
   name?: string
   id?: string
 }
@@ -20,7 +21,7 @@ function textOf(node: ReactNode): string {
 }
 
 /** A select-only combobox. Its popup stays in the owning dialog's top layer. */
-export function PaperSelect({ value, onChange, children, disabled, name, id, ...aria }: Props) {
+export function PaperSelect({ value, onChange, children, disabled, autoFocus, name, id, ...aria }: Props) {
   const generatedId = useId()
   const controlId = id ?? generatedId
   const listId = `${controlId}-list`
@@ -82,11 +83,14 @@ export function PaperSelect({ value, onChange, children, disabled, name, id, ...
   }, [active, open])
   return <span className="paper-select">
     {name && <input type="hidden" name={name} value={value} disabled={disabled} />}
-    <button {...aria} id={controlId} ref={trigger} type="button" className="paper-select-trigger" role="combobox" value={value} disabled={disabled}
+    <button {...aria} id={controlId} ref={trigger} autoFocus={autoFocus} type="button" className="paper-select-trigger" role="combobox" value={value} disabled={disabled}
       aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? listId : undefined} aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
       onClick={() => open ? close() : reveal()} onBlur={close}
       onKeyDown={event => {
         if (event.key === 'Tab') { close(); return }
+        // Once the list is closed, let the owning connection picker or dialog
+        // handle Escape. An open list consumes Escape in the capture handler.
+        if (event.key === 'Escape') return
         event.stopPropagation()
         if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
           event.preventDefault()

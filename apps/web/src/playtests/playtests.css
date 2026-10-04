@@ -55,3 +55,7 @@
 .playtest-history strong { font-size: 12px; }
 .playtest-history span { display: block; font-size: 10px; margin-top: 5px; }
 @media (max-width: 680px) { .playtest-backdrop { padding: 10px; } .playtest-panel { padding: 20px; max-height: calc(100dvh - 20px); } .playtest-heading h2 { font-size: 27px; } .playtest-create { align-items: flex-start; flex-direction: column; gap: 12px; } .playtest-ticket { grid-template-columns: 1fr; } .playtest-code { border-right: 0; border-bottom: 1px dashed #8e9c91; } .playtest-version { padding: 22px; } .playtest-results header { flex-wrap: wrap; } }
+
+.playtest-create-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.playtest-create-actions button, .playtest-confirm button { white-space: normal; }
+.playtest-create-actions button:not(.primary-button) { border: 1px solid var(--paper-border); }

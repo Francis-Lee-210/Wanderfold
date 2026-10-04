@@ -6,7 +6,7 @@ import { BrowserDraft, blankSheet } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
 import { fitViewport } from './view/viewport'
 
-vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: () => <button>Play here</button> }))
+vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: ({ launcherLabel }: { launcherLabel?: string }) => <button>{launcherLabel ?? 'Play here'}</button> }))
 let width = 1280
 beforeEach(() => {
   width = 1280
@@ -22,17 +22,27 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.use
 function open() {
   const values = new Map<string, string>()
   const draft = new BrowserDraft(new RecoveryStore({ getItem: key => values.get(key) ?? null, setItem: (key, value) => { values.set(key, value) }, removeItem: key => { values.delete(key) } }, 'layout', 'stage'), async action => action(), { document: blankSheet('Layout stage'), baseRevision: null })
-  render(<Workshop draft={draft} primaryActions={<><button>Save draft</button><button>Saved Versions</button></>} fileActions={<button>Duplicate level</button>} shareActions={<button>Publish</button>} />)
+  render(<Workshop draft={draft} primaryActions={<><button>Save draft</button><button>Saved Versions</button></>} fileActions={<button>Duplicate level</button>} playActions={<button>On phone</button>} shareActions={<button>Publish</button>} />)
   return draft.model
 }
 function resize(next: number) { width = next; act(() => { window.dispatchEvent(new Event('resize')) }) }
 
+function openMapAdvanced() {
+  const summary = screen.getByText(/^Map size/, { selector: 'summary' })
+  fireEvent.click(summary); fireEvent.click(within(summary.closest('details')!).getByText('Advanced', { selector: 'summary' }))
+}
+
 describe('restored paper editor presentation', () => {
   it('keeps document, sharing and help actions directly accessible', () => {
     open()
-    for (const name of ['Save draft', 'Saved Versions', 'Play here', 'Export JSON', 'Import JSON', 'New sheet', 'Duplicate level', 'Publish', 'First level guide']) {
+    for (const name of ['Save draft', 'Saved Versions', 'Export JSON', 'Import JSON', 'New sheet', 'Duplicate level', 'Publish', 'First level guide']) {
       expect(screen.getByRole('button', { name }).closest('details')).toBeNull()
     }
+    const play = screen.getByText('Play', { selector: 'summary' }); fireEvent.click(play)
+    expect(screen.getByRole('button', { name: 'On this computer' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'On phone' })).toBeInTheDocument()
+    fireEvent.keyDown(play, { key: 'Escape' }); expect(play).toHaveFocus()
+    expect(play.closest('details')).not.toHaveAttribute('open')
     expect(screen.queryByRole('tablist', { name: 'Editor side panel' })).not.toBeInTheDocument()
   })
 
@@ -48,7 +58,7 @@ describe('restored paper editor presentation', () => {
     let id = ''
     act(() => { id = model.place('checkpoint', { x: 8, y: 8 }); model.select([id]); model.setTitle('History title'); model.undo() })
     expect(palette).not.toHaveAttribute('inert'); expect(inspector).not.toHaveAttribute('inert')
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
+    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(within(screen.getByText(/^Map size/, { selector: 'summary' }).closest('details')!).getByText('Advanced', { selector: 'summary' })); fireEvent.click(inspector.querySelector('.inspector-advanced > summary')!)
     const columns = screen.getByLabelText('Map columns')
     fireEvent.change(columns, { target: { value: '48' } })
     const column = screen.getByLabelText('Column')
@@ -76,6 +86,7 @@ describe('restored paper editor presentation', () => {
   it('shows selected properties before map size, retains invalid entries and commits only a valid finished value', () => {
     const model = open(); act(() => { model.select([model.place('checkpoint', { x: 8, y: 8 })]) })
     const inspector = screen.getByRole('complementary', { name: 'Map inspector' })
+    fireEvent.click(inspector.querySelector('.inspector-advanced > summary')!)
     const placement = within(inspector).getByRole('heading', { name: 'Placement' })
     const mapSize = screen.getByText(/^Map size/, { selector: 'summary' })
     expect(placement.compareDocumentPosition(mapSize) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -100,7 +111,7 @@ describe('restored paper editor presentation', () => {
     ['Boundary left', '1.5'], ['Boundary top', ''], ['Map columns', '15'], ['Map rows', '11'], ['Fit margin', '-1'], ['Add space cells', '0'],
   ])('retains invalid %s input with a described inline error and no model transaction', (label, value) => {
     const model = open(), before = model.getSnapshot()
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
+    openMapAdvanced()
     const input = screen.getByLabelText(label)
     fireEvent.change(input, { target: { value } }); fireEvent.blur(input)
     expect(input).toHaveValue(value ? Number(value) : null)
@@ -121,7 +132,7 @@ describe('restored paper editor presentation', () => {
     const save = screen.getByRole('button', { name: 'Save draft' })
     save.focus(); fireEvent.keyDown(save, { key: 'ArrowLeft' }); fireEvent.keyDown(save, { key: 'z', metaKey: true })
     expect(model.getSnapshot()).toBe(before)
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
+    openMapAdvanced()
     fireEvent.change(screen.getByLabelText('Map columns'), { target: { value: '48' } })
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
     save.focus(); fireEvent.keyDown(save, { key: 'Escape' })

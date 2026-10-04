@@ -12,6 +12,7 @@ import type { ServerDraft } from '../projects/api'
 import { SavedVersionsPanel } from './SavedVersionsPanel'
 import { SavedVersionsApi } from './api'
 import type { SavedVersion } from './api'
+import { VersionAttempts } from './attempts'
 
 vi.mock('../community/ui', () => ({ MapPreview: ({ document }: { document: LevelDocumentV2 }) => { previewed = document; return <p>Fixed preview: {document.title}</p> } }))
 vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: ({ readDocument }: { readDocument: () => LevelDocumentV2 }) => <button onClick={() => { played = readDocument() }}>Play here</button> }))
@@ -21,6 +22,10 @@ let fixed: SavedVersion; const stops: (() => void)[] = []
 const date = '2026-10-01T00:00:00Z'
 function deferred<T>() { let resolve!: (value: T) => void; let reject!: (error: Error) => void; const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no }); return { promise, resolve, reject } }
 async function record(title = 'Current draft', revision = 2): Promise<ServerDraft> { const document = blankSheet(title); return { id, title, document, revision, schemaVersion: 2, contentHash: await canonicalHash(document), archivedAt: null, createdAt: date, updatedAt: date } }
+async function capturedVersion(name: string, title = 'Current draft', sourceRevision = 2, notes = ''): Promise<SavedVersion> {
+  const saved = await record(title, sourceRevision)
+  return { ...fixed, name, notes, draftTitle: saved.title, document: saved.document, contentHash: saved.contentHash, sourceRevision }
+}
 function legacyRailDocument(title = 'Fixed first draft') {
   const model = new EditorModel(blankSheet(title))
   const railId = model.place('railPlatform', { x: 6, y: 10 })
@@ -201,7 +206,7 @@ describe('Saved Versions restore safety', () => {
     expect(trigger).toHaveFocus()
   })
   it('captures the clean saved revision once when Save version is clicked twice', async () => {
-    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue({ ...fixed, name: 'Named second version', sourceRevision: 2 })
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue(await capturedVersion('Named second version', 'Current draft', 2, 'Optional author notes'))
     await setup()
     openVersionForm()
     fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Named second version' } })
@@ -213,7 +218,7 @@ describe('Saved Versions restore safety', () => {
     expect(capturing).toHaveBeenCalledWith(id, expect.objectContaining({ expectedRevision: 2, name: 'Named second version', notes: 'Optional author notes' }))
   })
   it('keeps the name and notes and retries the original uncertain capture', async () => {
-    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockRejectedValueOnce(new RequestError(0, 'CONNECTION_FAILED', 'Connection lost')).mockResolvedValue({ ...fixed, name: 'A fixed idea', notes: 'Keep these notes', sourceRevision: 2 })
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockRejectedValueOnce(new RequestError(0, 'CONNECTION_FAILED', 'Connection lost')).mockResolvedValue(await capturedVersion('A fixed idea', 'Current draft', 2, 'Keep these notes'))
     await setup()
     openVersionForm()
     fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'A fixed idea' } })
@@ -228,6 +233,97 @@ describe('Saved Versions restore safety', () => {
     expect(capturing.mock.calls[0][1]).toEqual(capturing.mock.calls[1][1])
     expect(screen.queryByLabelText('Version name')).not.toBeInTheDocument()
   })
+  it('saves current edits and captures the acknowledged revision without closing the form', async () => {
+    const captured = await capturedVersion('New edits', 'Unsaved edits', 3, 'Kept together')
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue(captured)
+    const { save, remote } = await setup(true)
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'New edits' } })
+    fireEvent.change(screen.getByLabelText('Notes (optional)'), { target: { value: 'Kept together' } })
+    const submit = screen.getByRole('button', { name: 'Save draft and create version' })
+    fireEvent.click(submit); fireEvent.click(submit)
+    await screen.findByText('Saved “New edits” from revision 3. Later edits cannot change it.')
+    expect(save).toHaveBeenCalledOnce()
+    expect(capturing).toHaveBeenCalledOnce()
+    expect(capturing).toHaveBeenCalledWith(id, expect.objectContaining({ expectedRevision: 3, name: 'New edits', notes: 'Kept together' }))
+    expect(remote.getSnapshot()).toMatchObject({ revision: 3, dirty: false })
+    expect(screen.getByRole('dialog', { name: 'Saved Versions' })).toBeInTheDocument()
+  })
+  it('captures the explicitly chosen saved revision without saving local edits', async () => {
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue(await capturedVersion('Server copy'))
+    const { save, draft, remote } = await setup(true)
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Server copy' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Use saved revision 2' }))
+    await screen.findByText('Saved “Server copy” from revision 2. Later edits cannot change it.')
+    expect(save).not.toHaveBeenCalled()
+    expect(capturing).toHaveBeenCalledWith(id, expect.objectContaining({ expectedRevision: 2 }))
+    expect(draft.model.getSnapshot().document.title).toBe('Unsaved edits')
+    expect(remote.getSnapshot().dirty).toBe(true)
+  })
+  it('rejects a different capture hash and retries the original identity after the draft advances', async () => {
+    const original = await capturedVersion('Original map', 'Current draft', 2, 'Original notes')
+    const mismatched = await capturedVersion('Original map', 'Different map', 2, 'Original notes')
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValueOnce(mismatched).mockResolvedValueOnce(original)
+    const { remote, draft } = await setup()
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Original map' } })
+    fireEvent.change(screen.getByLabelText('Notes (optional)'), { target: { value: 'Original notes' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save version' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('does not match the acknowledged saved map')
+    const pending = new VersionAttempts('alice', id, sessionStorage).value
+    expect(pending).toMatchObject({ kind: 'capture', contentHash: original.contentHash, input: { expectedRevision: 2, name: 'Original map', notes: 'Original notes' } })
+    expect(screen.getByLabelText('Version name')).toHaveValue('Original map')
+    expect(screen.getByText('Fixed preview: Fixed first draft')).toBeInTheDocument()
+    await act(async () => { draft.model.setTitle('Later draft'); await remote.save() })
+    expect(remote.getSnapshot().revision).toBe(3)
+    fireEvent.click(screen.getByRole('button', { name: 'Retry Save version' }))
+    await screen.findByText('Saved “Original map” from revision 2. Later edits cannot change it.')
+    expect(capturing.mock.calls[1]).toEqual(capturing.mock.calls[0])
+    expect(capturing.mock.calls[1][1]).not.toHaveProperty('contentHash')
+    expect(draft.model.getSnapshot().document.title).toBe('Later draft')
+    expect(new VersionAttempts('alice', id, sessionStorage).value).toBeNull()
+  })
+  it('replays a legacy capture without assigning the newer saved draft hash', async () => {
+    const input = { requestId: crypto.randomUUID(), expectedRevision: 1, name: fixed.name, notes: fixed.notes }
+    new VersionAttempts('alice', id, sessionStorage).keep({ kind: 'capture', input })
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue(fixed)
+    const { remote } = await setup()
+    expect(remote.confirmedRevision().contentHash).not.toBe(fixed.contentHash)
+    fireEvent.click(screen.getByRole('button', { name: 'Retry Save version' }))
+    await screen.findByText('Saved “First idea” from revision 1. Later edits cannot change it.')
+    expect(capturing).toHaveBeenCalledWith(id, input)
+    expect(new VersionAttempts('alice', id, sessionStorage).value).toBeNull()
+  })
+  it('retains the name and notes when saving fails and does not begin a version request', async () => {
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture')
+    const { save } = await setup(true)
+    save.mockRejectedValueOnce(new RequestError(0, 'CONNECTION_FAILED', 'Save is offline'))
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Keep my name' } })
+    fireEvent.change(screen.getByLabelText('Notes (optional)'), { target: { value: 'Keep my notes' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save draft and create version' }))
+    await screen.findByText('Save is offline')
+    expect(capturing).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Version name')).toHaveValue('Keep my name')
+    expect(screen.getByLabelText('Notes (optional)')).toHaveValue('Keep my notes')
+    expect(screen.getByLabelText('Version name')).toBeEnabled()
+  })
+  it('stops version creation when the account becomes invalid during saving', async () => {
+    const pending = deferred<ServerDraft>()
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture')
+    const { save, view, Harness } = await setup(true)
+    save.mockReturnValueOnce(pending.promise)
+    openVersionForm()
+    fireEvent.change(screen.getByLabelText('Version name'), { target: { value: 'Account-safe copy' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save draft and create version' }))
+    await waitFor(() => expect(save).toHaveBeenCalledOnce())
+    view.rerender(<Harness sessionValid={false} />)
+    await act(async () => { pending.resolve(await record('Unsaved edits', 3)) })
+    expect(capturing).not.toHaveBeenCalled()
+    expect(screen.getByLabelText('Version name')).toHaveValue('Account-safe copy')
+    expect(screen.getByRole('button', { name: 'Close Saved Versions' })).toBeEnabled()
+  })
   it('previews and plays the fixed copy while cancelling dirty restore changes nothing', async () => {
     const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore')
     const { draft, store, onRestored } = await setup(true)
@@ -241,7 +337,7 @@ describe('Saved Versions restore safety', () => {
     expect(draft.model.getSnapshot().document.title).toBe('Unsaved edits')
     expect(store.load().record?.document.title).toBe('Unsaved edits')
     openVersionForm()
-    expect(screen.getByRole('button', { name: 'Save version' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Save draft and create version' })).toBeDisabled()
   })
   it('keeps a legacy moving-mechanism Saved Version raw in preview, play and its immutable hash', async () => {
     const { document, contentHash } = await useLegacyFixedVersion()
@@ -341,7 +437,7 @@ describe('Saved Versions restore safety', () => {
   it('captures a durable named backup of unsaved edits before restoring', async () => {
     const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore').mockResolvedValue(await record('Fixed first draft', 4))
     vi.spyOn(SavedVersionsApi.prototype, 'current').mockResolvedValue(await record('Fixed first draft', 4))
-    const backup = { ...fixed, id: '00000000-0000-4000-8000-000000000003', name: 'Before restoring First idea', sourceRevision: 3, document: blankSheet('Unsaved edits') }
+    const backup = { ...await capturedVersion('Before restoring First idea', 'Unsaved edits', 3), id: '00000000-0000-4000-8000-000000000003' }
     const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue(backup)
     const { save, onRestored } = await setup(true)
     fireEvent.click(screen.getByRole('button', { name: 'Restore to draft…' }))
@@ -351,6 +447,42 @@ describe('Saved Versions restore safety', () => {
     expect(capturing).toHaveBeenCalledWith(id, expect.objectContaining({ expectedRevision: 3, name: 'Before restoring First idea' }))
     expect(restoring).toHaveBeenCalledWith(id, fixed, expect.objectContaining({ expectedRevision: 3 }))
     expect(capturing.mock.invocationCallOrder[0]).toBeLessThan(restoring.mock.invocationCallOrder[0])
+  })
+  it.each(['edit', 'edit then undo'] as const)('preserves the completed backup and stops restoration after %s during capture', async change => {
+    const backup = { ...await capturedVersion('Before restoring First idea', 'Unsaved edits', 3), id: '00000000-0000-4000-8000-000000000003' }
+    const pending = deferred<SavedVersion>()
+    const capturing = vi.spyOn(SavedVersionsApi.prototype, 'capture').mockReturnValue(pending.promise)
+    const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore')
+    const { draft, store, onRestored } = await setup(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Restore to draft…' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save backup version, then restore' }))
+    await waitFor(() => expect(capturing).toHaveBeenCalledOnce())
+    act(() => { draft.model.setTitle('During backup'); if (change === 'edit then undo') draft.model.undo() })
+    const current = draft.model.getSnapshot()
+    await act(async () => { pending.resolve(backup); await draft.flush() })
+    expect(await screen.findByRole('alert')).toHaveTextContent('The draft changed while creating its backup')
+    expect(restoring).not.toHaveBeenCalled()
+    expect(onRestored).not.toHaveBeenCalled()
+    expect(draft.model.getSnapshot()).toBe(current)
+    expect(store.load().record?.document.title).toBe(current.document.title)
+    expect(screen.getByRole('button', { name: /Before restoring First idea/ })).toBeInTheDocument()
+    expect(new VersionAttempts('alice', id, sessionStorage).value).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel restore' }))
+    fireEvent.click(screen.getByRole('button', { name: /Before restoring First idea/ }))
+    expect(screen.getByText('Fixed preview: Unsaved edits')).toBeInTheDocument()
+  })
+  it('keeps a mismatched backup capture pending and never starts restoration', async () => {
+    const backup = await capturedVersion('Before restoring First idea', 'Different map', 3)
+    vi.spyOn(SavedVersionsApi.prototype, 'capture').mockResolvedValue(backup)
+    const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore')
+    const { draft, onRestored } = await setup(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Restore to draft…' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save backup version, then restore' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('does not match the acknowledged saved map')
+    expect(restoring).not.toHaveBeenCalled()
+    expect(onRestored).not.toHaveBeenCalled()
+    expect(draft.model.getSnapshot().document.title).toBe('Unsaved edits')
+    expect(new VersionAttempts('alice', id, sessionStorage).value).toMatchObject({ kind: 'capture', contentHash: await canonicalHash(blankSheet('Unsaved edits')), input: { expectedRevision: 3 } })
   })
   it('retries an uncertain restore with the same request and rejects a newer current revision', async () => {
     const restoring = vi.spyOn(SavedVersionsApi.prototype, 'restore').mockRejectedValueOnce(new RequestError(0, 'CONNECTION_FAILED', 'Connection lost')).mockResolvedValue(await record('Fixed first draft', 3))

@@ -122,6 +122,10 @@ const localPlaytestComponents = {
   ComponentKind.regionStar,
   ComponentKind.quietCrystal,
   ComponentKind.foldingBridge,
+  ComponentKind.flameVent,
+  ComponentKind.slideZone,
+  ComponentKind.fallZone,
+  ComponentKind.tiltElevator,
 };
 
 /// Closed, reviewed ordinary-map capabilities; authoring catalogue presence
@@ -129,6 +133,12 @@ const localPlaytestComponents = {
 const localPlaytestComponentsByPack = {
   'paper-theatre-v1': localPlaytestComponents,
   'glowworm-gouache-v1': {
+    ComponentKind.gate,
+    ComponentKind.railPlatform,
+    ComponentKind.windField,
+    ComponentKind.stabilityBridge,
+    ComponentKind.resonanceSwitch,
+    ComponentKind.rhythmLock,
     ComponentKind.playerSpawn,
     ComponentKind.goal,
     ComponentKind.checkpoint,
@@ -144,8 +154,20 @@ const localPlaytestComponentsByPack = {
     ComponentKind.compassBridge,
     ComponentKind.foldingBridge,
     ComponentKind.prismBridge,
+    ComponentKind.flameVent,
+    ComponentKind.fallZone,
+    ComponentKind.tiltElevator,
+    ComponentKind.spikeDown,
+    ComponentKind.spikeLeft,
+    ComponentKind.spikeRight,
   },
   'alpine-gouache-v1': {
+    ComponentKind.gate,
+    ComponentKind.railPlatform,
+    ComponentKind.windField,
+    ComponentKind.stabilityBridge,
+    ComponentKind.resonanceSwitch,
+    ComponentKind.rhythmLock,
     ComponentKind.playerSpawn,
     ComponentKind.goal,
     ComponentKind.checkpoint,
@@ -160,8 +182,21 @@ const localPlaytestComponentsByPack = {
     ComponentKind.piton,
     ComponentKind.foldingBridge,
     ComponentKind.prismBridge,
+    ComponentKind.flameVent,
+    ComponentKind.slideZone,
+    ComponentKind.compassBridge,
+    ComponentKind.tiltElevator,
+    ComponentKind.spikeUp,
+    ComponentKind.spikeDown,
+    ComponentKind.spikeLeft,
+    ComponentKind.spikeRight,
   },
   'round-door-gouache-v1': {
+    ComponentKind.railPlatform,
+    ComponentKind.windField,
+    ComponentKind.stabilityBridge,
+    ComponentKind.resonanceSwitch,
+    ComponentKind.rhythmLock,
     ComponentKind.playerSpawn,
     ComponentKind.goal,
     ComponentKind.checkpoint,
@@ -173,6 +208,12 @@ const localPlaytestComponentsByPack = {
     ComponentKind.tiltElevator,
     ComponentKind.foldingBridge,
     ComponentKind.prismBridge,
+    ComponentKind.slideZone,
+    ComponentKind.compassBridge,
+    ComponentKind.fallZone,
+    ComponentKind.spikeDown,
+    ComponentKind.spikeLeft,
+    ComponentKind.spikeRight,
   },
 };
 
@@ -182,6 +223,7 @@ void validateLocalPlaytestRuntime(
 }) {
   final supported = localPlaytestComponentsByPack[level.assetPackId];
   const versionTwo = {
+    ComponentKind.slideZone,
     ComponentKind.windField,
     ComponentKind.spikeUp,
     ComponentKind.spikeDown,

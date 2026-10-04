@@ -1,18 +1,36 @@
 import { PaperSelect } from '../ui/PaperSelect'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import type { ChannelSource, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { CHANNELS, COMPONENTS, isMovingMarkedShore, isWindFieldControl, markedShoreBounds } from '@journalocracy/contracts'
-import type { ChannelSource, LevelDocumentV2 } from '@journalocracy/contracts'
 import { HelpButton } from '../learn/HelpButton'
 import { topicForComponent } from '../learn/topics'
-import { headingDirection, requiredSensorAction, sensorFeedback, sensorResponders } from './sensor-feedback'
+import { headingDirection, nearbySensor, receivingSensorInput, reportsSensorInput, requiredSensorAction, sensorFeedback, sensorResponders } from './sensor-feedback'
 import type { DesktopCommand, DesktopState } from './types'
 import './sensor-controls.css'
 
-export function SensorControls({ level, state, disabled, send, onHelp }: {
+export function SensorControls({ level, state, disabled, send, onHelp, initialFocusedEntityId }: {
   level: LevelDocumentV2; state: DesktopState; disabled: boolean
   send: (command: DesktopCommand) => void; onHelp?: (topic: string) => void
+  initialFocusedEntityId?: string | null
 }) {
+  const [focusedId, setFocusedId] = useState(initialFocusedEntityId ?? '')
+  const [pinned, setPinned] = useState<ReadonlySet<ChannelSource>>(new Set())
+  const [opened, setOpened] = useState<ReadonlySet<ChannelSource>>(new Set())
+  const [collapsed, setCollapsed] = useState<ReadonlySet<ChannelSource>>(new Set())
+  const [showAll, setShowAll] = useState(false)
+  const [interaction, setInteraction] = useState<null | { source: ChannelSource; order: ChannelSource[]; keepOpen: boolean; focused: boolean; pointer: number | null; key: string | null }>(null)
+  useEffect(() => { const blur = () => setInteraction(null); window.addEventListener('blur', blur); return () => window.removeEventListener('blur', blur) }, [])
   const sources = state.station ? [state.station.source] : [...new Set(level.channels.map(channel => channel.source))].filter(source => sensorResponders(level, source).length)
+  const boundEntities = level.entities.filter(entity => entity.binding && level.channels.some(channel => channel.id === entity.binding))
+  const focusedSource = level.channels.find(channel => channel.id === boundEntities.find(entity => entity.id === focusedId)?.binding)?.source
+  const nearSources = new Set(sources.filter(source => sensorResponders(level, source).some(entity => nearbySensor(entity, state))))
+  // A selected wind replaces this source's displayed sample. Its ordinary
+  // broadcast can still be enabled, so keep that possible running owner open.
+  const hiddenBroadcastSource = state.hasEnabledInputs ? level.channels.find(channel => channel.id === level.entities.find(entity => entity.id === state.controlledWindId)?.binding)?.source : undefined
+  const runningSources = new Set(sources.filter(source => source === hiddenBroadcastSource || state.inputs.some(input => input.source === source && input.enabled) || sensorResponders(level, source).some(entity => receivingSensorInput(entity, state))))
+  const priority = (source: ChannelSource) => source === focusedSource ? 0 : pinned.has(source) ? 1 : runningSources.has(source) ? 2 : nearSources.has(source) ? 3 : 4
+  const ordered = interaction ? [...interaction.order.filter(source => sources.includes(source)), ...sources.filter(source => !interaction.order.includes(source))] : [...sources].sort((a, b) => priority(a) - priority(b))
   const hasEnabledInputs = state.hasEnabledInputs ?? state.inputs.some(input => input.enabled)
   const winds = level.entities.filter(entity => isWindFieldControl(entity) && state.eligibleWindIds?.includes(entity.id))
   const controlledWind = winds.find(entity => entity.id === state.controlledWindId)
@@ -24,7 +42,21 @@ export function SensorControls({ level, state, disabled, send, onHelp }: {
     if (controlledWind && windSource) send({ type: 'input', targetId: controlledWind.id, source: windSource, enabled: false, value: 0 })
     send({ type: 'selectWind', id })
   }
+  function pin(source: ChannelSource) {
+    setPinned(previous => { const next = new Set(previous); if (next.has(source)) next.delete(source); else next.add(source); return next })
+  }
+  function expand(source: ChannelSource, expanded: boolean) {
+    setOpened(previous => { const next = new Set(previous); if (expanded) next.delete(source); else next.add(source); return next })
+    setCollapsed(previous => { const next = new Set(previous); if (expanded) next.add(source); else next.delete(source); return next })
+  }
   return <>
+    {!state.station && !!sources.length && <div className="sensor-context-options">
+      <label><span>Focus mechanism</span><PaperSelect aria-label="Focus mechanism" value={boundEntities.some(entity => entity.id === focusedId) ? focusedId : ''} onChange={event => setFocusedId(event.target.value)}>
+        <option value="">Nearby controls first</option>{boundEntities.map(entity => <option key={entity.id} value={entity.id}>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</option>)}
+      </PaperSelect></label>
+      <label className="sensor-show-all"><input type="checkbox" checked={showAll} onChange={event => setShowAll(event.target.checked)} />Show all controls</label>
+      <p>Nearby controls open first. Pin a control to keep it open; running inputs stay visible.</p>
+    </div>}
     {!state.station && level.entities.some(isWindFieldControl) && <fieldset className="sensor-wind-target" disabled={disabled || aboardPlatform}>
       <legend>Wind field controls</legend>
       <label><span>Wind field to control</span><PaperSelect aria-label="Wind field to control" value={controlledWind?.id ?? ''} onChange={event => chooseWind(event.target.value || null)}><option value="">No wind selected</option>{winds.map(entity => <option key={entity.id} value={entity.id}>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</option>)}</PaperSelect></label>
@@ -44,13 +76,39 @@ export function SensorControls({ level, state, disabled, send, onHelp }: {
       }}>Stop all sensor input</button>
     </div>}
     {!sources.length && <p className="desktop-playtest-muted">This stage uses movement and jumping only.</p>}
-    {sources.map(source => <SensorChannel key={source} source={source} level={level} state={state} disabled={disabled} send={send} onHelp={onHelp} />)}
+    <div className="sensor-channels">{ordered.map(source => {
+      const protectedOpen = !!state.station || source === focusedSource || pinned.has(source) || runningSources.has(source)
+      const expanded = protectedOpen || showAll || opened.has(source) || (nearSources.has(source) && !collapsed.has(source)) || (interaction?.source === source && interaction.keepOpen)
+      return <div key={source} data-sensor-source={source}
+        onFocusCapture={event => setInteraction(previous => previous?.source === source ? { ...previous, focused: true, keepOpen: previous.keepOpen || !!(event.target as HTMLElement).closest('.sensor-channel-body') } : { source, order: ordered, keepOpen: !!(event.target as HTMLElement).closest('.sensor-channel-body'), focused: true, pointer: null, key: null })}
+        onBlurCapture={event => { if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return; setInteraction(previous => previous?.source !== source ? previous : previous.pointer != null ? { ...previous, focused: false, key: null } : null) }}
+        onPointerDownCapture={event => {
+          if (event.button !== 0) return
+          const target = event.target as HTMLElement
+          const keepOpen = !!target.closest('.sensor-channel-body')
+          const button = target.closest('button')
+          if (!keepOpen && !button) return
+          setInteraction(previous => previous?.source === source ? { ...previous, keepOpen: previous.keepOpen || keepOpen, pointer: event.pointerId } : { source, order: ordered, keepOpen, focused: false, pointer: event.pointerId, key: null })
+          // WebKit's compatibility mousedown blurs buttons even after focus().
+          // Preserve action focus through pointerup and the ensuing click.
+          if (button) { event.preventDefault(); button.focus({ preventScroll: true }) }
+        }}
+        onPointerUpCapture={() => setInteraction(previous => previous?.source !== source ? previous : previous.focused || previous.key ? { ...previous, pointer: null } : null)}
+        onPointerCancelCapture={() => setInteraction(previous => previous?.source !== source ? previous : previous.focused || previous.key ? { ...previous, pointer: null } : null)}
+        onLostPointerCapture={() => setInteraction(previous => previous?.source !== source ? previous : previous.focused || previous.key ? { ...previous, pointer: null } : null)}
+        onKeyDownCapture={event => { if (!['Enter', 'Space'].includes(event.code) || !(event.target as HTMLElement).closest('.sensor-channel-body')) return; setInteraction(previous => previous?.source === source ? { ...previous, keepOpen: true, key: event.code } : { source, order: ordered, keepOpen: true, focused: false, pointer: null, key: event.code }) }}
+        onKeyUpCapture={() => setInteraction(previous => previous?.source !== source ? previous : previous.focused || previous.pointer != null ? { ...previous, key: null } : null)}>
+        <SensorChannel source={source} level={level} state={state} disabled={disabled} send={send} onHelp={onHelp} expanded={expanded} protectedOpen={protectedOpen || showAll} onExpand={() => expand(source, expanded)} pinned={pinned.has(source)} onPin={() => pin(source)} focusedId={focusedId} showAll={showAll} nearby={nearSources.has(source)} />
+      </div>
+    })}</div>
   </>
 }
 
-function SensorChannel({ source, level, state, disabled, send, onHelp }: {
+function SensorChannel({ source, level, state, disabled, send, onHelp, expanded, protectedOpen, onExpand, pinned, onPin, focusedId, showAll, nearby }: {
   source: ChannelSource; level: LevelDocumentV2; state: DesktopState; disabled: boolean
   send: (command: DesktopCommand) => void; onHelp?: (topic: string) => void
+  expanded: boolean; protectedOpen: boolean; onExpand: () => void; pinned: boolean; onPin: () => void
+  focusedId: string; showAll: boolean; nearby: boolean
 }) {
   const input = state.inputs.find(item => item.source === source)
   const definition = CHANNELS[source]
@@ -65,7 +123,13 @@ function SensorChannel({ source, level, state, disabled, send, onHelp }: {
   const canOperate = !disabled && !aboard && (!!targetId || directControl || !!state.station)
   function setValue(next: number) { send({ type: 'input', source, ...addressed, enabled: true, value: next }) }
   const degrees = Math.round(value * .36) % 360
+  const receiving = targets.filter(entity => receivingSensorInput(entity, state)).length
   return <section className="sensor-channel">
+    <div className="sensor-channel-heading">
+      <button type="button" aria-expanded={expanded} aria-controls={`sensor-body-${source}`} disabled={protectedOpen} onClick={onExpand}>{definition.label}<span>{input?.enabled ? 'Input running' : nearby ? 'Nearby' : 'Elsewhere in this stage'}</span></button>
+      {!state.station && <button type="button" className="sensor-pin" aria-label={`Pin ${definition.label}`} aria-pressed={pinned} onClick={onPin}>{pinned ? 'Pinned' : 'Pin'}</button>}
+    </div>
+    <div id={`sensor-body-${source}`} className="sensor-channel-body" hidden={!expanded}>
     <fieldset className="desktop-playtest-channel" disabled={!canOperate}>
       <legend>{definition.label}</legend>
       {aboard ? <p>The aboard tilt controls operate this shared input.</p> : !targetId && !directControl && !state.station ? <p>{targets.some(isWindFieldControl) ? 'Choose an eligible wind field to use this input.' : 'Board a vehicle to use this input.'}</p> : <>
@@ -82,7 +146,7 @@ function SensorChannel({ source, level, state, disabled, send, onHelp }: {
       </>}
     </fieldset>
     <div className="sensor-responders">
-      <strong>{targets.length} responding object{targets.length === 1 ? '' : 's'}</strong>
+      <strong>{targets.length} linked object{targets.length === 1 ? '' : 's'}{targets.every(reportsSensorInput) && ` · ${receiving} receiving input`}</strong>
       <ul>{targets.map(entity => {
         const feedback = sensorFeedback(entity, state)
         const shared = targets.filter(other => other.binding === entity.binding).length
@@ -92,8 +156,7 @@ function SensorChannel({ source, level, state, disabled, send, onHelp }: {
           x: mechanism.activationBounds.x / 32, y: mechanism.activationBounds.y / 32,
           width: mechanism.activationBounds.width / 32, height: mechanism.activationBounds.height / 32,
         } : markedShoreBounds(entity)
-        return <li key={entity.id} className="sensor-responder">
-          <div className="sensor-responder-heading"><span>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</span>{onHelp && <HelpButton topic={topicForComponent(entity.kind)} onOpen={onHelp} />}</div>
+        return <SensorResponder key={entity.id} entity={entity} expanded={showAll || entity.id === focusedId || nearbySensor(entity, state)} feedback={feedback.text} onHelp={onHelp}>
           {shared > 1 && <span className="sensor-shared-binding">{targetId ? entity.id === targetId ? 'This control addresses only this wind.' : 'The selected wind’s input does not operate this object.' : `Shares this channel with ${shared - 1} other object${shared === 2 ? '' : 's'}.`}</span>}
           <p>{requiredSensorAction(entity, source)}</p>
           {shore && <p className="sensor-location">{isWindFieldControl(entity) ? 'Entire wind field / Marked shore' : moving ? 'Moving Marked shore' : 'Marked shore'}: ({Number(shore.x.toFixed(1))}, {Number(shore.y.toFixed(1))}) · {shore.width} × {shore.height} tiles{moving && ' · follows the platform'}</p>}
@@ -101,10 +164,19 @@ function SensorChannel({ source, level, state, disabled, send, onHelp }: {
             <div className="sensor-responder-feedback">{feedback.text}</div>
             {feedback.progress != null && <progress aria-label={`${COMPONENTS[entity.kind].label} (${entity.x}, ${entity.y}) ${feedback.progressLabel}`} max={1} value={feedback.progress} />}
           </div>
-        </li>
+        </SensorResponder>
       })}</ul>
     </div>
+    </div>
   </section>
+}
+
+function SensorResponder({ entity, expanded, feedback, onHelp, children }: { entity: LevelEntity; expanded: boolean; feedback: string; onHelp?: (topic: string) => void; children: ReactNode }) {
+  const [opened, setOpened] = useState(false)
+  return <li className="sensor-responder"><details open={expanded || opened}>
+    <summary onClick={event => { event.preventDefault(); if (!expanded) setOpened(value => !value) }}><span className="sensor-responder-heading">{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</span>{!(expanded || opened) && <span className="sensor-responder-summary">{feedback}</span>}</summary>
+    <div className="sensor-responder-details">{onHelp && <HelpButton topic={topicForComponent(entity.kind)} onOpen={onHelp} />}{children}</div>
+  </details></li>
 }
 
 function TiltButtons({ source, targetId, value, enabled, disabled, send }: { source: 'tiltX' | 'tiltY'; targetId?: string; value: number; enabled: boolean; disabled: boolean; send: (command: DesktopCommand) => void }) {

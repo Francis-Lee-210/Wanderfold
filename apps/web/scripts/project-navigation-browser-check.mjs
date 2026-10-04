@@ -226,7 +226,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.goto(`${origin}/projects/${originalId}`)
     await page.getByLabel('Level title').waitFor()
     await page.getByRole('button', { name: 'New sheet' }).click()
-    await page.getByText('2 to resolve').waitFor()
+    await page.getByRole('region', { name: 'Authoring checks' }).getByText('2 to resolve').waitFor()
     const palette = page.getByRole('searchbox', { name: 'Search palette' })
     await palette.fill('Rest lantern')
     await page.getByRole('button', { name: /^Rest lantern\b/ }).click()
@@ -235,7 +235,8 @@ async function checkBrowser(name, browserType, origin) {
     assert.ok(box)
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     await page.getByRole('complementary', { name: 'Map inspector' }).getByRole('heading', { name: 'Rest lantern' }).waitFor()
-    await page.getByText('2 to resolve').waitFor()
+    await page.getByRole('complementary', { name: 'Map inspector' }).locator('details > summary').filter({ hasText: /^Authoring checks/ }).click()
+    await page.getByRole('region', { name: 'Authoring checks' }).getByText('2 to resolve').waitFor()
     assert.ok(await page.getByText(/Playable levels require exactly one spawn/).count() > 0)
     if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'authoring-checks-with-selection-chromium.png'), fullPage: true })
 

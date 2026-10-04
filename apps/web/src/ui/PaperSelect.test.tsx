@@ -58,6 +58,20 @@ it('dismisses on outside pointer or Tab without changing the value', () => {
   expect(control).toHaveAttribute('aria-expanded', 'false')
   expect(control).toHaveValue('paper')
 })
+it('autofocuses a new field and lets a second Escape reach the owning picker', () => {
+  const cancelPicker = vi.fn()
+  render(<section onKeyDown={event => { if (event.key === 'Escape') cancelPicker() }}>
+    <PaperSelect autoFocus aria-label="Destination" value="" onChange={() => {}}><option value="">Choose an object</option><option value="gate">Gate</option></PaperSelect>
+  </section>)
+  const control = screen.getByRole('combobox')
+  expect(control).toHaveFocus()
+  fireEvent.keyDown(control, { key: 'ArrowDown' })
+  fireEvent.keyDown(control, { key: 'Escape' })
+  expect(cancelPicker).not.toHaveBeenCalled()
+  expect(control).toHaveFocus()
+  fireEvent.keyDown(control, { key: 'Escape' })
+  expect(cancelPicker).toHaveBeenCalledOnce()
+})
 it('honours disabled fieldsets, including a fieldset disabled while a popup is open', () => {
   const view = render(<fieldset><Field /></fieldset>)
   const control = screen.getByRole('combobox')

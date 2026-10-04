@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { CHANNELS } from '@journalocracy/contracts'
 import { useModalDialog } from '../dialog/use-modal-dialog'
 import { PlaytestApi } from './api'
@@ -6,8 +6,8 @@ import type { Session } from './api'
 import { AccessVault } from './access-vault'
 import { PlaytestPanelModel } from './panel-model'
 import { playtestQr } from './qr'
-import { localApi } from '../projects/api'
-import type { SyncState } from '../projects/remote-draft'
+import { ACCESS_CHANGED_EVENT, localApi } from '../projects/api'
+import type { SavedDraftRevision, SyncState } from '../projects/remote-draft'
 import '../ui/dialog-layout.css'
 import './playtests.css'
 
@@ -17,26 +17,44 @@ function QrTicket({ url }: { url: string }) {
   const qr = useMemo(() => playtestQr(url), [url])
   return <svg role="img" aria-label="Playtest QR code" viewBox={`0 0 ${qr.size} ${qr.size}`} shapeRendering="crispEdges"><rect width={qr.size} height={qr.size} fill="#fff" /><path d={qr.path} fill="#152c32" /></svg>
 }
-export function PlaytestPanel({ owner, draftId, sync, recoveryFailed = false, recoveryConflict = false, sessionValid = true, returnFocus, onClose }: { owner: string; draftId: string; sync: SyncState; recoveryFailed?: boolean; recoveryConflict?: boolean; sessionValid?: boolean; returnFocus?: () => HTMLElement | null; onClose: () => void }) {
+export function PlaytestPanel({ owner, draftId, sync, recoveryFailed = false, recoveryConflict = false, sessionValid = true, returnFocus, onClose, onSaveForContinuation, readConfirmedRevision, matchesConfirmedRevision }: { owner: string; draftId: string; sync: SyncState; recoveryFailed?: boolean; recoveryConflict?: boolean; sessionValid?: boolean; returnFocus?: () => HTMLElement | null; onClose: () => void; onSaveForContinuation?: () => Promise<SavedDraftRevision>; readConfirmedRevision?: () => SavedDraftRevision; matchesConfirmedRevision?: (saved: SavedDraftRevision, requireClean: boolean) => boolean }) {
   const [model] = useState(() => new PlaytestPanelModel(draftId, new PlaytestApi(localApi.forAccount(owner)), new AccessVault(owner, draftId)))
   const state = useSyncExternalStore(model.subscribe, model.getSnapshot)
-  const [replace, setReplace] = useState(false); const [copied, setCopied] = useState('')
-  const modal = useModalDialog(onClose, state.busy, true, returnFocus)
+  const [replace, setReplace] = useState<'edits' | 'saved' | null>(null); const [copied, setCopied] = useState('')
+  const [accessLost, setAccessLost] = useState(false)
+  const enabled = useRef(sessionValid), stopModel = useRef<(() => void) | null>(null)
+  if (!sessionValid && !accessLost) setAccessLost(true)
+  const operable = sessionValid && !accessLost
+  useLayoutEffect(() => { enabled.current = operable; if (!operable) stopModel.current?.() }, [operable])
+  const modal = useModalDialog(onClose, state.busy && operable, true, returnFocus)
   useEffect(() => {
+    if (!enabled.current) return
     const stop = model.start()
+    stopModel.current = stop
+    const invalidate = () => { enabled.current = false; stop(); setAccessLost(true) }
     const poll = setInterval(() => { if (document.visibilityState === 'visible') void model.refresh() }, 5000)
     const tick = setInterval(() => model.tick(), 1000)
     const focus = () => { void model.refresh() }
     window.addEventListener('focus', focus)
-    return () => { stop(); clearInterval(poll); clearInterval(tick); window.removeEventListener('focus', focus) }
+    window.addEventListener(ACCESS_CHANGED_EVENT, invalidate)
+    return () => { enabled.current = false; stop(); stopModel.current = null; clearInterval(poll); clearInterval(tick); window.removeEventListener('focus', focus); window.removeEventListener(ACCESS_CHANGED_EVENT, invalidate) }
   }, [model])
   const detail = state.detail; const session = detail?.session
   const active = state.sessions.some(item => status(item) === 'active')
-  const creationAllowed = sessionValid && state.loaded && !state.busy && (state.pendingRevision !== null || (!recoveryConflict && !sync.dirty && sync.kind === 'ready'))
-  function create() {
-    if (!creationAllowed) return
-    if (active && state.pendingRevision === null && !replace) { setReplace(true); return }
-    setReplace(false); setCopied(''); void model.create(sync.revision)
+  const creationAllowed = operable && state.loaded && !state.busy && (state.pendingRevision !== null || (!recoveryConflict && sync.kind === 'ready' && (!sync.dirty || !!readConfirmedRevision)))
+  const continuationAllowed = operable && state.loaded && !state.busy && state.pendingRevision === null && !!onSaveForContinuation && !recoveryConflict && !['saving', 'conflict'].includes(sync.kind)
+  const includeEdits = sync.dirty && !!onSaveForContinuation && state.pendingRevision === null
+  const primaryAllowed = includeEdits ? continuationAllowed : creationAllowed
+  function create(withEdits = includeEdits, confirmedReplacement = false) {
+    if (withEdits ? !continuationAllowed : !creationAllowed) return
+    if (active && state.pendingRevision === null && !confirmedReplacement) { setReplace(withEdits ? 'edits' : 'saved'); return }
+    setReplace(null); setCopied('')
+    void model.create(withEdits || readConfirmedRevision ? async current => {
+      const saved = withEdits ? await onSaveForContinuation!() : readConfirmedRevision!()
+      if (!current() || !enabled.current) throw new Error('The account or panel changed. Reopen phone playtest before continuing.')
+      if (matchesConfirmedRevision && !matchesConfirmedRevision(saved, withEdits)) throw new Error('The draft changed before phone playtest creation. Your edits are preserved; save again to continue.')
+      return saved
+    } : sync.revision)
   }
   async function copy() {
     if (!state.access) return
@@ -44,12 +62,13 @@ export function PlaytestPanel({ owner, draftId, sync, recoveryFailed = false, re
     catch { setCopied('Copy is unavailable. Select the link below to copy it manually.') }
   }
   return <div className="playtest-backdrop"><section className="playtest-panel paper-dialog" role="dialog" aria-modal="true" aria-labelledby="playtest-heading" {...modal}>
-    <header className="playtest-heading paper-dialog__header"><div><p className="eyebrow">Saved revision</p><h2 id="playtest-heading">Phone playtest & results</h2></div><button disabled={state.busy} onClick={onClose} aria-label="Close playtest">Close ×</button></header>
+    <header className="playtest-heading paper-dialog__header"><div><p className="eyebrow">Saved revision</p><h2 id="playtest-heading">Phone playtest & results</h2></div><button disabled={state.busy && operable} onClick={onClose} aria-label="Close playtest">Close ×</button></header>
     <div className="paper-dialog__body playtest-content">
+    {!operable ? <p className="account-error" role="alert">The account session changed. Close this panel and check account access before continuing.</p> : <>
     {recoveryFailed && <p className="playtest-warning" role="alert">Local recovery failed. Your current edits may not survive closing this tab. Close this panel and export JSON or retry browser recovery. Previously saved playtests remain available below.</p>}
     {recoveryConflict && <p className="playtest-warning" role="alert">Another tab changed this map’s browser recovery. Export your current edits and resolve the conflict before creating a playtest. Saved history remains available below.</p>}
-    <div className="playtest-create"><p><strong>Working Draft · saved revision {sync.revision}</strong><span>{state.pendingRevision !== null ? `The pending request keeps saved revision ${state.pendingRevision}. Retry it to confirm the original playtest.` : sync.dirty ? 'Unsaved edits are in the editor. Save draft first to include them in a new phone playtest.' : sync.kind !== 'ready' ? 'Resolve the database save state before creating a playtest.' : 'Create a fixed snapshot of this saved revision for the mobile app.'}</span></p><div className="playtest-create-actions">{sync.dirty && <button disabled={state.busy} onClick={onClose}>Return to editor to save</button>}<button className="primary-button" disabled={!creationAllowed} onClick={create}>{state.pendingRevision !== null ? `Retry creation · revision ${state.pendingRevision}` : active ? 'Create replacement' : 'Create playtest'}</button></div></div>
-    {replace && <div className="playtest-confirm"><p>A replacement revokes this map’s current QR code, PIN and result credentials. Existing results remain in its history.</p><button onClick={() => setReplace(false)}>Keep current playtest</button><button className="primary-button" disabled={!creationAllowed} onClick={create}>Replace current playtest</button></div>}
+    <div className="playtest-create"><p><strong>Working Draft · saved revision {sync.revision}</strong><span>{state.pendingRevision !== null ? `The pending request keeps saved revision ${state.pendingRevision}. Retry it to confirm the original playtest.` : sync.dirty ? onSaveForContinuation ? 'Save and include your current edits here, or explicitly use the saved server revision without those edits.' : 'Unsaved edits are in the editor. Save draft first to include them in a new phone playtest.' : sync.kind !== 'ready' ? 'Resolve the database save state before creating a playtest.' : 'Create a fixed snapshot of this saved revision for the mobile app.'}</span></p><div className="playtest-create-actions">{sync.dirty && !onSaveForContinuation && <button disabled={state.busy} onClick={onClose}>Return to editor to save</button>}<button className="primary-button" disabled={!primaryAllowed} onClick={() => create()}>{state.pendingRevision !== null ? `Retry creation · revision ${state.pendingRevision}` : includeEdits ? 'Save draft and create phone playtest' : active ? 'Create replacement' : 'Create playtest'}</button>{includeEdits && readConfirmedRevision && <button disabled={!creationAllowed} onClick={() => create(false)}>Use saved revision {sync.revision}</button>}</div></div>
+    {replace && <div className="playtest-confirm"><p>A replacement revokes this map’s current QR code, PIN and result credentials. Existing results remain in its history. {replace === 'edits' ? 'Your current edits will be saved before creating it.' : `It will use saved revision ${sync.revision}.`}</p><button disabled={state.busy} onClick={() => setReplace(null)}>Keep current playtest</button><button className="primary-button" disabled={replace === 'edits' ? !continuationAllowed : !creationAllowed} onClick={() => create(replace === 'edits', true)}>Replace current playtest</button></div>}
     {state.error && <p className="account-error" role="alert">{state.error} <button disabled={state.busy} onClick={() => { void model.refresh() }}>Refresh playtests</button></p>}
     {state.notice && <p className="account-notice" role="status">{state.notice}</p>}
     {!state.storageAvailable && <p className="playtest-warning">Tab storage is unavailable. Keep this panel open: access may be lost when you leave or reload.</p>}
@@ -70,7 +89,8 @@ export function PlaytestPanel({ owner, draftId, sync, recoveryFailed = false, re
         {detail.results.length ? <div className="playtest-results-scroll"><table><thead><tr><th scope="col">Received</th><th scope="col">Attempts</th><th scope="col">Duration</th><th scope="col">Controls / world inputs</th><th scope="col">Evidence</th></tr></thead><tbody>{detail.results.map(result => <tr key={result.id}><td>{date(result.receivedAt)}</td><td>{result.attempts}</td><td>{(result.durationMs / 1000).toFixed(1)} s</td><td>{result.inputUsage.movement.map(mode => mode === 'replay' ? 'Run replay' : mode === 'tapHold' ? 'Tap to hold' : mode === 'touch' ? 'Touch' : 'Keyboard').join(', ') || 'No movement inputs'}{result.inputUsage.world.map(input => <span key={input.source}>{CHANNELS[input.source].label}: {input.origins.join(', ')}</span>)}</td><td>Client-reported pass</td></tr>)}</tbody></table></div> : <p className="playtest-empty-results">{status(session) === 'active' ? 'No completion reports yet. Finish this exact playtest in the app, then return here.' : 'No completion reports were received for this playtest.'}</p>}
       </section>
     </>}
-    {state.sessions.length > 0 && <footer className="playtest-history"><h3>Playtest history</h3><div>{state.sessions.map(item => <button key={item.id} disabled={state.busy} aria-pressed={item.id === session?.id} onClick={() => { setCopied(''); setReplace(false); void model.select(item.id) }}><strong>Revision {item.snapshot.draftRevision}</strong><span>{status(item)} · {date(item.createdAt)}</span></button>)}</div>{state.nextCursor && <button disabled={state.busy} onClick={() => { void model.more() }}>Older playtests</button>}</footer>}
+    {state.sessions.length > 0 && <footer className="playtest-history"><h3>Playtest history</h3><div>{state.sessions.map(item => <button key={item.id} disabled={state.busy} aria-pressed={item.id === session?.id} onClick={() => { setCopied(''); setReplace(null); void model.select(item.id) }}><strong>Revision {item.snapshot.draftRevision}</strong><span>{status(item)} · {date(item.createdAt)}</span></button>)}</div>{state.nextCursor && <button disabled={state.busy} onClick={() => { void model.more() }}>Older playtests</button>}</footer>}
+    </>}
     </div>
   </section></div>
 }
