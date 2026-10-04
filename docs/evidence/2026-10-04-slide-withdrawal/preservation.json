@@ -1,0 +1,267 @@
+[
+  {
+    "path": "apps/mobile/lib/gameplay/glowworm/cavern_mechanics.dart",
+    "sha256": "13c44769dfd8664e414ce5e704771a510a5cd81ef9d7f4e1109503f2b9653110",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/lib/gameplay/input/live_world_mechanisms.dart",
+    "sha256": "377f7359feeb8937b74f95184be426c995fe297a8062636a0aa0e061580b724a",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/lib/gameplay/alpine/alpine_mechanics.dart",
+    "sha256": "3a4206798c39b70c4381f1eccec401dbd7f1e81ace7fd16c38cacfcd1a19ae9e",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/lib/gameplay/world/level_simulation.dart",
+    "sha256": "b7e83cd70a1034ec72ef484a6a028088ecd718a42fb7b32b3e5ffeba562b42e3",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-ascent.stage.json",
+    "sha256": "33fae0febbad69498239e790532fec2dcbf5918057460b54ee4371962f73d6c0",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-camp.region.json",
+    "sha256": "c3bc60fa646348c675473ac5f7ffd4eed6fc3eaeaf16a0d2c6dd0d49769bb9e7",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-cliff.region.json",
+    "sha256": "3da8a1fc5c124e176d31edd345dcbb40130f843f0c38fba80a4f516761d87fe0",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-foothills.region.json",
+    "sha256": "a2254f057739933272117a1fe7a76bc9e8698becc6d37765de059406fd265df7",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-snowline.region.json",
+    "sha256": "33e86f50e1ddfbdebd2d350e65f85efda19223f2947c0f6f922fd6a4186df983",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-summit.region.json",
+    "sha256": "cd643d908f7729fc5dadd718756e0cf0478c462ed80b91f5f983d94c08f23477",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/alpine-upper.region.json",
+    "sha256": "4da79c87921820c9ab1e5d0017e09c8670d84eab7aa0e34c0feeba319a41588e",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/campaign.json",
+    "sha256": "b47bbaeb4c08b3f4465ee4aad768bfbe548087781c4f8994600e7dd93957d33d",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/chime-relay.v2.json",
+    "sha256": "ab066bdd3004234967484f5e2453aa5901742682cb7143be7b8f19912be7590e",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/echo-workshop.v2.json",
+    "sha256": "35c949c4be01365fa3817389bd7c2b8933c62a00a888c0fdac1be4bbd2e02808",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/first-fold.v1.json",
+    "sha256": "95d9c4684969f67cb7e3a1bc03c1d1346ca9abad8e73237f4742e9b39c207d78",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/firstlight-quay.v2.json",
+    "sha256": "21721e6a14d8d964163bb8f019b674ded6d17c6cc34700bd6a9b622976d12e18",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/glowworm-cavern.stage.json",
+    "sha256": "54aaeeb3567ffd442c35b1e89a4553e5d6d52afd3db309d8474e92d5495d9828",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/glowworm-depths.region.json",
+    "sha256": "f57ae8ab0794848f9db402e00dc483ea44b85cb40b033465d732bfdc3afb069f",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/glowworm-entrance.region.json",
+    "sha256": "8a406a0920cb60dc5cb397ce18f8fb8ea645f1b7b7d6cc0e5c47b7bc95bc78d5",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/glowworm-outside.region.json",
+    "sha256": "0dbfc9efdbaba7a2b36ae9a804882d1bb8a460045971c03fb37ffa303e1b5e84",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/glowworm-river.region.json",
+    "sha256": "7625ac6eac4415fe61d260ef3964eebe06d25bf17bc3fccad757869398eb572f",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/homeward-light.v2.json",
+    "sha256": "c9703e39fc64c49b1c4dca35982f956a0fc50cbd2fcf5eb2e12dac85ab5c954d",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/needle-walk.v2.json",
+    "sha256": "aa7345dd8b1792abbde98832829357c8495ea50fd7e386e7229e0843070e8668",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/north-garden.v2.json",
+    "sha256": "f4a707bc273f46452995effa4c3c8205456fa70e2dc7f191ddd6529b221c92e1",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/nz-scenic-journey.stage.json",
+    "sha256": "4bee5395fa39189880cede6fc98fb414e19ed69f5cb7a380799258dbbd285a5a",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/prism-crossing.v2.json",
+    "sha256": "dda7d7a98285be3f35877291bbcd90564638cee6aad45b49715778c0229854fd",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/prism-observatory.v2.json",
+    "sha256": "c1c1865b4d17d141ce90c4dafc8f0db50868c84c5e2abfb21357774c70bfd7ae",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/quiet-gallery.v2.json",
+    "sha256": "16a402fe3bf0e677d095d4f11fc3d535e1c12d580b2bd19eefd9fa868bc4b0d2",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/resonant-isles.v2.json",
+    "sha256": "05d72b91c3a07a14476e452473083accacdd183cb919928b9d3b4af9d65e6197",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-ash.region.json",
+    "sha256": "2b6a805f3dd7380ffbecf4fcf5f8d940a291e0f99b8f94f4958d4075391c143e",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-causeway.region.json",
+    "sha256": "78188b3d617d69e3ffc214cc9ee885f834c423029be7659888c41c4190ab60a2",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-companions.region.json",
+    "sha256": "ca0d6ba594ebfa8f47e54e397d47f82845d86a17d84e7df67ad97b3bf1d73a02",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-feast.region.json",
+    "sha256": "bb74a008f4b2942a285528b8b17cc891d070ef941b88bc6abcb72c66ca3d5721",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-journey.stage.json",
+    "sha256": "e27408af4a7d8b5d9a59adddf510abd905c7780703071c924c370543f22dc5ad",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-return.region.json",
+    "sha256": "090ce61ed98a7e6bd407515d12e29b40cf686455159953b4b74efc1df763817d",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-threshold.region.json",
+    "sha256": "e01e15a5bdccdaf771b75050bbb6d1db2394b8ee625147fa4b4f09b5f6fef206",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/round-door-village.region.json",
+    "sha256": "26bb3576a4006555026aa23f40d7c1dc4a33da87b77f5b19bec72b55cb39aaa8",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-beach.region.json",
+    "sha256": "0daa9f4c617c1fdf39d3ded117808f2e2cf2f54e273fae245cfb48d4d549c5c3",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-dunes.region.json",
+    "sha256": "73214d72cdb14633e57de18b9fb6cec46aee89464799f971f03f1cd252438659",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-forest.region.json",
+    "sha256": "492f864d9e3255ac469388b94162430a2bb9c638515319009f9830d890162e76",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-geothermal.region.json",
+    "sha256": "f7418638c2524d059d0b61edd8e41e3c6ecc8a27eef625274c9f059e1db637dd",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-milford.region.json",
+    "sha256": "3a4456c3222070057ed86cab0da5ad2355462156ad575cb734af70e7c1ccd433",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-napier.region.json",
+    "sha256": "29df67b364d5026f3b4a46d8303b46d5e122156b7252b0d6a1a2eb3682c29ad6",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-orchard.region.json",
+    "sha256": "0ae05a155733e596baa74ac2a89bfb2730b143e954cff33d832e9ac6e3f06b26",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-queenstown.region.json",
+    "sha256": "eea320448152b5efc60cca9e9cee80d39e8f446c5a2ae673e8c01be293ad78c7",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-street.region.json",
+    "sha256": "05a294d1de64d4a24e3dda4cae0705bb455b5ac697daa0bbcce2491b02d4b1d4",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-tekapo.region.json",
+    "sha256": "ce19ee1bfaf0b7ba46a87b95e13b5de6f4624dea3ea56e079348b21485b38de4",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/scenic-tower.region.json",
+    "sha256": "89966d62152ce34bbe81244d5bb519b72bb14fae4dacd1ea44a5b2ed0dcb1c96",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/shadow-theatre.v2.json",
+    "sha256": "ed6d1ffe6e4b2b8ec26d2162cab9a678f4a9218f61d2e5fbfc0415bc063aeda6",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/sway-channel.v2.json",
+    "sha256": "70caa7f24586fb920c468046a0c0ea9ab701ce049266c784faf10ea57d9a0406",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/three-bearings.v2.json",
+    "sha256": "1cf8180328678a92bc3f57c63a6ac51c6f64785fc6a8aa7f212bc95d2f407b82",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/wind-and-colour.v2.json",
+    "sha256": "c2eb02494f390afd99b2c90ec83cf6e98e2f4c4a2fbc16dbdae8ccdae0b298ba",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  },
+  {
+    "path": "apps/mobile/assets/levels/windridge-walk.v2.json",
+    "sha256": "93e750c272fbeeb71c5d75afaa574ab6c1e9d6247333aab63e77aaa02a68e97e",
+    "identicalTo": "90862d84a89fe317a963703707d841facd221231"
+  }
+]

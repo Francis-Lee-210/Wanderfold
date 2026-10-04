@@ -204,39 +204,34 @@ authoring unions are now 27, 28 and 22 respectively; the previous six shared
 mechanisms remain available. Paper Theatre's 42-item authoring palette retains
 its membership, while its execution manifest gains flame, slide, fall and
 elevator support. Keep authoring and execution profiles independently explicit.
-Reviewed profiles accept slide, compass, elevator and spike versions 1/2;
-flame and fall remain version 1. Asset pack IDs, snapshot protocol envelopes,
+Reviewed profiles accept compass, elevator and spike versions 1/2;
+slide, flame and fall remain version 1 after the withdrawal below. Asset pack IDs, snapshot protocol envelopes,
 community/report lifecycle and ordinary-map resource limits remain unchanged.
 This supersedes earlier narrower ordinary-map capability statements only for
 these nine kinds. Official campaign composition and controllers remain separate.
 
-A new `slideZone` uses definition version 2 with exact parameters `{speed,
-direction}`; `direction` is `left`, `right` or `both` and defaults to `both`.
-Version 1 retains the exact `{speed}` key set and its original rightward branch.
-A version-aware parameter resolver is shared by TypeScript validation/defaults,
-JSON Schema, Dart catalogue validation and Details. The footprint, speed range,
-`tiltX` source and authored activation contract stay unchanged. The selected
-**Upgrade slide controls** command adds version 2 with `direction: right`,
-preserving route intent and all other authored fields as one undoable edit.
-Imports, opens, restores and theme changes never migrate slides. Historical
-fixtures and the official Glowworm generator explicitly retain version 1,
-preserving fixed snapshot hashes.
+### Slide withdrawal — owner decision, 4 October 2026
 
-Slide V2 separates crouched posture from signed drive. A usable neutral sample
-with absolute tilt below 120 prepares the gesture. Fifteen fixed ticks of the
-same allowed sign above 420 start it; signed tilt above 220 maintains it.
-Neutral/opposite/invalid input ends drive. Reversal needs a fresh neutral and a
-new dwell. A blocked standing body keeps the 8-pixel half-height, preserves its
-feet and decelerates with zero drive. Jump input edges remain unchanged.
-Explicit tilt targeting wins; otherwise retain the overlapping owner until
-exit, then use authored order. Owner changes clear drive, candidate and dwell
-behind a slide-only freshness barrier, leaving independent lamp/bridge input
-available. Transport/station priority stays in force. Pause, discarded input,
-retry and checkpoint restore clear gesture state; no gesture clocks or owner
-are saved. Desktop snapshots expose `slideDriveDirection` and `slideOwnerId`
-alongside posture/facing so presentation can distinguish movement from crouch.
-Fall and Alpine hazard overlap use the effective traveller body, including its
-crouched size, while retaining the existing authored hazard rules.
+This decision supersedes the bidirectional Slide portion of PR #135 and the
+initial official/Workshop isolation approach in PR #142. Completely withdraw
+Slide V2, its direction parameter, upgrade command and signed-drive state
+machine. Every supported Slide uses V1 with the exact `{speed}` parameters.
+Retain the other universal traversal mechanisms and their theme artwork.
+
+Restore `CavernMechanics`, live input selection, `LevelSimulation` and Alpine
+mechanics to PR #142's pre-merge revision `90862d8`. This preserves the tested
+rightward gesture, 64 px sign approach, valid fresh-neutral arming, 15-tick dwell,
+rightward low-ceiling continuation, input priority and collision behavior.
+No separate Workshop gesture branch can affect the official campaign.
+
+Validation, JSON Schema and both runtime capability manifests reject retired
+V2 Slide snapshots. Do not silently downgrade stored or published documents:
+author a corrected Working Draft when needed. Official maps, save identity and
+V1 canonical fixtures remain unchanged. The retired fixtures are retained only
+as rejection-test inputs. Desktop/painter cue metadata is derived read-only
+from the existing slide posture and overlapping reach, never stored as gesture
+ownership or fed back into movement.
+
 
 The themed Web/Flutter presentations consume authoritative flame phases,
 compass angle/quality/lock, elevator position/docking, spike geometry and slide
@@ -266,23 +261,20 @@ The selected reach presentation uses tapered horizontal flow traces for slide
 and fine descending strokes/dust for fall. A complete fine boundary remains
 visible during play; selection adds the normal editor outline. Traces are
 clipped to the region, anchored in world coordinates and drawn for visible
-cells only. Actual slide owner/drive controls gold emphasis; Left/Right/Both
-and V1 rightward behavior retain their existing rules. Dark-cave cues paint
+cells only. Read-only rightward slide cues control gold emphasis;
+V1 behavior retains its existing rules. Dark-cave cues paint
 after darkness. No collision, fatal-drop rule, parameter, snapshot format,
 HTTP route or database migration is introduced.
 
 See [verification and remaining native acceptance](../evidence/2026-10-04-universal-transports-reach-art/README.md).
 
-## 2026-10-04 official Slide isolation after PR #135
+## 2026-10-04 official Slide preservation after PR #135
 
-The owner explicitly limits bidirectional Slide controls to ordinary Workshop
-maps, including their Mobile player. Trusted `officialRegion` provenance selects
-the preceding campaign gesture before any Workshop owner/version processing.
-Keep the official sign approach, valid neutral arming, rightward drive and
-low-ceiling posture unchanged. Ordinary V1 retains historical compatibility;
-ordinary V2 retains directional dwell, ownership and neutral-before-reversal.
-Artwork or a JSON flag cannot grant trusted official provenance. No campaign
-map, checkpoint identity, asset or native input configuration changes here.
+The owner's final direction withdraws bidirectional Slide completely, including
+ordinary Workshop maps, superseding the intermediate isolation-only plan.
+See the [Slide withdrawal decision](#slide-withdrawal--owner-decision-4-october-2026)
+above. No campaign map, checkpoint identity, asset or native input configuration
+changes as part of this withdrawal.
 
 ## 2026-10-04 calibration playback follow-up
 

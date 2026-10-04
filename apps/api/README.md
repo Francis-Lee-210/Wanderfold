@@ -201,3 +201,11 @@ Public publication browse and version/detail routes opt into the extra author
 field with `?avatars=1`. Without that option their exact author shape remains
 compatible with existing Mobile/public-play parsers; play grants are unchanged.
 See [account-avatar evidence](../../docs/evidence/2026-10-04-account-avatars/README.md).
+
+### Slide compatibility
+
+The shared runtime profile now accepts only speed-only V1 rightward Slide
+reaches. The owner withdrew bidirectional Slide V2 to preserve tested campaign
+behavior. New playtest/publication validation rejects retired V2 Slide snapshots
+without rewriting stored documents. Other shared traversal versions remain
+supported; existing authentication, report and snapshot protocols are unchanged.

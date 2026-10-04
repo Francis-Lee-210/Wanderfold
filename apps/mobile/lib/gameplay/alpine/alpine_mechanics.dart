@@ -264,9 +264,8 @@ class AlpineMechanics {
     PlayerKinematicState moved,
     double climbIntent,
     GameTuning tuning,
-    SolidCollisionWorld collision, {
-    GameTuning? stormBodyTuning,
-  }) {
+    SolidCollisionWorld collision,
+  ) {
     ropeTaut = false;
     if (_wallJumpDirection != 0) {
       // A deliberate direction + Jump pushes off the wall. Ordinary ground
@@ -373,11 +372,9 @@ class AlpineMechanics {
         _fallTop = null;
       }
     }
-    // Slide posture changes storm contact, not Alpine wall-jump or rope tuning.
-    final contactTuning = stormBodyTuning ?? tuning;
     if (storm != null &&
-        (slopeUnder(moved, contactTuning) == null ||
-            !cavernBounds(storm!).overlaps(moved.hitbox(contactTuning)))) {
+        (slopeUnder(moved, tuning) == null ||
+            !cavernBounds(storm!).overlaps(moved.hitbox(tuning)))) {
       storm = null;
       resisting = false;
       _breath = 0;

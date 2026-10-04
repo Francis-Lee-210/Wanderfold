@@ -87,10 +87,10 @@ it('keeps cave compass feedback readable after the darkness layer without redraw
   } finally { getContext.mockRestore(); vi.unstubAllGlobals() }
 })
 
-it.each((['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'] as const).flatMap(scene => [-1, 0, 1].map(drive => [scene, drive] as const)))('preserves %s authoritative crouch facing in a blizzard with drive %s', (scene, drive) => {
-  const { d, s } = map(scene), ctx = context(), facing = drive === 1 ? 1 : -1
+it.each((['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'] as const).flatMap(scene => [0, 1].map(drive => [scene, drive] as const)))('preserves %s authoritative crouch facing in a blizzard with drive %s', (scene, drive) => {
+  const { d, s } = map(scene), ctx = context(), facing = 1
   const blizzard: LevelEntity = { id: 'storm', kind: 'blizzard', definitionVersion: COMPONENTS.blizzard.version, x: 30, y: 8, width: 12, height: 8, rotation: 0, parameters: { ...componentDefaults('blizzard'), blowsLeft: facing < 0 }, binding: null, activation: null, track: [] }
-  const runtime: DesktopState = { ...s, cavern: { sliding: true, slideDriveDirection: drive as -1 | 0 | 1, slideOwnerId: drive ? 'slide' : null, facing, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] }, alpine: { climbing: false, resisting: true, ropeTaut: false, hammerSeconds: 0, confirmed: [], anchor: null, storm: blizzard.id, hazards: [] } }
+  const runtime: DesktopState = { ...s, cavern: { sliding: true, slideDriveDirection: drive as 0 | 1, slideOwnerId: drive ? 'slide' : null, facing, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] }, alpine: { climbing: false, resisting: true, ropeTaut: false, hammerSeconds: 0, confirmed: [], anchor: null, storm: blizzard.id, hazards: [] } }
   renderAlpineRuntime(ctx, { width: 800, height: 432 }, { ...d, entities: [blizzard] }, runtime, vi.fn())
   expect(ctx.scale).toHaveBeenCalledWith(facing, 1)
   expect(ctx.scale).not.toHaveBeenCalledWith(-facing, 1)

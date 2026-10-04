@@ -6,10 +6,6 @@ type ReachRuntime = Pick<DesktopState, 'player' | 'cavern'> & Partial<Pick<Deskt
 interface Appearance { runtime?: ReachRuntime; color: string; gold?: string; outline?: string; inPlay?: boolean }
 const bounds = (e: LevelEntity): ReachView => ({ left: e.x * 32, top: e.y * 32, right: (e.x + e.width) * 32, bottom: (e.y + e.height) * 32 })
 
-/** V1 keeps its original rightward instruction without rewriting the document. */
-export function slideDirections(e: Pick<LevelEntity, 'definitionVersion' | 'parameters'>): readonly number[] {
-  return e.definitionVersion < 2 || e.parameters.direction === 'right' ? [1] : e.parameters.direction === 'left' ? [-1] : [-1, 1]
-}
 export function slideStatus(e: LevelEntity, runtime?: ReachRuntime) {
   const owner = runtime?.cavern?.slideOwnerId === e.id
   const input = runtime?.inputs?.find(v => v.source === 'tiltX' && v.enabled && Number.isFinite(v.value))
@@ -17,7 +13,7 @@ export function slideStatus(e: LevelEntity, runtime?: ReachRuntime) {
   const inside = !!p && p.x + 10 > b.left && p.x - 10 < b.right && p.y + half > b.top && p.y - half < b.bottom
   const eligible = inside && !runtime?.paused && (!runtime?.phase || runtime.phase === 'playing')
   const observed = owner ? runtime?.cavern?.slideDriveDirection ?? 0 : 0
-  const drive = eligible && slideDirections(e).includes(observed) ? observed : 0
+  const drive = eligible && observed === 1 ? observed : 0
   const currentTarget = !runtime?.cavern?.slideOwnerId || owner
   const stationTarget = !runtime?.station || runtime.station.id === e.id
   return { owner, drive, inputAvailable: !!input && eligible && currentTarget && stationTarget && !drive }
@@ -41,7 +37,7 @@ export function drawReachTraces(c: CanvasRenderingContext2D, e: LevelEntity, vie
   if (e.kind !== 'slideZone' && e.kind !== 'fallZone') return false
   const b = bounds(e), w = b.right - b.left, h = b.bottom - b.top
   if (b.left >= view.right || b.right <= view.left || b.top >= view.bottom || b.bottom <= view.top) return true
-  const { color, runtime, outline } = appearance, playing = !!runtime || appearance.inPlay, status = slideStatus(e, runtime), directions = slideDirections(e)
+  const { color, runtime, outline } = appearance, playing = !!runtime || appearance.inPlay, status = slideStatus(e, runtime)
   c.save(); c.beginPath(); c.rect(b.left, b.top, w, h); c.clip(); c.setLineDash([]); c.lineCap = 'round'
   // Keep the entire exact boundary visible in play, including a minimum reach.
   c.save(); c.globalAlpha *= outline ? .75 : playing ? .36 : .48
@@ -68,10 +64,10 @@ export function drawReachTraces(c: CanvasRenderingContext2D, e: LevelEntity, vie
       c.quadraticCurveTo(x - 3 + bend * 2, y, x - 2 + bend, y + length / 2); c.stroke()
       for (const [dx, dy, r] of [[5, -4, .8], [6 + bend, 4, 1.1], [1, 10, .65]]) { c.beginPath(); c.arc(x + dx, y + dy, r, 0, Math.PI * 2); c.fillStyle = color; c.fill() }
       c.restore()
-    } else for (const d of directions) {
-      const active = status.drive === d, offset = directions.length === 2 ? d * Math.min(5, h / 6) : 0
+    } else {
+      const active = status.drive === 1
       c.save(); c.globalAlpha *= active ? .95 : playing ? .54 : .72
-      flow(c, x, y + offset + (variant - 1), d, Math.min(35, w - 14), active ? appearance.gold ?? '#e4c58c' : color, active); c.restore()
+      flow(c, x, y + (variant - 1), 1, Math.min(35, w - 14), active ? appearance.gold ?? '#e4c58c' : color, active); c.restore()
     }
   }
   c.restore(); return true

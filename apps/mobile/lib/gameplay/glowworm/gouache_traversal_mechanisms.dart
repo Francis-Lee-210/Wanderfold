@@ -1,3 +1,5 @@
+import '../world/slide_cue.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
@@ -183,8 +185,8 @@ void paintGouacheTraversalMechanism(
         canvas,
         state,
         visible,
-        ownerId: world?.cavern?.slideOwnerId,
-        driveDirection: world?.cavern?.slideDriveDirection ?? 0,
+        ownerId: world == null ? null : activeSlideCueId(world),
+        driveDirection: world?.cavern?.sliding == true ? 1 : 0,
         crouched: world?.cavern?.sliding ?? false,
         ink: ink,
         accent: gold,

@@ -538,15 +538,16 @@ Ferry shore movement now forwards jump/landing feedback. Android native capture
 also preserves the next stage's listener when the completed route disposes;
 iOS keeps its existing native lifecycle. See [reproduction and validation](../../docs/evidence/2026-10-04-depths-ferry-handoff/README.md).
 
-### Official Slide isolation
+### Rightward Slide preservation
 
-Official Glowworm regions retain the tested rightward Slide gesture, sign
-approach and fresh-neutral checks. Trusted official provenance selects that
-path before Workshop owner selection or V2 direction handling. Ordinary
-Workshop V1 keeps its historical behavior; V2 supports Left/Right/Both,
-including in the Mobile player. Theme changes and map imports never grant
-official provenance or silently upgrade a Slide. Campaign map bytes and save
-identities are unchanged by this separation.
+Slide definition version 2 and the Workshop direction upgrade are withdrawn.
+All new and existing supported Slide reaches use V1's speed-only parameters.
+The shared gesture, low-ceiling behavior, sign approach, fresh-neutral checks
+and proximity input selection are restored to the pre-merge Mobile revision
+`90862d8`. Other Workshop mechanisms remain available. Retired V2 snapshots are
+rejected without rewriting them; official map bytes and save identities stay
+unchanged. Rendering derives read-only rightward cue metadata and cannot alter
+input ownership or movement.
 
 ### Quiet calibration with speaker music
 

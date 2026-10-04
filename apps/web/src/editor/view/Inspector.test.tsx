@@ -209,19 +209,16 @@ it('shows loop rejection before confirmation and invalidates pending picks after
 })
 
 
-it('shows version-specific slide fields and a selected undoable upgrade', () => {
+it('offers rightward slide speed without direction or an upgrade action', () => {
   const model = new EditorModel(blankSheet()), id = model.place('slideZone', { x: 4, y: 4 })
   const inspector = () => <Inspector snapshot={model.getSnapshot()} model={model} run={action => action()} placingShore={false} onPlaceShore={() => {}} resize={resizeControls(model.getSnapshot().revision)} onHelp={() => {}} onFocusTitle={() => {}} />
   const view = render(inspector())
-  expect(screen.getByRole('combobox', { name: 'Slide direction' })).toHaveValue('both')
-  const document = model.getSnapshot().document
-  model.replace({ ...document, entities: document.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, parameters: { speed: 420 } } : item) })
-  model.select([id]); view.rerender(inspector())
   expect(screen.queryByRole('combobox', { name: 'Slide direction' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Upgrade slide controls' })).not.toBeInTheDocument()
+  expect(screen.getByRole('spinbutton', { name: 'Slide speed' })).toHaveValue(360)
+  model.parameters(id, { speed: 420 }); view.rerender(inspector())
   expect(screen.getByRole('spinbutton', { name: 'Slide speed' })).toHaveValue(420)
-  fireEvent.click(screen.getByRole('button', { name: 'Upgrade slide controls' })); view.rerender(inspector())
-  expect(screen.getByRole('combobox', { name: 'Slide direction' })).toHaveValue('right')
   model.undo(); view.rerender(inspector())
-  expect(screen.queryByRole('combobox', { name: 'Slide direction' })).not.toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Upgrade slide controls' })).toBeInTheDocument()
+  expect(screen.getByRole('spinbutton', { name: 'Slide speed' })).toHaveValue(360)
+  expect(model.getSnapshot().document.entities.find(item => item.id === id)?.definitionVersion).toBe(1)
 })

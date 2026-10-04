@@ -188,15 +188,6 @@ for (const [i, kind] of ['slope','slideZone','headlamp','lightSwarm','glowThread
 }
 cavern.channels = cavern.channels.filter(c => cavern.entities.some(e => e.binding === c.id));
 parseLevelV2(cavern, 'playable');
-const slideControls = await Promise.all(['left', 'right', 'both'].map(async direction => {
-  const document = structuredClone(cavern);
-  document.title = `Directional slide ${direction}`;
-  const slide = document.entities.find(entity => entity.kind === 'slideZone');
-  slide.definitionVersion = 2;
-  slide.parameters = { ...componentDefaults('slideZone', 2), direction };
-  parseLevelV2(document, 'playable');
-  return { document, canonical: canonicalJson(document), sha256: await canonicalHash(document) };
-}));
 const alpine = structuredClone(document);
 alpine.title = 'Reusable alpine mechanisms';
 alpine.assetPackId = 'alpine-gouache-v1';
@@ -260,7 +251,6 @@ const outputs = {
   '../fixtures/v2/theme-shared-mechanisms.json': sharedThemeDocuments,
   '../fixtures/v2/theme-authoring.json': themeDocuments,
   '../fixtures/v2/alpine-modules.json': [12, 17, 31, 64, 65, 512].map(height => ({ height, placements: alpineModuleLayout(height) })),
-  '../fixtures/v2/slide-controls.json': slideControls,
   '../fixtures/v2/wind-controls.json': {document:windControls,canonical:canonicalJson(windControls),sha256:await canonicalHash(windControls)},
   '../fixtures/v2/moving-shores.json': {document:movingShores,canonical:canonicalJson(movingShores),sha256:await canonicalHash(movingShores)},
   '../fixtures/v2/flame-vent.json': {document:flame,canonical:canonicalJson(flame),sha256:await canonicalHash(flame)},

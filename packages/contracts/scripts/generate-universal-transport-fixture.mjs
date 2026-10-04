@@ -39,15 +39,13 @@ const document = parseLevelV2({
     entity('elevator-v2', 'tiltElevator', 32, 20, {
       activation: null, track: [{ x: 32, y: 20 }, { x: 32, y: 15 }, { x: 32, y: 10 }],
     }),
-    entity('slide-left', 'slideZone', 40, 10, {
+    entity('slide-upper', 'slideZone', 40, 10, {
       width: 10, height: 4, activation: { x: 40, y: 10, width: 10, height: 4 },
-      parameters: { ...componentDefaults('slideZone'), direction: 'left' },
     }),
-    entity('slide-right', 'slideZone', 40, 15, {
+    entity('slide-lower', 'slideZone', 40, 15, {
       width: 10, height: 4, activation: { x: 40, y: 15, width: 10, height: 4 },
-      parameters: { ...componentDefaults('slideZone'), direction: 'right' },
     }),
-    entity('slide-both', 'slideZone', 2, 17, {
+    entity('slide-wide', 'slideZone', 2, 17, {
       width: 18, height: 4, activation: { x: 2, y: 17, width: 18, height: 4 },
       parameters: componentDefaults('slideZone'),
     }),
@@ -61,4 +59,4 @@ const text = JSON.stringify(fixture, null, 2) + '\n';
 if (process.argv.includes('--check')) {
   if (readFileSync(target, 'utf8') !== text) throw Error('Stale universal transport fixture');
 } else writeFileSync(target, text);
-console.log(`${process.argv.includes('--check') ? 'Checked' : 'Generated'} immutable ferry/elevator V1/V2 and directional slide/fall reach fixture.`);
+console.log(`${process.argv.includes('--check') ? 'Checked' : 'Generated'} immutable ferry/elevator V1/V2 and rightward slide/fall reach fixture.`);

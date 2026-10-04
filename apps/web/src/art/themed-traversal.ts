@@ -6,7 +6,7 @@ import { alpineInkSprite, alpineSprite } from './alpine-pack'
 import { gouacheInkSprite, gouacheSprite } from './gouache-pack'
 import { roundInkSprite, roundSprite } from './round-door-pack'
 import { drawReachTraces } from './reach-traces'
-export { slideDirections, slideStatus } from './reach-traces'
+export { slideStatus } from './reach-traces'
 
 export const UNIVERSAL_TRAVERSAL_KINDS = ['flameVent', 'slideZone', 'compassBridge', 'fallZone', 'ferryPlatform', 'tiltElevator', 'spikeUp', 'spikeDown', 'spikeLeft', 'spikeRight'] as const
 export const isThemedTraversalKind = (kind: string) => (UNIVERSAL_TRAVERSAL_KINDS as readonly string[]).includes(kind)

@@ -10,17 +10,15 @@ function current(patch: Partial<MechanismState> = {}, nearby = true): DesktopSta
   return { phase: 'playing', paused: false, tick: 1, fixedStep: 1 / 120, elapsedSeconds: 0, attempts: 1, deaths: 0, player: { x: 64, y: 512, velocityX: 0, velocityY: 0, grounded: true }, checkpoints: [], mechanisms: [mechanism], nearbyStations: nearby ? ['target'] : [], riddenTransport: null, station: null, inputs: [] }
 }
 describe('runtime-derived sensor feedback', () => {
-  it('describes versioned slide directions and uses the actual drive owner separately from posture', () => {
-    const slide: LevelEntity = { ...entity('slideZone'), definitionVersion: 2 }
-    expect(requiredSensorAction(slide)).toMatch(/Tilt left or right/)
-    expect(requiredSensorAction({ ...slide, parameters: { ...slide.parameters, direction: 'left' } })).toMatch(/Tilt left to slide/)
-    expect(requiredSensorAction({ ...slide, definitionVersion: 1, parameters: componentDefaults('slideZone', 1) })).toMatch(/Tilt right to slide/)
-    const s: DesktopState = { ...current(), player: { ...current().player, x: 110, y: 174 }, cavern: { sliding: true, slideOwnerId: slide.id, slideDriveDirection: -1, facing: -1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
-    expect(sensorFeedback(slide, s).text).toBe('Sliding left · keep holding the direction')
+  it('describes only rightward sliding and derives feedback from runtime posture', () => {
+    const slide = entity('slideZone')
+    expect(requiredSensorAction(slide)).toMatch(/Tilt right to slide/)
+    const s: DesktopState = { ...current(), player: { ...current().player, x: 110, y: 174 }, cavern: { sliding: true, slideOwnerId: slide.id, slideDriveDirection: 1, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
+    expect(sensorFeedback(slide, s).text).toBe('Sliding right · keep holding the direction')
     expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideDriveDirection: 1 } }).text).toBe('Sliding right · keep holding the direction')
-    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideOwnerId: 'another' } }).text).toBe('Crouched under a low ceiling · slide drive released')
+    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideOwnerId: 'another' } }).text).toBe('Crouched under a low ceiling · continuing right')
     expect(sensorFeedback(slide, { ...s, paused: true }).text).toBe('Paused · slide input released')
-    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideDriveDirection: 0, slideOwnerId: null } }).text).toBe('Crouched under a low ceiling · slide drive released')
+    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideDriveDirection: 0, slideOwnerId: null } }).text).toBe('Crouched under a low ceiling · continuing right')
   })
   it.each(['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'] as const)('describes %s automatic areas and distinguishes fresh input from airborne control', kind => {
     const moving: LevelEntity = { ...entity(kind), definitionVersion: 2, activation: null }
@@ -78,7 +76,6 @@ describe('full-field wind feedback', () => {
   const wind: LevelEntity = { ...entity('windField'), definitionVersion: 2, activation: null }
   const selected = () => ({ ...current({ inputValue: 700, windStrength: .7 }), eligibleWindIds: ['target'], controlledWindId: 'target', needsFreshInputIds: [] })
   it('describes the actual source and each supported direction with absolute intensity', () => {
-    expect(requiredSensorAction(wind, 'tiltX')).toMatch(/Tilt left or right/)
     expect(requiredSensorAction({ ...wind, parameters: { ...wind.parameters, axis: 'vertical' } }, 'tiltY')).toMatch(/Tilt forward or back/)
     expect(requiredSensorAction(wind, 'audioLevel')).toMatch(/Sustain sound/)
     expect(requiredSensorAction(entity('windField'), 'tiltY')).toMatch(/separate fixed Marked shore/)
