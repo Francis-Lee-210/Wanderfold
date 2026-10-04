@@ -1,4 +1,4 @@
-import { canonicalHash } from '@journalocracy/contracts'
+import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RecoveryStore } from '../editor/core/recovery'
@@ -18,6 +18,16 @@ async function saved(): Promise<ServerDraft> {
   return { id: crypto.randomUUID(), document, title: document.title, schemaVersion: 2, revision: 1, contentHash: await canonicalHash(document), archivedAt: null, createdAt: '2026-10-01T00:00:00Z', updatedAt: '2026-10-01T00:00:00Z' }
 }
 describe('Previous browser draft card', () => {
+  it('keeps Paper browser recovery exportable without import, deletion or editor entry', () => {
+    new RecoveryStore(localStorage, 'local', 'workshop').save(createLevelV2('Paper original'), null)
+    const before = originals()
+    render(<LegacyDraftRecovery account={alice} accessAvailable onOpen={() => true} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Show recovery options' }))
+    expect(screen.getByRole('status')).toHaveTextContent('only on Mobile')
+    expect(screen.getByRole('button', { name: 'Export previous draft JSON' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Import into this account' })).not.toBeInTheDocument()
+    expect(originals()).toEqual(before)
+  })
   it('shows no entry and creates no local data when no old draft exists', () => {
     render(<LegacyDraftRecovery />)
     expect(screen.queryByRole('region', { name: 'Previous browser draft' })).not.toBeInTheDocument()

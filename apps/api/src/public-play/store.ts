@@ -7,6 +7,7 @@ import { credentialHash, newPlaytestToken } from '../playtests/credentials.js'
 import { LOCAL_PLAYTEST_RUNTIME } from '../playtests/runtime.js'
 import { snapshotDocument } from '../playtests/documents.js'
 import { approvedView, publicAuthor } from '../publishing/views.js'
+import { versionListFilter } from '../snapshots/list-filter.js'
 import { listInput, versionNumber } from '../publishing/input.js'
 import { checkSnapshotReport } from '../snapshots/report.js'
 
@@ -65,10 +66,10 @@ export class PublicPlayStore {
     }, { maxWait: 10000, timeout: 10000 })
   }
   async results(ownerId: string, publicationId: string, value: unknown) {
-    const { query, cursor } = listInput(value, ['version'])
+    const { query, cursor, excludeAssetPack } = listInput(value, ['version'])
     const number = query.version === undefined ? undefined : versionNumber(String(query.version))
     if (!await this.database.publication.findFirst({ where: { id: publicationId, author: { userId: ownerId } }, select: { id: true } })) throw unavailable()
-    const where = { grant: { publicationId, ...(number === undefined ? {} : { version: { number } }) } }
+    const where = { grant: { publicationId, ...(number === undefined && !excludeAssetPack ? {} : { version: { ...(number === undefined ? {} : { number }), ...versionListFilter(excludeAssetPack) } }) } }
     const boundary = cursor ? await this.database.publicationPlayResult.findFirst({ where: { ...where, id: cursor }, select: { id: true, receivedAt: true } }) : null
     if (cursor && !boundary) throw new ApiError(400, 'INVALID_CURSOR', 'Refresh the public results list before continuing')
     const rows = await this.database.publicationPlayResult.findMany({ where: { ...where, ...(boundary ? { OR: [{ receivedAt: { lt: boundary.receivedAt } }, { receivedAt: boundary.receivedAt, id: { lt: boundary.id } }] } : {}) }, orderBy: [{ receivedAt: 'desc' }, { id: 'desc' }], take: PUBLIC_PLAY_LIMITS.pageSize + 1 })

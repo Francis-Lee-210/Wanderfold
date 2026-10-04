@@ -252,3 +252,29 @@ after darkness. No collision, fatal-drop rule, parameter, snapshot format,
 HTTP route or database migration is introduced.
 
 See [verification and remaining native acceptance](../evidence/2026-10-04-universal-transports-reach-art/README.md).
+
+## 2026-10-04 Web-only Paper retirement amendment
+
+The owner approved removing Paper Theatre map functionality from Web ordinary
+authoring, browsing, fixed-version previews, computer play and administrator
+queues. Glowworm, Alpine and Round Door keep all eight scenes and their
+28/29/23 unions; new Web stages default to Glowworm outdoors. This supersedes
+earlier Web Paper-entry commitments, while shared Paper catalogue membership,
+pack identity, V1 conversion rules, canonical hashes and Mobile capability lists
+remain unchanged. Official Mobile entry/controllers and shared Dart physics
+retain their behavior.
+
+Web availability is a client policy separate from shared parsing. It blocks
+Paper/V1 and maps containing the ten Paper-exclusive kinds before map UI mounts.
+Imports, recovery and restores preserve the open draft and original recovery
+instead of converting or deleting it. Historical decorations remain in arrays
+without Web painting. Missing artwork and legacy Pixel use neutral geometry.
+Common rendering, spike support and compass pose no longer depend on Web Paper
+art; the generator retains shared masters and identical Mobile exports only.
+
+Web opts into API list exclusion before pagination/counts using each concrete
+fixed document, never its parent's mutable theme. Unfiltered/direct API access,
+Mobile QR/PIN/public grants and receipts retain their contracts. No migration,
+data cleanup or snapshot rewrite is authorized. Fresh phone creation confirms
+replacement even when the old session is hidden. See [local verification and
+remaining device boundaries](../evidence/2026-10-04-web-paper-retirement/README.md).

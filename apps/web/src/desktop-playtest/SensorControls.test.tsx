@@ -104,36 +104,37 @@ describe('direct sensor input', () => {
   })
 
   it('uses the aboard control for a shared vehicle source and stops both owners explicitly', () => {
-    const ferry: LevelEntity = { ...entity('ferryPlatform', 'shared'), definitionVersion: 1 }; const rail = entity('railPlatform', 'shared', 10)
+    const elevator: LevelEntity = { ...entity('tiltElevator', 'shared'), definitionVersion: 1 }
+    const legacyWind: LevelEntity = { ...entity('windField', 'shared', 10), definitionVersion: 1 }
     const send = vi.fn()
-    render(<SensorControls level={level([ferry, rail], [{ id: 'shared', source: 'tiltX', fallback: 'slider' }])} state={state({ inputs: [{ source: 'tiltX', enabled: true, value: 0 }], riddenTransport: { id: ferry.id, kind: 'ferryPlatform', source: 'tiltX', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })} disabled={false} send={send} />)
-    expect(within(screen.getByRole('group', { name: 'Left/right tilt' })).queryByRole('slider')).not.toBeInTheDocument()
+    render(<SensorControls level={level([elevator, legacyWind], [{ id: 'shared', source: 'tiltY', fallback: 'slider' }])} state={state({ inputs: [{ source: 'tiltY', enabled: true, value: 0 }], riddenTransport: { id: elevator.id, kind: 'tiltElevator', source: 'tiltY', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })} disabled={false} send={send} />)
+    expect(within(screen.getByRole('group', { name: 'Forward/back tilt' })).queryByRole('slider')).not.toBeInTheDocument()
     expect(screen.getByText('Waiting for neutral · keep the boarding input centred')).toBeInTheDocument()
-    expect(screen.getByText('Tilt rail (10, 6)', { selector: '.sensor-responder-heading' })).toBeInTheDocument()
+    expect(screen.getByText('Folded wind (10, 6)', { selector: '.sensor-responder-heading' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Stop all sensor input' }))
-    expect(send).toHaveBeenCalledWith({ type: 'transport', id: ferry.id, value: 0 })
-    expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: false, value: 0 })
+    expect(send).toHaveBeenCalledWith({ type: 'transport', id: elevator.id, value: 0 })
+    expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltY', enabled: false, value: 0 })
   })
-  it('keeps a shared held source available when entering and jumping over an automatic ferry', () => {
-    const ferry = { ...entity('ferryPlatform', 'shared'), activation: null }
-    const rail = { ...entity('railPlatform', 'shared', 10), activation: null }
+  it('keeps a shared held source available when entering and jumping over an automatic elevator', () => {
+    const elevator = { ...entity('tiltElevator', 'shared'), activation: null }
+    const otherElevator = { ...entity('tiltElevator', 'shared', 10), activation: null }
     const send = vi.fn()
-    const document = level([ferry, rail], [{ id: 'shared', source: 'tiltX', fallback: 'slider' }])
-    const current = state({ inputs: [{ source: 'tiltX', enabled: true, value: 700 }], eligibleMovingIds: [rail.id], needsFreshInputIds: [], mechanisms: [mechanism(rail.id)] })
+    const document = level([elevator, otherElevator], [{ id: 'shared', source: 'tiltY', fallback: 'slider' }])
+    const current = state({ inputs: [{ source: 'tiltY', enabled: true, value: 700 }], eligibleMovingIds: [otherElevator.id], needsFreshInputIds: [], mechanisms: [mechanism(otherElevator.id)] })
     const { rerender, unmount } = render(<SensorControls level={document} state={current} disabled={false} send={send} />)
-    const right = screen.getByRole('button', { name: /Tilt right/ })
+    const right = screen.getByRole('button', { name: /Tilt forward/ })
     fireEvent.keyDown(right, { code: 'Enter' })
-    const aboard = { id: ferry.id, kind: 'ferryPlatform' as const, source: 'tiltX' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 700 }
-    rerender(<SensorControls level={document} state={{ ...current, eligibleMovingIds: [rail.id, ferry.id], riddenTransport: aboard, controlledTransport: aboard, mechanisms: [mechanism(rail.id), mechanism(ferry.id, { active: true, activationBounds: { x: 144, y: 64, width: 96, height: 160 } })] }} disabled={false} send={send} />)
-    expect(screen.getByRole('slider', { name: 'Left/right tilt value' })).toBeEnabled()
+    const aboard = { id: elevator.id, kind: 'tiltElevator' as const, source: 'tiltY' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 700 }
+    rerender(<SensorControls level={document} state={{ ...current, eligibleMovingIds: [otherElevator.id, elevator.id], riddenTransport: aboard, controlledTransport: aboard, mechanisms: [mechanism(otherElevator.id), mechanism(elevator.id, { active: true, activationBounds: { x: 144, y: 64, width: 96, height: 160 } })] }} disabled={false} send={send} />)
+    expect(screen.getByRole('slider', { name: 'Forward/back tilt value' })).toBeEnabled()
     expect(screen.getByText('Moving Marked shore: (4.5, 2) · 3 × 5 tiles · follows the platform')).toBeInTheDocument()
     expect(send).toHaveBeenCalledTimes(1)
-    rerender(<SensorControls level={document} state={{ ...current, player: { ...current.player, grounded: false }, eligibleMovingIds: [ferry.id], controlledTransport: aboard, mechanisms: [mechanism(ferry.id, { active: true })] }} disabled={false} send={send} />)
+    rerender(<SensorControls level={document} state={{ ...current, player: { ...current.player, grounded: false }, eligibleMovingIds: [elevator.id], controlledTransport: aboard, mechanisms: [mechanism(elevator.id, { active: true })] }} disabled={false} send={send} />)
     expect(right).toBeEnabled()
     fireEvent.keyDown(right, { code: 'Enter', repeat: true })
     expect(send).toHaveBeenCalledTimes(1)
     fireEvent.keyUp(right, { code: 'Enter' })
-    expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 0 })
+    expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltY', enabled: true, value: 0 })
     unmount()
   })
 })
@@ -183,11 +184,11 @@ describe('targeted Folded wind controls', () => {
     expect(screen.getByRole('combobox', { name: 'Wind field to control' })).toBeEnabled()
   })
   it('targets sustained sound and stops the same wind without broadcasting to other sound responders', () => {
-    const first = wind('sound'), bellows = entity('echoBellows', 'sound', 10), send = vi.fn()
-    render(<SensorControls level={level([first, bellows], [{ id: 'sound', source: 'audioLevel', fallback: 'slider' }])} state={state({ eligibleWindIds: [first.id], controlledWindId: first.id, inputs: [{ source: 'audioLevel', enabled: true, value: 500 }] })} disabled={false} send={send} />)
+    const first = wind('sound'), legacyWind: LevelEntity = { ...entity('windField', 'sound', 10), definitionVersion: 1 }, send = vi.fn()
+    render(<SensorControls level={level([first, legacyWind], [{ id: 'sound', source: 'audioLevel', fallback: 'slider' }])} state={state({ eligibleWindIds: [first.id], controlledWindId: first.id, inputs: [{ source: 'audioLevel', enabled: true, value: 500 }] })} disabled={false} send={send} />)
     fireEvent.change(screen.getByRole('slider'), { target: { value: '750' } })
     expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'audioLevel', targetId: first.id, fresh: true, enabled: true, value: 750 })
-    expect(screen.getByText(/Sustain sound to increase the wind/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Sustain sound to increase the wind/)).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'Stop all sensor input' }))
     expect(send).toHaveBeenCalledWith({ type: 'input', source: 'audioLevel', targetId: first.id, enabled: false, value: 0 })
     expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'audioLevel', enabled: false, value: 0 })

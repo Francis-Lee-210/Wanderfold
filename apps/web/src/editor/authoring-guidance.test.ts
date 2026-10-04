@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS, COMPONENT_KINDS, THEME_AUTHORING_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
+import { COMPONENTS, THEME_AUTHORING_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
 import { authoringComponents } from './authoring-policy'
-import { componentDirectionGuidance, PAPER_AUTHORING_COMPONENTS, themeAuthoringGuidance } from './authoring-guidance'
+import { componentDirectionGuidance, themeAuthoringGuidance } from './authoring-guidance'
+import { MOBILE_ONLY_COMPONENTS } from './web-availability'
 
 describe('actual authoring direction and theme scope', () => {
   it('explains bidirectional slopes and each implemented rightward limit', () => {
     expect(componentDirectionGuidance('slope')).toMatch(/Left high or Right high.*both directions/)
-    for (const kind of ['lightSwarm', 'sideCurrent'] as const) expect(componentDirectionGuidance(kind)).toMatch(/right.*leftward.*not available/)
+    expect(componentDirectionGuidance('lightSwarm')).toMatch(/right.*leftward.*not available/)
+    for (const kind of MOBILE_ONLY_COMPONENTS) expect(componentDirectionGuidance(kind)).toBeNull()
     expect(componentDirectionGuidance('slideZone', 1)).toMatch(/right.*leftward.*not available/)
     expect(componentDirectionGuidance('slideZone', 2)).toMatch(/Left, Right or Both.*before starting or reversing/)
     expect(componentDirectionGuidance('checkpoint')).toBeNull()
@@ -36,7 +38,8 @@ describe('actual authoring direction and theme scope', () => {
       expect(palette).toEqual(THEME_AUTHORING_COMPONENTS[pack])
       expect(palette).toEqual(expected)
       expect(guidance).toContain(`share a reviewed palette of ${expected.length} component choices`)
-      expect(guidance).toMatch(/Existing imported components remain selectable and editable/)
+      expect(guidance).toMatch(/Supported imported components remain selectable and editable/)
+      expect(guidance).toMatch(/Mobile-only components are unavailable on Web/)
       expect(guidance).toMatch(/does not change movement or add physical hazards/)
       for (const kind of excluded) {
         expect(palette).not.toContain(kind)
@@ -47,11 +50,11 @@ describe('actual authoring direction and theme scope', () => {
     expect(themeAuthoringGuidance('alpine-gouache-v1')).toMatch(/official mountain composition stays in Alpine Ascent/)
   })
 
-  it('preserves the existing Paper palette and marks Pixel Ruins retired', () => {
-    expect(PAPER_AUTHORING_COMPONENTS).toEqual(authoringComponents('paper-theatre-v1'))
-    expect(PAPER_AUTHORING_COMPONENTS).toEqual(COMPONENT_KINDS.filter(kind => !['compassBeacon', 'colourLens', 'shadowGate'].includes(kind)))
-    expect(themeAuthoringGuidance('paper-theatre-v1')).toMatch(/keeps its existing component palette and decoration tools/)
+  it('offers no Paper/Pixel placement palette and identifies their availability accurately', () => {
+    expect(authoringComponents('paper-theatre-v1')).toEqual([])
+    expect(authoringComponents('pixel-ruins-v1')).toEqual([])
+    expect(themeAuthoringGuidance('paper-theatre-v1')).toBe('This theme is available only on Mobile.')
     expect(themeAuthoringGuidance('pixel-ruins-v1')).toMatch(/Pixel Ruins is retired/)
-    expect(themeAuthoringGuidance('pixel-ruins-v1')).toMatch(/Existing maps remain readable and editable/)
+    expect(themeAuthoringGuidance('pixel-ruins-v1')).toMatch(/Existing maps use a neutral preview/)
   })
 })

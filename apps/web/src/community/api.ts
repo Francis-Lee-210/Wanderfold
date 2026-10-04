@@ -1,6 +1,7 @@
 import { canonicalHash, CHANNELS, COMMUNITY_REPORT_CATEGORIES, parseLevelV1, parseLevelV2, parsePublicPlayResult, playtestDate, playtestHash, playtestId, playtestObject, PUBLICATION_DIFFICULTIES, SUBMISSION_STATES } from '@journalocracy/contracts'
 import type { AuthorProfile, ChannelSource, CommunityReport, LevelDocumentV1, LevelDocumentV2, ManagedPublication, PublicAuthor, PublicPublication, PublicVersion, ReportedContent, Submission } from '@journalocracy/contracts'
 import type { LocalApi } from '../projects/api'
+import { WEB_EXCLUDED_ASSET_PACK } from '../editor/web-availability'
 
 export interface Page<T> { items: T[]; nextCursor: string | null }
 export interface SubmissionRequest { requestId: string; expectedRevision: number; description: string; difficulty: PublicVersion['difficulty'] }
@@ -139,7 +140,18 @@ async function checkedDocument(value: unknown, snap: PublicVersion['snapshot']) 
   if (await canonicalHash(document) !== snap.contentHash || (document.schemaVersion === 2 && (document.title !== snap.title || document.rulesVersion !== snap.rulesVersion || document.assetPackId !== snap.assetPackId))) throw new Error('This downloaded map does not match its fixed version. It has not been opened.')
   return document
 }
-const cursorQuery = (cursor?: string | null) => cursor ? `?cursor=${playtestId(cursor)}` : ''
+export function webVisibleSnapshot(snapshot: Pick<PublicVersion['snapshot'], 'schemaVersion' | 'assetPackId'>): boolean {
+  return snapshot.schemaVersion !== 1 && snapshot.assetPackId !== WEB_EXCLUDED_ASSET_PACK
+}
+function webQuery(input = new URLSearchParams()): string {
+  const query = new URLSearchParams(input)
+  query.set('excludeAssetPack', WEB_EXCLUDED_ASSET_PACK)
+  return `?${query}`
+}
+const cursorQuery = (cursor?: string | null) => webQuery(cursor ? new URLSearchParams({ cursor: playtestId(cursor) }) : undefined)
+function visiblePage<T>(result: Page<T>, snapshot: (item: T) => PublicVersion['snapshot'] | null): Page<T> {
+  return { ...result, items: result.items.filter(item => { const value = snapshot(item); return value === null || webVisibleSnapshot(value) }) }
+}
 const stagePath = (id: string) => `/api/v1/community/publications/${playtestId(id)}`
 
 /** Every mutation uses the account-scoped LocalApi and verifies its acknowledgement. */
@@ -158,21 +170,31 @@ export class CommunityApi {
     return result === null || result.draftId === id ? result : invalid()
   }
   async own(cursor?: string | null) {
-    return page(await this.api.request(`/api/v1/author/publications${cursorQuery(cursor)}`), value => {
+    return visiblePage(page(await this.api.request(`/api/v1/author/publications${cursorQuery(cursor)}`), value => {
       const row = object(value, ['id', 'draftId', 'revision', 'currentVersionId', 'hiddenAt', 'blockedAt', 'blockedReason', 'author', 'latestSubmission'])
       const { latestSubmission, ...managed } = row
       return { ...readManaged(managed), latestSubmission: latestSubmission === null ? null : readSubmission(latestSubmission) }
-    })
+    }), item => item.latestSubmission?.snapshot ?? null)
   }
-  async history(id: string, cursor?: string | null) {
+  async history(id: string, cursor?: string | null): Promise<Page<Submission> & { publication: ManagedPublication; mobileOnly?: boolean }> {
     const row = object(await this.api.request(`/api/v1/author/publications/${playtestId(id)}/submissions${cursorQuery(cursor)}`), ['publication', 'items', 'nextCursor'])
-    const result = { publication: readManaged(row.publication), ...page({ items: row.items, nextCursor: row.nextCursor }, readSubmission) }
-    return result.publication.id === id ? result : invalid()
+    const result = { publication: readManaged(row.publication), ...visiblePage(page({ items: row.items, nextCursor: row.nextCursor }, readSubmission), item => item.snapshot) }
+    if (result.publication.id !== id) return invalid()
+    if (!cursor && !result.items.length && result.nextCursor === null) {
+      // Direct management links still explain a hidden theme. This metadata
+      // probe never returns hidden rows or mounts their maps/actions.
+      const original = object(await this.api.request(`/api/v1/author/publications/${playtestId(id)}/submissions`), ['publication', 'items', 'nextCursor'])
+      if (readManaged(original.publication).id !== id) return invalid()
+      const originals = page({ items: original.items, nextCursor: original.nextCursor }, readSubmission)
+      const latest = originals.items[0]
+      if (latest && !webVisibleSnapshot(latest.snapshot)) return { ...result, mobileOnly: true }
+    }
+    return result
   }
   async playResults(id: string, version: Pick<Submission, 'id' | 'number' | 'snapshot' | 'sources'>, cursor?: string | null) {
     const query = new URLSearchParams({ version: String(integer(version.number, 1, 200)) })
     if (cursor) query.set('cursor', playtestId(cursor))
-    const response = await this.api.request(`/api/v1/author/publications/${playtestId(id)}/play-results?${query}`)
+    const response = await this.api.request(`/api/v1/author/publications/${playtestId(id)}/play-results${webQuery(query)}`)
     const result = page(response, value => {
       try {
         const item = parsePublicPlayResult(value), report = item.completion, snapshot = version.snapshot
@@ -184,13 +206,13 @@ export class CommunityApi {
     return result
   }
   async blocked(cursor?: string | null): Promise<Page<BlockedPublication>> {
-    return page(await this.api.request(`/api/v1/moderation/blocked-publications${cursorQuery(cursor)}`), value => {
+    return visiblePage(page(await this.api.request(`/api/v1/moderation/blocked-publications${cursorQuery(cursor)}`), value => {
       const row = object(value, ['id', 'draftId', 'revision', 'currentVersionId', 'hiddenAt', 'blockedAt', 'blockedReason', 'author', 'latestSubmission', 'canModerate'])
       const { latestSubmission, canModerate, ...managed } = row
       const publication = readManaged(managed)
       if (!publication.blockedAt || typeof canModerate !== 'boolean') return invalid()
       return { ...publication, latestSubmission: latestSubmission === null ? null : readSubmission(latestSubmission), canModerate }
-    })
+    }), item => item.latestSubmission?.snapshot ?? null)
   }
   async submit(draftId: string, input: SubmissionRequest) {
     const row = object(await this.api.request(`/api/v1/drafts/${playtestId(draftId)}/submissions`, input), ['created', 'publication', 'submission'])
@@ -216,7 +238,7 @@ export class CommunityApi {
     if (result.id !== publication.id || result.revision !== publication.revision + 1 || (moderator ? result.blockedAt !== null : result.hiddenAt !== null) !== enabled) return invalid()
     return result
   }
-  async browse(query: URLSearchParams) { return page(await this.api.request(`/api/v1/community/publications${query.size ? `?${query}` : ''}`), publication) }
+  async browse(query: URLSearchParams) { return visiblePage(page(await this.api.request(`/api/v1/community/publications${webQuery(query)}`), publication), item => item.version.snapshot) }
   async author(id: string) { const author = readAuthor(object(await this.api.request(`/api/v1/community/authors/${playtestId(id)}`), ['author']).author); return author.id === id ? author : invalid() }
   async publicDetail(id: string, number?: number): Promise<PublicDetail> {
     const row = object(await this.api.request(`${stagePath(id)}${number === undefined ? '' : `/versions/${integer(number, 1, 200)}`}`), ['id', 'author', 'version', 'document'])
@@ -224,14 +246,14 @@ export class CommunityApi {
     if (result.id !== id || (number !== undefined && result.version.number !== number)) return invalid()
     return { ...result, document: await checkedDocument(row.document, result.version.snapshot) }
   }
-  async publicHistory(id: string, cursor?: string | null) { return page(await this.api.request(`${stagePath(id)}/versions${cursorQuery(cursor)}`), version) }
+  async publicHistory(id: string, cursor?: string | null) { return visiblePage(page(await this.api.request(`${stagePath(id)}/versions${cursorQuery(cursor)}`), version), item => item.snapshot) }
   async reviews(cursor?: string | null): Promise<Page<ReviewItem>> {
     const result = page(await this.api.request(`/api/v1/moderation/submissions${cursorQuery(cursor)}`), value => {
       const row = object(value, ['publication', 'submission', 'canReview']); const submission = readSubmission(row.submission)
       if (typeof row.canReview !== 'boolean' || submission.status !== 'pending') return invalid()
       return { id: submission.id, publication: readManaged(row.publication), submission, canReview: row.canReview }
     })
-    return { ...result, items: result.items.map(({ publication, submission, canReview }) => ({ publication, submission, canReview })) }
+    return { ...result, items: result.items.filter(item => webVisibleSnapshot(item.submission.snapshot)).map(({ publication, submission, canReview }) => ({ publication, submission, canReview })) }
   }
   async report(id: string, version: Pick<PublicVersion, 'id' | 'number'>, category: CommunityReport['category'], details: string) {
     const versionId = playtestId(version.id)
@@ -258,10 +280,10 @@ export class CommunityApi {
     if (filters.author) query.set('author', filters.author)
     if (filters.publication) query.set('publication', playtestId(filters.publication))
     if (cursor) query.set('cursor', playtestId(cursor))
-    return page(await this.api.request(`/api/v1/community/forum/posts${query.size ? `?${query}` : ''}`), readForumPost)
+    return page(await this.api.request(`/api/v1/community/forum/posts${webQuery(query)}`), readForumPost)
   }
   async forumPost(id: string, privateView = false) {
-    return readForumPost(object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(id)}${privateView ? '/mine' : ''}`), ['post']).post)
+    return readForumPost(object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(id)}${privateView ? '/mine' : ''}${webQuery()}`), ['post']).post)
   }
   async createForumPost(input: { requestId: string; title: string; body: string; linkedPublicationId: string | null; linkedVersionId: string | null }) {
     const result = object(await this.api.request('/api/v1/community/forum/posts', input), ['created', 'post'])
@@ -278,7 +300,7 @@ export class CommunityApi {
     if (options.afterFloor !== undefined) query.set('afterFloor', String(integer(options.afterFloor, 0)))
     if (options.aroundFloor !== undefined) query.set('aroundFloor', String(integer(options.aroundFloor)))
     const suffix = options.privateView ? '/mine' : ''
-    const result = object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(postId)}/comments${suffix}${query.size ? `?${query}` : ''}`), ['items', 'nextCursor'])
+    const result = object(await this.api.request(`/api/v1/community/forum/posts/${playtestId(postId)}/comments${suffix}${webQuery(query)}`), ['items', 'nextCursor'])
     if (!Array.isArray(result.items) || !(result.nextCursor === null || (typeof result.nextCursor === 'string' && /^\d+$/.test(result.nextCursor)))) return invalid()
     return { items: result.items.map(readForumComment), nextCursor: result.nextCursor as string | null }
   }
@@ -300,7 +322,7 @@ export class CommunityApi {
   }
   async playerReviews(id: string, versionNumber: number, mine = false, cursor?: string | null) {
     const path = `${stagePath(id)}/versions/${integer(versionNumber, 1, 200)}/${mine ? 'my-review' : 'player-reviews'}`
-    const result = object(await this.api.request(`${path}${cursor ? `?cursor=${playtestId(cursor)}` : ''}`), ['publicationId', 'version', 'current', 'averageRating', 'reviewCount', 'items', 'nextCursor', ...(mine ? ['canReview', 'myReview'] : [])])
+    const result = object(await this.api.request(`${path}${cursorQuery(cursor)}`), ['publicationId', 'version', 'current', 'averageRating', 'reviewCount', 'items', 'nextCursor', ...(mine ? ['canReview', 'myReview'] : [])])
     if (!Array.isArray(result.items) || !(result.nextCursor === null || typeof result.nextCursor === 'string') || typeof result.current !== 'boolean') return invalid()
     const items: PlayerReview[] = result.items.map(value => {
       const row = object(value, ['id', 'rating', 'body', 'author', 'createdAt', 'updatedAt', 'revision', 'mine'])
@@ -323,7 +345,7 @@ export class CommunityApi {
   }
   async rankings(sort: 'votes' | 'rating', cursor?: string | null): Promise<CommunityRanking> {
     const query = new URLSearchParams({ sort }); if (cursor) query.set('cursor', cursor)
-    const row = object(await this.api.request(`/api/v1/community/rankings?${query}`), ['sort', 'formula', 'minimumReviews', 'priorMean', 'priorReviews', 'items', 'nextCursor'])
+    const row = object(await this.api.request(`/api/v1/community/rankings${webQuery(query)}`), ['sort', 'formula', 'minimumReviews', 'priorMean', 'priorReviews', 'items', 'nextCursor'])
     if (row.sort !== sort || !Array.isArray(row.items)) return invalid()
     const items = row.items.map(value => {
       const item = object(value, ['id', 'versionNumber', 'versionId', 'title', 'author', 'votes', 'reviewCount', 'averageRating', 'rankingScore', 'createdAt'])

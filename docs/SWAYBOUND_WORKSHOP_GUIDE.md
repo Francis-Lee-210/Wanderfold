@@ -1,4 +1,4 @@
-# Paper Workshop: local authoring guide
+# Wanderfold Workshop: local Web authoring guide
 
 This guide covers the implemented desktop editor and its real local account/database integration. Immutable temporary playtests and mobile result return are connected; use the [fixed Firstlight demonstration](SWAYBOUND_RUN_REPLAYS.md#first-demonstration-firstlight-quay) to reproduce that local journey. The [community guide](SWAYBOUND_COMMUNITY_GUIDE.md) covers local submission, independent review and version browsing. These local flows do not establish physical-device or public-deployment acceptance.
 
@@ -18,7 +18,7 @@ Start the database, API on `127.0.0.1:3000` and mail viewer on `127.0.0.1:8025` 
 
 Create a local test account, open the local inbox and follow its verification link, then sign in. New and reset passwords require 8–128 characters with an ASCII uppercase letter, lowercase letter and digit. Enter the same value in Password and Confirm password; each field has its own Show/Hide control. Existing account passwords remain accepted at sign-in. Forgot password sends a recovery link only to the local mail capture; it sends no external email. Resetting the password revokes existing sessions. Reset tokens are removed from the Web address bar and never stored in browser recovery.
 
-My stages lists only the current account's projects with revision and save time. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
+My stages lists the current account's Web-available projects with revision and save time. New stages default to **Glowworm · outdoors**; Glowworm, Alpine and Round Door offer all eight scenes with 28/29/23 components. Paper Theatre and implicit-Paper V1 maps are Mobile-only. They are hidden from active/archived lists, Saved Versions, public/author pages, rankings and administrator queues. Direct links show an availability notice without mounting an editor, preview or computer player. Create, open, archive and restore use actual PostgreSQL data. Archive keeps the document; both archive and restore advance the revision. Pagination loads additional stages without replacing the current page.
 
 The editor shows **browser recovery** separately from **database revision/unsaved changes**. Click **Save draft** to save; changes made while a request is pending remain unsaved after that earlier request succeeds. Saves use the last acknowledged database revision, not the latest revision guessed from another response. Downloaded documents and their canonical hashes must match before opening.
 
@@ -30,21 +30,20 @@ On a conflict, current edits remain visible. **Duplicate level** creates a separ
 
 Local recovery is keyed by account ID and project ID, including its base database revision. Stale recovery opens as an explicit conflict. Leaving the editor flushes the latest recovery before navigation, and failures leave the map open for export or an explicit decision to leave. Another tab changing the signed-in account triggers a session refresh and recovery flush. Requests also carry an account precondition checked by the server against the actual session, preventing an old tab's map from being created under a new account after shared cookies change.
 
-A previous browser draft appears as a preservation card at account access and in My stages. Export its newest valid JSON while signed out, or sign in and explicitly confirm **Import into this account**. Cancellation, failure and success retain both original browser copies. An uncertain retry uses the same stored request, and **Open imported stage** opens the acknowledged project without duplicating it. Damaged copies offer a raw recovery export. There is no automatic assignment on sign-in. V1 files/maps open as editable V2 copies; saving explicitly upgrades the mutable draft. No immutable published version is changed by this authoring operation.
+A previous browser draft appears as a preservation card in signed-in My stages. Export its newest valid JSON, or explicitly confirm **Import into this account** for an available map. Paper recovery is export-only. Account/project-scoped Paper recovery is rejected while the server draft remains open, with **Export unavailable recovery JSON** for the original map. Both alternating browser copies stay unchanged. Cancellation, failure and success retain original anonymous browser copies. An uncertain retry uses the same stored request, and **Open imported stage** opens the acknowledged project without duplicating it. Damaged copies offer a raw recovery export. There is no automatic assignment on sign-in. Web does not open, restore or convert V1/Paper data; Mobile and direct API compatibility remain intact. No immutable version changes.
 
 ## Saved Versions
 
-After **Save draft** is acknowledged, open **Saved Versions**, enter a name and optional notes, then choose **Save version**. Each entry preserves its exact document, source revision, thumbnail and save time. Structurally valid unfinished maps can be saved and previewed; **Play here** needs playable content and always reads the selected fixed version. **Duplicate level** creates an independent project from that version.
+Open **Saved Versions**, enter a name and optional notes, then choose **Save draft and create version**. The acknowledged revision is used for capture. The secondary **Use current saved revision** option excludes unsaved edits. Each entry preserves its exact document, source revision, thumbnail and save time. Paper is filtered by the fixed version's own document, even if the current draft changed theme. Structurally valid unfinished available maps can be previewed; **Play here** needs playable content and always reads the selected fixed version. **Duplicate level** creates an independent project from that version. Unavailable versions cannot restore over the open draft.
 
 **Restore to draft…** advances the mutable Working Draft revision while preserving all fixed versions, phone results and Approved Versions. With unsaved edits, **Save backup version, then restore** first saves and captures a named backup; **Discard unsaved edits and restore** explicitly replaces them. **Cancel restore** leaves editor history and content intact. Conflicts or account changes retain open work and offer recovery; they never apply a late response to a different account. The panel's **?** opens the relevant guide without clearing its form or selection.
 
 ## Build and edit
 
-The left palette has category tabs for Building blocks / decor, Journey, Hazards, Moving mechanisms, Sensor stations and Device experiments. Only the selected category's choices are shown. Left/Right moves focus between tabs, Home/End jumps to the ends, and Enter/Space selects the focused tab. Search finds displayed component and material names across every category, with category labels on results; Clear search returns to the category selected before searching. The legacy compass beacon remains importable and editable through Scene contents and the inspector, but is no longer offered for new placement or search. Browsing and searching do not edit the map or add undo history. Within Building blocks, Terrain, Behind and In front still select the paint layer independently of the category tabs. Earth blocks movement. Ledges represent one-way platforms. Behind/In front are visual layers and never become collision terrain.
+The left palette has category tabs for Building blocks / decor, Journey, Hazards, Moving mechanisms and Sensor stations. Search, tabs and a short Theme/Scene summary stay above the independently scrolling materials. Theme settings and full compatibility notes start collapsed. Left/Right moves focus between tabs, Home/End jumps to the ends, and Enter/Space selects the focused tab. Search finds displayed component and material names across every category, with category labels on results; Clear search returns to the category selected before searching. The legacy compass beacon remains editable through Scene contents and the inspector, but is no longer offered for new placement or search. Browsing and searching do not edit the map or add undo history. Terrain, Behind and In front still select the paint layer independently. Earth blocks movement. Ledges represent one-way platforms. Behind/In front only offer None to clear historical decoration; old arrays remain portable and never become collision terrain.
 
-Each material has a distinct vector icon beside its name. The same icon follows
-that material across themes and search results, while the map shows its actual
-theme artwork. Spike icons show the supported face and tip direction; solid
+Each material has a distinct icon beside its name. Theme mapping follows the
+material across the palette, search, Details, map and play. Spike icons show the supported face and tip direction; solid
 pieces and open region frames distinguish terrain from effect reaches. Light
 sources and sensor stations use their own silhouettes. Click or drag the icon
 as part of its labelled component button; terrain and decoration icons retain
@@ -82,27 +81,24 @@ support away. An invalid operation keeps the whole draft and undo/redo history
 unchanged. Existing imported maps retain their original spike geometry; the
 attachment rule applies when authors place or reposition spikes.
 
-In Paper theatre, **Limestone slope** uses the same folded-paper body and teal
-top edge as Earth. Place its low end beside lower ground and its high end
+**Limestone slope** uses its selected theme's ground material. Place its low end beside lower ground and its high end
 beside raised ground for a continuous surface. **Rise toward right** chooses
 which end is higher; the triangular fill, placement/move previews and desktop
 playtest follow that direction. The visual material does not change the slope's
 existing movement rules.
 
-Paper theatre also gives the cracking limestone ledge, low limestone arch,
-falling rock reach, avalanche chute, blizzard and dangerous fall reach their
-own folded-paper appearances. The cracking ledge is a thin temporary support;
-the arch hangs from the ceiling. Fine coral outlines, descending dust and wind
+The cracking limestone ledge, low limestone arch, falling rock reach, avalanche
+chute, blizzard and dangerous fall reach use theme artwork where available.
+The cracking ledge is a thin temporary support;
+the arch hangs from the ceiling. Open coral outlines, downward marks and wind
 ribbons show dangerous regions while leaving the terrain visible. Those
 regions do not become platforms. Desktop playtest shows cracks, collapse and
-falling rock/snow from the actual simulation. The same appearances apply to
-Pixel ruins, which shares the Paper renderer.
+falling rock/snow from the actual simulation. Legacy Pixel uses neutral geometry.
 
 The eight Cave, Alpine and Round Door scenes now share ten traversal
 components: **Flame vent**, **Tilt slide reach**, **Compass bridge**,
 **Dangerous fall reach**, **Tilt elevator**, **Sway ferry**, and all four directional spikes.
-The full palettes contain 28 Cave, 29 Alpine and 23 Round Door choices. Paper
-Theatre keeps its existing 42 choices and can execute these ten components.
+The full palettes contain 28 Cave, 29 Alpine and 23 Round Door choices. Paper Theatre remains available on Mobile.
 Place each hazard explicitly; selecting a theme does not create a physical
 obstacle. Compass bridges and elevators retain their existing sensor, track and
 locking rules. Flame warnings and cooling remain nonlethal; the active eruption
@@ -147,8 +143,8 @@ midair, before landing. Safe grounded landings reset the fall; climbing or
 confirmed rope protection resets it while protection holds. The painted reach
 supplies neither terrain nor a safety floor.
 
-**Cave safety lamp** and **Climbable rock wall** retain native Paper/Pixel
-artwork. The folded lamp lights its configured radius and supplies no support
+**Cave safety lamp** and **Climbable rock wall** retain their configured behavior.
+The lamp lights its configured radius and supplies no support
 or damage immunity. Translucent climbing grips show the authored reach; use
 W/Up and S/Down in desktop playtest and provide separate terrain for safe
 bottom/top landings.
@@ -163,7 +159,7 @@ Maps need at least 16 × 12 cells and share a 16,384-cell / 512 KiB canonical-do
 
 Select a component and drag its central four-arrow handle to move it together with its entire route and any manual Marked shore. Fixed-size components have the same move handle. Variable-size components also show edge handles; drag an edge to adjust size while fixing the opposite edge. Component corner handles are omitted. Drag numbered track points to change the movement range; Point 1 is the starting board position. Resizing the board retains later track points' map coordinates. One completed drag is one Undo step. Invalid or cancelled changes preserve the current map. Arrow/Shift + arrow, Enter and Escape also work on focused handles. Map boundary editing keeps its corner handles.
 
-**Tilt rail**, **Pressure island**, **Sway ferry** and **Tilt elevator** use an automatic moving **Marked shore**: board width, board cell plus four cells above (five total). It follows the board, and jumping inside it keeps control. Near the map top only the visible portion is drawn. These components have no manual Shore fields. Opening or importing an old editable draft adds one undoable upgrade; fixed Saved Versions and published maps keep their original rules until copied into an editable draft.
+**Tilt rail** and **Tilt elevator** use an automatic moving **Marked shore**: board width, board cell plus four cells above (five total). It follows the board, and jumping inside it keeps control. Near the map top only the visible portion is drawn. These components have no manual Shore fields. Opening an available old editable draft adds one undoable upgrade; fixed Saved Versions and published maps keep their original rules until copied into an editable draft.
 
 **Folded wind** now places definition version 2. Its whole rectangular field is the control area, with `activation: null`; the inspector has no separate Shore fields. Move, drag its width/height edges, or copy it and the area stays identical. Horizontal wind uses **Tilt left/right** (`tiltX`), vertical wind uses **Tilt forward/back** (`tiltY`). Changing Direction also changes a tilt binding in one Undo step. Optional `audioLevel` stays bound when changing Direction: sustained sound pushes right horizontally or up vertically.
 
@@ -177,9 +173,9 @@ Other sensor components retain compatible processed channels and manually placed
 
 Fixed shores default to **3 × 2 tiles**. **Use standard 3 × 2 size** explicitly resizes a custom area while preserving its bottom edge. Place a fixed area's bottom edge on accessible solid ground. Legacy version 1 ferry/elevator areas remain attached to the deck and do not use this reset. Moving components onto terrain or outside the map is rejected. Column/Row relocates the complete route; editing Point 1 relocates the board start while retaining later track coordinates.
 
-**Sway ferry** uses left/right tilt and shows two moorings at each berth.
-Paper keeps its folded boat, Cave uses its wooden hull, and Alpine/Round Door
-use matching wet/snow or pastoral/volcanic materials. Both transports are
+**Tilt rail** and **Sway ferry** use left/right tilt and shows two moorings at each berth.
+Cave uses its wooden hull, and Alpine/Round Door use matching wet/snow or
+pastoral/volcanic materials. Both transports are
 available in every current scene.
 **Tilt elevator** uses forward/back tilt and shows vertical guides. Their moving
 gold areas are computed automatically. Keep their track points in one direction
@@ -193,8 +189,8 @@ top remains continuous, while the light and underside timer diminish with the
 real remaining duration. At expiry the support disappears and a traveller still
 on the span falls.
 
-**Prism bridge** keeps one 4–12 by 3 cell footprint for its crossing. In Paper
-and Pixel, the mirror and receiver stand just outside the span on opposite banks;
+**Prism bridge** keeps one 4–12 by 3 cell footprint for its crossing. The mirror
+and receiver stand just outside the span on opposite banks;
 provide level solid shores under both devices. They are visual furniture, not
 extra collision platforms. Its bottom-row deck outline shows the route that
 becomes solid after relative phone rotation aligns the light and completes the
@@ -207,9 +203,9 @@ shore, point away from the target briefly, then turn into the chosen cardinal
 direction and hold until the two clasps lock. Starting directly on the target
 does not prepare the gesture. Keep heading quality sufficient and step clear of
 the deck so it can form safely. This preparation is the existing runtime rule
-in every theme, including the clock-hand presentation.
+in every supported theme.
 
-**Guiding light colony** uses folded-paper fireflies in Paper and Pixel. Its
+**Guiding light colony** uses the selected theme's light and colony artwork. Its
 resting origin is the centre of the first authored cell, even when the region is
 larger. A sound pulse sends the colony right along Flight to right; its lantern
 abdomens and soft illumination follow the real flight. After Light hold expires,
@@ -222,7 +218,7 @@ Copy/Paste buttons and Ctrl/Command + C/V use an **internal workshop clipboard**
 
 ## Try the current draft on this computer
 
-Choose **Play here** in the workshop header. This opens a playable copy of the
+Choose **Play → On this computer** in the workshop header. This opens a playable copy of the
 current map, including unsaved edits and any focused property/title value. Add
 one traveller start and one exit first; missing or invalid playable content is
 reported without opening a broken run. The open account project supplies this
@@ -230,7 +226,7 @@ copy; playing it does not save or publish the draft.
 
 Move with **A/D** or **Left/Right**, jump with **Space**, restart with **R**, and
 pause with **Escape**. **W/Up** do not jump. **Return to editor** restores the
-same map and undo history. Edit the map, then open **Play here** again to play
+same map and undo history. Edit the map, then open **On this computer** again to play
 that new copy. A restart retries the copy already open.
 
 Use **Sensor controls** for equivalent input. The first slider change, compass
@@ -239,7 +235,10 @@ panel while the stage keeps running. Choose North/East/South/West or a heading
 angle on the compass dial; hold a tilt direction with the pointer, Enter or
 Space, releasing to return to neutral. Precise values remain available.
 
-Every responding object is listed, including objects sharing the same source
+Controls default to nearby or actively selected mechanisms. Pin controls,
+choose a focus target or expand all; active, held and focused controls stay open
+without moving while operated. These display choices do not stop input. Every
+responding object is listed, including objects sharing the same source
 or channel. Version-2 wind controls address only the current eligible wind;
 choose its target before adjusting the source. Each shows its authored location, Marked shore, required action and
 runtime feedback. Stand inside a stationary gold Marked shore on solid ground,
@@ -259,12 +258,11 @@ preview. Opening Help cancels an unconfirmed preview, pauses and releases held
 input. Closing Help keeps the run paused until explicit Resume. Changing
 windows pauses the room and clears input too.
 
-For a **Sway ferry** or **Tilt elevator**, enter its moving area and use the shared
+For a **Tilt rail** or **Tilt elevator**, enter its moving area and use the shared
 tilt controls. Choose Neutral, wait briefly for departure readiness, then hold a
-direction. Release returns to Neutral. Left/right moves a ferry; Tilt forward
+direction. Release returns to Neutral. Left/right moves a rail platform; Tilt forward
 moves an elevator up and Tilt back moves it down. Movement/jump keys remain
-available. A ferry locks at shore until you step ashore and board again. An
-elevator docks at each track point; hold Neutral briefly before continuing.
+available. An elevator docks at each track point; hold Neutral briefly before continuing.
 Jumping inside the area retains control; leaving it stops that board. Legacy
 version 1 snapshots retain their aboard controls and deck-leaving rules.
 Pausing or changing windows clears input. These vehicles do not open a station
@@ -273,8 +271,10 @@ preview.
 The player uses the same Dart movement/collision/mechanism core as Mobile. Its
 completion screen shows attempts, deaths and elapsed time. This checks the
 authored stage locally; desktop equivalent controls do not exercise phone
-hardware. Use the existing **Phone playtest & results** flow for a saved revision's
-phone test and returned report.
+hardware. Use **Play → On phone** for a saved revision's phone test and returned
+report. **Save draft and create phone playtest** completes both steps in the
+panel. Confirm replacement before each fresh request: a hidden Mobile-only
+session may still be active. Cancelling sends no creation or revocation request.
 
 Web dev/build generates the browser runtime automatically. First resolve the
 existing Mobile packages with `bash scripts/flutter-tool.sh pub get`. The
@@ -288,7 +288,7 @@ Changes are written after a short debounce to alternating validated recovery rec
 
 Workshop tabs serialize recovery writes with a Web Lock and compare record generations. When another tab changes the same draft, this tab stops writing and displays a conflict. Export its version if needed, then reload to open the stored version. There is no automatic merge. If Web Locks or storage are unavailable, the editor explicitly requires JSON export instead of claiming safe autosave. Recovery is not an account backup and browser data clearing can remove it.
 
-Export JSON downloads the current V2 document. Import accepts V2 or creates a new editable V2 copy from a V1 document. The source file is not rewritten. Uploaded input is bounded to 2 MiB to allow pretty-printed JSON; canonical document validation still enforces the 512 KiB V2 limit. Invalid or oversized files do not replace the current map.
+Export JSON downloads the current V2 document. Import accepts Web-available V2 only. Paper/V1 and non-Paper maps containing the nine retired Paper-only components are rejected before replacement, preserving selection, history and recovery. The source file is not rewritten. Uploaded input is bounded to 2 MiB to allow pretty-printed JSON; canonical validation still enforces the 512 KiB V2 limit. Invalid or oversized files do not replace the current map.
 
 Authoring checks report missing start/exit or structural issues. A passing document check does **not** prove solvability, mobile runtime support or sensor hardware operation. The full editor → snapshot → mobile run → result flow is a separate implementation milestone.
 
@@ -330,7 +330,8 @@ is recorded separately from these automated DOM tests.
 | Session switching, account forms and project list | `apps/web/src/App.tsx`, `account/AuthGate.tsx`, `projects/ProjectLibrary.tsx` |
 | Browser recovery lifecycle and cross-tab protection | `apps/web/src/editor/view/browser-draft.ts` |
 | Pointer gestures, temporary previews and viewport | `MapCanvas.tsx`, `viewport.ts` in the same view directory |
-| Procedural paper drawing and stable component symbols | `paper-renderer.ts` in the same view directory |
+| Common map drawing and theme artwork | `map-renderer.ts` in the same view directory; `apps/web/src/art/` |
+| Web-only availability policy | `apps/web/src/editor/web-availability.ts` |
 | Catalogue-driven controls and connections | `Inspector.tsx` in the same view directory |
 | Shell, palette, shortcuts and file transfer | `apps/web/src/editor/Workshop.tsx` |
 | Desktop player, keyboard lifecycle and game drawing | `apps/web/src/desktop-playtest/` |

@@ -47,7 +47,7 @@ or Approved Version.
 
 ## Theme authoring and execution profiles
 
-Paper Theatre retains its current entry and authoring tools. Cave (outdoors,
+Web authoring now offers only Cave (outdoors,
 cavern), Alpine (rain, snowline, storm, cliff) and Round Door (pastoral, volcanic)
 use `THEME_AUTHORING_COMPONENTS`: 28, 29 and 23 entity kinds respectively,
 including spawn, goal and checkpoint. Each pack shares its union across scenes.
@@ -60,11 +60,27 @@ its 42-item palette, with ferry V1/V2 explicitly reviewed for execution.
 New placement keeps each component's existing current version. Resonance stone
 uses `motionPulse` (gentle shake); Rhythm lock uses `audioPulse` (sound rhythm).
 Terrain remains empty/solid/oneWay. Non-Paper packs offer no new Paper decoration;
-None still clears historical decoration.
+None still clears historical decoration. Web no longer draws historical Paper
+decoration; its arrays and canonical identity remain unchanged.
+
+Paper Theatre and implicit-Paper V1 maps remain in the shared catalogue,
+parser and Mobile runtime, but are unavailable on Web. `web-availability.ts`
+applies this client-specific policy before editor, preview or computer-play
+mounting. It also rejects non-Paper maps containing Sway ferry, Prism wheel,
+Echo bellows, Pitch bloom, Uncover ward, Ambient light bloom, Pressure island,
+Region constellation, Intermittent rock current or Quiet crystal. Their rows
+remain visible with an unavailable explanation. Import, recovery and restore
+do not convert or delete a rejected map. Existing browser copies remain
+exportable. Pixel retains its earlier retirement policy and neutral Web drawing.
+
+All eight scenes additionally offer Flame vent, Tilt slide reach, Compass
+bridge, Dangerous fall reach, Tilt elevator and the four directional spikes.
+Slide V2 defaults to both directions; legacy V1 stays rightward until the
+author explicitly upgrades that selected reach. See [retirement evidence](evidence/2026-10-04-web-paper-retirement/README.md).
 
 Palette, search, clicks, drops, clipboard and editor-model commands all use the
 same new-authoring policy. A mixed unsupported paste fails atomically. Import,
-restore, movement, properties, deletion and undo preserve historical content.
+restore, movement, properties, deletion and undo preserve Web-available historical content.
 Changing theme previews retained kinds and cropped paint; structural loss blocks
 application. Cancel changes nothing; applying creates one undo record. Legacy
 Alpine maps only adopt width 32 when the author explicitly chooses modules.

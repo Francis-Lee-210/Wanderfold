@@ -38,7 +38,7 @@ available again. All route bodies reject unexpected fields.
 | Route under `/api/v1/drafts/:id` | Request | Response |
 | --- | --- | --- |
 | `POST /saved-versions` | `requestId`, `expectedRevision`, `name`, `notes` | Fixed version including document; 201 new / 200 retry |
-| `GET /saved-versions` | Optional `limit` (1–20, default 10), `cursor` UUID | `versions` metadata and `nextCursor` |
+| `GET /saved-versions` | Optional `limit` (1–20, default 10), `cursor` UUID, `excludeAssetPack=paper-theatre-v1` | `versions` metadata and `nextCursor` |
 | `GET /saved-versions/:versionId` | None | Fixed version including document |
 | `POST /saved-versions/:versionId/restore` | `requestId`, `expectedRevision` | `draft` original acknowledgement and `replayed` boolean |
 
@@ -47,6 +47,13 @@ parent draft. Metadata excludes documents and request fingerprints. The Web
 loads at most ten full documents per page for hash-checked tile thumbnails,
 then reuses those documents for fixed preview/play. Documents retain existing
 contract byte/dimension/entity caps.
+
+Web sends the optional Paper exclusion. Filtering reads each Saved Version's
+fixed schema/document before pagination, including implicit-Paper V1; it does
+not use the current Working Draft's theme. Omitting the parameter retains the
+original list. Fixed reads, restore endpoints, authoring schemas and hashes
+remain compatible with Mobile. Web guards restore and duplication before any
+save or mutation, so a rejected version leaves the current draft intact.
 
 ## Transaction and retry rules
 

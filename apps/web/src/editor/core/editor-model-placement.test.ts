@@ -3,8 +3,13 @@ import { canonicalJson, COMPONENTS, markedShoreBounds } from '@journalocracy/con
 import { EditorModel } from './editor-model'
 import { RecoveryStore } from './recovery'
 import { blankSheet } from '../view/browser-draft'
+import { blankThemeSheet } from '../authoring-policy'
 
-function model() { let next = 0; return new EditorModel(blankSheet(), () => `size-${++next}`) }
+function model(alpine = false) {
+  let next = 0
+  const document = alpine ? blankThemeSheet('Placement', { assetPackId: 'alpine-gouache-v1', themeId: 'alpine-rain' }, { width: 32, height: 18, tileSize: 32 }) : blankSheet()
+  return new EditorModel(document, () => `size-${++next}`)
+}
 
 describe('configured placement transactions', () => {
   it('previews and places a resized fall region without changing its catalogue default', () => {
@@ -21,7 +26,7 @@ describe('configured placement transactions', () => {
   })
   it.each([
     ['windField', { x: 6, y: 2 }, { width: 4, height: 5 }, null],
-    ['ferryPlatform', { x: 22, y: 6 }, { width: 6, height: 1 }, null],
+    ['railPlatform', { x: 22, y: 6 }, { width: 6, height: 1 }, null],
     ['prismBridge', { x: 6, y: 6 }, { width: 10, height: 3 }, { x: 3, y: 7, width: 3, height: 2 }],
   ] as const)('derives %s activation and track from chosen dimensions', (kind, point, size, activation) => {
     const editor = model(), preview = editor.previewPlacement(kind, point, size)
@@ -29,7 +34,7 @@ describe('configured placement transactions', () => {
     const id = editor.place(kind, point, size), placed = editor.getSnapshot().document.entities.find(e => e.id === id)!
     expect({ ...preview.entity, id, binding: placed.binding }).toEqual(placed)
     expect(placed.activation).toEqual(activation)
-    if (kind === 'ferryPlatform') {
+    if (kind === 'railPlatform') {
       expect(placed.track).toEqual([{ x: 22, y: 6 }, { x: 26, y: 6 }])
       expect(markedShoreBounds(placed)).toEqual({ x: 22, y: 2, width: 6, height: 5 })
     }
@@ -39,13 +44,13 @@ describe('configured placement transactions', () => {
     }
   })
   it('uses the same clamped dimensions for preview and commit', () => {
-    const editor = model(), size = { width: 99, height: 0 }, preview = editor.previewPlacement('rockfall', { x: 1, y: 1 }, size)
+    const editor = model(true), size = { width: 99, height: 0 }, preview = editor.previewPlacement('rockfall', { x: 1, y: 1 }, size)
     expect(preview).toMatchObject({ valid: true, entity: { width: 12, height: 3 } })
     const id = editor.place('rockfall', { x: 1, y: 1 }, size)
     expect(editor.getSnapshot().document.entities.find(e => e.id === id)).toMatchObject({ width: 12, height: 3 })
   })
   it('rejects invalid size and actual body/track placement atomically while preserving selection and redo', () => {
-    const editor = model(), selected = editor.place('checkpoint', { x: 2, y: 2 })
+    const editor = model(true), selected = editor.place('checkpoint', { x: 2, y: 2 })
     editor.setTitle('Pending redo'); editor.undo(); const before = editor.getSnapshot()
     for (const size of [{ width: 3.5, height: 3 }, { width: 2, height: NaN }]) {
       expect(editor.previewPlacement('rockfall', { x: 4, y: 4 }, size)).toMatchObject({ valid: false, reason: expect.stringMatching(/whole grid cells/) })
@@ -55,14 +60,14 @@ describe('configured placement transactions', () => {
     expect(() => editor.place('fallZone', { x: 30, y: 16 }, { width: 4, height: 5 })).toThrow()
     const blocked = model(); blocked.paint([{ x: 23, y: 4 }], { layer: 'terrain', value: 'solid' })
     const blockedBefore = blocked.getSnapshot()
-    expect(blocked.previewPlacement('ferryPlatform', { x: 24, y: 4 }, { width: 8, height: 1 })).toMatchObject({ valid: false, reason: expect.stringMatching(/adjacent track cell/) })
-    expect(() => blocked.place('ferryPlatform', { x: 24, y: 4 }, { width: 8, height: 1 })).toThrow(/adjacent track cell/)
+    expect(blocked.previewPlacement('railPlatform', { x: 24, y: 4 }, { width: 8, height: 1 })).toMatchObject({ valid: false, reason: expect.stringMatching(/adjacent track cell/) })
+    expect(() => blocked.place('railPlatform', { x: 24, y: 4 }, { width: 8, height: 1 })).toThrow(/adjacent track cell/)
     expect(blocked.getSnapshot()).toBe(blockedBefore)
     expect(editor.getSnapshot()).toBe(before); expect(before.selectedIds).toEqual([selected])
     expect(editor.redo()).toBe(true)
   })
   it('keeps configured regions editable through recovery, JSON reopening and history', () => {
-    const editor = model(), id = editor.place('climbWall', { x: 4, y: 2 }, { width: 3, height: 10 })
+    const editor = model(true), id = editor.place('climbWall', { x: 4, y: 2 }, { width: 3, height: 10 })
     editor.editEntity(id, { height: 12 }); editor.parameters(id, { speed: 80 })
     const entries = new Map<string, string>(), store = new RecoveryStore({ getItem: k => entries.get(k) ?? null, setItem: (k, v) => { entries.set(k, v) }, removeItem: k => { entries.delete(k) } }, 'fictional-owner', 'placement')
     store.save(editor.getSnapshot().document, 1, 1000)

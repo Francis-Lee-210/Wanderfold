@@ -3,6 +3,7 @@ import { blankThemeSheet } from '../authoring-policy'
 import { EditorModel } from '../core/editor-model'
 import { RecoveryStore } from '../core/recovery'
 import type { RecoveryRecord } from '../core/recovery'
+import { getWebAvailability } from '../web-availability'
 
 export function blankSheet(title = 'Untitled fold'): LevelDocumentV2 {
   return blankThemeSheet(title)
@@ -23,6 +24,8 @@ export class BrowserDraft {
   readonly recovered: RecoveryRecord | null
   readonly storagePrefix: string
   readonly upgradedMovingMechanisms: boolean
+  readonly recoveryBlocked: boolean
+  readonly unavailableRecovery: RecoveryRecord | null
   private readonly store: RecoveryStore | null
   private readonly lock: LocalLock | null
   private generation: number | null = null
@@ -40,16 +43,27 @@ export class BrowserDraft {
     this.baseRevision = seed?.baseRevision ?? null
     let document = seed?.document ?? starterSheet(); let state: RecoveryStatus = { kind: 'pending', text: 'Preparing local recovery…' }
     let recoveredRecord: RecoveryRecord | null = null
+    let unavailableRecovery: RecoveryRecord | null = null
+    let blocked = !getWebAvailability(document).available
     try {
       if (!store) throw new Error('Browser storage is unavailable. Export a copy to keep your work.')
       const recovered = store.load()
-      if (recovered.record) { recoveredRecord = recovered.record; document = recovered.record.document; this.baseRevision = recovered.record.baseRevision; this.generation = recovered.record.generation; state = { kind: 'saved', text: recovered.damagedSlots ? 'Recovered the previous valid local copy.' : 'Restored from this browser.' } }
+      if (recovered.record) {
+        const availability = getWebAvailability(recovered.record.document)
+        if (!availability.available) {
+          blocked = true
+          unavailableRecovery = recovered.record
+          state = { kind: 'error', text: `${availability.message} Browser recovery was not applied. Its original copies are preserved; export the unavailable recovery JSON to keep its original map.` }
+        } else { recoveredRecord = recovered.record; document = recovered.record.document; this.baseRevision = recovered.record.baseRevision; this.generation = recovered.record.generation; state = { kind: 'saved', text: recovered.damagedSlots ? 'Recovered the previous valid local copy.' : 'Restored from this browser.' } }
+      }
       else if (recovered.damagedSlots) state = { kind: 'error', text: 'Local recovery copies are damaged. A fresh sheet is open; import an exported copy if available.' }
     } catch (error) { state = { kind: 'error', text: error instanceof Error ? error.message : 'Local recovery is unavailable.' } }
     this.recovered = recoveredRecord
+    this.recoveryBlocked = blocked
+    this.unavailableRecovery = unavailableRecovery
     this.model = new EditorModel(document)
     const opened = this.model.getSnapshot().document
-    this.model.upgradeMovingMechanisms()
+    if (!blocked) this.model.upgradeMovingMechanisms()
     this.document = this.model.getSnapshot().document
     this.upgradedMovingMechanisms = this.document !== opened
     // Upgrade only the editable lifetime. Recovery retains its original base
@@ -68,13 +82,13 @@ export class BrowserDraft {
     this.commitPendingInputs()
     clearTimeout(this.timer)
     if (this.state.kind === 'saved') return true
-    if (!this.store || !this.lock || this.state.kind === 'conflict') return false
+    if (this.recoveryBlocked || !this.store || !this.lock || this.state.kind === 'conflict') return false
     await this.persist()
     return this.state.kind as RecoveryStatus['kind'] === 'saved'
   }
   /** Explicit discard removes only the recovery generation this tab opened. */
   async clearForReload(canClear: () => boolean = () => true): Promise<boolean> {
-    if (!this.store || !this.lock || this.state.kind === 'conflict') return false
+    if (this.recoveryBlocked || !this.store || !this.lock || this.state.kind === 'conflict') return false
     let cleared = false
     try {
       await this.lock(() => {
@@ -107,6 +121,7 @@ export class BrowserDraft {
   }
   private schedule() {
     clearTimeout(this.timer)
+    if (this.recoveryBlocked) return
     if (this.state.kind === 'conflict') return
     if (!this.store || !this.lock) { this.status({ kind: 'error', text: 'Safe local recovery is unavailable in this browser. Export JSON to keep your changes.' }); return }
     this.status({ kind: 'pending', text: 'Writing local recovery…' })

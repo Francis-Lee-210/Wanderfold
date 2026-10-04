@@ -13,6 +13,8 @@ import { useBlocker, useLocation, useNavigate } from 'react-router'
 import { appPathForView, appViewFromPath } from './app-navigation'
 import type { AppView } from './app-navigation'
 import { communityReturnTo } from './community/signin-return'
+import { getWebAvailability } from './editor/web-availability'
+import { WebUnavailableNotice } from './editor/WebUnavailableNotice'
 
 export default function WorkshopApp() {
   const location = useLocation()
@@ -147,7 +149,7 @@ export default function WorkshopApp() {
     if (focusedView.current === destination) return
     focusedView.current = destination
     const target = view.type === 'project' && account
-      ? document.querySelector<HTMLElement>('.document-heading input')
+      ? document.querySelector<HTMLElement>('.document-heading input, [data-page-focus]')
       : document.querySelector<HTMLElement>('[data-page-focus]') ?? document.querySelector<HTMLElement>('main h1')
     if (!target) return
     // Focus changes only when a view opens, never on save or session refresh.
@@ -194,5 +196,30 @@ export default function WorkshopApp() {
   // Consuming a reset token must preserve AuthGate's completion notice.
   // A new router visit still remounts the form through view.key.
   const currentProjectId = view.type === 'project' ? view.id : null
-  return <>{navigationBusy && <div className="session-error" role="status">Saving browser recovery before navigation…<button onClick={cancelNavigation}>Keep editing</button></div>}{error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}{account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main> : currentProjectId && account && view.type === 'project' && view.record ? <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} /> : currentProjectId && account && view.type === 'project' ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main> : account && !entry.token ? <>{view.type === 'home' ? <JourneyHome account={account} onSignOut={signOut} accessAvailable={sessionValid} /> : view.type === 'account' ? <AccountSettings key={`${account.id}:${view.key}`} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} /> : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}{!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}</> : <>{entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}{(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}<AuthGate key={view.key} returnTo={entry.returnTo} resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={authenticated} /></>}</>
+  const availability = view.type === 'project' && view.record ? getWebAvailability(view.record.document) : null
+  return <>
+    {navigationBusy && <div className="session-error" role="status">Saving browser recovery before navigation…<button onClick={cancelNavigation}>Keep editing</button></div>}
+    {error && <div className="session-error" role="alert">{error}<button onClick={() => { void checkConnection() }}>Check connection / session</button></div>}
+    {account === undefined ? <main className="opening-workshop" role="status">Opening your workshop…</main>
+      : currentProjectId && account && view.type === 'project' && view.record
+        ? availability && !availability.available
+          ? <WebUnavailableNotice availability={availability} onBack={() => back()} />
+          : <ProjectEditor key={view.key} account={account} record={view.record} leaveGuardRef={leaveGuardRef} sessionValid={sessionValid} onOpen={open} onBack={back} />
+        : currentProjectId && account && view.type === 'project'
+          ? <main className="opening-workshop" role="status">{navigationBusy ? 'Saving browser recovery before navigation…' : error ? <><p>This project link could not be opened in this account.</p><button onClick={() => back()}>My stages</button></> : 'Opening this Working Draft…'}</main>
+          : account && !entry.token
+            ? <>
+                {view.type === 'home'
+                  ? <JourneyHome account={account} onSignOut={signOut} accessAvailable={sessionValid} />
+                  : view.type === 'account'
+                    ? <AccountSettings key={`${account.id}:${view.key}`} account={account} accessAvailable={sessionValid} onChanged={identityChanged} onSignOut={signOut} emailLinkReturned={entry.emailLinkReturned} />
+                    : <ProjectLibrary key={`${account.id}-${view.key}`} account={account} accessAvailable={sessionValid} onOpen={open} onSignOut={signOut} />}
+                {!sessionValid && <p className="opening-workshop" role="status">Checking account access…</p>}
+              </>
+            : <>
+                {entry.error && <p className="session-error" role="alert">{entry.error}. Request a new verification or recovery link below.</p>}
+                {(entry.verified || entry.emailLinkReturned) && !entry.error && <p className="verification-banner" role="status">Verification link returned. Sign in to let the server confirm your email and session.</p>}
+                <AuthGate key={view.key} returnTo={entry.returnTo} resetToken={entry.token} onResetComplete={async () => { changed(); await refreshAccount(); setEntry(current => ({ ...current, token: null })) }} onAuthenticated={authenticated} />
+              </>}
+  </>
 }

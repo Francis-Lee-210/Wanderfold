@@ -70,9 +70,14 @@ their existing fixed portal without stale hidden overflow. See the
 
 The current React Router workshop separates **Theme** and **Scene** before stage
 creation and under **Theme and scene** in the palette. Cave/Alpine/Round Door offer the reviewed 28/29/23
-component unions across all their scenes. Paper Theatre retains its entry and
-tools; 5-3 scenic flows are deferred. Imported components remain editable; a
-mixed unsupported paste is rejected as a whole. Theme conversion previews
+component unions across all their scenes. New stages default to **Glowworm ·
+outdoors**. Paper Theatre is Mobile-only: Web creation, switching, lists,
+moderation queues, previews and computer play hide it. V1 maps are implicitly
+Paper. Direct links show an availability notice before mounting map UI.
+Non-Paper maps containing one of the nine retired Paper-only components remain
+listed, with editing and play unavailable. Import and recovery reject these
+maps without changing the open draft; original recovery copies remain
+exportable. A mixed unsupported paste is rejected as a whole. Theme conversion previews
 retained components and boundary loss, blocks structural loss and applies as one
 undo record. New Alpine sheets use a decorative extending mountain background,
 32 columns and default 64 rows; height is editable from 12 to 512 under existing
@@ -265,7 +270,11 @@ evidence; the path does not need a trailing slash. See the
 
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 
-The shared Paper Theatre pack supplies current authoring and runtime visuals. Its final dynamic/performance acceptance remains open. Runtime collision remains independent of these drawings.
+The Web uses the three remaining themes and neutral geometry for legacy Pixel
+maps or missing artwork. Historical Paper decoration arrays remain in documents
+and exports but do not draw on Web. Artwork failures offer retry without a Paper
+fallback. Shared Paper source artwork and Mobile exports remain unchanged. See
+[retirement verification](../../docs/evidence/2026-10-04-web-paper-retirement/README.md).
 
 Pixel Ruins was removed from the Workshop's available themes on 2026-10-03.
 Existing drafts and imported JSON keep their original asset-pack identity and
@@ -516,7 +525,7 @@ and also provides manual refresh. Closing returns focus to **Play**.
 
 `qrcode` 1.5.4 generates the displayed SVG matrix locally with a four-module quiet zone and medium error correction. Test-only `jsqr` 1.4.0 independently decodes rendered pixel fixtures; it is not imported into the application bundle. Sources, licenses and manual evidence are recorded in [the dependency note](../../docs/SWAYBOUND_QR_DEPENDENCIES.md) and [browser evidence](../../docs/evidence/2026-09-08-playtest-web/README.md). A displayed client report is a client claim, not native-hardware or anti-cheat proof.
 
-## Shared Paper Theatre artwork
+## Map artwork and input areas
 
 The canvas shows gold **Marked shores** through its visibility toggle. Select a
 sensor and use **Place Marked shore on map** in the inspector to move only its
@@ -526,11 +535,12 @@ tiles, with an explicit reset for custom dimensions; imported areas and moving
 boarding areas retain their authored sizes. Numeric fields are bounded by the
 remaining map space. Every completed change uses normal undo/redo.
 
-The canvas uses the same named vector sprites as mobile for terrain, ledges,
-traveller, hazards and mechanisms. Both renderers retain their own tools/camera
-and read world state without owning collision. See the [editable art source and
-regeneration guide](../../art/paper-theatre/README.md). `npm run check:art` at the
-root detects drift between the master, exported SVGs and client constants.
+`editor/view/map-renderer.ts` shares ordinary map drawing across canvas and
+thumbnails. Theme renderers read world state without owning collision;
+`art/spike-backing.ts` and `art/compass-pose.ts` provide common geometry. Missing
+art uses neutral placeholders and retry. The Paper generator now emits only
+shared source exports and Mobile constants; it no longer creates Web files.
+`npm run check:art` verifies generated bytes, including unchanged Mobile output.
 
 ## Account access and management
 
@@ -556,6 +566,14 @@ use. `async-state.ts` scopes completions to the mounted account/query lifetime.
 account/draft-scoped tab storage for explicit uncertain retries. Public version
 links use ordinary navigation; the map preview shares the existing tile renderer.
 No additional runtime or test dependency was introduced.
+
+Web list requests add `excludeAssetPack=paper-theatre-v1`, including author,
+moderator, ranking, version and phone history lists. Filtering uses each actual
+fixed document before pagination/counts, rather than the Working Draft's current
+theme. Direct API access and default results retain Mobile compatibility. Fresh
+phone playtests always confirm that any existing active session will be replaced,
+because a hidden Mobile-only session may still be active. Idempotent retries keep
+their original request and revision.
 
 ## Reusable alpine themes (Issue #55)
 

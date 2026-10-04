@@ -216,7 +216,7 @@ export async function openEditor(page, origin, { reload = false } = {}) {
  * v1 authored rectangles. Undo only the explicit authoring upgrade; parsing,
  * server records and fixed identities are untouched by this fixture seam. */
 async function preserveLegacyFixture(page, source) {
-  if (!source.entities.some(entity => entity.definitionVersion === 1 && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind))) return
+  if (!source.entities.some(entity => entity.definitionVersion === 1 && ['railPlatform', 'tiltElevator'].includes(entity.kind))) return
   assert.equal(await undo(page).getAttribute('title'), 'Update moving mechanisms', 'Legacy fixture opens with one separate upgrade command')
   await undo(page).click(); await twoFrames(page); await waitRecovery(page)
 }
@@ -236,7 +236,9 @@ export async function saveAndReload(ctx, expected) {
 }
 export async function playToGoal(ctx, expected) {
   const { page, result } = ctx
-  await page.getByRole('button', { name: 'Play here', exact: true }).click()
+  const play = page.getByRole('button', { name: 'On this computer', exact: true })
+  if (!await play.isVisible()) await page.getByText('Play', { selector: 'summary', exact: true }).click()
+  await play.click()
   const dialog = page.getByRole('dialog', { name: expected.title, exact: true })
   await dialog.locator('canvas[aria-label^="Playable level."]').waitFor()
   await page.bringToFront(); await page.waitForFunction(() => window.__mapBridge?.last != null)

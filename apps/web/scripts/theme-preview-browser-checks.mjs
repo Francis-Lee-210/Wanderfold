@@ -6,7 +6,7 @@ import { join, relative } from 'node:path'
 import { LEVEL_THEMES } from '../../../packages/contracts/dist/index.js'
 import { installPreviewBrowserFixture, previewGallery } from './preview-browser-fixture.mjs'
 
-async function session(browser, origin, apiOrigin, gallery, onSession) {
+async function session(browser, origin, apiOrigin, gallery, onSession, beforeNavigation) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
   const page = await context.newPage(), errors = [], blocked = [], responses = []
   page.setDefaultTimeout(30000)
@@ -42,6 +42,7 @@ async function session(browser, origin, apiOrigin, gallery, onSession) {
   })
   const current = { context, page, fixture, errors, blocked, responses }
   onSession(current)
+  await beforeNavigation?.(page)
   await page.goto(origin + '/projects', { waitUntil: 'domcontentloaded' })
   await page.getByLabel('Name a new stage', { exact: true }).waitFor()
   await page.waitForFunction(() => !document.querySelector('.new-stage button[type="submit"]')?.disabled)
@@ -76,9 +77,10 @@ async function creationPreviewBounds(page) {
   return { form, illustration, controls, createButton: button }
 }
 
-export async function runPreviewScenarios({ browserName, browser, origin, apiOrigin, scenes, source, evidence, root, onResult }) {
+export async function runPreviewScenarios({ browserName, browser, origin, apiOrigin, scenes, source, evidence, root, onResult, shouldSkip = () => false }) {
   const capture = async (locator, name) => { const path = join(evidence, browserName + '-' + name + '.png'); await locator.screenshot({ path }); return relative(root, path) }
   const run = async (scenario, work) => {
+    if (shouldSkip(scenario)) return
     const result = { browser: browserName, scenario, status: 'running', checks: [], screenshots: [] }
     let current
     try {
@@ -181,13 +183,14 @@ export async function runPreviewScenarios({ browserName, browser, origin, apiOri
   })
 
   await run('artwork-preview-failure-and-retry', async (result, onSession) => {
-    const current = await session(browser, origin, apiOrigin, { records: [] }, onSession)
-    try {
-      let failed = false
-      await current.page.route(origin + '/art/glowworm/manifest.json', async route => {
+    let failed = false
+    const current = await session(browser, origin, apiOrigin, { records: [] }, onSession, async page => {
+      await page.route(origin + '/art/glowworm/manifest.json', async route => {
         if (!failed) { failed = true; await route.fulfill({ status: 503, body: 'Synthetic artwork failure' }) }
         else await route.continue()
       })
+    })
+    try {
       await selectPaperOption(current.page.getByLabel('Theme', { exact: true }), 'glowworm-gouache-v1')
       const preview = current.page.locator('.new-stage .static-map-preview')
       await preview.getByText('Artwork preview unavailable.', { exact: true }).waitFor()

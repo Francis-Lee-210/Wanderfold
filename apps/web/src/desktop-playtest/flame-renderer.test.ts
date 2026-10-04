@@ -4,13 +4,13 @@ import type { LevelDocumentV2, LevelEntity, LevelThemeId } from '@journalocracy/
 import type { DesktopState } from './types'
 import { alpineInkSprite, alpineSprite } from '../art/alpine-pack'
 import { gouacheInkSprite, gouacheSprite } from '../art/gouache-pack'
-import { loadRoundDoorFlames, roundInkSprite, roundSprite } from '../art/round-door-pack'
+import { roundInkSprite, roundSprite } from '../art/round-door-pack'
 import { drawThemedMechanism } from '../art/themed-mechanisms'
 import { paintFlameVents } from './flame-renderer'
 
 vi.mock('../art/alpine-pack', () => ({ alpineSprite: vi.fn(() => true), alpineInkSprite: vi.fn(() => true) }))
 vi.mock('../art/gouache-pack', () => ({ gouacheSprite: vi.fn(() => true), gouacheInkSprite: vi.fn(() => true) }))
-vi.mock('../art/round-door-pack', () => ({ roundSprite: vi.fn(() => true), roundInkSprite: vi.fn(() => true), loadRoundDoorFlames: vi.fn(async () => {}) }))
+vi.mock('../art/round-door-pack', () => ({ roundSprite: vi.fn(() => true), roundInkSprite: vi.fn(() => true) }))
 beforeEach(() => vi.clearAllMocks())
 function context() {
   const values = new Map<PropertyKey, unknown>([['globalAlpha', 1]])
@@ -34,14 +34,7 @@ it.each((Object.keys(LEVEL_THEMES) as LevelThemeId[]).flatMap(scene => (['dorman
   else expect(ink).not.toHaveBeenCalled()
   if (phase === 'warning') { expect(c.ellipse).toHaveBeenCalledWith(144, 221, 12, 3, 0, 0, Math.PI * 2); expect(c.moveTo).toHaveBeenCalledWith(144, 200) }
   if (phase === 'cooling') expect(c.arc).toHaveBeenCalledWith(144, 207, 5, 0, Math.PI * 2)
-  expect(c.fillText).not.toHaveBeenCalled(); expect(loadRoundDoorFlames).not.toHaveBeenCalled(); expect(JSON.stringify({ d, s })).toBe(before)
-})
-
-it('uses Paper hearth artwork and the dedicated flame subset loader', () => {
-  const c = context(); paintFlameVents(c, state('active'), createLevelV2())
-  expect(loadRoundDoorFlames).toHaveBeenCalledOnce(); expect(roundSprite).not.toHaveBeenCalled()
-  expect(vi.mocked(roundInkSprite).mock.calls.map(call => call.slice(1))).toEqual([['flame-3', 128, 128, 32, 96]])
-  expect(c.lineTo).toHaveBeenCalledWith(159, 218)
+  expect(c.fillText).not.toHaveBeenCalled(); expect(JSON.stringify({ d, s })).toBe(before)
 })
 
 it('keeps the runtime flame bounds visible if frame pixels fail to decode', () => {
@@ -49,4 +42,11 @@ it('keeps the runtime flame bounds visible if frame pixels fail to decode', () =
   const c = context(), d: LevelDocumentV2 = { ...createLevelV2(), assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-cave', entities: [entity] }
   paintFlameVents(c, state('active'), d)
   expect(c.moveTo).toHaveBeenCalledWith(128, 224); expect(c.lineTo).toHaveBeenCalledWith(144, 128); expect(c.lineTo).toHaveBeenCalledWith(160, 224)
+})
+
+it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('does not borrow themed flames for %s', assetPackId => {
+  const c = context()
+  paintFlameVents(c, state('active'), { ...createLevelV2(), assetPackId })
+  expect(c.fill).not.toHaveBeenCalled()
+  expect(alpineSprite).not.toHaveBeenCalled(); expect(gouacheSprite).not.toHaveBeenCalled(); expect(roundSprite).not.toHaveBeenCalled()
 })

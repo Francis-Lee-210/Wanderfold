@@ -1,3 +1,4 @@
+import { excludedAssetPack } from '../snapshots/list-filter.js'
 import { ApiError, exactBody, revision, uuid } from '../http/errors.js'
 
 export function communityText(value: unknown, label: string, minimum: number, maximum: number) {
@@ -14,22 +15,23 @@ export function communityText(value: unknown, label: string, minimum: number, ma
 function listQuery(value: unknown, allowed: readonly string[] = []) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ApiError(400, 'INVALID_QUERY', 'Invalid list query')
   const query = value as Record<string, unknown>
-  if (Object.keys(query).some(key => !['cursor', 'limit', ...allowed].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
+  if (Object.keys(query).some(key => !['cursor', 'limit', 'excludeAssetPack', ...allowed].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
   if (query.limit !== undefined && typeof query.limit !== 'string' && typeof query.limit !== 'number') throw new ApiError(400, 'INVALID_QUERY', 'Page size must be between 1 and 50')
   const limit = query.limit === undefined ? 20 : Number(query.limit)
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new ApiError(400, 'INVALID_QUERY', 'Page size must be between 1 and 50')
-  return { limit, query }
+  return { limit, query, excludeAssetPack: excludedAssetPack(query.excludeAssetPack) }
 }
 
 export function pageInput(value: unknown) {
-  const { limit, query } = listQuery(value)
-  return { limit, cursor: query.cursor === undefined ? undefined : uuid(query.cursor) }
+  const { limit, query, excludeAssetPack } = listQuery(value)
+  return { limit, cursor: query.cursor === undefined ? undefined : uuid(query.cursor), ...(excludeAssetPack ? { excludeAssetPack } : {}) }
 }
 
 export function postPageInput(value: unknown) {
-  const { limit, query } = listQuery(value, ['q', 'author', 'publication'])
+  const { limit, query, excludeAssetPack } = listQuery(value, ['q', 'author', 'publication'])
   return {
     limit,
+    ...(excludeAssetPack ? { excludeAssetPack } : {}),
     cursor: query.cursor === undefined ? undefined : uuid(query.cursor),
     search: query.q === undefined ? undefined : communityText(query.q, 'Search', 0, 80) || undefined,
     author: query.author === undefined ? undefined : communityText(query.author, 'Public author name', 0, 60) || undefined,

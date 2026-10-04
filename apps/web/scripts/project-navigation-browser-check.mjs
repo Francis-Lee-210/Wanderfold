@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
+import { retainedFixtureDocument, includedByAppearance } from './retained-browser-fixture.mjs'
 import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const evidence = process.env.PROJECT_NAVIGATION_EVIDENCE_DIRECTORY ?? process.env.EVIDENCE_DIR ?? fileURLToPath(new URL('../../../docs/evidence/2026-10-01-issue84/', import.meta.url))
 const originalId = '8eebeb3a-1b30-400e-8626-748884bd69ed'
-const originalDocument = createLevelV2('Project link rehearsal')
+const originalDocument = retainedFixtureDocument(createLevelV2('Project link rehearsal'))
 const originalHash = await canonicalHash(originalDocument)
 
 const author = { id: 'author-84', name: 'Fixture Author', email: 'author@swaybound.test', emailVerified: true, role: 'author' }
@@ -117,7 +118,7 @@ async function checkBrowser(name, browserType, origin) {
       }
       if (path === '/api/v1/drafts' && request.method() === 'GET') {
         if (!activeUser) return json(401, { code: 'SIGN_IN_REQUIRED', message: 'Sign in to open account projects.' })
-        const drafts = [...records.values()].filter(record => record.owner === activeUser.id).map(summary)
+        const drafts = [...records.values()].filter(record => record.owner === activeUser.id && includedByAppearance(url, record.document)).map(summary)
         return json(200, { drafts, nextCursor: null })
       }
       const draft = /^\/api\/v1\/drafts\/([0-9a-f-]+)$/i.exec(path)

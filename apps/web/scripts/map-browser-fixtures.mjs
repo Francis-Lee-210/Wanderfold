@@ -1,6 +1,6 @@
 /** Fictional authoring documents. All parsers come from the checkout under test. */
 export function blankMap(contracts, width = 32, height = 18, title = 'Boundary browser fixture') {
-  return { ...contracts.createLevelV2(title), dimensions: { width, height, tileSize: 32 }, terrain: Array(width * height).fill('empty'), decorations: { back: Array(width * height).fill('none'), front: Array(width * height).fill('none') }, entities: [], channels: [], links: [] }
+  return { ...contracts.createLevelV2(title), assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-outdoor', dimensions: { width, height, tileSize: 32 }, terrain: Array(width * height).fill('empty'), decorations: { back: Array(width * height).fill('none'), front: Array(width * height).fill('none') }, entities: [], channels: [], links: [] }
 }
 export function component(contracts, kind, id, x, y, patch = {}) {
   const definition = contracts.COMPONENTS[kind]
@@ -33,10 +33,10 @@ export function boundaryMap(contracts) {
   const sensor = (kind, id, x, y, patch = {}) => component(contracts, kind, id, x, y, { binding: channel(contracts.COMPONENTS[kind].sources[0]), activation: { x, y: y + 2, width: 3, height: 2 }, ...patch })
   document.entities = [
     component(contracts, 'playerSpawn', 'boundary-start', 54, 44), component(contracts, 'goal', 'boundary-goal', 60, 44),
-    sensor('ferryPlatform', 'boundary-ferry', 10, 10, { definitionVersion: 1, width: 4, height: 1, activation: { x: 10, y: 8, width: 5, height: 2 }, track: [{ x: 10, y: 10 }, { x: 30, y: 10 }, { x: 50, y: 10 }] }),
+    sensor('railPlatform', 'boundary-ferry', 10, 10, { definitionVersion: 1, width: 4, height: 1, activation: { x: 10, y: 8, width: 5, height: 2 }, track: [{ x: 10, y: 10 }, { x: 30, y: 10 }, { x: 50, y: 10 }] }),
     sensor('tiltElevator', 'boundary-elevator', 5, 40, { definitionVersion: 1, width: 3, height: 1, activation: { x: 5, y: 38, width: 3, height: 2 }, track: [{ x: 5, y: 40 }, { x: 5, y: 25 }, { x: 5, y: 5 }] }),
     sensor('foldingBridge', 'boundary-fold', 40, 30, { width: 4, height: 1 }),
-    sensor('compassBeacon', 'boundary-compass', 8, 20),
+    sensor('stabilityBridge', 'boundary-compass', 8, 20),
     component(contracts, 'gate', 'boundary-gate', 32, 25),
   ]
   document.links = [{ id: 'boundary-link', from: 'boundary-compass', output: 'active', to: 'boundary-gate', input: 'open' }]

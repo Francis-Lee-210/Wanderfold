@@ -8,6 +8,7 @@ import { playtestRoutes } from '../playtests/routes.js'
 import { publishingRoutes } from '../publishing/routes.js'
 import { publicPlayRoutes } from '../public-play/routes.js'
 import { accountView } from '../auth/identity.js'
+import { excludedAssetPack } from '../snapshots/list-filter.js'
 import { communityRoutes } from '../community/routes.js'
 
 export async function productRoutes(app: FastifyInstance, services: Services) {
@@ -87,11 +88,11 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
   app.get('/api/v1/drafts', async (request) => {
     const current = await user(request)
     const query = request.query as Record<string, unknown>
-    if (Object.keys(query).some((key) => !['state', 'limit', 'cursor'].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
+    if (Object.keys(query).some((key) => !['state', 'limit', 'cursor', 'excludeAssetPack'].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
     const state = query.state ?? 'active'
     const limit = Number(query.limit ?? 20)
     if (!['active', 'archived'].includes(String(state)) || !Number.isInteger(limit) || limit < 1 || limit > 50) throw new ApiError(400, 'INVALID_QUERY', 'Invalid list state or page size')
-    return drafts.list(current.id, state === 'archived', limit, query.cursor === undefined ? undefined : uuid(query.cursor))
+    return drafts.list(current.id, state === 'archived', limit, query.cursor === undefined ? undefined : uuid(query.cursor), excludedAssetPack(query.excludeAssetPack))
   })
   app.post('/api/v1/drafts', async (request, reply) => {
     const current = await user(request)

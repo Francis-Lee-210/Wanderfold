@@ -153,3 +153,32 @@ WebKit, including control/fallback geometry and completed Alpine snapshot
 stability. The [preview evidence](evidence/2026-10-04-web-authoring-usability/previews/README.md)
 records the actual fixtures, source hashes, commands and screenshots; combined
 authoring acceptance remains in the parent evidence record.
+
+## Approved Web Paper retirement — 4 October 2026
+
+Issue #137 follows the nine-component adaptation in PR #135, including its
+conflict repair. While #135 remains unmerged, the follow-up PR targets its
+feature branch; after merge it can synchronize with `main`. Work uses a separate
+worktree, test identities and preview ports, preserving existing drafts and data.
+
+Web ordinary authoring offers Glowworm, Alpine and Round Door's eight Scenes
+with 28/29/23 components; new stages start as Glowworm outdoors. Paper and V1
+are Mobile-only. All Web lists, fixed-version histories, ranking and administrator
+queues hide them. Direct links show an availability notice without mounting map
+UI. Non-Paper maps containing the ten Paper-exclusive components stay listed but
+cannot edit/play. Import/recovery/restore guards preserve the open map; original
+browser recovery remains exportable. Historical decorations remain in documents
+without Web drawing. Existing paper colors, brand and hand-drawn identity stay.
+
+The client-specific availability policy is independent of shared parsers and
+runtime capability lists. API list exclusion is optional and applied before
+paging/counts against actual fixed versions. Default API results, Mobile Paper
+V1/V2, QR/PIN, grants and receipts remain compatible. Common drawing, compass
+pose and spike support are generic modules. Web Paper art and fallback paths are
+removed; missing art and retired Pixel use neutral geometry with artwork retry.
+The Paper generator retains shared sources and byte-identical Mobile exports.
+No database cleanup, migration, snapshot rewrite or automatic conversion occurs.
+
+[Verification records](evidence/2026-10-04-web-paper-retirement/README.md)
+separate software/browser/HTTP checks and byte comparisons from native-device
+acceptance. No production release or physical sensor result is claimed.

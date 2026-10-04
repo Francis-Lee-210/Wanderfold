@@ -4,6 +4,7 @@ import type { Database } from '../database.js'
 import type { Draft, Prisma, SavedVersion } from '../generated/prisma/client.js'
 import { authoredDocument } from '../drafts/documents.js'
 import { exposedDraft } from '../drafts/store.js'
+import { authoredListFilter, type ExcludedAssetPack } from '../snapshots/list-filter.js'
 import { ApiError } from '../http/errors.js'
 
 export interface CaptureVersion { requestId: string; expectedRevision: number; name: string; notes: string }
@@ -54,10 +55,11 @@ export class SavedVersionStore {
       return { version: expose(version), created: true }
     })
   }
-  async list(ownerId: string, draftId: string, limit: number, cursor?: string) {
+  async list(ownerId: string, draftId: string, limit: number, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     return this.transaction(ownerId, draftId, async tx => {
-      if (cursor && !await tx.savedVersion.findFirst({ where: { id: cursor, draftId }, select: { id: true } })) throw new ApiError(400, 'INVALID_CURSOR', 'Invalid Saved Versions cursor')
-      const rows = await tx.savedVersion.findMany({ where: { draftId }, select: fields, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit + 1, ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}) })
+      const where = { draftId, ...authoredListFilter(excludeAssetPack) }
+      if (cursor && !await tx.savedVersion.findFirst({ where: { id: cursor, ...where }, select: { id: true } })) throw new ApiError(400, 'INVALID_CURSOR', 'Invalid Saved Versions cursor')
+      const rows = await tx.savedVersion.findMany({ where, select: fields, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit + 1, ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}) })
       return { versions: rows.slice(0, limit), nextCursor: rows.length > limit ? rows[limit - 1].id : null }
     })
   }

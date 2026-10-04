@@ -22,7 +22,7 @@ describe('runtime-derived sensor feedback', () => {
     expect(sensorFeedback(slide, { ...s, paused: true }).text).toBe('Paused · slide input released')
     expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideDriveDirection: 0, slideOwnerId: null } }).text).toBe('Crouched under a low ceiling · slide drive released')
   })
-  it.each(['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'] as const)('describes %s automatic areas and distinguishes fresh input from airborne control', kind => {
+  it.each(['railPlatform', 'tiltElevator'] as const)('describes %s automatic areas and distinguishes fresh input from airborne control', kind => {
     const moving: LevelEntity = { ...entity(kind), definitionVersion: 2, activation: null }
     const airborne = { ...current({ active: true, progress: .6 }), player: { ...current().player, grounded: false }, eligibleMovingIds: ['target'], needsFreshInputIds: [] }
     expect(sensorFeedback(moving, { ...airborne, eligibleMovingIds: [] }).text).toBe('Move into this platform’s moving Marked shore')
@@ -43,7 +43,7 @@ describe('runtime-derived sensor feedback', () => {
   })
   it('does not call track position or specialized reach state activation dwell', () => {
     expect(sensorFeedback(entity('railPlatform'), current({ active: true, progress: .6 }))).toEqual({ text: 'Track position · 60%' })
-    expect(sensorFeedback(entity('pressureLift'), current({ active: true, progress: .0233 }))).toEqual({ text: 'Track position · 2%' })
+    expect(sensorFeedback(entity('railPlatform'), current({ active: true, progress: .0233 }))).toEqual({ text: 'Track position · 2%' })
     expect(sensorFeedback(entity('railPlatform'), current({ inputValue: null }, false))).toEqual({ text: 'Move into the Marked shore on solid ground' })
     const lamp = { ...entity('headlamp'), activation: null }
     expect(sensorFeedback(lamp, current({ progress: .8 }))).toEqual({ text: 'Use this input inside its authored reach' })
@@ -55,13 +55,13 @@ describe('runtime-derived sensor feedback', () => {
     expect(sensorFeedback(entity('prismBridge'), current({ locked: true, progress: 1, foldProgress: .02 }))).toEqual({ text: 'Calibrated · unfolding 2%' })
     expect(sensorFeedback(entity('stabilityBridge'), current({ active: true, remainingMs: 8000 }))).toEqual({ text: 'Charged · move clear so the bridge can appear' })
     for (const kind of ['stabilityBridge', 'foldingBridge', 'prismBridge', 'compassBridge'] as const) expect(sensorFeedback(entity(kind), current({ materialized: true }))).toEqual({ text: 'Activated' })
-    expect(sensorFeedback(entity('quietCrystal'), current({ active: true, materialized: false }))).toEqual({ text: 'Activated' })
+    expect(sensorFeedback(entity('rhythmLock'), current({ active: true, materialized: false }))).toEqual({ text: 'Activated' })
   })
   it('uses actual movement and docking observations for aboard feedback', () => {
-    const aboard = { ...current(), riddenTransport: { id: 'target', kind: 'ferryPlatform' as const, source: 'tiltX' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 0 } }
-    expect(sensorFeedback(entity('ferryPlatform'), aboard)).toEqual({ text: 'Stopped along the route · hold a direction to continue' })
-    expect(sensorFeedback(entity('ferryPlatform'), { ...aboard, mechanisms: current({ active: true }).mechanisms })).toEqual({ text: 'Moving · release to return to neutral' })
-    expect(sensorFeedback(entity('ferryPlatform'), { ...aboard, riddenTransport: { ...aboard.riddenTransport, docked: true, departureReady: false } })).toEqual({ text: 'Waiting for neutral · keep the boarding input centred' })
+    const aboard = { ...current(), riddenTransport: { id: 'target', kind: 'tiltElevator' as const, source: 'tiltY' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 0 } }
+    expect(sensorFeedback(entity('tiltElevator'), aboard)).toEqual({ text: 'Stopped along the route · hold a direction to continue' })
+    expect(sensorFeedback(entity('tiltElevator'), { ...aboard, mechanisms: current({ active: true }).mechanisms })).toEqual({ text: 'Moving · release to return to neutral' })
+    expect(sensorFeedback(entity('tiltElevator'), { ...aboard, riddenTransport: { ...aboard.riddenTransport, docked: true, departureReady: false } })).toEqual({ text: 'Waiting for neutral · keep the boarding input centred' })
   })
   it('uses real authored direction, hold and rhythm values', () => {
     expect(requiredSensorAction(entity('compassBridge'))).toBe('Face north; stay within ±30° for 1 s.')

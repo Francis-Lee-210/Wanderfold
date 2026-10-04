@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
-import { renderPaperMap } from './paper-renderer'
+import { renderMap } from './map-renderer'
 import { loadPreviewArtwork, previewDocument, previewIsOverview, staticPreviewView } from './static-map-preview'
 import { paintAlpinePreview } from './static-alpine-preview'
 import './map-preview.css'
@@ -41,7 +41,7 @@ export function MapThumbnail({ document, title, scenePreview = false }: { docume
       // saved maps continue to use the normal whole-map overview threshold.
       const renderSize = scenePreview && size.width < 240 ? { width: 240, height: size.height * 240 / size.width } : size
       context.scale(ratio * size.width / renderSize.width, ratio * size.height / renderSize.height)
-      renderPaperMap(context, renderSize, staticPreviewView(renderSize, map), map, { selectedIds: [], grid: false, back: true, front: true, links: false, activation: false })
+      renderMap(context, renderSize, staticPreviewView(renderSize, map), map, { selectedIds: [], grid: false, back: true, front: true, links: false, activation: false })
     }
     void loadPreviewArtwork(map, overview).then(async () => {
       if (!alive) return

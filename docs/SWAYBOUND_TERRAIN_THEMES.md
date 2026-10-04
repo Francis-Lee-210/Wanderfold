@@ -1,6 +1,14 @@
 # Terrain themes: current foundation and next editor step
 
-2026-10-03 update: explicit theme/scene selection, the 15/14/11 new-authoring
+2026-10-04 update: Web offers Glowworm, Alpine and Round Door's eight scenes,
+with 28/29/23 component unions and Glowworm outdoors as the new-stage default.
+Paper Theatre is Mobile-only. Its shared pack, data, hashes and Mobile drawing
+remain supported; Web direct links show an availability notice. Historical
+Paper decoration remains in documents but does not draw on Web. Missing
+artwork and legacy Pixel maps use neutral geometry, without Paper fallback.
+See [retirement evidence](evidence/2026-10-04-web-paper-retirement/README.md).
+
+2026-10-03 foundation: explicit theme/scene selection, the 15/14/11 new-authoring
 unions and ordinary Alpine modules now implement the follow-up below. New Cave
 documents select outdoors/cavern independently of lamps; legacy inference remains
 only when the field is absent. See [current V2 policy](SWAYBOUND_LEVEL_V2.md#theme-authoring-and-execution-profiles)

@@ -2,10 +2,10 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { blankThemeSheet, defaultThemeProfile } from '../authoring-policy'
 import { MapThumbnail } from './MapThumbnail'
-import { renderPaperMap } from './paper-renderer'
+import { renderMap } from './map-renderer'
 import { loadPreviewArtwork } from './static-map-preview'
 
-vi.mock('./paper-renderer', () => ({ renderPaperMap: vi.fn() }))
+vi.mock('./map-renderer', () => ({ renderMap: vi.fn() }))
 vi.mock('./static-map-preview', async original => ({ ...await original<typeof import('./static-map-preview')>(), loadPreviewArtwork: vi.fn() }))
 const alpine = vi.hoisted(() => ({ ready: new Set<string>(), listeners: new Set<(error?: Error) => void>() }))
 vi.mock('../../art/alpine-modules', () => ({
@@ -24,11 +24,11 @@ it('hides the previous drawing and ignores old artwork when the saved scene chan
   const view = render(<MapThumbnail document={old} title={old.title} />)
   view.rerender(<MapThumbnail document={next} title={next.title} />)
   await act(async () => { oldArt.resolve() })
-  expect(renderPaperMap).not.toHaveBeenCalled()
+  expect(renderMap).not.toHaveBeenCalled()
   expect(screen.queryByRole('img', { name: 'Saved map preview: New cave' })).not.toBeInTheDocument()
   await act(async () => { nextArt.resolve() })
   expect(screen.getByRole('img', { name: 'Saved map preview: New cave' })).toBeVisible()
-  expect(vi.mocked(renderPaperMap).mock.calls[0][3]).toBe(next)
+  expect(vi.mocked(renderMap).mock.calls[0][3]).toBe(next)
 })
 
 it('recovers from a failed artwork load when its preview is retried', async () => {
@@ -51,7 +51,7 @@ it('keeps scene artwork detailed at the compact desktop creation-preview size', 
   const map = blankThemeSheet('Scene artwork', defaultThemeProfile('glowworm-gouache-v1'))
   render(<MapThumbnail document={map} title="Glowworm · outdoors" scenePreview />)
   expect(await screen.findByRole('img', { name: 'Scene artwork preview: Glowworm · outdoors' })).toBeVisible()
-  const drawing = vi.mocked(renderPaperMap).mock.calls.at(-1)!
+  const drawing = vi.mocked(renderMap).mock.calls.at(-1)!
   expect(drawing[1]).toEqual({ width: 240, height: 135 })
   expect(drawing[2].scale).toBeGreaterThan(0.125)
   expect(vi.mocked(loadPreviewArtwork).mock.calls.every(([, overview]) => overview === false)).toBe(true)
@@ -62,7 +62,7 @@ it('waits for four Alpine thumbnails sequentially and preserves finished picture
   const maps = ['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'].map((themeId, index) => ({ ...blankThemeSheet('Alpine card ' + index, defaultThemeProfile('alpine-gouache-v1'), { width: 32, height: 18, tileSize: 32 }), themeId: themeId as 'alpine-rain' }))
   const view = render(<>{maps.map(map => <MapThumbnail key={map.title} document={map} title={map.title} />)}</>)
   await act(async () => {})
-  expect(renderPaperMap).toHaveBeenCalledOnce()
+  expect(renderMap).toHaveBeenCalledOnce()
   for (const map of maps) {
     expect(alpine.listeners.size).toBe(1)
     expect(screen.queryByRole('img', { name: 'Saved map preview: ' + map.title })).not.toBeInTheDocument()
@@ -70,9 +70,9 @@ it('waits for four Alpine thumbnails sequentially and preserves finished picture
     expect(screen.getByRole('img', { name: 'Saved map preview: ' + map.title })).toBeVisible()
   }
   expect(alpine.listeners.size).toBe(0)
-  const completedDraws = vi.mocked(renderPaperMap).mock.calls.length
+  const completedDraws = vi.mocked(renderMap).mock.calls.length
   await act(async () => { alpine.ready.clear(); for (const listener of [...alpine.listeners]) listener() })
-  expect(renderPaperMap).toHaveBeenCalledTimes(completedDraws)
+  expect(renderMap).toHaveBeenCalledTimes(completedDraws)
   for (const map of maps) expect(screen.getByRole('img', { name: 'Saved map preview: ' + map.title })).toBeVisible()
   view.unmount()
   expect(alpine.listeners.size).toBe(0)

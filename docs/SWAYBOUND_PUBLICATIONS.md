@@ -12,6 +12,27 @@ Browser publication and API checks alone do not establish gameplay completion.
 
 ## Content and identity
 
+### Web-only visibility policy
+
+Since 4 October 2026, Web hides Paper Theatre, including implicit-Paper V1,
+from public browse/author pages, owner lists, fixed-version histories, rankings,
+review/report/blocked queues and attached-map pickers. Related list queries
+accept optional `excludeAssetPack=paper-theatre-v1` and filter before pagination
+and counts. Owner/blocked cards use their latest fixed Submission; public cards
+and rankings use the current Approved Version; reports and histories use their
+specific fixed target. A mutable draft changing theme does not relabel history.
+Ranking snapshot cursors retain their filter identity; changing that identity
+requires a refreshed ranking. Forum text remains visible while excluded map
+attachments are omitted.
+
+Default API queries and direct reads still expose authorized Paper data to
+Mobile. Authentication, independent review, grants and receipts are unchanged.
+Web direct Paper links show a Mobile-only notice, with no map preview/player or
+Paper moderation actions. Non-Paper rows containing retired Paper-only
+components remain listed with an unavailable explanation. No cleanup,
+conversion, database migration or snapshot rewrite occurs. See
+[retirement evidence](evidence/2026-10-04-web-paper-retirement/README.md).
+
 A Working Draft remains editable and recoverable after archive. Submitting one
 saved revision creates a fixed Level Snapshot (or reuses that revision's existing
 playtest snapshot), with a numbered description/difficulty submission. The

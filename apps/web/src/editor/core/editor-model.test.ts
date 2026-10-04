@@ -1,17 +1,18 @@
+import { webLevelV2, importLegacyPaint, importLegacyRectangle } from './web-test-documents'
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { COMPONENTS, canonicalJson, createLevelV2, validateLevelV2, markedShoreBounds } from '@journalocracy/contracts'
+import { COMPONENTS, canonicalJson, validateLevelV2, markedShoreBounds } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
 import { analyzeResize } from './resize-analysis'
 import { blankSheet } from '../view/browser-draft'
 import { gridLine, gridRectangle } from './grid'
 
-function placeLegacy(editor: EditorModel, kind: 'ferryPlatform' | 'tiltElevator', point: {x: number; y: number}) {
+function placeLegacy(editor: EditorModel, kind: 'railPlatform' | 'tiltElevator', point: {x: number; y: number}) {
   const id = editor.place(kind, point), document = editor.getSnapshot().document
   editor.replace({ ...document, entities: document.entities.map(item => item.id === id ? { ...item, definitionVersion: 1, activation: { x: point.x, y: point.y - Math.min(2, point.y), width: item.width, height: Math.min(2, point.y) } } : item) })
   return id
 }
-function model() { let next = 0; return new EditorModel(createLevelV2(), () => `test-${++next}`) }
+function model() { let next = 0; return new EditorModel(webLevelV2(), () => `test-${++next}`) }
 
 describe('transactional grid editing', () => {
   it('interpolates a drag into one reversible stroke without no-op history', () => {
@@ -32,12 +33,14 @@ describe('transactional grid editing', () => {
     expect(editor.redo()).toBe(true)
     expect(editor.getSnapshot().document.title).toBe('A fold')
   })
-  it('fills a connected decorative region without altering collision or crossing its boundary', () => {
+  it('clears a connected imported decoration region without altering collision or crossing its boundary', () => {
     const editor = model()
-    editor.paintRectangle({ x: 2, y: 2, width: 5, height: 5 }, { layer: 'back', value: 'cloud' })
-    editor.fill({ x: 3, y: 3 }, { layer: 'back', value: 'star' })
+    importLegacyRectangle(editor, { x: 2, y: 2, width: 5, height: 5 }, { layer: 'back', value: 'cloud' })
+    importLegacyPaint(editor, [{ x: 8, y: 3 }], { layer: 'back', value: 'star' })
+    editor.fill({ x: 3, y: 3 }, { layer: 'back', value: 'none' })
     const document = editor.getSnapshot().document
-    expect(document.decorations.back.filter(value => value === 'star')).toHaveLength(25)
+    expect(document.decorations.back.filter(value => value === 'cloud')).toHaveLength(0)
+    expect(document.decorations.back[3 * 32 + 8]).toBe('star')
     expect(document.decorations.back[0]).toBe('none')
     expect(document.terrain[3 * 32 + 3]).toBe('empty')
     editor.undo(); expect(editor.getSnapshot().document.decorations.back[3 * 32 + 3]).toBe('cloud')
@@ -51,7 +54,7 @@ describe('transactional grid editing', () => {
 
 describe('component and signal commands', () => {
   it('previews final component, track, activation and channels without touching document or history', () => {
-    for (const kind of ['quietCrystal', 'railPlatform', 'ferryPlatform', 'tiltElevator'] as const) {
+    for (const kind of ['rhythmLock', 'railPlatform', 'tiltElevator'] as const) {
       const editor = new EditorModel(blankSheet(), () => 'placed')
       const before = editor.getSnapshot()
       const preview = editor.previewPlacement(kind, { x: 7, y: 9 })
@@ -73,7 +76,7 @@ describe('component and signal commands', () => {
   it('returns placement failures as readable text without adding a transaction', () => {
     const editor = new EditorModel(blankSheet())
     const before = editor.getSnapshot()
-    expect(editor.previewPlacement('ferryPlatform', { x: 31, y: 0 })).toMatchObject({ valid: false, reason: expect.stringMatching(/track cell/i) })
+    expect(editor.previewPlacement('railPlatform', { x: 31, y: 0 })).toMatchObject({ valid: false, reason: expect.stringMatching(/track cell/i) })
     expect(editor.previewPlacement('checkpoint', { x: -1, y: 5 })).toMatchObject({ valid: false, reason: expect.stringMatching(/inside this map/i) })
     expect(editor.getSnapshot()).toBe(before)
   })
@@ -96,7 +99,7 @@ describe('component and signal commands', () => {
 
   it('starts a fixed floor sensor with a standard shore at its feet instead of above the traveller', () => {
     const editor = model()
-    const id = editor.place('quietCrystal', { x: 8, y: 11 })
+    const id = editor.place('rhythmLock', { x: 8, y: 11 })
     expect(editor.getSnapshot().document.entities.find(item => item.id === id)?.activation).toEqual({ x: 6, y: 10, width: 3, height: 2 })
     const before = editor.getSnapshot().document
     editor.placeMarkedShore(id, { x: 4, y: 8 })
@@ -130,7 +133,7 @@ describe('component and signal commands', () => {
   })
 
   it('places current spikes and preserves legacy spikes through editing and undo', () => {
-    const document = createLevelV2()
+    const document = webLevelV2()
     const legacy = { id: 'legacy-spike', kind: 'spikeUp' as const, definitionVersion: 1 as const,
       x: 4, y: 6, width: 1, height: 1, rotation: 0 as const, parameters: {}, binding: null, activation: null, track: [] }
     const editor = new EditorModel({ ...document, entities: [...document.entities, legacy] }, () => 'new-spike')
@@ -144,20 +147,20 @@ describe('component and signal commands', () => {
     expect(validateLevelV2(editor.getSnapshot().document, 'playable')).toEqual([])
   })
 
-  it('authors quiet crystals with microphone defaults, editable thresholds and ordinary gate links', () => {
+  it('authors rhythm locks with pulse defaults, editable timing and ordinary gate links', () => {
     const editor = model()
-    const quiet = editor.place('quietCrystal', { x: 5, y: 6 })
+    const rhythm = editor.place('rhythmLock', { x: 5, y: 6 })
     const gate = editor.place('gate', { x: 12, y: 9 })
-    const authored = editor.getSnapshot().document.entities.find(entity => entity.id === quiet)!
-    expect(authored.parameters).toEqual({ threshold: 200, hysteresis: 100, dwellMs: 1000, latch: true })
-    expect(editor.getSnapshot().document.channels).toEqual([{ id: authored.binding, source: 'audioLevel', fallback: 'slider' }])
-    editor.parameters(quiet, { threshold: 150, hysteresis: 50, dwellMs: 800, latch: false })
-    editor.connect({ from: quiet, output: 'active', to: gate, input: 'open' })
+    const authored = editor.getSnapshot().document.entities.find(entity => entity.id === rhythm)!
+    expect(authored.parameters).toEqual({ beats: 3, intervalMs: 600, toleranceMs: 200, latch: true })
+    expect(editor.getSnapshot().document.channels).toEqual([{ id: authored.binding, source: 'audioPulse', fallback: 'pulse' }])
+    editor.parameters(rhythm, { beats: 4, intervalMs: 800, toleranceMs: 100, latch: false })
+    editor.connect({ from: rhythm, output: 'active', to: gate, input: 'open' })
     expect(validateLevelV2(editor.getSnapshot().document, 'playable')).toEqual([])
     const before = editor.getSnapshot()
-    expect(() => editor.parameters(quiet, { threshold: -1 })).toThrow()
+    expect(() => editor.parameters(rhythm, { beats: 1 })).toThrow()
     expect(editor.getSnapshot()).toBe(before)
-    expect(before.document.entities.find(entity => entity.id === quiet)?.parameters).toEqual({ threshold: 150, hysteresis: 50, dwellMs: 800, latch: false })
+    expect(before.document.entities.find(entity => entity.id === rhythm)?.parameters).toEqual({ beats: 4, intervalMs: 800, toleranceMs: 100, latch: false })
   })
 
   it('places sensor components with shared channels and moves footprints, tracks and activation together', () => {
@@ -175,17 +178,17 @@ describe('component and signal commands', () => {
     expect(() => editor.move([first], -20, 0)).toThrow()
   })
 
-  it.each(['ferryPlatform', 'tiltElevator'] as const)('saves %s boarding areas with moved starts and edited tracks', kind => {
+  it.each(['tiltElevator'] as const)('saves %s boarding areas with moved starts and edited tracks', kind => {
     const editor = model()
     const id = placeLegacy(editor, kind, { x: 8, y: 9 })
     const initial = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
     expect(initial.activation).toEqual({ x: 8, y: 7, width: 3, height: 2 })
-    expect(editor.getSnapshot().document.channels[0].source).toBe(kind === 'ferryPlatform' ? 'tiltX' : 'tiltY')
+    expect(editor.getSnapshot().document.channels[0].source).toBe('tiltY')
     editor.move([id], 1, 1)
     const moved = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
     expect(moved.activation).toEqual({ x: 9, y: 8, width: 3, height: 2 })
     expect(moved.track).toEqual(initial.track.map(point => ({ x: point.x + 1, y: point.y + 1 })))
-    const axis = kind === 'ferryPlatform' ? 'x' : 'y'
+    const axis = 'y'
     const first = { ...moved.track[0], [axis]: moved.track[0][axis] + 1 }
     editor.editEntity(id, { track: [first, ...moved.track.slice(1)] })
     const edited = editor.getSnapshot().document.entities.find(entity => entity.id === id)!
@@ -202,9 +205,9 @@ describe('component and signal commands', () => {
 
   it('rejects folded-back vehicle routes atomically and gives top-edge placement a usable boarding area', () => {
     const editor = model()
-    const id = editor.place('ferryPlatform', { x: 5, y: 8 })
+    const id = editor.place('tiltElevator', { x: 5, y: 8 })
     const before = editor.getSnapshot()
-    expect(() => editor.editEntity(id, { track: [{ x: 5, y: 8 }, { x: 10, y: 8 }, { x: 8, y: 8 }] })).toThrow(/one direction/)
+    expect(() => editor.editEntity(id, { track: [{ x: 5, y: 8 }, { x: 5, y: 13 }, { x: 5, y: 11 }] })).toThrow(/one direction/)
     expect(editor.getSnapshot()).toBe(before)
     const top = editor.place('tiltElevator', { x: 19, y: 0 })
     const elevator = editor.getSnapshot().document.entities.find(entity => entity.id === top)!
@@ -214,11 +217,11 @@ describe('component and signal commands', () => {
   })
 
   it('retains a custom travelling area and explicit same-transaction replacement', () => {
-    const editor = model(); const id = placeLegacy(editor, 'ferryPlatform', { x: 6, y: 9 })
+    const editor = model(); const id = placeLegacy(editor, 'tiltElevator', { x: 6, y: 9 })
     editor.editEntity(id, { activation: { x: 5, y: 6, width: 5, height: 3 } })
     editor.editEntity(id, { width: 4 })
     expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.activation).toEqual({ x: 5, y: 6, width: 5, height: 3 })
-    editor.editEntity(id, { track: [{ x: 7, y: 9 }, { x: 12, y: 9 }], activation: { x: 7, y: 7, width: 4, height: 2 } })
+    editor.editEntity(id, { track: [{ x: 7, y: 9 }, { x: 7, y: 12 }], activation: { x: 7, y: 7, width: 4, height: 2 } })
     expect(editor.getSnapshot().document.entities.find(entity => entity.id === id)?.activation).toEqual({ x: 7, y: 7, width: 4, height: 2 })
   })
 
@@ -232,7 +235,7 @@ describe('component and signal commands', () => {
   })
   it('deletes components, orphaned channels and affected links in one undo operation', () => {
     const editor = model()
-    const prism = editor.place('prismWheel', { x: 5, y: 6 })
+    const prism = editor.place('rhythmLock', { x: 5, y: 6 })
     const gate = editor.place('gate', { x: 12, y: 9 })
     editor.connect({ from: prism, output: 'active', to: gate, input: 'open' })
     const before = canonicalJson(editor.getSnapshot().document)
@@ -243,7 +246,7 @@ describe('component and signal commands', () => {
   })
   it('erases a whole multi-cell component and its links when any footprint cell is touched', () => {
     const editor = model()
-    const prism = editor.place('prismWheel', { x: 5, y: 6 })
+    const prism = editor.place('rhythmLock', { x: 5, y: 6 })
     const gate = editor.place('gate', { x: 12, y: 9 })
     editor.connect({ from: prism, output: 'active', to: gate, input: 'open' })
     const before = canonicalJson(editor.getSnapshot().document)
@@ -256,7 +259,7 @@ describe('component and signal commands', () => {
   })
   it('copies internal links to fresh IDs, excludes external links and reuses processed channels', () => {
     const editor = model()
-    const prism = editor.place('prismWheel', { x: 3, y: 4 })
+    const prism = editor.place('rhythmLock', { x: 3, y: 4 })
     const gate = editor.place('gate', { x: 6, y: 4 })
     const external = editor.place('gate', { x: 10, y: 4 })
     editor.connect({ from: prism, output: 'active', to: gate, input: 'open' })
@@ -275,8 +278,8 @@ describe('component and signal commands', () => {
   })
   it('replaces a connected input atomically and rejects invalid types without losing the old link', () => {
     const editor = model()
-    const first = editor.place('prismWheel', { x: 3, y: 4 })
-    const second = editor.place('compassBeacon', { x: 8, y: 4 })
+    const first = editor.place('rhythmLock', { x: 3, y: 4 })
+    const second = editor.place('stabilityBridge', { x: 8, y: 4 })
     const pulse = editor.place('resonanceSwitch', { x: 12, y: 4 })
     const gate = editor.place('gate', { x: 18, y: 4 })
     editor.connect({ from: first, output: 'active', to: gate, input: 'open' })
@@ -289,8 +292,8 @@ describe('component and signal commands', () => {
   })
   it('previews replacement without allocating IDs, notifying or changing history and commits once', () => {
     let ids = 0
-    const editor = new EditorModel(createLevelV2(), () => `preview-test-${++ids}`)
-    const first = editor.place('prismWheel', { x: 3, y: 4 }), second = editor.place('compassBeacon', { x: 8, y: 4 }), gate = editor.place('gate', { x: 18, y: 4 })
+    const editor = new EditorModel(webLevelV2(), () => `preview-test-${++ids}`)
+    const first = editor.place('rhythmLock', { x: 3, y: 4 }), second = editor.place('stabilityBridge', { x: 8, y: 4 }), gate = editor.place('gate', { x: 18, y: 4 })
     editor.connect({ from: first, output: 'active', to: gate, input: 'open' })
     const before = editor.getSnapshot(), allocated = ids
     let notices = 0
@@ -308,7 +311,7 @@ describe('component and signal commands', () => {
     expect(editor.connect(proposed)).toBe(false); expect(editor.getSnapshot()).toBe(connected); expect(ids).toBe(currentIds)
   })
   it('rejects preview cycles and incompatible ports while retaining the current input and redo', () => {
-    const editor = model(), first = editor.place('prismWheel', { x: 3, y: 4 }), second = editor.place('compassBeacon', { x: 8, y: 4 }), pulse = editor.place('resonanceSwitch', { x: 12, y: 4 })
+    const editor = model(), first = editor.place('rhythmLock', { x: 3, y: 4 }), second = editor.place('stabilityBridge', { x: 8, y: 4 }), pulse = editor.place('resonanceSwitch', { x: 12, y: 4 })
     editor.connect({ from: first, output: 'active', to: second, input: 'enabled' })
     editor.setTitle('Later name'); editor.undo()
     const before = editor.getSnapshot()
@@ -318,7 +321,7 @@ describe('component and signal commands', () => {
     expect(editor.getSnapshot()).toBe(before); expect(editor.redo()).toBe(true)
   })
   it('enforces source fan-out in previews while allowing an unchanged eighth connection', () => {
-    const editor = model(), source = editor.place('prismWheel', { x: 3, y: 4 })
+    const editor = model(), source = editor.place('rhythmLock', { x: 3, y: 4 })
     const gates = Array.from({ length: 9 }, (_, index) => editor.place('gate', { x: 2 + index * 3, y: 8 }))
     for (const to of gates.slice(0, 8)) editor.connect({ from: source, output: 'active', to, input: 'open' })
     const before = editor.getSnapshot()
@@ -342,17 +345,17 @@ describe('history, regional clipboard and resize', () => {
     const editor = new EditorModel(blankSheet(), () => crypto.randomUUID())
     const body = editor.place('checkpoint', { x: 20, y: 10 })
     const track = editor.place('railPlatform', { x: 8, y: 8 })
-    const shore = editor.place('quietCrystal', { x: 8, y: 11 })
+    const shore = editor.place('rhythmLock', { x: 8, y: 11 })
     editor.editEntity(shore, { activation: { x: 18, y: 9, width: 3, height: 2 } })
-    const ferry = placeLegacy(editor, 'ferryPlatform', { x: 6, y: 5 })
-    editor.editEntity(ferry, { activation: { x: 6, y: 3, width: 5, height: 2 } })
+    const elevator = placeLegacy(editor, 'tiltElevator', { x: 2, y: 8 })
+    editor.editEntity(elevator, { activation: { x: 2, y: 6, width: 17, height: 2 } })
     const before = editor.getSnapshot()
     const analysis = analyzeResize(before.document, 16, 12)
     expect(analysis.blockers).toEqual(expect.arrayContaining([
       expect.objectContaining({ entityId: body, reason: 'Component exceeds proposed bounds' }),
       expect.objectContaining({ entityId: track, reason: 'Movement track footprint exceeds proposed bounds' }),
       expect.objectContaining({ entityId: shore, reason: 'Activation area exceeds proposed bounds' }),
-      expect.objectContaining({ entityId: ferry, reason: 'Travelling activation area exceeds proposed bounds' }),
+      expect.objectContaining({ entityId: elevator, reason: 'Travelling activation area exceeds proposed bounds' }),
     ]))
     expect(analysis.minimumWidth).toBe(21)
     expect(analysis.minimumHeight).toBe(12)
@@ -366,9 +369,9 @@ describe('history, regional clipboard and resize', () => {
     const editor = new EditorModel(blankSheet())
     editor.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' })
     editor.paint([{ x: 4, y: 4 }], { layer: 'terrain', value: 'solid' })
-    editor.paint([{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
-    editor.paint([{ x: 21, y: 8 }], { layer: 'front', value: 'star' })
-    editor.paint([{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
+    importLegacyPaint(editor, [{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
+    importLegacyPaint(editor, [{ x: 21, y: 8 }], { layer: 'front', value: 'star' })
+    importLegacyPaint(editor, [{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
     const before = editor.getSnapshot()
     expect(analyzeResize(before.document, 16, 12).cropped).toEqual({ terrain: 1, back: 1, front: 2 })
     expect(analyzeResize(before.document, 128, 64)).toMatchObject({ minimumWidth: 16, minimumHeight: 12, cropped: { terrain: 0, back: 0, front: 0 }, blockers: [] })
@@ -380,8 +383,8 @@ describe('history, regional clipboard and resize', () => {
   it('resizes all layers as one reversible transaction and treats unchanged dimensions as a no-op', () => {
     const editor = new EditorModel(blankSheet())
     editor.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' })
-    editor.paint([{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
-    editor.paint([{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
+    importLegacyPaint(editor, [{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
+    importLegacyPaint(editor, [{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
     const before = editor.getSnapshot()
     expect(editor.resize(32, 18)).toBe(false)
     expect(editor.getSnapshot()).toBe(before)
@@ -397,17 +400,17 @@ describe('history, regional clipboard and resize', () => {
   })
   it('copies tiles and complete components together and preserves all layers on undo', () => {
     const editor = model()
-    editor.paintRectangle({ x: 2, y: 3, width: 4, height: 2 }, { layer: 'front', value: 'grass' })
+    editor.paintRectangle({ x: 2, y: 4, width: 4, height: 1 }, { layer: 'terrain', value: 'solid' })
     editor.place('checkpoint', { x: 3, y: 3 })
     const clipboard = editor.copyRegion({ x: 2, y: 3, width: 4, height: 2 })
     editor.paste(clipboard, { x: 20, y: 3 })
-    expect(editor.getSnapshot().document.decorations.front[3 * 32 + 20]).toBe('grass')
+    expect(editor.getSnapshot().document.terrain[4 * 32 + 20]).toBe('solid')
     expect(editor.getSnapshot().document.entities.some(entity => entity.kind === 'checkpoint' && entity.x === 21)).toBe(true)
-    editor.undo(); expect(editor.getSnapshot().document.decorations.front[3 * 32 + 20]).toBe('none')
+    editor.undo(); expect(editor.getSnapshot().document.terrain[4 * 32 + 20]).toBe('empty')
   })
   it('grows without shifting content and rejects a crop that strands entities or tracks', () => {
     const editor = model()
-    editor.paint([{ x: 4, y: 4 }], { layer: 'back', value: 'star' })
+    importLegacyPaint(editor, [{ x: 4, y: 4 }], { layer: 'back', value: 'star' })
     editor.resize(64, 32)
     expect(editor.getSnapshot().document.decorations.back[4 * 64 + 4]).toBe('star')
     expect(editor.getSnapshot().document.terrain[20 * 64 + 50]).toBe('empty')
@@ -486,9 +489,13 @@ describe('reusable alpine themes', () => {
     expect(validateLevelV2(JSON.parse(canonicalJson(editor.getSnapshot().document)), 'draft')).toEqual([])
     editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
     editor.redo(); expect(editor.getSnapshot().document.themeId).toBe('alpine-snow')
-    editor.setAssetPack('paper-theatre-v1'); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
+    const current = editor.getSnapshot()
+    expect(() => editor.setAssetPack('paper-theatre-v1')).toThrow(/only on Mobile/)
+    expect(editor.getSnapshot()).toBe(current)
+    editor.setAssetPack('round-door-gouache-v1'); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
     editor.undo(); expect(editor.getSnapshot().document.themeId).toBe('alpine-snow')
-    editor.replace(createLevelV2()); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
+    const legacy = { ...webLevelV2() }; delete legacy.themeId
+    editor.replace(legacy); expect(editor.getSnapshot().document).not.toHaveProperty('themeId')
   })
   it('imports each horizontal material example with ordinary validation and restores the prior sheet', () => {
     for(const zone of ['rain','snow']) {
@@ -577,7 +584,7 @@ describe('Folded wind version 2 authoring', () => {
 
   it('upgrades only one legacy wind while preserving identity, field geometry, force and links', () => {
     const editor = model(), first = editor.place('windField', { x: 8, y: 5 }), second = editor.place('windField', { x: 15, y: 5 })
-    const source = editor.place('echoBellows', { x: 22, y: 5 })
+    const source = editor.place('stabilityBridge', { x: 22, y: 5 })
     editor.connect({ from: source, output: 'active', to: first, input: 'enabled' })
     const placed = editor.getSnapshot().document
     const legacy = { ...placed, channels: placed.channels.map(channel => channel.source === 'tiltX' ? { ...channel, source: 'tiltY' as const } : channel), entities: placed.entities.map(item => item.kind === 'windField' ? { ...item, definitionVersion: 1 as const, activation: { x: 2, y: 11, width: 3, height: 2 }, parameters: { ...item.parameters, force: 720 } } : item) }

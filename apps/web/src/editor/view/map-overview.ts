@@ -1,5 +1,4 @@
 import { COMPONENTS, type LevelDocumentV2 } from '@journalocracy/contracts'
-import { decorationVisibility } from '../../art/decoration-visibility'
 import { lowArchSolidRects } from '../core/spike-attachment'
 
 // One pixel per authored cell, rebuilt only for a new immutable document/layer
@@ -15,15 +14,8 @@ export function mapOverview(level: LevelDocumentV2, back: boolean, front: boolea
   const ctx = canvas.getContext('2d')
   if (!ctx) return null
   if (!level.alpineBackground) { ctx.fillStyle = '#f0e6d2'; ctx.fillRect(0, 0, width, height) }
-  const visibility = decorationVisibility(level)
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     const index = y * width + x
-    for (const layer of ['back', 'front'] as const) {
-      const kind = level.decorations[layer][index]
-      if ((layer === 'back' ? back : front) && kind !== 'none' && !visibility.hiddenReason(kind, index)) {
-        ctx.fillStyle = layer === 'back' ? '#b9cdcb' : '#5c8b7a'; ctx.fillRect(x, y, 1, 1)
-      }
-    }
     if (level.terrain[index] !== 'empty') {
       ctx.fillStyle = level.terrain[index] === 'solid' ? '#223c42' : '#927e63'; ctx.fillRect(x, y, 1, 1)
     }

@@ -47,7 +47,6 @@ export function requiredSensorAction(entity: LevelEntity, source?: ChannelSource
   if (entity.kind === 'foldingBridge') return `Tilt ${p.foldDirection} at least ${Number(p.target) - Number(p.tolerance)}; hold the lowered board for ${hold} s.`
   if (entity.kind === 'rhythmLock') return `Send ${p.beats} beats, ${Number(p.intervalMs) / 1000} s apart (±${Number(p.toleranceMs) / 1000} s).`
   if (entity.kind === 'resonanceSwitch') return 'Send one gentle motion pulse to toggle its linked response.'
-  if (entity.kind === 'ferryPlatform') return isMovingMarkedShore(entity) ? 'Enter the moving Marked shore, keep neutral briefly, then tilt left or right. Jumping inside the area keeps control; reboard after docking.' : 'Board the ferry, keep neutral briefly, then hold left or right. Reboard after docking.'
   if (entity.kind === 'tiltElevator') return isMovingMarkedShore(entity) ? 'Enter the moving Marked shore, keep neutral at each stop, then tilt forward to rise or back to descend. Jumping inside the area keeps control.' : 'Board the elevator, keep neutral at each stop, then tilt forward to rise or back to descend.'
   if (entity.kind === 'railPlatform') return isMovingMarkedShore(entity) ? 'Tilt left or right inside the moving Marked shore. Jumping inside the area keeps control.' : 'Tilt left or right inside its Marked shore to move along the track.'
   if (entity.kind === 'windField') {
@@ -56,10 +55,6 @@ export function requiredSensorAction(entity: LevelEntity, source?: ChannelSource
     return `${action} ${isWindFieldControl(entity) ? 'Control this wind anywhere inside its entire field, including while jumping.' : 'Legacy wind accepts input only in its separate fixed Marked shore.'}`
   }
   if (entity.kind === 'stabilityBridge') return `Keep stability at least ${p.threshold} for ${hold} s; the bridge lasts ${Number(p.holdMs) / 1000} s.`
-  if (entity.kind === 'quietCrystal') return `Keep the input at or below ${p.threshold} for ${hold} s.`
-  if (entity.kind === 'proximityWard') return `Send an uncover pulse for ${Number(p.durationMs) / 1000} s of protection.`
-  if (entity.kind === 'pressureLift') return `Change pressure around ballast ${p.ballast} to move the island.${isMovingMarkedShore(entity) ? ' Control continues while jumping inside its moving Marked shore.' : ''}`
-  if (entity.kind === 'regionStar') return 'Choose a coarse region value to seed its constellation.'
   if (entity.kind === 'slideZone') {
     const direction = entity.definitionVersion < 2 ? 'right' : p.direction === 'both' ? 'left or right' : String(p.direction)
     return `Enter this reach, return tilt to Neutral, then hold Tilt ${direction} to slide. Keep holding that direction to continue; return to Neutral before reversing.`
@@ -113,7 +108,7 @@ export function sensorFeedback(entity: LevelEntity, state: DesktopState): Sensor
     if (transport.docked && !transport.departureReady) return { text: 'Waiting for neutral · keep the boarding input centred' }
     return { text: transport.docked ? 'Ready to depart · hold a direction' : mechanism?.active ? 'Moving · release to return to neutral' : 'Stopped along the route · hold a direction to continue' }
   }
-  if (entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator') return { text: moving ? mechanism?.active ? 'Moving · control continues inside the moving Marked shore' : 'Ready here · use Neutral, then a direction' : 'Board this vehicle to control it' }
+  if (entity.kind === 'tiltElevator') return { text: moving ? mechanism?.active ? 'Moving · control continues inside the moving Marked shore' : 'Ready here · use Neutral, then a direction' : 'Board this vehicle to control it' }
   if (entity.kind === 'piton' && state.alpine?.confirmed.includes(entity.id)) return { text: 'Activated · piton confirmed' }
   // Cavern/alpine reaches have their own runtime and do not expose generic
   // mechanism activation or dwell. Do not invent a completion percentage.
@@ -121,13 +116,13 @@ export function sensorFeedback(entity: LevelEntity, state: DesktopState): Sensor
   if (mechanism?.blocked) return { text: 'Blocked · move clear of the responding object' }
   if (mechanism && !mechanism.enabled) return { text: 'Disabled by a linked signal' }
   // Continuous active flags mean input/response, rather than completion.
-  if (mechanism?.inputValue != null && (entity.kind === 'railPlatform' || entity.kind === 'pressureLift')) return { text: `Track position · ${Math.round(fraction(mechanism.progress) * 100)}%` }
+  if (mechanism?.inputValue != null && entity.kind === 'railPlatform') return { text: `Track position · ${Math.round(fraction(mechanism.progress) * 100)}%` }
   if (mechanism && entity.kind === 'windField' && mechanism.inputValue != null) return windFeedback(entity, mechanism.windStrength)
   if (['stabilityBridge', 'foldingBridge', 'prismBridge', 'compassBridge'].includes(entity.kind)) {
     if (mechanism?.materialized) return { text: 'Activated' }
     if (entity.kind === 'prismBridge' && mechanism?.locked) return { text: `Calibrated · unfolding ${Math.round(fraction(mechanism.foldProgress) * 100)}%` }
     if (entity.kind === 'stabilityBridge' && mechanism?.active) return { text: 'Charged · move clear so the bridge can appear' }
-  } else if (!['railPlatform', 'pressureLift', 'windField'].includes(entity.kind) && mechanism?.active) return { text: 'Activated' }
+  } else if (!['railPlatform', 'windField'].includes(entity.kind) && mechanism?.active) return { text: 'Activated' }
   const nearby = state.station?.id === entity.id || state.nearbyStations.includes(entity.id) || (moving && state.eligibleMovingIds?.includes(entity.id)) || mechanism?.inputValue != null
   if (!nearby) return { text: 'Move into the Marked shore on solid ground' }
   if (entity.kind === 'rhythmLock') return { text: `Rhythm · ${mechanism?.beats ?? 0} / ${entity.parameters.beats} beats`, progress: fraction(mechanism?.progress ?? 0), progressLabel: 'Beats received' }

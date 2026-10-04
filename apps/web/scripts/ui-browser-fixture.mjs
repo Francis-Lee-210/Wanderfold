@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { retainedFixtureDocument, includedByAppearance } from './retained-browser-fixture.mjs'
 import { canonicalHash, parseLevelV2, PLAYTEST_LIMITS } from '../../../packages/contracts/dist/index.js'
 
 // Fictional transport data only. No account service or database is contacted.
 const source = JSON.parse(await readFile(new URL('../../../docs/evidence/2026-09-08-editor/authored-map.v2.json', import.meta.url), 'utf8'))
-const document = parseLevelV2({ ...source, title: 'A quiet crossing' })
+const document = retainedFixtureDocument(source, 'A quiet crossing')
 const date = '2026-10-02T00:00:00.000Z'
 export const uiFixture = {
   draftId: '36be5fda-02eb-4d76-a8c3-77c938bb10cd',
@@ -24,7 +25,7 @@ export async function installUiBrowserFixture(page, origin, options = {}) {
   let profile = settings.profile ? { ...author, id: settings.role === 'admin' ? 'a9b20d2c-af8e-4773-806e-471e2d2c8c68' : author.id, revision: 1 } : null
   let record = { id: uiFixture.draftId, title: document.title, document, schemaVersion: 2, revision: 3, contentHash, archivedAt: null, createdAt: date, updatedAt: date }
   const snapshot = { id: 'd9c31a11-fad3-4e9b-8636-7c6f28fbc6dc', title: document.title, contentHash, schemaVersion: 2, rulesVersion: document.rulesVersion, assetPackId: document.assetPackId }
-  const version = { id: uiFixture.versionId, number: 1, description: 'Follow the paper path, cross the gap and reach the exit.', difficulty: 'gentle', sources: [], approvedAt: date, snapshot }
+  const version = { id: uiFixture.versionId, number: 1, description: 'Follow the painted path, cross the gap and reach the exit.', difficulty: 'gentle', sources: [], approvedAt: date, snapshot }
   const publication = { id: uiFixture.publicationId, author, version }
   const managed = { id: publication.id, draftId: record.id, revision: 1, currentVersionId: version.id, hiddenAt: null, blockedAt: null, blockedReason: null, author }
   const submission = { id: uiFixture.submissionId, number: 2, description: 'A quieter route with a wider landing.', difficulty: 'gentle', sources: [], status: 'pending', createdAt: date, reviewedAt: null, reviewReason: null, snapshot: { ...snapshot, draftRevision: record.revision } }
@@ -62,18 +63,19 @@ export async function installUiBrowserFixture(page, origin, options = {}) {
     if (path === '/api/v1/moderation/community-reports') return json({ items: [], nextCursor: null })
     if (path === '/api/v1/community/rankings') {
       const rating = url.searchParams.get('sort') === 'rating'
-      return json({ sort: rating ? 'rating' : 'votes', formula: rating ? 'rating-v1' : null, minimumReviews: rating ? 5 : 0, priorMean: rating ? 3 : null, priorReviews: rating ? 5 : null, items: settings.empty || rating ? [] : [{ id: publication.id, versionNumber: 1, versionId: version.id, title: document.title, author: author.displayName, votes: 3, reviewCount: 0, averageRating: null, rankingScore: 3, createdAt: date }], nextCursor: null })
+      const items = settings.empty || rating || !includedByAppearance(url, document) ? [] : [{ id: publication.id, versionNumber: 1, versionId: version.id, title: document.title, author: author.displayName, votes: 3, reviewCount: 0, averageRating: null, rankingScore: 3, createdAt: date }]
+      return json({ sort: rating ? 'rating' : 'votes', formula: rating ? 'rating-v1' : null, minimumReviews: rating ? 5 : 0, priorMean: rating ? 3 : null, priorReviews: rating ? 5 : null, items, nextCursor: null })
     }
     if (path === `/api/v1/community/publications/${publication.id}/feedback` || path === `/api/v1/community/publications/${publication.id}/my-feedback`) return json({ publicationId: publication.id, currentVersionId: version.id, voteCount: 3, voted: false, reviewCount: 0, averageRating: null, canVote: false, canReview: false })
     if (path === `/api/v1/community/publications/${publication.id}/reviews`) return json({ items: [], nextCursor: null })
-    if (path === '/api/v1/community/publications') return json({ items: settings.empty ? [] : [publication], nextCursor: null })
+    if (path === '/api/v1/community/publications') return json({ items: settings.empty || !includedByAppearance(url, document) ? [] : [publication], nextCursor: null })
     if (path === `/api/v1/community/authors/${author.id}`) return json({ author })
-    if (path === `/api/v1/community/publications/${publication.id}/versions`) return json({ items: [version], nextCursor: null })
+    if (path === `/api/v1/community/publications/${publication.id}/versions`) return json({ items: includedByAppearance(url, document) ? [version] : [], nextCursor: null })
     if (path === `/api/v1/community/publications/${publication.id}` || path === `/api/v1/community/publications/${publication.id}/versions/1`) return json({ ...publication, document })
-    if (path === '/api/v1/author/publications') return json({ items: settings.empty ? [] : [{ ...managed, latestSubmission: submission }], nextCursor: null })
-    if (path === `/api/v1/author/publications/${publication.id}/submissions`) return json({ publication: managed, items: [submission], nextCursor: null })
+    if (path === '/api/v1/author/publications') return json({ items: settings.empty || !includedByAppearance(url, document) ? [] : [{ ...managed, latestSubmission: submission }], nextCursor: null })
+    if (path === `/api/v1/author/publications/${publication.id}/submissions`) return json({ publication: managed, items: includedByAppearance(url, document) ? [submission] : [], nextCursor: null })
     if (path.endsWith('/play-results')) return json({ items: [], nextCursor: null })
-    if (path === '/api/v1/moderation/submissions') return json({ items: settings.empty ? [] : [{ publication: managed, submission, canReview: true }], nextCursor: null })
+    if (path === '/api/v1/moderation/submissions') return json({ items: settings.empty || !includedByAppearance(url, document) ? [] : [{ publication: managed, submission, canReview: true }], nextCursor: null })
     if (path === `/api/v1/submissions/${submission.id}`) return json({ publication: managed, submission, document })
     if (path === '/api/v1/moderation/blocked-publications' || path.endsWith('/reports') || path === '/api/v1/community/my-reports') return json({ items: [], nextCursor: null })
     if (path === `/api/v1/drafts/${record.id}/publication`) return json({ publication: profile ? managed : null })
@@ -86,9 +88,9 @@ export async function installUiBrowserFixture(page, origin, options = {}) {
         versions = [next, ...versions]; return json(next, 201)
       }
       if (id) return json(versions.find(row => row.id === id), versions.some(row => row.id === id) ? 200 : 404)
-      return json({ versions: versions.map(({ document: _document, ...summary }) => summary), nextCursor: null })
+      return json({ versions: versions.filter(row => includedByAppearance(url, row.document)).map(({ document: _document, ...summary }) => summary), nextCursor: null })
     }
-    if (path === `/api/v1/drafts/${record.id}/playtest-sessions`) return json({ sessions, nextCursor: null })
+    if (path === `/api/v1/drafts/${record.id}/playtest-sessions`) return json({ sessions: includedByAppearance(url, document) ? sessions : [], nextCursor: null })
     if (path === '/api/v1/playtest-sessions' && request.method() === 'POST') {
       const body = request.postDataJSON(); phoneSession = { ...phoneSession, snapshot: { ...phoneSession.snapshot, draftRevision: body.expectedRevision, title: record.title, contentHash: record.contentHash } }; sessions = [phoneSession]
       return json({ created: true, session: phoneSession, access: { token: 'A'.repeat(43), pin: '001234', qrUrl: `swaybound://play/session?token=${'A'.repeat(43)}` } }, 201)
@@ -97,7 +99,7 @@ export async function installUiBrowserFixture(page, origin, options = {}) {
     if (path === '/api/v1/drafts') {
       assert.equal(request.headers()['x-swaybound-account'], account.id)
       if (request.method() === 'POST') { const body = request.postDataJSON(); record = { ...record, id: '295c2b4b-6736-4654-9891-c8fde427209b', document: body.document, title: body.document.title, contentHash: await canonicalHash(body.document), revision: 1 }; return json(record, 201) }
-      return json({ drafts: settings.empty || (url.searchParams.get('state') === 'archived') !== (record.archivedAt !== null) ? [] : [record], nextCursor: null })
+      return json({ drafts: settings.empty || !includedByAppearance(url, record.document) || (url.searchParams.get('state') === 'archived') !== (record.archivedAt !== null) ? [] : [record], nextCursor: null })
     }
     if (path === `/api/v1/drafts/${record.id}/archive`) { const body = request.postDataJSON(); record = { ...record, archivedAt: body.archived ? date : null, revision: record.revision + 1 }; return json(record) }
     if (path === `/api/v1/drafts/${record.id}`) {

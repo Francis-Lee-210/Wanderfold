@@ -10,9 +10,16 @@ import { RemoteDraft } from './remote-draft'
 import { errorMessage, localApi } from './api'
 import type { Account, ServerDraft } from './api'
 import './save-status.css'
+import { assertWebAvailable, getWebAvailability } from '../editor/web-availability'
+import { WebUnavailableNotice } from '../editor/WebUnavailableNotice'
 
 export type LeaveGuard = MutableRefObject<(() => Promise<boolean>) | null>
-export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, sessionValid }: { account: Account | null; record: ServerDraft | null; onBack: (discardRecovery?: boolean) => void; onOpen: (record: ServerDraft) => void; leaveGuardRef: LeaveGuard; sessionValid: boolean }) {
+interface ProjectEditorProps { account: Account | null; record: ServerDraft | null; onBack: (discardRecovery?: boolean) => void; onOpen: (record: ServerDraft) => void; leaveGuardRef: LeaveGuard; sessionValid: boolean }
+export function ProjectEditor(props: ProjectEditorProps) {
+  const availability = props.record && getWebAvailability(props.record.document)
+  return availability && !availability.available ? <WebUnavailableNotice availability={availability} onBack={props.onBack} /> : <AvailableProjectEditor {...props} />
+}
+function AvailableProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, sessionValid }: ProjectEditorProps) {
   const [remote] = useState(() => account && record ? new RemoteDraft(account.id, record, localApi.forAccount(account.id)) : null)
   const [draft] = useState(() => remote?.draft ?? openBrowserDraft())
   const state = useSyncExternalStore(remote?.subscribe ?? (() => () => {}), remote?.getSnapshot ?? (() => null))
@@ -108,6 +115,7 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
     {discard && <div className="decision-backdrop"><section role="dialog" {...discardDialog} aria-modal="true" aria-labelledby="discard-title"><h2 id="discard-title">Replace the open map?</h2><p>Reloading discards this editor’s changes. Export JSON or duplicate this level first if you want to keep them.</p><button disabled={busy} onClick={() => setDiscard(false)}>Keep editing</button><button className="primary-button" disabled={busy} onClick={() => { void action(async () => {
       if (!remote) return
       const latest = await localApi.forAccount(remote.owner).get(remote.id)
+      assertWebAvailable(latest.document)
       if (!session.current || account?.id !== remote.owner) throw new Error('The account session changed. Check your session before reloading.')
       if (!await draft.clearForReload(() => session.current && account?.id === remote.owner)) throw new Error('Another tab or a storage error prevented replacement. Export your copy and close the other tab, then reopen this project.')
       onOpen(latest)

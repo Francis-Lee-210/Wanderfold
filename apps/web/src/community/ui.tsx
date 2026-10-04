@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useModalDialog } from '../dialog/use-modal-dialog'
-import { CHANNELS, upgradeV1ToV2 } from '@journalocracy/contracts'
+import { CHANNELS } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
-import { renderPaperMap } from '../editor/view/paper-renderer'
+import { renderMap } from '../editor/view/map-renderer'
+import { getWebAvailability } from '../editor/web-availability'
 import type { Viewport } from '../editor/view/viewport'
 
 export function Feedback({ error, notice }: { error: string; notice: string }) {
@@ -20,7 +21,11 @@ export function Dialog({ title, onClose, busy, returnFocus, children }: { title:
   return <div className="community-backdrop"><section role="dialog" aria-modal="true" aria-label={title} className="community-dialog" {...modal}><header><div><p className="eyebrow">Publication</p><h2>{title}</h2></div><button aria-label={`Close ${title}`} disabled={busy} onClick={onClose}>Close ×</button></header>{children}</section></div>
 }
 export function MapPreview({ document, title }: { document: LevelDocumentV1 | LevelDocumentV2; title: string }) {
-  const map = document.schemaVersion === 2 ? document : upgradeV1ToV2(document, title)
+  const availability = getWebAvailability(document)
+  if (!availability.available) return <p role="status" className="community-warning">{availability.message}</p>
+  return <AvailableMapPreview document={document as LevelDocumentV2} title={title} />
+}
+function AvailableMapPreview({ document: map, title }: { document: LevelDocumentV2; title: string }) {
   const canvas = useRef<HTMLCanvasElement>(null); const drag = useRef<{ x: number; y: number } | null>(null)
   const [size, setSize] = useState({ width: 800, height: 350 }); const [view, setView] = useState<Viewport | null>(null)
   const [links, setLinks] = useState(false)
@@ -36,7 +41,7 @@ export function MapPreview({ document, title }: { document: LevelDocumentV1 | Le
     const ratio = Math.min(window.devicePixelRatio || 1, 2); node.width = Math.round(size.width * ratio); node.height = Math.round(size.height * ratio)
     const context = node.getContext('2d'); if (!context) return
     context.scale(ratio, ratio)
-    renderPaperMap(context, size, fitted, map, { selectedIds: [], grid: false, back: true, front: true, links })
+    renderMap(context, size, fitted, map, { selectedIds: [], grid: false, back: true, front: true, links })
   }, [size, fitted, map, links])
   function zoom(factor: number) {
     const scale = Math.min(3, Math.max(.02, fitted.scale * factor))

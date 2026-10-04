@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto'
 import { canonicalJson, parseLevelV2, PUBLICATION_LIMITS } from '@journalocracy/contracts'
-import type { Prisma } from '../generated/prisma/client.js'
+import { Prisma } from '../generated/prisma/client.js'
 import type { Database } from '../database.js'
 import { ApiError, exactBody, revision } from '../http/errors.js'
+import { excludesSnapshot, versionListFilter, type ExcludedAssetPack } from '../snapshots/list-filter.js'
 import { savedSnapshot } from '../snapshots/store.js'
 import { snapshotDocument } from '../playtests/documents.js'
 import { LOCAL_PLAYTEST_RUNTIME } from '../playtests/runtime.js'
@@ -63,16 +64,41 @@ export class PublishingStore {
     if (!draft) throw missing()
     return { publication: draft.publication ? managedView(draft.publication) : null }
   }
-  async ownPublications(userId: string, cursor?: string) {
+  async ownPublications(userId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
+    if (excludeAssetPack) return this.filteredManagedPublications(userId, cursor, excludeAssetPack)
     const where = { author: { userId } }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publication.findFirst({ where: { ...where, id: cursor } }) : null)
     return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: true, versions: { orderBy: { number: 'desc' }, take: 1, include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null }))
   }
-  async blockedPublications(userId: string, cursor?: string) {
+  async blockedPublications(userId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     this.admin(userId)
+    if (excludeAssetPack) return this.filteredManagedPublications(userId, cursor, excludeAssetPack, true)
     const where: Prisma.PublicationWhereInput = { blockedAt: { not: null } }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publication.findFirst({ where: { ...where, id: cursor } }) : null)
     return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: true, versions: { orderBy: { number: 'desc' }, take: 1, include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null, canModerate: row.author.userId !== userId }))
+  }
+  /** Select the same latest fixed submission that the managed card displays.
+   * SQL applies this correlated predicate before pagination; repeatable read keeps
+   * the selected IDs and the subsequently loaded card versions consistent. */
+  private async filteredManagedPublications(userId: string, cursor: string | undefined, excludeAssetPack: ExcludedAssetPack, moderator = false) {
+    return this.database.$transaction(async transaction => {
+      const where: Prisma.PublicationWhereInput = moderator ? { blockedAt: { not: null } } : { author: { userId } }
+      const include = { author: true, versions: { orderBy: { number: 'desc' as const }, take: 1, include: versionInclude } } as const
+      const boundary = cursorCheck(cursor, cursor ? await transaction.publication.findFirst({ where: { ...where, id: cursor }, include }) : null)
+      if (boundary && (!boundary.versions[0] || excludesSnapshot(boundary.versions[0].snapshot, excludeAssetPack))) throw new ApiError(400, 'INVALID_CURSOR', 'This list changed. Refresh its first page.')
+      const ids = await transaction.$queryRaw<Array<{ id: string }>>(Prisma.sql`
+        SELECT p.id FROM publication p
+        JOIN author_profile a ON a.id = p.author_id
+        JOIN LATERAL (SELECT v.snapshot_id FROM publication_version v WHERE v.publication_id = p.id ORDER BY v.number DESC LIMIT 1) latest ON true
+        JOIN playtest_snapshot s ON s.id = latest.snapshot_id
+        WHERE ${moderator ? Prisma.sql`p.blocked_at IS NOT NULL` : Prisma.sql`a.user_id = ${userId}`}
+          AND s.schema_version <> 1 AND s.asset_pack_id <> ${excludeAssetPack}
+          ${boundary ? Prisma.sql`AND (p.created_at < ${boundary.createdAt} OR (p.created_at = ${boundary.createdAt} AND p.id < ${boundary.id}::uuid))` : Prisma.empty}
+        ORDER BY p.created_at DESC, p.id DESC LIMIT ${PUBLICATION_LIMITS.pageSize + 1}
+      `)
+      const rows = await transaction.publication.findMany({ where: { ...where, id: { in: ids.map(row => row.id) } }, include, orderBy: [...order] })
+      return page(rows, row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null, ...(moderator ? { canModerate: row.author.userId !== userId } : {}) }))
+    }, { isolationLevel: 'RepeatableRead' })
   }
   async submit(userId: string, draftId: string, value: unknown) {
     const input = submissionInput(value)
@@ -105,9 +131,9 @@ export class PublishingStore {
       return { created: true, publication: managedView(publication), submission: submissionView(submission) }
     })
   }
-  async submissions(userId: string, publicationId: string, cursor?: string) {
+  async submissions(userId: string, publicationId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     const publication = await this.owned(userId, publicationId)
-    const where = { publicationId }
+    const where = { publicationId, ...versionListFilter(excludeAssetPack) }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publicationVersion.findFirst({ where: { ...where, id: cursor } }) : null)
     const result = page(await this.database.publicationVersion.findMany({ where: { ...where, ...(boundary ? { number: { lt: boundary.number } } : {}) }, include: versionInclude, orderBy: { number: 'desc' }, take: PUBLICATION_LIMITS.pageSize + 1 }), submissionView)
     return { publication: managedView(publication), ...result }
@@ -169,7 +195,7 @@ export class PublishingStore {
   async browse(value: unknown) {
     const input = browseInput(value)
     const version: Prisma.PublicationVersionWhereInput = {
-      status: 'approved', ...(input.difficulty ? { difficulty: input.difficulty } : {}), ...(input.source ? { sources: { has: input.source } } : {}),
+      status: 'approved', ...versionListFilter(input.excludeAssetPack), ...(input.difficulty ? { difficulty: input.difficulty } : {}), ...(input.source ? { sources: { has: input.source } } : {}),
       ...(input.search ? { OR: [{ description: { contains: literalSearch(input.search), mode: 'insensitive' } }, { snapshot: { title: { contains: literalSearch(input.search), mode: 'insensitive' } } }] } : {}),
     }
     const where: Prisma.PublicationWhereInput = { ...visible, ...(input.author ? { authorId: input.author } : {}), currentVersion: { is: version } }
@@ -195,17 +221,17 @@ export class PublishingStore {
       return { id: publicationId, author: publicAuthor(publication.author), version: approvedView(row), document: row.snapshot.document }
     }, { isolationLevel: 'RepeatableRead' })
   }
-  async publicHistory(publicationId: string, cursor?: string) {
+  async publicHistory(publicationId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     return this.database.$transaction(async transaction => {
       await this.available(publicationId, transaction)
-      const where = { publicationId, status: 'approved' }
+      const where = { publicationId, status: 'approved', ...versionListFilter(excludeAssetPack) }
       const boundary = cursorCheck(cursor, cursor ? await transaction.publicationVersion.findFirst({ where: { ...where, id: cursor } }) : null)
       return page(await transaction.publicationVersion.findMany({ where: { ...where, ...(boundary ? { number: { lt: boundary.number } } : {}) }, include: versionInclude, orderBy: { number: 'desc' }, take: PUBLICATION_LIMITS.pageSize + 1 }), approvedView)
     }, { isolationLevel: 'RepeatableRead' })
   }
-  async reviewQueue(userId: string, cursor?: string) {
+  async reviewQueue(userId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     this.admin(userId)
-    const where = { status: 'pending' }
+    const where = { status: 'pending', ...versionListFilter(excludeAssetPack) }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publicationVersion.findFirst({ where: { ...where, id: cursor } }) : null)
     return page(await this.database.publicationVersion.findMany({ where: { ...where, ...after(boundary) }, include: { ...versionInclude, publication: { include: { author: true } } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ publication: managedView(row.publication), submission: submissionView(row), canReview: row.publication.author.userId !== userId }))
   }
@@ -226,9 +252,9 @@ export class PublishingStore {
       return { created: true, report: reportView(row) }
     })
   }
-  async reports(userId: string, cursor?: string, moderator = false) {
+  async reports(userId: string, cursor?: string, moderator = false, excludeAssetPack?: ExcludedAssetPack) {
     if (moderator) this.admin(userId)
-    const where = moderator ? { status: 'open' } : { reporterId: userId }
+    const where = { ...(moderator ? { status: 'open' } : { reporterId: userId }), ...(excludeAssetPack ? { version: versionListFilter(excludeAssetPack) } : {}) }
     const boundary = cursorCheck(cursor, cursor ? await this.database.communityReport.findFirst({ where: { ...where, id: cursor } }) : null)
     return page(await this.database.communityReport.findMany({ where: { ...where, ...after(boundary) }, include: { publication: { include: { author: true } } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...reportView(row), ...(moderator ? { canResolve: row.reporterId !== userId && row.publication.author.userId !== userId } : {}) }))
   }
@@ -253,10 +279,14 @@ export class PublishingStore {
       return { report: reportView(updated) }
     })
   }
-  async events(userId: string, publicationId: string, cursor?: string) {
+  async events(userId: string, publicationId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     if (!this.admins.has(userId)) await this.owned(userId, publicationId)
     else if (!await this.database.publication.findUnique({ where: { id: publicationId } })) throw missing()
-    const where = { publicationId }
+    const versions = excludeAssetPack ? await this.database.publicationVersion.findMany({ where: { publicationId }, select: { number: true, snapshot: { select: { schemaVersion: true, assetPackId: true } } }, orderBy: { number: 'desc' } }) : null
+    const where: Prisma.PublicationEventWhereInput = { publicationId, ...(versions ? { AND: [{ OR: [
+      { versionNumber: { in: versions.filter(row => !excludesSnapshot(row.snapshot, excludeAssetPack)).map(row => row.number) } },
+      ...(versions[0] && !excludesSnapshot(versions[0].snapshot, excludeAssetPack) ? [{ versionNumber: null }] : []),
+    ] }] } : {}) }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publicationEvent.findFirst({ where: { ...where, id: cursor } }) : null)
     return page(await this.database.publicationEvent.findMany({ where: { ...where, ...after(boundary) }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ id: row.id, action: row.action, versionNumber: row.versionNumber, reason: row.reason, createdAt: row.createdAt.toISOString() }))
   }

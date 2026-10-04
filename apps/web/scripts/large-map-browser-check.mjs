@@ -59,7 +59,7 @@ export function largeMapScenarios() {
 export async function runLargeMapBrowserChecks() {
   return runSuite('734-w06-large-maps', largeMapScenarios().map(scenario => ({ ...scenario, preserveLegacyMovingShore: true })), [
     'packages/contracts/src/level-v2.ts', 'apps/web/src/editor/core/editor-model.ts',
-    'apps/web/src/editor/view/viewport.ts', 'apps/web/src/editor/view/paper-renderer.ts',
+    'apps/web/src/editor/view/viewport.ts', 'apps/web/src/editor/view/map-renderer.ts',
     'apps/web/src/editor/view/map-overview.ts', 'apps/web/src/editor/view/MapCanvas.tsx',
     'apps/web/src/projects/ProjectEditor.tsx',
   ])

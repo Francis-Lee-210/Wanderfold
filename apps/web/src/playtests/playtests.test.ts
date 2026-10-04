@@ -101,6 +101,28 @@ describe('Playtest owner boundary and temporary access', () => {
     expect(second.model.getSnapshot().notice).toContain('were not received')
     expect(second.api.create).toHaveBeenCalledTimes(1)
   })
+  it('completes an acknowledged Paper retry without sharing access and allows a fresh current revision', async () => {
+    const { model, api, vault } = open(); await ready(model)
+    const original = { requestId: crypto.randomUUID(), revision: 2, contentHash: session.snapshot.contentHash }
+    vault.setAttempt(original)
+    const paper = { ...session, id: crypto.randomUUID(), snapshot: { ...session.snapshot, assetPackId: 'paper-theatre-v1' } }
+    api.create.mockResolvedValueOnce({ session: paper, access: null })
+    const storeAccess = vi.spyOn(vault, 'store')
+    const current = vi.fn(async () => ({ revision: 9, contentHash: session.snapshot.contentHash }))
+    await model.create(current)
+    expect(api.create).toHaveBeenLastCalledWith(draftId, original.revision, original.requestId)
+    expect(current).not.toHaveBeenCalled()
+    expect(model.getSnapshot()).toMatchObject({ pendingRevision: null, access: null, error: expect.stringContaining('only on Mobile') })
+    expect(vault.attempt).toBeNull()
+    expect(new AccessVault('alice', draftId).attempt).toBeNull()
+    expect(storeAccess).not.toHaveBeenCalled()
+    expect(api.create).toHaveBeenCalledTimes(1)
+    await model.create(current)
+    expect(current).toHaveBeenCalledOnce()
+    expect(api.create).toHaveBeenLastCalledWith(draftId, 9, expect.any(String))
+    expect(api.create.mock.calls[1]).not.toEqual([draftId, original.revision, original.requestId])
+    expect(model.getSnapshot().access).toEqual(access)
+  })
   it('does not restore credentials from an in-flight create after logout/disposal', async () => {
     const { model, api } = open(); await ready(model)
     const pending = deferred<CreatedSession>(); api.create.mockReturnValue(pending.promise)
@@ -151,9 +173,9 @@ describe('Playtest owner boundary and temporary access', () => {
     expect(second.api.create.mock.calls[0]).toEqual(args)
     expect(second.vault.attempt).toBeNull()
   })
-  it('withholds access if the created snapshot differs from the acknowledged saved hash', async () => {
+  it.each(['glowworm-gouache-v1', 'paper-theatre-v1'])('retains an uncertain %s attempt when the created snapshot differs from the acknowledged saved hash', async assetPackId => {
     const { model, api, vault } = open(); await ready(model)
-    api.create.mockResolvedValue({ session: { ...session, snapshot: { ...session.snapshot, contentHash: 'b'.repeat(64) } }, access })
+    api.create.mockResolvedValue({ session: { ...session, snapshot: { ...session.snapshot, assetPackId, contentHash: 'b'.repeat(64) } }, access })
     await model.create(async () => ({ revision: 2, contentHash: session.snapshot.contentHash }))
     expect(model.getSnapshot().error).toContain('does not match the acknowledged saved map')
     expect(model.getSnapshot().access).toBeNull()

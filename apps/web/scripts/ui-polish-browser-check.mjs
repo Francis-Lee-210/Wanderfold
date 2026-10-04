@@ -198,6 +198,8 @@ async function checkBrowser(name, browserType, origin) {
     await screenshot(page, `phone-${name}`)
     if (!baseline) {
       await phone.getByRole('button', { name: 'Create playtest', exact: true }).click()
+      assert.ok(!fixture.requests.includes('POST /api/v1/playtest-sessions'), `${name}: fresh phone creation waits for confirmation`)
+      await phone.getByRole('button', { name: 'Create phone playtest', exact: true }).click()
       await phone.getByLabel('Playtest PIN').waitFor()
       await phone.getByText('Client-reported pass', { exact: true }).waitFor()
       await readable(page, `${name} Phone playtest`, results)
@@ -306,6 +308,7 @@ async function checkBrowser(name, browserType, origin) {
       const originalPhone = await unsavedPhone.elementHandle()
       emptyFixture.hold(`/api/v1/drafts/${uiFixture.draftId}`)
       await saveAndPlay.click()
+      await unsavedPhone.getByRole('button', { name: 'Create phone playtest', exact: true }).click()
       await empty.locator('.editor-save-state').filter({ hasText: 'Saving draft' }).waitFor()
       assert.ok(!await unsavedPhone.getByRole('button', { name: 'Close playtest', exact: true }).isEnabled())
       assert.ok(!emptyFixture.requests.includes('POST /api/v1/playtest-sessions'), `${name}: phone snapshot must wait for draft acknowledgement`)

@@ -31,7 +31,7 @@ export function ThemeChangeDialog({ model, profile, revision, onApply, onCancel 
     {preview && <div aria-label="Theme conversion analysis">
       <p>{preview.retainedComponents.length} existing components outside the new palette will be retained.</p>
       {!!retained.size && <ul>{[...retained].map(([label, count]) => <li key={label}>{label}: {count}</li>)}</ul>}
-      {!!preview.retainedDecorationCells && <p>{preview.retainedDecorationCells} existing decoration cells remain; you can clear them with None.</p>}
+      {!!preview.retainedDecorationCells && <p>{preview.retainedDecorationCells} existing decoration cells remain in the map data and display only on Mobile.</p>}
       <ul><li>Terrain cells removed: {preview.resize.cropped.terrain}</li><li>Rear decoration cells removed: {preview.resize.cropped.back}</li><li>Front decoration cells removed: {preview.resize.cropped.front}</li></ul>
       {preview.resize.blockerCount > 0 && <><p>Conversion blocked by {preview.resize.blockerCount} structural footprints. Adjust the boundary or keep the map and move these components first.</p><ul>{preview.resize.blockers.map((blocker, index) => <li key={`${blocker.entityId}-${index}`}>{blocker.label} at ({blocker.location.x}, {blocker.location.y}): {blocker.reason}.</li>)}</ul></>}
     </div>}

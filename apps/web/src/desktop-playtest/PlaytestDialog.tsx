@@ -16,11 +16,12 @@ import { GuideSidebar } from '../learn/GuideSidebar'
 import { HelpButton } from '../learn/HelpButton'
 import { topicForComponent } from '../learn/topics'
 import { pauseForGuide } from '../learn/playtest-help'
+import { getWebAvailability } from '../editor/web-availability'
 
 type PlaytestProgress = 'loaded' | 'completed'
 
 function usesSensorControls(level: LevelDocumentV2) {
-  return level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator') || level.channels.some(channel => sensorResponders(level, channel.source).length > 0)
+  return level.entities.some(entity => entity.kind === 'tiltElevator') || level.channels.some(channel => sensorResponders(level, channel.source).length > 0)
 }
 
 export default function PlaytestDialog({ document: level, sourceLabel = 'Current draft', onClose, onProgress, initialFocusedEntityId, returnFocusRef }: { document: LevelDocumentV2; sourceLabel?: string; onClose: () => void; onProgress?: (status: PlaytestProgress) => void; initialFocusedEntityId?: string | null; returnFocusRef?: RefObject<HTMLElement | null> }) {
@@ -28,6 +29,8 @@ export default function PlaytestDialog({ document: level, sourceLabel = 'Current
   const [session, setSession] = useState<DesktopSession | null>(null)
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
+  const unavailableMessage = getWebAvailability(level).message
+  const problem = unavailableMessage || error
   useEffect(() => {
     const previous = document.activeElement
     const returnTarget = returnFocusRef?.current ?? previous
@@ -38,17 +41,18 @@ export default function PlaytestDialog({ document: level, sourceLabel = 'Current
   useEffect(() => {
     let cancelled = false
     let current: DesktopSession | undefined
+    if (unavailableMessage) return
     void loadDesktopRuntime().then(create => {
       if (cancelled) return
       current = new DesktopSession(create(level)); setSession(current)
     }).catch(failure => { if (!cancelled) setError(failure instanceof Error ? failure.message : 'The player could not start.') })
     return () => { cancelled = true; current?.dispose() }
-  }, [level, retry])
+  }, [level, retry, unavailableMessage])
   return createPortal(<dialog ref={dialog} className="desktop-playtest-dialog paper-dialog" aria-labelledby="desktop-playtest-title" onCancel={event => { event.preventDefault(); session?.command({ type: 'pause', paused: true }) }}>
     <header className="desktop-playtest-header paper-dialog__header"><div><span className="desktop-playtest-eyebrow">Desktop playtest · {sourceLabel}</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor</button></header>
     <div className="paper-dialog__body-shell">
     <div className="paper-dialog__body desktop-playtest-content">
-    {session ? <PlaytestRun level={level} session={session} onProgress={onProgress} initialFocusedEntityId={initialFocusedEntityId} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
+    {session && !unavailableMessage ? <PlaytestRun level={level} session={session} onProgress={onProgress} initialFocusedEntityId={initialFocusedEntityId} /> : <div className="desktop-playtest-loading" role={problem ? 'alert' : 'status'}><p>{problem || 'Preparing your stage…'}</p>{error && !unavailableMessage && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
     </div>
     </div>
     <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses{usesSensorControls(level) && ' · E focuses sensor controls'}</footer>
@@ -64,8 +68,8 @@ function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { l
   const progressCallback = useRef(onProgress)
   useEffect(() => { progressCallback.current = onProgress }, [onProgress])
   function openGuide(id: string) { pauseForGuide(session); setHelp(id) }
-  const hasLegacyTransport = level.entities.some(entity => !isMovingMarkedShore(entity) && (entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator'))
-  const hasStationarySensor = level.entities.some(entity => entity.binding && !isMovingMarkedShore(entity) && !isWindFieldControl(entity) && entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')
+  const hasLegacyTransport = level.entities.some(entity => !isMovingMarkedShore(entity) && entity.kind === 'tiltElevator')
+  const hasStationarySensor = level.entities.some(entity => entity.binding && !isMovingMarkedShore(entity) && !isWindFieldControl(entity) && entity.kind !== 'tiltElevator')
   const ridden = state.riddenTransport
   const riddenEntity = level.entities.find(entity => entity.id === ridden?.id)
   const legacyTransport = ridden && riddenEntity && !isMovingMarkedShore(riddenEntity) ? ridden : null
@@ -160,7 +164,7 @@ function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { l
         <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
         <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
         {!state.station && legacyTransport && <TransportControls key={legacyTransport.id} transport={legacyTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
-        {!state.station && hasLegacyTransport && !legacyTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
+        {!state.station && hasLegacyTransport && !legacyTransport && <p className="desktop-playtest-boarding">Board the elevator to use its live tilt controls.</p>}
         {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity, state.station?.source)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
         <SensorControls level={level} state={state} disabled={paused || state.phase !== 'playing'} send={send} onHelp={openGuide} initialFocusedEntityId={initialFocusedEntityId} />
         {!state.station && hasStationarySensor && <details className="desktop-playtest-inspect">

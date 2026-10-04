@@ -4,6 +4,7 @@ import { RecoveryStore } from '../editor/core/recovery'
 import type { KeyValueStorage, RecoveryRecord } from '../editor/core/recovery'
 import { DRAFT_STORAGE_PREFIX } from '../editor/view/browser-draft'
 import type { LocalApi, ServerDraft } from './api'
+import { assertWebAvailable } from '../editor/web-availability'
 
 export const LEGACY_IMPORT_PREFIX = 'swaybound:legacy-import:'
 type LegacySource = { rawSlots: readonly (string | null)[]; record: RecoveryRecord | null; damagedSlots: number; fingerprint: string }
@@ -53,6 +54,7 @@ export async function importLegacyDraft(options: {
   onOpen: (record: ServerDraft) => boolean
 }) {
   const { source, owner, storage, lock, api, canOpen, onOpen } = options
+  assertWebAvailable(source.record.document)
   if (!lock) throw new Error('Safe import needs browser tab locking. Export JSON, then import it into a signed-in project.')
   const contentHash = await canonicalHash(source.record.document)
   const key = attemptKey(owner, contentHash)
@@ -66,6 +68,7 @@ export async function importLegacyDraft(options: {
       try { storage.setItem(key, JSON.stringify(attempt)) } catch { throw new Error('Browser storage could not preserve the import request. No import was sent; export JSON to keep your draft.') }
     }
     const record = attempt.draftId ? await api.get(attempt.draftId) : await api.create(source.record.document, attempt.requestId)
+    assertWebAvailable(record.document)
     if (!attempt.draftId && (record.contentHash !== contentHash || record.revision !== 1 || record.archivedAt !== null)) throw new Error('The imported stage did not match the browser draft. The original copies are unchanged.')
     // onOpen performs the App's synchronous session/owner check immediately
     // before navigation. Until it succeeds the stored request remains retryable.

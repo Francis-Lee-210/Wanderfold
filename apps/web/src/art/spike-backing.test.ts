@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { spikeHasSolidBacking } from './paper-atlas'
+import { spikeHasSolidBacking } from './spike-backing'
 
-describe('paper spike attachment', () => {
+describe('spike attachment', () => {
   it('requires a solid behind the tip in each direction', () => {
     for (const [direction, backing] of [['spikeUp', 7], ['spikeDown', 1], ['spikeLeft', 5], ['spikeRight', 3]] as const) {
       const terrain = Array<string>(9).fill('empty')

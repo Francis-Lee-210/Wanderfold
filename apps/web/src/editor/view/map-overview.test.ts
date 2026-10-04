@@ -42,3 +42,14 @@ it.each([false, true])('keeps the authored slope triangle at overview scale for 
   expect(context.lineTo).toHaveBeenNthCalledWith(2, 8, 6)
   expect(context.fillRect).not.toHaveBeenCalledWith(4, 4, 4, 2)
 })
+
+it('omits both historical decoration layers at overview scale without changing saved arrays', () => {
+  const context = { fillRect: vi.fn() } as unknown as CanvasRenderingContext2D
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  const original = createLevelV2(), level = { ...original, entities: [], terrain: original.terrain.map(() => 'empty' as const), decorations: { back: [...original.decorations.back], front: [...original.decorations.front] } }
+  for (const [index, kind] of (['grass', 'fan', 'cloud', 'gear', 'star'] as const).entries()) { level.decorations.back[index] = kind; level.decorations.front[index + 32] = kind }
+  const before = JSON.stringify(level)
+  mapOverview(level, true, true)
+  expect(context.fillRect).toHaveBeenCalledExactlyOnceWith(0, 0, 32, 18)
+  expect(JSON.stringify(level)).toBe(before)
+})

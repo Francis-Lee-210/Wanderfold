@@ -150,6 +150,7 @@ async function journey(browserType, name) {
     await (await preparePlayAction(authorPage, 'phone')).click()
     const playtestResponse = authorPage.waitForResponse(response => response.url().endsWith('/api/v1/playtest-sessions') && response.request().method() === 'POST')
     await authorPage.getByRole('button', { name: 'Create playtest' }).click()
+    await authorPage.getByRole('button', { name: 'Create phone playtest', exact: true }).click()
     const createdPlaytest = await (await playtestResponse).json()
     await authorPage.getByLabel('Playtest PIN').waitFor()
     await authorPage.getByText('Tested saved revision 2').waitFor()

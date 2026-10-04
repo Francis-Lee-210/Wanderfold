@@ -13,6 +13,8 @@ export function createTiltRailExample(): LevelDocumentV2 {
   })
   return parseLevelV2({
     ...sheet,
+    assetPackId: 'glowworm-gouache-v1',
+    themeId: 'glowworm-outdoor',
     terrain: sheet.terrain.map((_, index) => Math.floor(index / sheet.dimensions.width) === 17 ? 'solid' : 'empty'),
     entities: [
       entity('practice-start', 'playerSpawn', 5, 16),

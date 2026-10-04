@@ -1,10 +1,11 @@
+import { webLevelV2, importLegacyPaint } from './web-test-documents'
 import { describe, expect, it } from 'vitest'
-import { canonicalJson, createLevelV2, parseLevelV2 } from '@journalocracy/contracts'
+import { canonicalJson, parseLevelV2 } from '@journalocracy/contracts'
 import type { ComponentKind, GridPoint, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
 
 function sheet(): LevelDocumentV2 {
-  const document = createLevelV2()
+  const document = webLevelV2()
   return { ...document, terrain: document.terrain.map(() => 'empty'), entities: [] }
 }
 function model(document = sheet()) { let id = 0; return new EditorModel(document, () => `spike-test-${++id}`) }
@@ -90,15 +91,15 @@ describe('directional spike placement', () => {
   })
 
   it('rejects decoration, region triggers and conditional or moving entity bounds as backing', () => {
-    const kinds: readonly ComponentKind[] = ['fixedLamp', 'windField', 'climbWall', 'gate', 'railPlatform', 'ferryPlatform', 'tiltElevator', 'pressureLift', 'stabilityBridge', 'foldingBridge', 'prismBridge', 'compassBridge', 'crumblingLedge', 'slope']
+    const kinds: readonly ComponentKind[] = ['fixedLamp', 'windField', 'climbWall', 'gate', 'railPlatform', 'tiltElevator', 'stabilityBridge', 'foldingBridge', 'prismBridge', 'compassBridge', 'crumblingLedge', 'slope']
     for (const kind of kinds) {
-      const editor = model()
+      const editor = model(kind === 'climbWall' ? { ...sheet(), assetPackId: 'alpine-gouache-v1', themeId: 'alpine-rain' } : sheet())
       const y = kind === 'climbWall' ? 3 : 9
       editor.place(kind, { x: 8, y })
       expect(editor.previewPlacement('spikeLeft', { x: 7, y }).valid, kind).toBe(false)
     }
     const editor = model()
-    editor.paint([{ x: 8, y: 7 }], { layer: 'front', value: 'gear' })
+    importLegacyPaint(editor, [{ x: 8, y: 7 }], { layer: 'front', value: 'gear' })
     expect(editor.previewPlacement('spikeLeft', { x: 7, y: 7 })).toMatchObject({ valid: false })
   })
 })

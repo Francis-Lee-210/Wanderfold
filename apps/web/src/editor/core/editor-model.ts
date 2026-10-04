@@ -1,9 +1,10 @@
-import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, LevelValidationError, canonicalJson, componentDefaults, createLevelV2, parseLevelV2, validateLevelV2, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
+import { LEVEL_THEMES, CHANNELS, COMPONENTS, V2_LIMITS, LevelValidationError, canonicalJson, componentDefaults, parseLevelV2, validateLevelV2, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { LevelThemeId, ChannelSource, ComponentKind, DecorationKind, GridPoint, GridRect, LevelChannel, LevelDocumentV2, LevelEntity, ParameterValue, SignalLink, TerrainKind, ValidationIssue } from '@journalocracy/contracts'
 import { contains, gridLine, rectangleCells } from './grid'
 import { analyzeResize, resizedDocument, type ResizeAnalysis, type ResizeTarget } from './resize-analysis'
 import { normalizePlacementSize, type PlacementSize } from './placement-config'
-import { assertNewComponent, assertNewDecoration, authoringComponents, type ThemeProfile } from '../authoring-policy'
+import { assertNewComponent, assertNewDecoration, authoringComponents, blankThemeSheet, type ThemeProfile } from '../authoring-policy'
+import { assertWebAvailable } from '../web-availability'
 import { assertSpikeAttachments, isSpike, lowArchSolidRects, resolveSpikePlacement, type SolidRect } from './spike-attachment'
 
 type Mutable<T> = T extends readonly (infer U)[] ? Mutable<U>[] : T extends object ? { -readonly [K in keyof T]: Mutable<T[K]> } : T
@@ -74,7 +75,7 @@ export class EditorModel {
   static readonly maxHistoryEntries = 41
   static readonly historyByteBudget = 8 * 1024 * 1024
 
-  constructor(document: LevelDocumentV2 = createLevelV2(), idFactory: () => string = () => crypto.randomUUID()) {
+  constructor(document: LevelDocumentV2 = blankThemeSheet(), idFactory: () => string = () => crypto.randomUUID()) {
     const initial = freeze(parseLevelV2(document))
     this.idFactory = idFactory
     this.history = [{ document: initial, label: 'Initial document', bytes: new TextEncoder().encode(canonicalJson(initial)).length }]
@@ -129,12 +130,13 @@ export class EditorModel {
     this.state = this.snapshot(this.history[this.cursor].document, this.state.selectedIds)
     this.notify(); return true
   }
-  replace(document: LevelDocumentV2) { return this.commit('Import level', draft => { delete draft.themeId; delete draft.alpineBackground; Object.assign(draft, structuredClone(document)) }, [], { importing: true }) }
+  replace(document: LevelDocumentV2) { assertWebAvailable(document); return this.commit('Import level', draft => { delete draft.themeId; delete draft.alpineBackground; Object.assign(draft, structuredClone(document)) }, [], { importing: true }) }
   setTitle(title: string) { return this.commit('Rename level', draft => { draft.title = title }) }
   setTheme(themeId: LevelThemeId) { return this.commit('Change scene', draft => { draft.themeId = themeId; draft.assetPackId = LEVEL_THEMES[themeId].assetPackId; if (draft.assetPackId !== 'alpine-gouache-v1') delete draft.alpineBackground }) }
-  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId; delete draft.themeId; delete draft.alpineBackground }) }
+  setAssetPack(assetPackId: LevelDocumentV2['assetPackId']) { assertWebAvailable({ ...this.state.document, assetPackId }); return this.commit('Change art pack', draft => { draft.assetPackId = assetPackId; delete draft.themeId; delete draft.alpineBackground }) }
   previewThemeChange(profile: ThemeProfile, requestedTarget?: ResizeTarget): ThemeChangePreview {
     const document = this.state.document
+    assertWebAvailable({ ...document, ...profile })
     const adoptingAlpine = profile.assetPackId === 'alpine-gouache-v1' && (document.assetPackId !== profile.assetPackId || profile.alpineBackground !== document.alpineBackground)
     const target = requestedTarget ?? { originX: 0, originY: 0, width: adoptingAlpine ? 32 : document.dimensions.width, height: adoptingAlpine ? Math.min(512, document.dimensions.height) : document.dimensions.height }
     // Remove optional presentation fields before applying a target that can change their validity.
