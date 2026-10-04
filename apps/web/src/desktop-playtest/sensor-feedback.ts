@@ -61,8 +61,7 @@ export function requiredSensorAction(entity: LevelEntity, source?: ChannelSource
   if (entity.kind === 'pressureLift') return `Change pressure around ballast ${p.ballast} to move the island.${isMovingMarkedShore(entity) ? ' Control continues while jumping inside its moving Marked shore.' : ''}`
   if (entity.kind === 'regionStar') return 'Choose a coarse region value to seed its constellation.'
   if (entity.kind === 'slideZone') {
-    const direction = entity.definitionVersion < 2 ? 'right' : p.direction === 'both' ? 'left or right' : String(p.direction)
-    return `Enter this reach, return tilt to Neutral, then hold Tilt ${direction} to slide. Keep holding that direction to continue; return to Neutral before reversing.`
+    return 'Enter this reach, return tilt to Neutral, then hold Tilt right to slide. Keep tilting right to continue.'
   }
   if (entity.kind === 'headlamp') return 'Send a short sound pulse inside this reach to light the headlamp.'
   if (entity.kind === 'lightSwarm') return 'Send a short sound pulse near the colony to guide its lights.'
@@ -83,12 +82,12 @@ export function sensorFeedback(entity: LevelEntity, state: DesktopState): Sensor
   if (entity.kind === 'slideZone') {
     if (state.paused) return { text: 'Paused · slide input released' }
     const c = state.cavern
-    if (c?.slideOwnerId === entity.id && c.slideDriveDirection) return { text: `Sliding ${c.slideDriveDirection < 0 ? 'left' : 'right'} · keep holding the direction` }
+    if (c?.slideOwnerId === entity.id && c.slideDriveDirection) return { text: 'Sliding right · keep holding the direction' }
     const p = state.player, half = c?.sliding ? 8 : 14
     const inside = p.x + 10 > entity.x * 32 && p.x - 10 < (entity.x + entity.width) * 32 && p.y + half > entity.y * 32 && p.y - half < (entity.y + entity.height) * 32
     if (!inside) return { text: 'Move into this slide reach' }
-    if (c?.sliding) return { text: 'Crouched under a low ceiling · slide drive released' }
-    return { text: 'Return tilt to Neutral, then hold an allowed direction' }
+    if (c?.sliding) return { text: 'Crouched under a low ceiling · continuing right' }
+    return { text: 'Return tilt to Neutral, then hold Tilt right' }
   }
   const moving = isMovingMarkedShore(entity)
   if (isWindFieldControl(entity)) {

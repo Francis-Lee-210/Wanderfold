@@ -36,13 +36,9 @@ class MechanismLesson {
       'Lights guiding the route',
       Icons.auto_awesome_outlined,
     ),
-    ComponentKind.slideZone => MechanismLesson(
-      e.definitionVersion == 1
-          ? 'Centre the phone, then tilt right to slide'
-          : 'Centre, then tilt ${e.choice('direction') == 'both' ? 'left or right' : e.choice('direction')} to slide',
-      e.definitionVersion == 1
-          ? 'Hold the tilt through the low passage, then centre to stand when clear.'
-          : 'Hold to slide. Centre to slow down; centre again before reversing. Stay crouched under a low ceiling until clear.',
+    ComponentKind.slideZone => const MechanismLesson(
+      'Centre the phone, then tilt right to slide',
+      'Hold the tilt through the low passage, then centre to stand when clear.',
       'Slide through the passage',
       Icons.screen_rotation,
     ),

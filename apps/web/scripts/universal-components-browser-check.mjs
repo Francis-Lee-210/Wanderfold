@@ -288,11 +288,11 @@ async function transportReachChecks(page, d, result) {
   // These authoring documents exercise minimum, overlap and world-camera cues through the actual runtime.
   const reach = structuredClone(d), originals = reach.entities.filter(e => ['slideZone', 'fallZone'].includes(e.kind))
   reach.entities = reach.entities.filter(e => ['playerSpawn', 'goal', 'checkpoint'].includes(e.kind))
-  for (const [id, x, direction] of [['minimum-left', 2, 'left'], ['minimum-right', 5, 'right'], ['minimum-both', 8, 'both'], ['overlap-other', 8, 'left']]) {
-    const e = structuredClone(originals.find(e => e.kind === 'slideZone')); Object.assign(e, { id, x, y: 21, width: 2, height: 1 }); e.parameters.direction = direction; reach.entities.push(e)
+  for (const [id, x] of [['minimum-first', 2], ['minimum-second', 5], ['minimum-third', 8], ['overlap-other', 8]]) {
+    const e = structuredClone(originals.find(e => e.kind === 'slideZone')); Object.assign(e, { id, x, y: 21, width: 2, height: 1 }); reach.entities.push(e)
   }
   const fall = structuredClone(originals.find(e => e.kind === 'fallZone')); Object.assign(fall, { id: 'minimum-fall', x: 12, y: 21, width: 1, height: 1 }); reach.entities.push(fall)
-  const large = structuredClone(originals.find(e => e.kind === 'slideZone')); Object.assign(large, { id: 'large-reach', x: 16, y: 0, width: 36, height: 22 }); large.parameters.direction = 'both'; reach.entities.push(large)
+  const large = structuredClone(originals.find(e => e.kind === 'slideZone')); Object.assign(large, { id: 'large-reach', x: 16, y: 0, width: 36, height: 22 }); reach.entities.push(large)
   if (scene === 'glowworm-cave') {
     reach.entities.push({ id: 'darkness-headlamp', kind: 'headlamp', definitionVersion: COMPONENTS.headlamp.version, x: 0, y: 0, width: 64, height: 24, rotation: 0, parameters: componentDefaults('headlamp'), binding: 'darkness-audio', activation: { x: 0, y: 0, width: 64, height: 24 }, track: [] })
     reach.channels.push({ id: 'darkness-audio', source: 'audioPulse', fallback: 'pulse' })
@@ -390,8 +390,15 @@ async function runScene(browserName, browser, entry) {
       await clickCell(page, original.x, original.y)
       const placed = await exportDocument(page), e = placed.entities.find(item => item.kind === kind)
       assert.ok(e, 'Palette placement creates ' + kind); assert.equal(e.definitionVersion, COMPONENTS[kind].version)
-      if (kind === 'slideZone') assert.equal(e.parameters.direction, 'both')
+      if (kind === 'slideZone') assert.deepEqual(e.parameters, { speed: 360 })
       await selectEntity(page, e); if (d.themeId) assert.equal(await page.locator('.inspector-title svg').getAttribute('data-theme-icon'), d.themeId)
+      if (kind === 'slideZone') {
+        assert.equal(await page.getByRole('combobox', { name: 'Slide direction', exact: true }).count(), 0)
+        assert.equal(await page.getByRole('button', { name: 'Upgrade slide controls', exact: true }).count(), 0)
+        await page.getByRole('spinbutton', { name: 'Slide speed', exact: true }).scrollIntoViewIfNeeded()
+        await frames(page)
+        result.screenshots.push(await screenshot(page, `${browserName}-${scene}-slide-details`))
+      }
       const number = page.locator('.selected-properties .inspector-section').filter({ has: page.getByRole('heading', { name: 'Behaviour', exact: true }) }).locator('input[type="number"]').first()
       if (await number.count()) {
         const value = Number(await number.inputValue()), next = value < Number(await number.getAttribute('max')) ? value + 1 : value - 1
@@ -422,7 +429,6 @@ async function runScene(browserName, browser, entry) {
     await runtimeObserver(page); let dialog = await openPlayer(page)
     await dialog.locator('[data-sensor-source="tiltX"]').getByRole('button', { name: 'Neutral', exact: true }).click(); await frames(page, 30)
     await hold(page, dialog.getByRole('button', { name: /Tilt right/ }), () => !!window.__universalRuntime.rooms.at(-1).drives['1'], async () => result.screenshots.push(await playerScreenshot(page, `${browserName}-${scene}-slide-right`)))
-    await frames(page, 25); await hold(page, dialog.getByRole('button', { name: /Tilt left/ }), () => !!window.__universalRuntime.rooms.at(-1).drives['-1'], async () => result.screenshots.push(await playerScreenshot(page, `${browserName}-${scene}-slide-left`)))
     for (const phase of ['dormant', 'warning', 'active', 'cooling']) {
       await page.waitForFunction(phase => window.__universalRuntime.rooms.at(-1).last.flames.some(flame => flame.phase === phase), phase, { timeout: 6000 })
       await frames(page, 2); result.screenshots.push(await playerScreenshot(page, `${browserName}-${scene}-flame-${phase}`))

@@ -1,3 +1,4 @@
+import { AVATARS, avatarPath } from '@journalocracy/contracts'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -99,7 +100,7 @@ describe('optional email and stable account identity with real PostgreSQL', () =
     expect((await login(owner, owner.username!.toUpperCase())).statusCode).toBe(200)
     const me = await request(owner, 'GET', '/api/v1/me')
     expect(me.statusCode).toBe(200)
-    expect(me.json()).toEqual({ id: owner.id, name: 'Fictional identity fixture', username: owner.username, email: null, emailVerified: false, pendingEmail: null, role: 'author' })
+    expect(me.json()).toEqual({ id: owner.id, name: 'Fictional identity fixture', username: owner.username, email: null, emailVerified: false, pendingEmail: null, role: 'author', avatarId: 'app-icon' })
     expect(me.body).not.toContain(INTERNAL_EMAIL_DOMAIN)
     const draft = await request(owner, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document })
     expect(draft.statusCode).toBe(201)
@@ -432,5 +433,38 @@ describe('optional email and stable account identity with real PostgreSQL', () =
       })).statusCode
     }
     expect(status).toBe(429)
+  })
+})
+
+
+describe('persisted curated account avatars', () => {
+  it('stores every allowed choice on the authenticated account and restores the default across sessions', async () => {
+    const owner = await register('username'); await login(owner)
+    const other = await register('username'); await login(other)
+    expect((await request(owner, 'GET', '/api/v1/me')).json().avatarId).toBe('app-icon')
+    for (const { id } of AVATARS) {
+      const response = await request(owner, 'PATCH', '/api/v1/me/avatar', { avatarId: id }, { 'x-swaybound-account': owner.id })
+      expect(response.statusCode).toBe(200)
+      expect(response.json().avatarId).toBe(id)
+      expect((await services.database.user.findUniqueOrThrow({ where: { id: owner.id } })).image).toBe(id === 'app-icon' ? null : avatarPath(id))
+    }
+    expect((await request(other, 'GET', '/api/v1/me')).json().avatarId).toBe('app-icon')
+    await login(owner)
+    expect((await request(owner, 'GET', '/api/v1/me')).json().avatarId).toBe('54-home')
+    expect((await request(owner, 'PATCH', '/api/v1/me/avatar', { avatarId: 'app-icon' })).statusCode).toBe(200)
+    await login(owner)
+    expect((await request(owner, 'GET', '/api/v1/me')).json().avatarId).toBe('app-icon')
+    await services.database.user.update({ where: { id: owner.id }, data: { image: 'https://legacy.invalid/portrait.jpg' } })
+    expect((await request(owner, 'GET', '/api/v1/me')).json().avatarId).toBe('app-icon')
+  })
+  it('rejects unsigned, cross-origin, wrong-account and arbitrary image writes', async () => {
+    const owner = await register('username'); await login(owner)
+    expect((await request({}, 'PATCH', '/api/v1/me/avatar', { avatarId: '54-home' })).statusCode).toBe(401)
+    expect((await request(owner, 'PATCH', '/api/v1/me/avatar', { avatarId: '54-home' }, { origin: 'https://attacker.invalid' })).statusCode).toBe(403)
+    expect((await request(owner, 'PATCH', '/api/v1/me/avatar', { avatarId: '54-home' }, { 'x-swaybound-account': 'another-account' })).statusCode).toBe(409)
+    for (const body of [{ avatarId: 'https://example.com/a.png' }, { avatarId: '../private' }, { avatarId: null }, { avatarId: '54-home', userId: 'other' }, { image: '/avatars/v1/54-home.webp' }]) {
+      expect((await request(owner, 'PATCH', '/api/v1/me/avatar', body)).statusCode).toBe(400)
+    }
+    expect((await services.database.user.findUniqueOrThrow({ where: { id: owner.id } })).image).toBeNull()
   })
 })

@@ -7,8 +7,7 @@ describe('actual authoring direction and theme scope', () => {
   it('explains bidirectional slopes and each implemented rightward limit', () => {
     expect(componentDirectionGuidance('slope')).toMatch(/Left high or Right high.*both directions/)
     for (const kind of ['lightSwarm', 'sideCurrent'] as const) expect(componentDirectionGuidance(kind)).toMatch(/right.*leftward.*not available/)
-    expect(componentDirectionGuidance('slideZone', 1)).toMatch(/right.*leftward.*not available/)
-    expect(componentDirectionGuidance('slideZone', 2)).toMatch(/Left, Right or Both.*before starting or reversing/)
+    expect(componentDirectionGuidance('slideZone')).toMatch(/right.*leftward.*not available/)
     expect(componentDirectionGuidance('checkpoint')).toBeNull()
     expect(COMPONENTS.lightSwarm.parameters.travel).toMatchObject({ min: 32 })
     expect(COMPONENTS.sideCurrent.parameters.force).toMatchObject({ min: 200 })

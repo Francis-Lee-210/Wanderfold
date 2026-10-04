@@ -275,7 +275,7 @@ void advance(
 }
 
 void main() {
-  test('Slide V2 desktop snapshot and gestures match Mobile through direction and pause changes', () {
+  test('rightward Slide desktop snapshots match Mobile through negative tilt and pause', () {
     final room = Room();
     (room.data['entities']! as List<Map<String, Object?>>).first['x'] = 16;
     room.add(ComponentKind.slideZone, 'slide', 0, 0)
@@ -303,12 +303,12 @@ void main() {
         final cavern = desktop.snapshot()['cavern']! as Map;
         equal(
           cavern['slideDriveDirection'],
-          mobile.cavern!.slideDriveDirection,
-          'Signed drive parity',
+          mobile.cavern!.sliding ? 1 : 0,
+          'Rightward drive parity',
         );
         equal(
           cavern['slideOwnerId'],
-          mobile.cavern!.slideOwnerId,
+          mobile.cavern!.sliding ? 'slide' : null,
           'Owner parity',
         );
         equal(cavern['sliding'], mobile.cavern!.sliding, 'Posture parity');
@@ -323,39 +323,27 @@ void main() {
     );
     run(0, 1);
     run(-700, 25);
-    equal(mobile.cavern!.slideDriveDirection, -1, 'Drive left');
-    run(700, 20);
-    equal(
-      mobile.cavern!.slideDriveDirection,
-      0,
-      'Opposite stops without reversing',
-    );
-    run(0, 1);
+    equal(mobile.cavern!.sliding, false, 'Negative tilt never slides left');
     run(700, 15);
-    equal(mobile.cavern!.slideDriveDirection, 1, 'Fresh neutral enables right');
+    equal(mobile.cavern!.sliding, true, 'Positive tilt starts rightward slide');
     desktop.invoke({'type': 'pause', 'paused': true});
     mobile.setPaused(true);
     equal(
       (desktop.snapshot()['cavern']! as Map)['slideDriveDirection'],
       0,
-      'Pause clears drive',
-    );
-    equal(
-      (desktop.snapshot()['cavern']! as Map)['slideOwnerId'],
-      null,
-      'Pause clears owner',
+      'Paused scene has no active cue',
     );
     desktop.invoke({'type': 'pause', 'paused': false});
     mobile.setPaused(false);
     run(700, 20);
-    equal(
-      mobile.cavern!.slideDriveDirection,
-      0,
-      'Resume held tilt cannot rearm',
-    );
+    equal(mobile.cavern!.sliding, false, 'Resume requires fresh neutral');
     run(0, 1);
-    run(-700, 15);
-    equal(mobile.cavern!.slideDriveDirection, -1, 'Resume after neutral');
+    run(700, 15);
+    equal(
+      mobile.cavern!.sliding,
+      true,
+      'Fresh neutral restores rightward slide',
+    );
   });
   test('eight shared-mechanism scenes retain Mobile state and linked motion-pulse station behavior', () {
     final fixtures = jsonDecode(

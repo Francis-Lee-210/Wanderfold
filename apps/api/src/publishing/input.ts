@@ -35,12 +35,25 @@ export function listInput(value: unknown, allowed: readonly string[] = []) {
   return { query, cursor: query.cursor === undefined ? undefined : uuid(query.cursor) }
 }
 export function browseInput(value: unknown) {
-  const { query, cursor } = listInput(value, ['q', 'difficulty', 'source', 'author'])
+  const { query, cursor } = listInput(value, ['q', 'difficulty', 'source', 'author', 'avatars'])
   return {
     cursor,
+    avatars: avatarProjection(query.avatars),
     search: query.q === undefined ? undefined : textField(query.q, 'Search', 0, 80),
     difficulty: query.difficulty === undefined ? undefined : choice(query.difficulty, PUBLICATION_DIFFICULTIES),
     source: query.source === undefined ? undefined : choice(query.source, Object.keys(CHANNELS) as ChannelSource[]),
     author: query.author === undefined ? undefined : uuid(query.author),
   }
+}
+
+// Public-play clients validate exact author keys; the Web opts into portraits.
+export function avatarProjection(value: unknown) {
+  if (value === undefined) return false
+  if (value === '1') return true
+  throw new ApiError(400, 'INVALID_QUERY', 'Expected avatars=1')
+}
+export function avatarQuery(value: unknown) {
+  const query = value as Record<string, unknown>
+  if (Object.keys(query).some(key => key !== 'avatars')) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected portrait query')
+  return avatarProjection(query.avatars)
 }

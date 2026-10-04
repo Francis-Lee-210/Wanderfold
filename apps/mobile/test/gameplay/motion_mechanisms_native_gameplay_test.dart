@@ -61,7 +61,10 @@ class _NativeMotionBoundary {
   TestDefaultBinaryMessenger get messenger =>
       tester.binding.defaultBinaryMessenger;
 
-  Future<void> frame(Map<SensorReadingKind, List<double>> readings) async {
+  Future<void> frame(
+    Map<SensorReadingKind, List<double>> readings, {
+    bool interleaved = false,
+  }) async {
     await tester.runAsync(() async {
       await Future<void>.delayed(const Duration(milliseconds: 20));
       final timestamp = time;
@@ -71,7 +74,15 @@ class _NativeMotionBoundary {
           const StandardMethodCodec().encodeSuccessEnvelope({
             'session': session,
             'kind': entry.key.name,
-            'timestampUs': timestamp,
+            'timestampUs':
+                timestamp -
+                (interleaved
+                    ? switch (entry.key) {
+                        SensorReadingKind.attitude => 8000,
+                        SensorReadingKind.rotationRate => 4000,
+                        _ => 0,
+                      }
+                    : 0),
             'values': entry.value,
             'quality': 1000,
             'quarterTurns': 1,
@@ -89,7 +100,7 @@ class _NativeMotionBoundary {
     SensorReadingKind.magneticField: [north ? -40 : 40, 0, -8],
   });
 
-  Future<void> rotation(double degrees) {
+  Future<void> rotation(double degrees, {bool interleaved = false}) {
     final halfAngle = degrees * math.pi / 360;
     return frame({
       SensorReadingKind.gravity: const [0, 0, -1],
@@ -100,7 +111,7 @@ class _NativeMotionBoundary {
         math.sin(halfAngle),
         math.cos(halfAngle),
       ],
-    });
+    }, interleaved: interleaved);
   }
 
   Future<void> balance() => frame(const {
@@ -237,19 +248,32 @@ void main() {
         });
         final startedAt = game.simulation.ticks;
         for (var frame = 0; frame < 42; frame++) {
-          await native.rotation(0);
+          await native.rotation(0, interleaved: true);
         }
         expect(world.view('mechanism').inputValue, 0);
         expect(world.view('mechanism').progress, 0);
+        final playerPosition = (
+          game.simulation.player.x,
+          game.simulation.player.y,
+        );
         for (var frame = 0; frame < 10; frame++) {
-          await native.rotation(version == 2 ? 45 : 8.5);
+          await native.rotation(version == 2 ? 45 : 8.5, interleaved: true);
+          expect((
+            game.simulation.player.x,
+            game.simulation.player.y,
+          ), playerPosition);
+          expect(world.view('mechanism').inputValue, 250);
         }
         final aligning = world.view('mechanism');
         expect(aligning.inputValue, 250);
         expect(aligning.progress, greaterThan(0));
         expect(aligning.locked, isFalse);
         for (var frame = 0; frame < 50; frame++) {
-          await native.rotation(version == 2 ? 45 : 8.5);
+          await native.rotation(version == 2 ? 45 : 8.5, interleaved: true);
+          expect((
+            game.simulation.player.x,
+            game.simulation.player.y,
+          ), playerPosition);
         }
         expect(world.view('mechanism').locked, isTrue);
         expect(world.view('mechanism').active, isTrue);

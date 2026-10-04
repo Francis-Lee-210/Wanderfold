@@ -53,10 +53,52 @@ void main() {
     t.sample(.02);
     expect(t.pulses, 1);
   });
-  test('clipped calibration restarts the quiet countdown', () {
+  test('a brief loud calibration transient delays only its own window', () {
+    final t = SoundTrial();
+    for (var i = 0; i < 20; i++) {
+      t.sample(.001);
+    }
+    t.sample(.15);
+    for (var i = 0; i < 21; i++) {
+      t.sample(.001);
+    }
+    expect(t.detector.threshold, isNotNull);
+    expect(t.pulses, 0);
+  });
+  test('one calibration knock cannot permanently hide a clear short sound', () {
+    final t = SoundTrial();
+    for (var i = 0; i <= 40; i++) {
+      t.sample(i == 20 ? .08 : .001);
+    }
+    t.sample(.025);
+    t.sample(.025);
+    expect(t.pulses, 1);
+  });
+  test(
+    'a clear isolated clap triggers once, while a held sound stays latched',
+    () {
+      final t = SoundTrial()..calibrate(drip: true);
+      t.sample(.06);
+      expect(t.pulses, 1);
+      for (var i = 0; i < 20; i++) {
+        t.sample(.06);
+      }
+      expect(t.pulses, 1);
+    },
+  );
+  test('modest adjacent sound windows tolerate callback timing jitter', () {
+    final t = SoundTrial()..calibrate();
+    t.sample(.006);
+    t.sample(.006, advance: 42000);
+    expect(t.pulses, 1);
+  });
+  test('sustained clipped calibration restarts the quiet countdown', () {
     final t = SoundTrial();
     for (var i = 0; i < 30; i++) {
       t.sample(.001);
+    }
+    for (var i = 0; i < 3; i++) {
+      t.sample(.9, clipped: .03);
     }
     final invalid = t.sample(.9, clipped: .03);
     expect(invalid.calibrationPhase, SensorCalibrationPhase.audioNoiseFloor);
@@ -77,10 +119,10 @@ void main() {
       expect(t.pulses, 1);
     },
   );
-  test('one-window transients never trigger; two fresh windows do', () {
+  test('moderate one-window transients need two fresh windows', () {
     final t = SoundTrial()..calibrate();
     for (var i = 0; i < 20; i++) {
-      t.sample(.03);
+      t.sample(.006);
       for (var j = 0; j < 5; j++) {
         t.sample(.001);
       }
@@ -123,27 +165,27 @@ void main() {
     expect(t.pulses, 2);
   });
   test(
-    'clipping suppresses events without erasing measured water background',
+    'a loud clipped clap counts once without erasing the quiet baseline',
     () {
       final t = SoundTrial()..calibrate();
       final threshold = t.detector.threshold;
-      expect(t.sample(.8, clipped: .03).issue, SensorSignalIssue.audioClipped);
+      expect(t.sample(.8, clipped: .03).state, SensorSignalState.ready);
       expect(t.detector.threshold, threshold);
       t.sample(.03);
       t.sample(.03);
-      expect(t.pulses, 0);
-      for (var i = 0; i < 5; i++) {
+      expect(t.pulses, 1);
+      for (var i = 0; i < 7; i++) {
         t.sample(.001);
       }
       t.sample(.03);
       t.sample(.03);
-      expect(t.pulses, 1);
+      expect(t.pulses, 2);
     },
   );
   test('missing stream resets calibration and cannot pair stale peaks', () {
     final t = SoundTrial()..calibrate();
-    t.sample(.03);
-    final next = t.sample(.03, advance: 600000);
+    t.sample(.006);
+    final next = t.sample(.006, advance: 600000);
     expect(next.state, SensorSignalState.calibrating);
     expect(t.pulses, 0);
     expect(t.detector.threshold, isNull);
@@ -152,18 +194,34 @@ void main() {
     'non-consecutive windows and duplicate timestamps cannot complete onset',
     () {
       final t = SoundTrial()..calibrate();
-      t.sample(.03);
-      t.sample(.03, advance: 150000);
+      t.sample(.006);
+      t.sample(.006, advance: 150000);
       expect(t.pulses, 0);
       final duplicate = t.detector.ingest(
         SensorReading(
           session: 1,
           timestampUs: t.time,
           kind: SensorReadingKind.audioFeatures,
-          values: [.03, 0, 220, 1],
+          values: [.006, 0, 220, 1],
         ),
       );
       expect(duplicate, isEmpty);
+    },
+  );
+  test(
+    'low-quality capture and sparse delivery cannot complete quiet calibration',
+    () {
+      final t = SoundTrial();
+      for (var i = 0; i < 30; i++) {
+        t.sample(.001);
+      }
+      t.sample(.001, quality: 0);
+      expect(t.sample(.001).calibrationRemainingMs, 2000);
+      for (var i = 0; i < 10; i++) {
+        t.sample(.001, advance: 200000);
+      }
+      expect(t.detector.threshold, isNull);
+      expect(t.pulses, 0);
     },
   );
   test('reset clears detector ownership between capture sessions', () {

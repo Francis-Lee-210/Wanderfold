@@ -18,3 +18,4 @@ export * from './themes.js';
 export * from './alpine-background.js';
 export * from './runtime-support.js';
 export * from './password-policy.js';
+export * from './avatars.js';

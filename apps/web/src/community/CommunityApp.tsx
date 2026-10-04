@@ -23,10 +23,11 @@ export function CommunityApp() {
   const { confirmDiscard } = useCommunityLeave()
   const confirmAccount = useCommunityAccount()
   const route = communityRoute(location.pathname)
-  const [api] = useState(() => new CommunityApi(localApi))
+  const [api, setApi] = useState(() => new CommunityApi(localApi))
   const [account, setAccount] = useState<Account | null | undefined>(undefined); const [sessionValid, setSessionValid] = useState(false); const [error, setError] = useState('')
   const signingOut = useRef(false)
   const [signOutBusy, setSignOutBusy] = useState(false)
+  const previousAvatar = useRef<string | undefined>(undefined)
   const generation = useRef(0); const previous = useRef<string | null | undefined>(undefined)
   const refresh = useCallback(async () => {
     if (signingOut.current) return
@@ -34,6 +35,8 @@ export function CommunityApp() {
     try {
       const next = await localApi.me(); if (ticket !== generation.current) return
       if (previous.current !== undefined && previous.current !== (next?.id ?? null)) clearPlaytestAccess()
+      if (previous.current === next?.id && previousAvatar.current !== undefined && previousAvatar.current !== next?.avatarId) setApi(new CommunityApi(localApi))
+      previousAvatar.current = next?.avatarId
       confirmAccount(next?.id ?? null)
       previous.current = next?.id ?? null; setAccount(next); setSessionValid(true); setError('')
     } catch (failure) { if (ticket === generation.current) { setSessionValid(false); setError(errorMessage(failure)); setAccount(current => current === undefined ? null : current) } }
@@ -86,7 +89,7 @@ export function CommunityApp() {
   else if (route.kind === 'post-new' && accountApi) page = <PostEditorPage key={accountId} api={accountApi} account={account ?? null} />
   else if (route.kind === 'rankings') page = <RankingsPage api={api} />
   else if (route.kind === 'content-moderation' && accountApi) page = <ContentModerationPage key={accountId} api={accountApi} />
-  else if (route.kind === 'authoring' && accountApi) page = <AuthorPage key={account!.id} api={accountApi} />
+  else if (route.kind === 'authoring' && accountApi) page = <AuthorPage key={account!.id} api={accountApi} avatarId={account?.avatarId} />
   else if (route.kind === 'manage' && accountApi) page = <><section className="community-intro"><h1 data-page-focus tabIndex={-1}>Publication versions</h1><p><Link to="/community/authoring">← Author’s desk</Link></p></section><PublicationHistory key={account!.id} api={accountApi} publicationId={route.id} /></>
   else if (route.kind === 'moderation' && accountApi) page = <ModerationPage key={account!.id} api={accountApi} />
   else if (route.kind === 'blocked' && accountApi) page = <BlockedPublications key={account!.id} api={accountApi} />

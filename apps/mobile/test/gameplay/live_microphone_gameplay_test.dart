@@ -1,4 +1,5 @@
 import '../support/touch_controls.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -285,7 +286,7 @@ void main() {
       await h.open(tester);
       addTearDown(() => h.close(tester));
       final button = find.byKey(const ValueKey('recalibrate-microphone'));
-      expect(tester.widget<TextButton>(button).onPressed, isNull);
+      expect(tester.widget<IconButton>(button).onPressed, isNull);
       await h.sound(tester, quiet: true);
       expect(find.text('Keep quiet · 2.0s'), findsOneWidget);
       for (var i = 0; i < 10; i++) {
@@ -297,7 +298,7 @@ void main() {
         await h.sound(tester, quiet: true);
       }
       expect(find.text('2 beats · 0.5s apart'), findsOneWidget);
-      expect(tester.widget<TextButton>(button).onPressed, isNotNull);
+      expect(tester.widget<IconButton>(button).onPressed, isNotNull);
       await h.sound(tester);
       expect(find.text('1/2 beats · keep pace'), findsOneWidget);
       await captureSensorGame(tester, 'microphone-status-first-beat');
@@ -343,7 +344,7 @@ void main() {
       final button = find.byKey(const ValueKey('recalibrate-microphone'));
       await tester.tap(button);
       await h.flush(tester);
-      expect(tester.widget<TextButton>(button).onPressed, isNull);
+      expect(tester.widget<IconButton>(button).onPressed, isNull);
       await tester.tap(button);
       await h.sound(tester); // Late PCM from the old owner cannot count.
       expect(h.native.starts, 1);

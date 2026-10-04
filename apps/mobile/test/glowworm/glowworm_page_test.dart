@@ -114,7 +114,7 @@ void main() {
       final slide = c.run.section.document.entities.firstWhere(
         (e) => e.kind == ComponentKind.slideZone,
       );
-      c.run.world.placeAtSafeSupport(x: (slide.x + 2) * 32.0, feet: 768);
+      c.run.world.placeAtSafeSupport(x: slide.x * 32.0 - 18, feet: 768);
       await sample(.001);
       expect(
         tester.widget<SensorGameplayHint>(find.byType(SensorGameplayHint)).icon,

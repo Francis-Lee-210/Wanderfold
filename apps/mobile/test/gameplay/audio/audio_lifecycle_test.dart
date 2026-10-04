@@ -59,9 +59,7 @@ Future<void> transition(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('official campus Jump is silent while landing remains audible', (
-    tester,
-  ) async {
+  testWidgets('official campus jump and landing are silent', (tester) async {
     final audio = AudioProbe();
     final game = await open(
       tester,
@@ -74,7 +72,8 @@ void main() {
     for (var i = 0; i < 120; i++) {
       game.update(1 / 60);
     }
-    expect(audio.cues, [SoundCue.landing]);
+    expect(game.simulation.player.grounded, true);
+    expect(audio.cues, isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();
   });
@@ -222,6 +221,8 @@ void main() {
       audio.stopGate!.complete();
       await transition(tester);
       expect(find.byType(PreferencesPage), findsOneWidget);
+      await tester.tap(find.text('Audio and haptics'));
+      await transition(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('game-volume')));
       final volume = tester.getRect(find.byKey(const ValueKey('game-volume')));
       await tester.tapAt(Offset(volume.left + 8, volume.center.dy));
@@ -238,6 +239,9 @@ void main() {
       expect(store.value.haptics, isTrue);
       expect(audio.settings.volume, 0);
       expect(audio.active, isFalse);
+      await tester.pageBack();
+      await transition(tester);
+      expect(find.text('Motion and sensors'), findsOneWidget);
       await tester.pageBack();
       await transition(tester);
       expect(game.simulation.paused, isTrue);

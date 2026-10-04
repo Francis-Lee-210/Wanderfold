@@ -11,13 +11,20 @@ describe('universal traversal fixed snapshots',()=>{
   const canonical=canonicalJson(document),snapshot=snapshotDocument(document,LOCAL_PLAYTEST_RUNTIME)
   expect(snapshot.contentHash).toBe(sha256);expect(canonicalJson(snapshot.document)).toBe(canonical)
   expect(snapshot.document).toEqual(document)
-  const profile={...LOCAL_PLAYTEST_RUNTIME.componentsByAssetPack![document.assetPackId],slideZone:1}
-  const old={...LOCAL_PLAYTEST_RUNTIME,componentsByAssetPack:{...LOCAL_PLAYTEST_RUNTIME.componentsByAssetPack,[document.assetPackId]:profile}}
-  expect(validateSnapshotV2(document,old).filter(issue=>issue.code==='RUNTIME_COMPONENT')).toHaveLength(1)
-  expect(()=>snapshotDocument(document,old)).toThrow('does not support')
-  const v1=structuredClone(document),slide=v1.entities.find(e=>e.kind==='slideZone')!
-  Object.assign(slide,{definitionVersion:1,parameters:{speed:slide.parameters.speed}})
-  expect(validateSnapshotV2(v1,old)).toEqual([])
+  const profile={...LOCAL_PLAYTEST_RUNTIME.componentsByAssetPack![document.assetPackId]}
+  expect(profile.slideZone).toBe(1)
+  delete profile.slideZone
+  const unsupported={...LOCAL_PLAYTEST_RUNTIME,componentsByAssetPack:{...LOCAL_PLAYTEST_RUNTIME.componentsByAssetPack,[document.assetPackId]:profile}}
+  expect(validateSnapshotV2(document,unsupported).filter(issue=>issue.code==='RUNTIME_COMPONENT')).toHaveLength(1)
+  expect(()=>snapshotDocument(document,unsupported)).toThrow('does not support')
+  const retired=structuredClone(document),slide=retired.entities.find(e=>e.kind==='slideZone')!
+  expect(slide.definitionVersion).toBe(1)
+  expect(Object.keys(slide.parameters)).toEqual(['speed'])
+  Object.assign(slide,{definitionVersion:2,parameters:{speed:slide.parameters.speed,direction:'both'}})
+  const retiredBytes=canonicalJson(retired)
+  expect(validateSnapshotV2(retired,LOCAL_PLAYTEST_RUNTIME).length).toBeGreaterThan(0)
+  expect(()=>snapshotDocument(retired,LOCAL_PLAYTEST_RUNTIME)).toThrow()
+  expect(canonicalJson(retired)).toBe(retiredBytes)
   expect(canonicalJson(document)).toBe(canonical)
  })
 })

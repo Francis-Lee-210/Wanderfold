@@ -27,6 +27,7 @@ void main() {
         controller: c,
         reducedMotion: true,
       ).paint(ui.Canvas(recorder), const ui.Size(1280, 720));
+      expect(c.assets!.missingImageIds, isEmpty);
       final picture = recorder.endRecording();
       final image = await picture.toImage(1280, 720);
       final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!
@@ -89,6 +90,7 @@ void main() {
         final recorder = ui.PictureRecorder();
         ScenicScene(controller: c)
             .paint(ui.Canvas(recorder), const ui.Size(1280, 720));
+        expect(c.assets!.missingImageIds, isEmpty);
         final picture = recorder.endRecording();
         final image = await picture.toImage(1280, 720);
         final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!

@@ -102,8 +102,14 @@ for the focused nine-scene pass. See [transport/reach verification](../../docs/e
 
 ## Authoring usability (4 October 2026)
 
-The palette keeps search and category navigation above an independently scrolling
-material list. Theme/Scene settings and full compatibility notes start collapsed.
+The palette keeps search and a compact, horizontally scrolling category row above
+an independently scrolling material list. A bordered **Theme and scene** button
+includes an expand/collapse indicator. Its settings open directly below the
+button in a bounded scroll area, leaving search, categories and materials
+available. In shorter windows, expanded palette controls can scroll while the
+material list keeps its own visible area. Keyboard navigation scrolls the
+focused category fully into view before manual activation.
+Theme/Scene settings and full compatibility notes start collapsed.
 Details keeps the selected identity visible, explains the action before its
 behaviour/activation/connection fields, and groups exact geometry in **Advanced**.
 **Connect to…** retains the source selection, highlights compatible destinations,
@@ -387,8 +393,11 @@ last for this play session; closing returns focus to **Play**.
 Use A/D or Left/Right to move, Space to jump, R to restart, Escape to pause and
 E to focus **Sensor controls**. W/Up do not jump. A slider, compass choice,
 held tilt direction or pulse starts equivalent input on first operation. The
-panel lists all same-source responders, authored reach, required action and
-runtime feedback. Track position and signed wind input strength are distinct
+panel keeps controls and runtime feedback visible; **Action & reach** expands
+each object's required action, authored area and shared-channel details.
+Only Sensor controls scrolls: the stage, player actions, dialog title and
+movement-key footer stay in place, including when the panel is stacked below
+the stage in a narrow window. Track position and signed wind input strength are distinct
 from hold/calibration completion; bridges report availability after actual
 materialization. Per-source Stop and Stop all release input, including aboard
 tilt, without a later held-key release restarting it.
@@ -656,7 +665,44 @@ After contracts and the shared Dart desktop runtime are built, run
 loopback Vite on 5193 and intercepts an owner-bound API fixture at 3008; no API
 listener, real account, mail or database record is created. Chromium/WebKit
 exercise compass, tilt, pulse and aboard transport against the actual compiled
-Dart bridge. Lifecycle edges include explicit synthetic pointercancel/window
+Dart bridge. The held-tilt fixture also checks independent panel scrolling,
+fixed player geometry, horizontal overflow and keyboard expansion of object
+details across desktop, short/zoom-equivalent and narrow viewports.
+Lifecycle edges include explicit synthetic pointercancel/window
 blur and boarding key events; raw evidence identifies those boundaries.
 This establishes equivalent browser controls, not physical phone sensing.
-See [sensor-control and combined regression evidence](../../docs/evidence/2026-10-01-sensor-controls/README.md).
+See [sensor-control and combined regression evidence](../../docs/evidence/2026-10-01-sensor-controls/README.md)
+and [independent scrolling and simplified-panel evidence](../../docs/evidence/2026-10-04-sensor-controls-layout/README.md).
+
+For the adjacent Theme/Scene panel, run
+`bash scripts/node-tool.sh node apps/web/scripts/theme-panel-browser-check.mjs`.
+It serves a separate loopback preview on 5304 with fictional account and draft
+fixtures. Chromium and automated WebKit check the button's pointer/keyboard
+affordance, panel placement, independent settings/material scrolling, full
+visibility of keyboard-focused categories and existing below-900px guidance. Use
+`THEME_PANEL_EVIDENCE_DIRECTORY` to select an evidence directory. See the
+[combined current-Main evidence](../../docs/evidence/2026-10-04-sensor-controls-layout/main-integration/README.md).
+
+## Account avatars
+
+Account Settings offers the default App icon and all 31 chapter portraits in a
+modal with chapter filters, an unsaved preview, Save and Cancel. The server owns
+the saved choice; reopening, reloading or signing in again retrieves it. The
+shared header and community bylines show circular portraits beside names. Session
+broadcasts refresh other tabs; focus/poll checks retrieve a changed account avatar
+without replacing an unsaved author-profile draft.
+
+The UI loads 32 versioned 256 × 256 WebP exports (556 KiB total), not the original
+PNG gallery. Regenerate/check with `scripts/build-account-avatars.mjs` at the
+repository root. For the live Chrome check, run the API at 3013 and Vite at 5183
+with `VITE_API_ORIGIN=http://127.0.0.1:3013`, configure only the dedicated loopback
+`swaybound_test` database, then run
+`node apps/web/scripts/account-avatar-browser-check.mjs` from the root. The script
+creates and removes its own fictional identity. See [evidence](../../docs/evidence/2026-10-04-account-avatars/README.md).
+
+### Slide compatibility
+
+Slide reaches use V1 speed-only rightward controls. Bidirectional Slide V2 and
+its upgrade action are withdrawn; validation rejects retired V2 snapshots
+without modifying their contents. Other Workshop traversal features remain
+supported. See [the decision](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md#slide-withdrawal--owner-decision-4-october-2026).

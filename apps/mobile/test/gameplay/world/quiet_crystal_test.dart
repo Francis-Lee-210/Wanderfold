@@ -123,19 +123,20 @@ void main() {
     expect(localPlaytestComponents, contains(ComponentKind.quietCrystal));
   });
 
-  test('shared microphone feature calibration yields usable quiet values, not missing-input success', () {
+  test('silent PCM is usable after calibration while missing-quality input is rejected', () {
     final features = SensorFeatures([ChannelSource.audioLevel]);
-    SensorSignal reading(int time, {double rms = .003}) => features
-        .ingest(
-          SensorReading(
-            session: 1,
-            kind: SensorReadingKind.audioFeatures,
-            timestampUs: time,
-            values: [rms, 0, 0, 0],
-            quality: 1000,
-          ),
-        )
-        .single;
+    SensorSignal reading(int time, {double rms = .003, int quality = 1000}) =>
+        features
+            .ingest(
+              SensorReading(
+                session: 1,
+                kind: SensorReadingKind.audioFeatures,
+                timestampUs: time,
+                values: [rms, 0, 0, 0],
+                quality: quality,
+              ),
+            )
+            .single;
     expect(reading(0).state, SensorSignalState.calibrating);
     for (var time = 50000; time <= 2000000; time += 50000) {
       reading(time);
@@ -144,7 +145,8 @@ void main() {
     expect(quiet.state, SensorSignalState.ready);
     expect(quiet.value, 0);
     expect(quiet.quality, 1000);
-    expect(reading(2100000, rms: 0).state, SensorSignalState.degraded);
-    expect(reading(2150000).state, SensorSignalState.calibrating);
+    expect(reading(2100000, rms: 0).state, SensorSignalState.ready);
+    expect(reading(2150000, quality: 0).state, SensorSignalState.degraded);
+    expect(reading(2200000).state, SensorSignalState.calibrating);
   });
 }

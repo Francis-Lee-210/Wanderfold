@@ -28,8 +28,8 @@ class RoundDoorScene extends CustomPainter {
     required this.assets,
     required this.run,
     this.reducedMotion = false,
-    super.repaint,
-  });
+    Listenable? repaint,
+  }) : super(repaint: Listenable.merge([repaint, assets]));
   final GouacheAssets assets;
   final RoundDoorRun run;
   final bool reducedMotion;
@@ -459,10 +459,6 @@ class RoundDoorScene extends CustomPainter {
     );
     // The moving sluice leaf follows the same normalized water height.
     final rise = (512 - b.top) / 32;
-    c.drawRect(
-      const Rect.fromLTWH(323, 446, 23, 24),
-      Paint()..color = const Color(0xff273c32),
-    );
     c.save();
     c.clipRect(const Rect.fromLTWH(322, 435, 25, 35));
     sprite(c, 'float-deck', Rect.fromLTWH(322, 445 - rise * 15, 25, 24));

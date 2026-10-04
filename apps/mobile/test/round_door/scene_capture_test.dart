@@ -329,6 +329,7 @@ void main() {
           run: r,
           reducedMotion: frame.$1 == 'village' && frame.$2 == 10,
         ).paint(ui.Canvas(recorder), const ui.Size(960, 540));
+        expect(controller.assets!.missingImageIds, isEmpty);
         final picture = recorder.endRecording(),
             image = await picture.toImage(960, 540),
             data = (await image.toByteData(format: ui.ImageByteFormat.png))!

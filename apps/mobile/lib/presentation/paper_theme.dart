@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'paper_palette.dart';
+import 'platform_layout.dart';
 
 /// The official app's paper UI, also used by isolated production inspections.
 ThemeData paperTheme() => ThemeData(
@@ -11,7 +12,17 @@ ThemeData paperTheme() => ThemeData(
     secondary: PaperPalette.light,
   ),
   scaffoldBackgroundColor: PaperPalette.mist,
-  appBarTheme: const AppBarTheme(
+  appBarTheme: AppBarTheme(
+    toolbarHeight: adaptiveAndroidMenus ? 48 : null,
+    titleSpacing: adaptiveAndroidMenus ? 8 : null,
+    titleTextStyle: adaptiveAndroidMenus
+        ? const TextStyle(
+            fontFamily: 'Roboto',
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            color: PaperPalette.ink,
+          )
+        : null,
     backgroundColor: PaperPalette.paper,
     foregroundColor: PaperPalette.ink,
     centerTitle: false,
@@ -23,6 +34,9 @@ ThemeData paperTheme() => ThemeData(
       backgroundColor: PaperPalette.ink,
       foregroundColor: PaperPalette.paper,
       minimumSize: const Size(0, 44),
+      padding: adaptiveAndroidMenus
+          ? const EdgeInsets.symmetric(horizontal: 16, vertical: 10)
+          : null,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
   ),
@@ -30,6 +44,9 @@ ThemeData paperTheme() => ThemeData(
     style: OutlinedButton.styleFrom(
       foregroundColor: PaperPalette.ink,
       minimumSize: const Size(0, 44),
+      padding: adaptiveAndroidMenus
+          ? const EdgeInsets.symmetric(horizontal: 16, vertical: 10)
+          : null,
       side: const BorderSide(color: PaperPalette.ink),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),

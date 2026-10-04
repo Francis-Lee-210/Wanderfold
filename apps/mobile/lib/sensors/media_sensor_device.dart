@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:record/record.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
@@ -17,6 +19,7 @@ import 'media_features.dart';
 class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
   MediaSensorDevice({
     this.experimentalEchoCancellation = false,
+    this.extractPitch = true,
     SensorDevice? native,
     AudioRecorder Function()? recorderFactory,
     int Function()? clockUs,
@@ -48,6 +51,7 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
 
   /// Opt-in P2 capture experiment; existing campaign capture remains unchanged.
   final bool experimentalEchoCancellation;
+  final bool extractPitch;
   final AudioRecorder Function() _recorderFactory;
   final int Function() _clock;
   final _events = StreamController<Object>.broadcast(sync: true);
@@ -184,10 +188,16 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
           echoCancel: experimentalEchoCancellation,
           noiseSuppress: experimentalEchoCancellation,
           streamBufferSize: 1600,
+          // iOS otherwise suppresses jump/landing feedback while listening.
+          // Keep every other platform's recording configuration unchanged.
+          iosConfig: IosRecordConfig(
+            allowHapticsAndSystemSoundsDuringRecording:
+                !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS,
+          ),
         ),
       );
       if (!_current(generation)) return;
-      final pcm = PcmFeatureExtractor();
+      final pcm = PcmFeatureExtractor(extractPitch: extractPitch);
       var bytesReceived = 0;
       int? lastReceipt;
       _audioSubscription = stream.listen(

@@ -1,0 +1,5181 @@
+{
+  "source": "Fresh browser tilt raw reports; real wheel input and compiled Dart runtime.",
+  "sourceSha256": {
+    "apps/web/scripts/sensor-controls-browser-check.mjs": "cbb6f3de859cbb9fdf2a570328549cb6a4ca107903a0683d1cc791ce8b931001",
+    "apps/web/scripts/sensor-fixtures.mjs": "234a89e9d92eeffb449886f951c96bcfc882ce0aa397f3f56c9261b595547653",
+    "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
+    "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
+    "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53",
+    "apps/web/src/ui/dialog-layout.css": "756ff6bb529a065ea8d6f38fd5fe754d6a209d917ace29bfa0aa090a1e79b797",
+    "apps/web/src/ui/paper-integration.css": "573866c0f20aa12ed850f3308cf923e6de240f74a7b1327d0752700740bce41d",
+    "apps/web/src/App.css": "0700ae03d631eea246f615537b8655f2c70b50a45001ebc46fde44f8eee1ba5c",
+    "apps/web/src/editor/editor-layout.css": "87b091ec75f2aeefd61c0d6f41cdadda8264a94baa6f180c7ae9d64d08ca8fba",
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
+    "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "ed296ce50c3a38138766a03506e1b2c1b549e58bdd7d036aa2e93c4fef3905e5",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "0959c5480183c9fa8b1eec978ff7b50266cfe7d7932d8da2c96a73dba01532f3",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "c1a1783f7924247ddd03d05239562a410f186b4790a9549ba27faf5de1808a46",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "aa0eac2fe6d3deb5b71e06acddfac34c0e50128c9ed81fdc5a9a2005afa3b49c",
+    "apps/web/src/desktop-playtest/sensor-controls.css": "d6ca8648294d46ffd3f81d129908cd22ef6270ca0f55cef0c4381f22b802fb34",
+    "apps/web/src/desktop-playtest/TransportControls.tsx": "5fd45785ad2e1326e345784154263f0c4430eccff2fed7b8e828bc3ce1f3388c"
+  },
+  "runtimeSha256": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e",
+  "browsers": {
+    "chromium": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 542,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 271,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 542,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1717,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 542,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1717,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 542,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "header",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "content",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "header",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "content",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "header",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "content",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 25.59375,
+              "y": 21.59375,
+              "width": 1228.796875,
+              "height": 676.796875
+            },
+            "header": {
+              "x": 26.59375,
+              "y": 22.59375,
+              "width": 1226.796875,
+              "height": 91
+            },
+            "content": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "body": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "stage": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 541.796875
+            },
+            "runbar": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 48
+            },
+            "scene": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "canvas": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "controls": {
+              "x": 953.390625,
+              "y": 113.59375,
+              "width": 300,
+              "height": 541.796875
+            },
+            "controlsHeading": {
+              "x": 954.390625,
+              "y": 113.59375,
+              "width": 284,
+              "height": 53
+            },
+            "footer": {
+              "x": 26.59375,
+              "y": 655.390625,
+              "width": 1226.796875,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 25.59375,
+              "y": 21.59375,
+              "width": 1228.796875,
+              "height": 676.796875
+            },
+            "header": {
+              "x": 26.59375,
+              "y": 22.59375,
+              "width": 1226.796875,
+              "height": 91
+            },
+            "content": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "body": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "stage": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 541.796875
+            },
+            "runbar": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 48
+            },
+            "scene": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "canvas": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "controls": {
+              "x": 953.390625,
+              "y": 113.59375,
+              "width": 300,
+              "height": 541.796875
+            },
+            "controlsHeading": {
+              "x": 954.390625,
+              "y": 113.59375,
+              "width": 284,
+              "height": 53
+            },
+            "footer": {
+              "x": 26.59375,
+              "y": 655.390625,
+              "width": 1226.796875,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 271
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1717
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1717
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-1280x720.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 587,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 293,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 587,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1672,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 587,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1672,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 587,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 23.046875,
+              "width": 983.03125,
+              "height": 721.90625
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 24.046875,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 586.90625
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 115.046875,
+              "width": 300,
+              "height": 586.90625
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 115.046875,
+              "width": 284,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 701.953125,
+              "width": 981.03125,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 23.046875,
+              "width": 983.03125,
+              "height": 721.90625
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 24.046875,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 586.90625
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 115.046875,
+              "width": 300,
+              "height": 586.90625
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 115.046875,
+              "width": 284,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 701.953125,
+              "width": 981.03125,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 293
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1672
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1672
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-1024x768.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 900,
+          "height": 600
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2277,
+            "clientHeight": 437,
+            "scrollWidth": 264,
+            "clientWidth": 264,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 219,
+            "scrollLeft": 0,
+            "scrollHeight": 2277,
+            "clientHeight": 437,
+            "scrollWidth": 264,
+            "clientWidth": 264,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1840,
+            "scrollLeft": 0,
+            "scrollHeight": 2277,
+            "clientHeight": 437,
+            "scrollWidth": 264,
+            "clientWidth": 264,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1840,
+            "scrollLeft": 0,
+            "scrollHeight": 2277,
+            "clientHeight": 437,
+            "scrollWidth": 264,
+            "clientWidth": 264,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "body",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "header",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "content",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 264,
+              "clientWidth": 264,
+              "viewportWidth": 900
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "body",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "header",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "content",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 264,
+              "clientWidth": 264,
+              "viewportWidth": 900
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "body",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "header",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "content",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 264,
+              "clientWidth": 264,
+              "viewportWidth": 900
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 18,
+              "y": 18,
+              "width": 864,
+              "height": 564
+            },
+            "header": {
+              "x": 19,
+              "y": 19,
+              "width": 862,
+              "height": 83
+            },
+            "content": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "body": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "stage": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 437
+            },
+            "runbar": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 48
+            },
+            "scene": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "canvas": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "controls": {
+              "x": 601,
+              "y": 102,
+              "width": 280,
+              "height": 437
+            },
+            "controlsHeading": {
+              "x": 602,
+              "y": 102,
+              "width": 264,
+              "height": 53
+            },
+            "footer": {
+              "x": 19,
+              "y": 539,
+              "width": 862,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 18,
+              "y": 18,
+              "width": 864,
+              "height": 564
+            },
+            "header": {
+              "x": 19,
+              "y": 19,
+              "width": 862,
+              "height": 83
+            },
+            "content": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "body": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "stage": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 437
+            },
+            "runbar": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 48
+            },
+            "scene": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "canvas": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "controls": {
+              "x": 601,
+              "y": 102,
+              "width": 280,
+              "height": 437
+            },
+            "controlsHeading": {
+              "x": 602,
+              "y": 102,
+              "width": 264,
+              "height": 53
+            },
+            "footer": {
+              "x": 19,
+              "y": 539,
+              "width": 862,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 219
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1840
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1840
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-900x600.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 1024,
+          "height": 576,
+          "layoutEmulation": "125%"
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 406,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 203,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 406,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1852,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 406,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1852,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 406,
+            "scrollWidth": 284,
+            "clientWidth": 284,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 284,
+              "clientWidth": 284,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 17.28125,
+              "width": 983.03125,
+              "height": 541.4375
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 18.28125,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 406.4375
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 109.28125,
+              "width": 300,
+              "height": 406.4375
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 109.28125,
+              "width": 284,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 515.71875,
+              "width": 981.03125,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 17.28125,
+              "width": 983.03125,
+              "height": 541.4375
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 18.28125,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 406.4375
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 109.28125,
+              "width": 300,
+              "height": 406.4375
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 109.28125,
+              "width": 284,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 515.71875,
+              "width": 981.03125,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 203
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1852
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1852
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2187,
+            "clientHeight": 284,
+            "scrollWidth": 353,
+            "clientWidth": 353,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 160,
+            "scrollLeft": 0,
+            "scrollHeight": 2187,
+            "clientHeight": 284,
+            "scrollWidth": 353,
+            "clientWidth": 353,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1903,
+            "scrollLeft": 0,
+            "scrollHeight": 2187,
+            "clientHeight": 284,
+            "scrollWidth": 353,
+            "clientWidth": 353,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1903,
+            "scrollLeft": 0,
+            "scrollHeight": 2187,
+            "clientHeight": 284,
+            "scrollWidth": 353,
+            "clientWidth": 353,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "body",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "header",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "content",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 353,
+              "clientWidth": 353,
+              "viewportWidth": 390
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "body",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "header",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "content",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 353,
+              "clientWidth": 353,
+              "viewportWidth": 390
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "body",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "header",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "content",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 353,
+              "clientWidth": 353,
+              "viewportWidth": 390
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 10,
+              "y": 10,
+              "width": 370,
+              "height": 824
+            },
+            "header": {
+              "x": 11,
+              "y": 11,
+              "width": 368,
+              "height": 196
+            },
+            "content": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "body": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "stage": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 284.5
+            },
+            "runbar": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 48
+            },
+            "scene": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "canvas": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "controls": {
+              "x": 11,
+              "y": 491.5,
+              "width": 368,
+              "height": 284.5
+            },
+            "controlsHeading": {
+              "x": 11,
+              "y": 492.5,
+              "width": 353,
+              "height": 53
+            },
+            "footer": {
+              "x": 11,
+              "y": 776,
+              "width": 368,
+              "height": 57
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 10,
+              "y": 10,
+              "width": 370,
+              "height": 824
+            },
+            "header": {
+              "x": 11,
+              "y": 11,
+              "width": 368,
+              "height": 196
+            },
+            "content": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "body": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "stage": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 284.5
+            },
+            "runbar": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 48
+            },
+            "scene": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "canvas": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "controls": {
+              "x": 11,
+              "y": 491.5,
+              "width": 368,
+              "height": 284.5
+            },
+            "controlsHeading": {
+              "x": 11,
+              "y": 492.5,
+              "width": 353,
+              "height": 53
+            },
+            "footer": {
+              "x": 11,
+              "y": 776,
+              "width": 368,
+              "height": 57
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 160
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1903
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1903
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-390x844-stacked.png",
+        "passed": true
+      }
+    ],
+    "webkit": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 542,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 271,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 542,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1681,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 542,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1681,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 542,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "header",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "content",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "header",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "content",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1280,
+              "clientWidth": 1280,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "header",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "content",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 927,
+              "clientWidth": 927,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1280
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 1227,
+              "clientWidth": 1227,
+              "viewportWidth": 1280
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 25.59375,
+              "y": 21.59375,
+              "width": 1228.796875,
+              "height": 676.796875
+            },
+            "header": {
+              "x": 26.59375,
+              "y": 22.59375,
+              "width": 1226.796875,
+              "height": 91
+            },
+            "content": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "body": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "stage": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 541.796875
+            },
+            "runbar": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 48
+            },
+            "scene": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "canvas": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "controls": {
+              "x": 953.390625,
+              "y": 113.59375,
+              "width": 300,
+              "height": 541.796875
+            },
+            "controlsHeading": {
+              "x": 954.390625,
+              "y": 113.59375,
+              "width": 299,
+              "height": 53
+            },
+            "footer": {
+              "x": 26.59375,
+              "y": 655.390625,
+              "width": 1226.796875,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 25.59375,
+              "y": 21.59375,
+              "width": 1228.796875,
+              "height": 676.796875
+            },
+            "header": {
+              "x": 26.59375,
+              "y": 22.59375,
+              "width": 1226.796875,
+              "height": 91
+            },
+            "content": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "body": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 1226.796875,
+              "height": 541.796875
+            },
+            "stage": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 541.796875
+            },
+            "runbar": {
+              "x": 26.59375,
+              "y": 113.59375,
+              "width": 926.796875,
+              "height": 48
+            },
+            "scene": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "canvas": {
+              "x": 26.59375,
+              "y": 161.59375,
+              "width": 926.796875,
+              "height": 454.796875
+            },
+            "controls": {
+              "x": 953.390625,
+              "y": 113.59375,
+              "width": 300,
+              "height": 541.796875
+            },
+            "controlsHeading": {
+              "x": 954.390625,
+              "y": 113.59375,
+              "width": 299,
+              "height": 53
+            },
+            "footer": {
+              "x": 26.59375,
+              "y": 655.390625,
+              "width": 1226.796875,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 271
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1681
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1681
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-1280x720.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 587,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 293,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 587,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1636,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 587,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1636,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 587,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 23.046875,
+              "width": 983.03125,
+              "height": 721.90625
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 24.046875,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 586.90625
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 115.046875,
+              "width": 300,
+              "height": 586.90625
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 115.046875,
+              "width": 299,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 701.953125,
+              "width": 981.03125,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 23.046875,
+              "width": 983.03125,
+              "height": 721.90625
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 24.046875,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 981.03125,
+              "height": 586.90625
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 586.90625
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 115.046875,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 163.046875,
+              "width": 681.03125,
+              "height": 499.90625
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 115.046875,
+              "width": 300,
+              "height": 586.90625
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 115.046875,
+              "width": 299,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 701.953125,
+              "width": 981.03125,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 293
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1636
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1636
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-1024x768.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 900,
+          "height": 600
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 437,
+            "scrollWidth": 279,
+            "clientWidth": 279,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 219,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 437,
+            "scrollWidth": 279,
+            "clientWidth": 279,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1822,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 437,
+            "scrollWidth": 279,
+            "clientWidth": 279,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1822,
+            "scrollLeft": 0,
+            "scrollHeight": 2259,
+            "clientHeight": 437,
+            "scrollWidth": 279,
+            "clientWidth": 279,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "body",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "header",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "content",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 279,
+              "clientWidth": 279,
+              "viewportWidth": 900
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "body",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "header",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "content",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 279,
+              "clientWidth": 279,
+              "viewportWidth": 900
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "body",
+              "scrollWidth": 900,
+              "clientWidth": 900,
+              "viewportWidth": 900
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "header",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "content",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 582,
+              "clientWidth": 582,
+              "viewportWidth": 900
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 279,
+              "clientWidth": 279,
+              "viewportWidth": 900
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 862,
+              "clientWidth": 862,
+              "viewportWidth": 900
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 18,
+              "y": 18,
+              "width": 864,
+              "height": 564
+            },
+            "header": {
+              "x": 19,
+              "y": 19,
+              "width": 862,
+              "height": 83
+            },
+            "content": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "body": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "stage": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 437
+            },
+            "runbar": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 48
+            },
+            "scene": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "canvas": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "controls": {
+              "x": 601,
+              "y": 102,
+              "width": 280,
+              "height": 437
+            },
+            "controlsHeading": {
+              "x": 602,
+              "y": 102,
+              "width": 279,
+              "height": 53
+            },
+            "footer": {
+              "x": 19,
+              "y": 539,
+              "width": 862,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 18,
+              "y": 18,
+              "width": 864,
+              "height": 564
+            },
+            "header": {
+              "x": 19,
+              "y": 19,
+              "width": 862,
+              "height": 83
+            },
+            "content": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "body": {
+              "x": 19,
+              "y": 102,
+              "width": 862,
+              "height": 437
+            },
+            "stage": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 437
+            },
+            "runbar": {
+              "x": 19,
+              "y": 102,
+              "width": 582,
+              "height": 48
+            },
+            "scene": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "canvas": {
+              "x": 19,
+              "y": 150,
+              "width": 582,
+              "height": 331
+            },
+            "controls": {
+              "x": 601,
+              "y": 102,
+              "width": 280,
+              "height": 437
+            },
+            "controlsHeading": {
+              "x": 602,
+              "y": 102,
+              "width": 279,
+              "height": 53
+            },
+            "footer": {
+              "x": 19,
+              "y": 539,
+              "width": 862,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 219
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1822
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1822
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-900x600.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 1024,
+          "height": 576,
+          "layoutEmulation": "125%"
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 406,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 203,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 406,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1817,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 406,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1817,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 406,
+            "scrollWidth": 299,
+            "clientWidth": 299,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "body",
+              "scrollWidth": 1024,
+              "clientWidth": 1024,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "header",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "content",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 681,
+              "clientWidth": 681,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 299,
+              "clientWidth": 299,
+              "viewportWidth": 1024
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 981,
+              "clientWidth": 981,
+              "viewportWidth": 1024
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 17.28125,
+              "width": 983.03125,
+              "height": 541.4375
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 18.28125,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 406.4375
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 109.28125,
+              "width": 300,
+              "height": 406.4375
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 109.28125,
+              "width": 299,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 515.71875,
+              "width": 981.03125,
+              "height": 42
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 20.484375,
+              "y": 17.28125,
+              "width": 983.03125,
+              "height": 541.4375
+            },
+            "header": {
+              "x": 21.484375,
+              "y": 18.28125,
+              "width": 981.03125,
+              "height": 91
+            },
+            "content": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "body": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 981.03125,
+              "height": 406.4375
+            },
+            "stage": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 406.4375
+            },
+            "runbar": {
+              "x": 21.484375,
+              "y": 109.28125,
+              "width": 681.03125,
+              "height": 48
+            },
+            "scene": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "canvas": {
+              "x": 21.484375,
+              "y": 157.28125,
+              "width": 681.03125,
+              "height": 319.4375
+            },
+            "controls": {
+              "x": 702.515625,
+              "y": 109.28125,
+              "width": 300,
+              "height": 406.4375
+            },
+            "controlsHeading": {
+              "x": 703.515625,
+              "y": 109.28125,
+              "width": 299,
+              "height": 53
+            },
+            "footer": {
+              "x": 21.484375,
+              "y": 515.71875,
+              "width": 981.03125,
+              "height": 42
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 203
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1817
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1817
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-1024x576-layout-125-percent.png",
+        "passed": true
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "disclosure": {
+          "summary": "Action & reach",
+          "initiallyCollapsed": true,
+          "summaryFontSize": 14,
+          "openedBy": "Enter and Space",
+          "closedBy": "Space and Enter",
+          "canvasStable": true,
+          "jumpCommands": 0
+        },
+        "panel": {
+          "before": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 284,
+            "scrollWidth": 368,
+            "clientWidth": 368,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterWheel": {
+            "scrollTop": 160,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 284,
+            "scrollWidth": 368,
+            "clientWidth": 368,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "atBottom": {
+            "scrollTop": 1939,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 284,
+            "scrollWidth": 368,
+            "clientWidth": 368,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "afterOverscroll": {
+            "scrollTop": 1939,
+            "scrollLeft": 0,
+            "scrollHeight": 2223,
+            "clientHeight": 284,
+            "scrollWidth": 368,
+            "clientWidth": 368,
+            "overflowY": "auto",
+            "overflowX": "hidden",
+            "overscrollBehaviorY": "contain"
+          },
+          "horizontalBefore": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "body",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "header",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "content",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            }
+          ],
+          "horizontalAfter": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "body",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "header",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "content",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            }
+          ],
+          "horizontalAtBottom": [
+            {
+              "label": "documentElement",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "body",
+              "scrollWidth": 390,
+              "clientWidth": 390,
+              "viewportWidth": 390
+            },
+            {
+              "label": "dialog",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "header",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "content",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "bodyLayout",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "stage",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "runbar",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "scene",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "canvas",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "controls",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            },
+            {
+              "label": "footer",
+              "scrollWidth": 368,
+              "clientWidth": 368,
+              "viewportWidth": 390
+            }
+          ]
+        },
+        "fixedGeometry": {
+          "before": {
+            "dialog": {
+              "x": 10,
+              "y": 10,
+              "width": 370,
+              "height": 824
+            },
+            "header": {
+              "x": 11,
+              "y": 11,
+              "width": 368,
+              "height": 196
+            },
+            "content": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "body": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "stage": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 284.5
+            },
+            "runbar": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 48
+            },
+            "scene": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "canvas": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "controls": {
+              "x": 11,
+              "y": 491.5,
+              "width": 368,
+              "height": 284.5
+            },
+            "controlsHeading": {
+              "x": 11,
+              "y": 492.5,
+              "width": 368,
+              "height": 53
+            },
+            "footer": {
+              "x": 11,
+              "y": 776,
+              "width": 368,
+              "height": 57
+            }
+          },
+          "afterWheel": {
+            "dialog": {
+              "x": 10,
+              "y": 10,
+              "width": 370,
+              "height": 824
+            },
+            "header": {
+              "x": 11,
+              "y": 11,
+              "width": 368,
+              "height": 196
+            },
+            "content": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "body": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 569
+            },
+            "stage": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 284.5
+            },
+            "runbar": {
+              "x": 11,
+              "y": 207,
+              "width": 368,
+              "height": 48
+            },
+            "scene": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "canvas": {
+              "x": 11,
+              "y": 255,
+              "width": 368,
+              "height": 178.5
+            },
+            "controls": {
+              "x": 11,
+              "y": 491.5,
+              "width": 368,
+              "height": 284.5
+            },
+            "controlsHeading": {
+              "x": 11,
+              "y": 492.5,
+              "width": 368,
+              "height": 53
+            },
+            "footer": {
+              "x": 11,
+              "y": 776,
+              "width": 368,
+              "height": 57
+            }
+          }
+        },
+        "outerScroll": {
+          "before": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          },
+          "afterWheel": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 160
+          },
+          "atBottom": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1939
+          },
+          "afterOverscroll": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 1939
+          },
+          "restored": {
+            "windowX": 0,
+            "windowY": 0,
+            "documentX": 0,
+            "documentY": 0,
+            "bodyX": 0,
+            "bodyY": 0,
+            "dialogX": 0,
+            "dialogY": 0,
+            "contentX": 0,
+            "contentY": 0,
+            "bodyLayoutX": 0,
+            "bodyLayoutY": 0,
+            "stageX": 0,
+            "stageY": 0,
+            "panelX": 0,
+            "panelY": 0
+          }
+        },
+        "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-390x844-stacked.png",
+        "passed": true
+      }
+    ]
+  }
+}

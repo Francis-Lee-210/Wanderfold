@@ -730,14 +730,23 @@ identity.
 
 ### Palette hierarchy
 
-Keep the compact **Theme and scene** summary, compatibility status, **Search
-palette** and the category tabs visible above an independently scrolling
-material list. The Theme/Scene selectors, scene illustration, explanation and
-theme-specific example/adoption actions sit in a disclosure that starts
-closed. Expanding it retains the current selection and does not apply a theme
+Keep the compact, bordered **Theme and scene** button with an expand/collapse
+indicator, compatibility status, **Search palette** and the category tabs above
+an independently scrolling material list. Put categories in one horizontally
+scrolling row so their labels remain available without consuming several rows
+of a short window. The
+Theme/Scene selectors, scene illustration, explanation and theme-specific
+example/adoption actions sit directly below the button in a disclosure that
+starts closed. Allocate its height within the palette and let
+its contents scroll. Reserve a visible material area; when expanded controls
+need more room in a shorter window, let that control group scroll separately
+so search and categories remain reachable.
+Expanding it retains the current selection and does not apply a theme
 change. The existing theme-change confirmation still owns Apply/Cancel and
 the single undoable change. Search continues across categories, and the
 category tabs keep their roving keyboard navigation, labels and item counts.
+Scroll the focused tab fully into view so its complete label remains visible
+before Enter or Space activates it.
 Placement sizing, drag placement and theme compatibility remain available.
 
 The wide editor keeps both side panels. The existing combined Palette/Details

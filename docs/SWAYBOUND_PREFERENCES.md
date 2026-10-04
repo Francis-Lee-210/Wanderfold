@@ -2,6 +2,15 @@
 
 Home and the paused level expose **Settings**. Audio, camera and sensor changes apply immediately and are saved on this device. **Settings → Controls** opens a full-screen static preview with a local draft: **Save** awaits persistence, **Undo** restores the last saved controls, and **Back** offers Save/Discard/Keep editing for a dirty draft. Returning from Settings leaves the same level paused until **Continue**. **Tap to hold** is configured in Controls; the pause panel keeps only navigation and recovery actions. The debug Movement Test Room retains its original fixed control zones.
 
+On Android, Settings uses three categories: **Controls**, **Audio and haptics**, and **Motion
+and sensors**. Categories and controls use the available window width and text
+scale, with readable scrolling at large accessibility sizes. On short landscape
+windows, Controls opens size/opacity adjustments from the Joystick/Action buttons
+so the preview and Save/Undo/Back remain usable. Android game feedback uses the
+system touch-feedback setting; enabling only the in-game switch cannot override a
+disabled system setting. iOS retains its existing single-page Settings layout and
+inline Controls inspectors.
+
 | Setting | Default | Effect |
 |---|---|---|
 | Joystick size | 96 | Independent diameter, 56–144 logical pixels; floating origin in the movement half. |

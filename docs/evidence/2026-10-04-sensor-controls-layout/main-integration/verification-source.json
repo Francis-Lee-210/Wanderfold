@@ -1,0 +1,207 @@
+{
+  "mainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+  "productionIntegrationCommit": "f11320d597d9e547374b7c0873ad7641c93ce29a",
+  "identity": "Both fresh browser suites served the clean implementation checkpoint. Every source hash below matches the final files; Theme hashes also match before and after its run. Later evidence-only commits retain these source bytes.",
+  "browserVersions": {
+    "chromium": "153.0.8010.12",
+    "webkit": "26.6"
+  },
+  "sensorRun": {
+    "startedAt": "2026-10-04T08:52:55.976Z",
+    "finishedAt": "2026-10-04T08:54:22.835Z",
+    "journeys": 8,
+    "layouts": 10
+  },
+  "themeRun": {
+    "startedAt": "2026-10-04T08:52:56.413Z",
+    "completedAt": "2026-10-04T08:53:20.156Z",
+    "desktopCases": 6,
+    "narrowCases": 2
+  },
+  "runtime": {
+    "path": "apps/web/public/desktop-playtest/runtime.js",
+    "sha256": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e"
+  },
+  "sourceSha256": {
+    "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
+    "apps/web/scripts/sensor-controls-browser-check.mjs": "cbb6f3de859cbb9fdf2a570328549cb6a4ca107903a0683d1cc791ce8b931001",
+    "apps/web/scripts/sensor-fixtures.mjs": "234a89e9d92eeffb449886f951c96bcfc882ce0aa397f3f56c9261b595547653",
+    "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079",
+    "apps/web/src/App.css": "0700ae03d631eea246f615537b8655f2c70b50a45001ebc46fde44f8eee1ba5c",
+    "apps/web/src/App.tsx": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
+    "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "ed296ce50c3a38138766a03506e1b2c1b549e58bdd7d036aa2e93c4fef3905e5",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "0959c5480183c9fa8b1eec978ff7b50266cfe7d7932d8da2c96a73dba01532f3",
+    "apps/web/src/desktop-playtest/TransportControls.tsx": "5fd45785ad2e1326e345784154263f0c4430eccff2fed7b8e828bc3ce1f3388c",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "c1a1783f7924247ddd03d05239562a410f186b4790a9549ba27faf5de1808a46",
+    "apps/web/src/desktop-playtest/sensor-controls.css": "d6ca8648294d46ffd3f81d129908cd22ef6270ca0f55cef0c4381f22b802fb34",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "aa0eac2fe6d3deb5b71e06acddfac34c0e50128c9ed81fdc5a9a2005afa3b49c",
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
+    "apps/web/src/editor/editor-layout.css": "87b091ec75f2aeefd61c0d6f41cdadda8264a94baa6f180c7ae9d64d08ca8fba",
+    "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
+    "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
+    "apps/web/src/index.css": "947aa4ce6f562f334d3c4a85b906cd12ffa2c5820b8a4e17c3b76a7650f34c3b",
+    "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
+    "apps/web/src/ui/dialog-layout.css": "756ff6bb529a065ea8d6f38fd5fe754d6a209d917ace29bfa0aa090a1e79b797",
+    "apps/web/src/ui/paper-integration.css": "573866c0f20aa12ed850f3308cf923e6de240f74a7b1327d0752700740bce41d",
+    "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53"
+  },
+  "uiVerificationMainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+  "screenshotFiles": [
+    "chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
+    "chromium-tilt-layout-scroll-1024x768.png",
+    "chromium-tilt-layout-scroll-1280x720.png",
+    "chromium-tilt-layout-scroll-390x844-stacked.png",
+    "chromium-tilt-layout-scroll-900x600.png",
+    "theme-panel/chromium-1024x576-scrolled.png",
+    "theme-panel/chromium-1024x576.png",
+    "theme-panel/chromium-1280x720-scrolled.png",
+    "theme-panel/chromium-1280x720.png",
+    "theme-panel/chromium-899x600-guidance.png",
+    "theme-panel/chromium-900x600-scrolled.png",
+    "theme-panel/chromium-900x600.png",
+    "theme-panel/webkit-1024x576-scrolled.png",
+    "theme-panel/webkit-1024x576.png",
+    "theme-panel/webkit-1280x720-scrolled.png",
+    "theme-panel/webkit-1280x720.png",
+    "theme-panel/webkit-899x600-guidance.png",
+    "theme-panel/webkit-900x600-scrolled.png",
+    "theme-panel/webkit-900x600.png",
+    "webkit-tilt-layout-scroll-1024x576-layout-125-percent.png",
+    "webkit-tilt-layout-scroll-1024x768.png",
+    "webkit-tilt-layout-scroll-1280x720.png",
+    "webkit-tilt-layout-scroll-390x844-stacked.png",
+    "webkit-tilt-layout-scroll-900x600.png"
+  ],
+  "checks": {
+    "fullCheck": {
+      "command": "VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check",
+      "exitCode": 0,
+      "localServices": 7,
+      "webTests": 1310,
+      "apiTests": 75,
+      "contractTests": 84,
+      "timeoutOverride": false
+    },
+    "initialFullCheck": {
+      "mainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+      "implementationCheckpoint": "fb6b58964295189e985779335ce1fd485066fe35",
+      "exitCode": 1,
+      "webPassed": 1266,
+      "webTimedOut": 6,
+      "observedHostLoadAverage": 108.62,
+      "log": "root-check-load-timeouts.txt"
+    },
+    "targetedRetry": {
+      "mainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+      "implementationCheckpoint": "fb6b58964295189e985779335ce1fd485066fe35",
+      "command": "VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx",
+      "exitCode": 0,
+      "testsPassed": 67,
+      "filesPassed": 3,
+      "timeoutOverride": false,
+      "log": "editor-tests-retry.txt"
+    }
+  },
+  "upstreamIntegration": {
+    "mainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+    "implementationCheckpoint": "f11320d597d9e547374b7c0873ad7641c93ce29a",
+    "before": "upstream-inputs-before.json",
+    "after": "upstream-inputs-after.json",
+    "identicalBeforeAfter": true,
+    "sourceFiles": 12,
+    "compiledFiles": 3,
+    "artFiles": 7,
+    "boundary": "Main ferry/reach painters and capability inputs were audited and held stable. The UI browser fixtures do not establish all-theme ferry V2 or physical-phone acceptance."
+  },
+  "laterMainIntegration": {
+    "mainBase": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+    "implementationCheckpoint": "8dfe2c940c04fc81c8663a008bd9fd2511570cb1",
+    "scope": "Main account avatars (#143). The only conflict was Web README; both UI-checker and upstream avatar instructions were retained. No UI layout or gameplay source changed in this upstream update.",
+    "currentSourceSha256": {
+      "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
+      "apps/web/scripts/sensor-controls-browser-check.mjs": "cbb6f3de859cbb9fdf2a570328549cb6a4ca107903a0683d1cc791ce8b931001",
+      "apps/web/scripts/sensor-fixtures.mjs": "234a89e9d92eeffb449886f951c96bcfc882ce0aa397f3f56c9261b595547653",
+      "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079",
+      "apps/web/src/App.css": "0700ae03d631eea246f615537b8655f2c70b50a45001ebc46fde44f8eee1ba5c",
+      "apps/web/src/App.tsx": "b0bcbf7db1b28ea00c6f2167d226d7e2ad41c961ad71536d107df7ebc7219b03",
+      "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
+      "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "ed296ce50c3a38138766a03506e1b2c1b549e58bdd7d036aa2e93c4fef3905e5",
+      "apps/web/src/desktop-playtest/SensorControls.tsx": "0959c5480183c9fa8b1eec978ff7b50266cfe7d7932d8da2c96a73dba01532f3",
+      "apps/web/src/desktop-playtest/TransportControls.tsx": "5fd45785ad2e1326e345784154263f0c4430eccff2fed7b8e828bc3ce1f3388c",
+      "apps/web/src/desktop-playtest/desktop-playtest.css": "c1a1783f7924247ddd03d05239562a410f186b4790a9549ba27faf5de1808a46",
+      "apps/web/src/desktop-playtest/sensor-controls.css": "d6ca8648294d46ffd3f81d129908cd22ef6270ca0f55cef0c4381f22b802fb34",
+      "apps/web/src/desktop-playtest/sensor-feedback.ts": "aa0eac2fe6d3deb5b71e06acddfac34c0e50128c9ed81fdc5a9a2005afa3b49c",
+      "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
+      "apps/web/src/editor/editor-layout.css": "87b091ec75f2aeefd61c0d6f41cdadda8264a94baa6f180c7ae9d64d08ca8fba",
+      "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
+      "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
+      "apps/web/src/index.css": "947aa4ce6f562f334d3c4a85b906cd12ffa2c5820b8a4e17c3b76a7650f34c3b",
+      "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
+      "apps/web/src/ui/dialog-layout.css": "756ff6bb529a065ea8d6f38fd5fe754d6a209d917ace29bfa0aa090a1e79b797",
+      "apps/web/src/ui/paper-integration.css": "573866c0f20aa12ed850f3308cf923e6de240f74a7b1327d0752700740bce41d",
+      "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53"
+    },
+    "changedBrowserSource": {
+      "apps/web/src/App.tsx": {
+        "verifiedBrowserSha256": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
+        "currentSha256": "b0bcbf7db1b28ea00c6f2167d226d7e2ad41c961ad71536d107df7ebc7219b03"
+      }
+    },
+    "reusedBrowserEvidence": {
+      "uiVerificationMainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+      "sensorUnchangedSources": 17,
+      "sensorRecordedSources": 17,
+      "themeUnchangedSources": 9,
+      "themeRecordedSources": 10,
+      "boundary": "Earlier browser reports remain unchanged. Current-source compatibility was audited; no fresh whole-head browser matrix is claimed."
+    },
+    "accountCompatibility": "App only changes the session broadcast reason and avatar identity callback. Account ID still determines identity; ProjectEditor only passes avatarId to PublicationPanel. Missing fixture avatarId defaults to app-icon.",
+    "inputs": {
+      "file": "avatar-main-inputs.json",
+      "sourceFiles": 19,
+      "compiledFiles": 4,
+      "artFiles": 7
+    },
+    "localCheckAttempt": {
+      "command": "VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check",
+      "exitCode": 1,
+      "localServices": 7,
+      "webPassed": 1312,
+      "webTimedOut": 5,
+      "webFilesPassed": 97,
+      "webFilesTimedOut": 4,
+      "apiPassed": 75,
+      "apiFiles": 15,
+      "contractsPassed": 86,
+      "resourceAudioLintTypesPassed": true,
+      "buildReached": false,
+      "timeoutOverride": false,
+      "observedHostLoadAverage": [
+        45.04052734375,
+        41.95947265625,
+        34.85205078125
+      ],
+      "log": "avatar-main-check.txt"
+    },
+    "affectedEditorRetry": {
+      "command": "VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx",
+      "exitCode": 0,
+      "testsPassed": 5,
+      "filesPassed": 2,
+      "timeoutOverride": false,
+      "log": "avatar-editor-retry.txt"
+    },
+    "webBuild": {
+      "command": "bash scripts/node-tool.sh npm run build --workspace @journalocracy/web",
+      "exitCode": 0,
+      "runtimeSha256": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e",
+      "log": "avatar-web-build.txt"
+    },
+    "unrepeatedFailures": [
+      "src/learn/LearnPage.test.tsx (1 default timeout)",
+      "src/community/CommunityDiscovery.test.tsx (2 default timeouts)"
+    ],
+    "acceptanceBoundary": "Broad local reruns and additional browser matrices were avoided because the requested UI sources are unchanged. Final PR CI and independent teammate approval remain separate merge requirements."
+  }
+}

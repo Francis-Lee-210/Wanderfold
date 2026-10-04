@@ -172,7 +172,8 @@ class SwayboundSensorsPlugin : FlutterPlugin, ActivityAware, MethodChannel.Metho
         if (session == 0) return
         sink?.success(mapOf("session" to session, "kind" to kind, "values" to values,
             "timestampUs" to timestamp / 1000, "quality" to quality,
-            "quarterTurns" to (activity?.windowManager?.defaultDisplay?.rotation ?: 0)))
+            "quarterTurns" to ScreenRotation.quarterTurns(
+                activity?.windowManager?.defaultDisplay?.rotation ?: 0)))
     }
     private fun fault(family: String, reason: String, denied: Boolean = false) {
         sink?.success(mapOf("fault" to true, "session" to session, "family" to family,

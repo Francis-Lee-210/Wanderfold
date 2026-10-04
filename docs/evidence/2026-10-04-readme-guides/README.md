@@ -245,3 +245,26 @@ Only source reads, Git metadata inspection and Markdown edits were performed.
 The PR author's recorded focused results were not rerun or claimed as this
 task's results. This documentation task did not merge #145, deploy a service,
 replace the installed app, or commit/push its documentation changes.
+
+## PR publication preparation — 4 October 2026
+
+The owner subsequently authorized committing, pushing and submitting the work
+using the repository PR format. Documentation commit `a840aee` records the 41
+reviewed files, including seven earlier documentation screenshots. The existing
+open PR #131 and branch `docs/102-update-README` are retained. The original
+jvan809 commits `1719511` and `ca7db18` remain in history.
+
+Current main `e95029e` was integrated with a normal merge after that documentation
+commit. Git reported a clean automatic merge with no conflicts. The resulting
+application, package, script, workflow and contribution-guideline content has
+no difference from that main revision; the PR's changes remain documentation,
+historical documentation display copy and its evidence. #145 was not merged by
+this task; its inspected `206fce5` source remains the documented Web dependency.
+
+The PR title and description follow `.github/PULL_REQUEST_TEMPLATE.md`, retaining
+all nine headings and nine checklist statements. Earlier testing is explicitly
+dated and scoped above. **No local tests, builds, browser/device runs or automated
+documentation checks were repeated for publication**, respecting the owner's
+instruction. New-head CI and independent teammate review remain separate gates.
+No force-push, author-history rewrite, production deployment or device update is
+part of this publication.

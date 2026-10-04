@@ -18,7 +18,7 @@
     {
       "id": "entrance",
       "asset": "glowworm-entrance.region.json",
-      "hash": "535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a",
+      "hash": "79d01b13672a78fb597149c22cc902466e5384afed5051528eab5d9d4c26dd33",
       "zone": "entrance",
       "label": "The cave entrance",
       "hint": "Calibrate quietly at the lantern, then make short sounds for light. Small fixed glowworms mark the roof; the larger guiding swarm flies ahead. Walk under silk, slide below hanging stone, and cross cracking ledges promptly.",
@@ -27,7 +27,7 @@
     {
       "id": "depths",
       "asset": "glowworm-depths.region.json",
-      "hash": "62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e",
+      "hash": "ff233d0261a65b7b39f1c199a985b30eb4d1dc51b6357eecc25af85610e6a23b",
       "zone": "colony",
       "label": "The cave depths",
       "hint": "Combine light, slide passages and short jumps. On the mirror mark, rotate like a steering wheel to align the beam; let the wooden bridge extend before crossing. Rest at the lantern before the final sequence.",

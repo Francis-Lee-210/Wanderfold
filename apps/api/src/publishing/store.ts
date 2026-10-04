@@ -7,7 +7,7 @@ import { savedSnapshot } from '../snapshots/store.js'
 import { snapshotDocument } from '../playtests/documents.js'
 import { LOCAL_PLAYTEST_RUNTIME } from '../playtests/runtime.js'
 import { browseInput, choice, profileInput, reportInput, submissionInput, textField } from './input.js'
-import { approvedView, managedView, profileView, publicAuthor, reportView, snapshotSelection, submissionView } from './views.js'
+import { authorInclude, legacyPublicAuthor, approvedView, managedView, profileView, publicAuthor, reportView, snapshotSelection, submissionView } from './views.js'
 
 type Transaction = Prisma.TransactionClient
 const order = [{ createdAt: 'desc' }, { id: 'desc' }] as const
@@ -30,7 +30,7 @@ export class PublishingStore {
   private admin(userId: string) { if (!this.admins.has(userId)) throw new ApiError(403, 'MODERATOR_REQUIRED', 'A server-configured moderator is required') }
   private async lock(transaction: Transaction, id: string) {
     await transaction.$queryRaw`SELECT id FROM publication WHERE id = ${id}::uuid FOR UPDATE`
-    const row = await transaction.publication.findUnique({ where: { id }, include: { author: true } })
+    const row = await transaction.publication.findUnique({ where: { id }, include: { author: { include: authorInclude } } })
     if (!row) throw missing()
     return row
   }
@@ -38,41 +38,41 @@ export class PublishingStore {
     await transaction.publicationEvent.create({ data: { publicationId, actorId, action, reason, versionNumber, createdAt: this.clock() } })
   }
   private async owned(userId: string, id: string, database: Transaction = this.database) {
-    const row = await database.publication.findFirst({ where: { id, author: { userId } }, include: { author: true } })
+    const row = await database.publication.findFirst({ where: { id, author: { userId } }, include: { author: { include: authorInclude } } })
     if (!row) throw missing()
     return row
   }
 
   async profile(userId: string) {
-    const row = await this.database.authorProfile.findUnique({ where: { userId } })
+    const row = await this.database.authorProfile.findUnique({ where: { userId }, include: authorInclude })
     return { profile: row ? profileView(row) : null }
   }
   async saveProfile(userId: string, value: unknown) {
     const input = profileInput(value)
     return this.transaction(async transaction => {
       await transaction.$queryRaw`SELECT id FROM "user" WHERE id = ${userId} FOR UPDATE`
-      const existing = await transaction.authorProfile.findUnique({ where: { userId } })
+      const existing = await transaction.authorProfile.findUnique({ where: { userId }, include: authorInclude })
       if ((existing?.revision ?? 0) !== input.expectedRevision) throw conflict('Your author profile changed. Reload before saving.')
       const data = { displayName: input.displayName, bio: input.bio }
-      const row = existing ? await transaction.authorProfile.update({ where: { userId }, data: { ...data, revision: { increment: 1 } } }) : await transaction.authorProfile.create({ data: { userId, ...data, createdAt: this.clock() } })
+      const row = existing ? await transaction.authorProfile.update({ where: { userId }, data: { ...data, revision: { increment: 1 } }, include: authorInclude }) : await transaction.authorProfile.create({ data: { userId, ...data, createdAt: this.clock() }, include: authorInclude })
       return { profile: profileView(row) }
     })
   }
   async forDraft(userId: string, draftId: string) {
-    const draft = await this.database.draft.findFirst({ where: { id: draftId, ownerId: userId }, include: { publication: { include: { author: true } } } })
+    const draft = await this.database.draft.findFirst({ where: { id: draftId, ownerId: userId }, include: { publication: { include: { author: { include: authorInclude } } } } })
     if (!draft) throw missing()
     return { publication: draft.publication ? managedView(draft.publication) : null }
   }
   async ownPublications(userId: string, cursor?: string) {
     const where = { author: { userId } }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publication.findFirst({ where: { ...where, id: cursor } }) : null)
-    return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: true, versions: { orderBy: { number: 'desc' }, take: 1, include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null }))
+    return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: { include: authorInclude }, versions: { orderBy: { number: 'desc' }, take: 1, include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null }))
   }
   async blockedPublications(userId: string, cursor?: string) {
     this.admin(userId)
     const where: Prisma.PublicationWhereInput = { blockedAt: { not: null } }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publication.findFirst({ where: { ...where, id: cursor } }) : null)
-    return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: true, versions: { orderBy: { number: 'desc' }, take: 1, include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null, canModerate: row.author.userId !== userId }))
+    return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: { include: authorInclude }, versions: { orderBy: { number: 'desc' }, take: 1, include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...managedView(row), latestSubmission: row.versions[0] ? submissionView(row.versions[0]) : null, canModerate: row.author.userId !== userId }))
   }
   async submit(userId: string, draftId: string, value: unknown) {
     const input = submissionInput(value)
@@ -83,10 +83,10 @@ export class PublishingStore {
       await transaction.$queryRaw`SELECT id FROM draft WHERE id = ${draftId}::uuid AND owner_id = ${userId} FOR UPDATE`
       const draft = await transaction.draft.findFirst({ where: { id: draftId, ownerId: userId } })
       if (!draft) throw missing()
-      const author = await transaction.authorProfile.findUnique({ where: { userId } })
+      const author = await transaction.authorProfile.findUnique({ where: { userId }, include: authorInclude })
       if (!author) throw new ApiError(409, 'AUTHOR_PROFILE_REQUIRED', 'Choose your public author name before submitting')
       const existing = await transaction.publication.findUnique({ where: { draftId } })
-      const publication = existing ? await this.lock(transaction, existing.id) : await transaction.publication.create({ data: { draftId, authorId: author.id, createdAt: this.clock() }, include: { author: true } })
+      const publication = existing ? await this.lock(transaction, existing.id) : await transaction.publication.create({ data: { draftId, authorId: author.id, createdAt: this.clock() }, include: { author: { include: authorInclude } } })
       const previous = await transaction.publicationVersion.findUnique({ where: { publicationId_requestId: { publicationId: publication.id, requestId: input.requestId } }, include: versionInclude })
       if (previous) {
         if (previous.requestHash !== requestHash) throw conflict('This submission request ID was already used for different content')
@@ -113,7 +113,7 @@ export class PublishingStore {
     return { publication: managedView(publication), ...result }
   }
   async inspect(userId: string, submissionId: string) {
-    const row = await this.database.publicationVersion.findFirst({ where: { id: submissionId, ...(this.admins.has(userId) ? {} : { publication: { author: { userId } } }) }, include: { snapshot: true, publication: { include: { author: true } } } })
+    const row = await this.database.publicationVersion.findFirst({ where: { id: submissionId, ...(this.admins.has(userId) ? {} : { publication: { author: { userId } } }) }, include: { snapshot: true, publication: { include: { author: { include: authorInclude } } } } })
     if (!row) throw missing()
     return { publication: managedView(row.publication), submission: submissionView(row), document: row.snapshot.document }
   }
@@ -142,7 +142,7 @@ export class PublishingStore {
       }
       if (status === 'approved') snapshotDocument(row.snapshot.document, LOCAL_PLAYTEST_RUNTIME)
       const updated = await transaction.publicationVersion.update({ where: { id: submissionId }, data: { status, reviewedAt: this.clock(), reviewerId: userId, reviewReason: reason }, include: versionInclude })
-      const selected = status === 'approved' ? await transaction.publication.update({ where: { id: publication.id }, data: { currentVersionId: submissionId, revision: { increment: 1 } }, include: { author: true } }) : publication
+      const selected = status === 'approved' ? await transaction.publication.update({ where: { id: publication.id }, data: { currentVersionId: submissionId, revision: { increment: 1 } }, include: { author: { include: authorInclude } } }) : publication
       await this.audit(transaction, publication.id, userId, status, reason ?? '', row.number)
       return { publication: managedView(selected), submission: submissionView(updated) }
     })
@@ -160,7 +160,7 @@ export class PublishingStore {
       if (moderator && row.author.userId === userId) throw new ApiError(403, 'SELF_REVIEW_FORBIDDEN', 'Another moderator must handle your publication')
       if (row.revision !== expectedRevision) throw conflict('Publication state changed. Refresh before continuing.')
       if (!moderator && !enabled && (row.blockedAt || !row.currentVersionId)) throw conflict('An available approved version is required before publishing')
-      const changed = await transaction.publication.update({ where: { id: row.id }, data: { ...(moderator ? { blockedAt: enabled ? this.clock() : null, blockedReason: enabled ? reason : null } : { hiddenAt: enabled ? this.clock() : null }), revision: { increment: 1 } }, include: { author: true } })
+      const changed = await transaction.publication.update({ where: { id: row.id }, data: { ...(moderator ? { blockedAt: enabled ? this.clock() : null, blockedReason: enabled ? reason : null } : { hiddenAt: enabled ? this.clock() : null }), revision: { increment: 1 } }, include: { author: { include: authorInclude } } })
       await this.audit(transaction, row.id, userId, moderator ? enabled ? 'blocked' : 'unblocked' : enabled ? 'hidden' : 'restored', reason)
       return { publication: managedView(changed) }
     })
@@ -174,25 +174,25 @@ export class PublishingStore {
     }
     const where: Prisma.PublicationWhereInput = { ...visible, ...(input.author ? { authorId: input.author } : {}), currentVersion: { is: version } }
     const boundary = cursorCheck(input.cursor, input.cursor ? await this.database.publication.findFirst({ where: { ...where, id: input.cursor } }) : null)
-    return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: true, currentVersion: { include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ id: row.id, author: publicAuthor(row.author), version: approvedView(row.currentVersion!) }))
+    return page(await this.database.publication.findMany({ where: { ...where, ...after(boundary) }, include: { author: { include: authorInclude }, currentVersion: { include: versionInclude } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ id: row.id, author: input.avatars ? publicAuthor(row.author) : legacyPublicAuthor(row.author), version: approvedView(row.currentVersion!) }))
   }
   async publicAuthor(authorId: string) {
-    const row = await this.database.authorProfile.findUnique({ where: { id: authorId } })
+    const row = await this.database.authorProfile.findUnique({ where: { id: authorId }, include: authorInclude })
     if (!row) throw missing()
     return { author: publicAuthor(row) }
   }
   private async available(publicationId: string, database: Transaction = this.database) {
-    const row = await database.publication.findFirst({ where: { id: publicationId, ...visible }, include: { author: true } })
+    const row = await database.publication.findFirst({ where: { id: publicationId, ...visible }, include: { author: { include: authorInclude } } })
     if (!row) throw missing()
     return row
   }
-  async publicVersion(publicationId: string, number?: number) {
+  async publicVersion(publicationId: string, number?: number, avatars = false) {
     // A transaction keeps visibility and selected version in one consistent read.
     return this.database.$transaction(async transaction => {
       const publication = await this.available(publicationId, transaction)
       const row = await transaction.publicationVersion.findFirst({ where: { publicationId, status: 'approved', ...(number ? { number } : { id: publication.currentVersionId! }) }, include: { snapshot: true } })
       if (!row) throw missing()
-      return { id: publicationId, author: publicAuthor(publication.author), version: approvedView(row), document: row.snapshot.document }
+      return { id: publicationId, author: avatars ? publicAuthor(publication.author) : legacyPublicAuthor(publication.author), version: approvedView(row), document: row.snapshot.document }
     }, { isolationLevel: 'RepeatableRead' })
   }
   async publicHistory(publicationId: string, cursor?: string) {
@@ -207,7 +207,7 @@ export class PublishingStore {
     this.admin(userId)
     const where = { status: 'pending' }
     const boundary = cursorCheck(cursor, cursor ? await this.database.publicationVersion.findFirst({ where: { ...where, id: cursor } }) : null)
-    return page(await this.database.publicationVersion.findMany({ where: { ...where, ...after(boundary) }, include: { ...versionInclude, publication: { include: { author: true } } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ publication: managedView(row.publication), submission: submissionView(row), canReview: row.publication.author.userId !== userId }))
+    return page(await this.database.publicationVersion.findMany({ where: { ...where, ...after(boundary) }, include: { ...versionInclude, publication: { include: { author: { include: authorInclude } } } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ publication: managedView(row.publication), submission: submissionView(row), canReview: row.publication.author.userId !== userId }))
   }
   async report(userId: string, publicationId: string, number: number, value: unknown) {
     const input = reportInput(value)
@@ -230,7 +230,7 @@ export class PublishingStore {
     if (moderator) this.admin(userId)
     const where = moderator ? { status: 'open' } : { reporterId: userId }
     const boundary = cursorCheck(cursor, cursor ? await this.database.communityReport.findFirst({ where: { ...where, id: cursor } }) : null)
-    return page(await this.database.communityReport.findMany({ where: { ...where, ...after(boundary) }, include: { publication: { include: { author: true } } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...reportView(row), ...(moderator ? { canResolve: row.reporterId !== userId && row.publication.author.userId !== userId } : {}) }))
+    return page(await this.database.communityReport.findMany({ where: { ...where, ...after(boundary) }, include: { publication: { include: { author: { include: authorInclude } } } }, orderBy: [...order], take: PUBLICATION_LIMITS.pageSize + 1 }), row => ({ ...reportView(row), ...(moderator ? { canResolve: row.reporterId !== userId && row.publication.author.userId !== userId } : {}) }))
   }
   async resolveReport(userId: string, id: string, value: unknown) {
     this.admin(userId)

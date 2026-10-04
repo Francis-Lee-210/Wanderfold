@@ -156,6 +156,26 @@ remain unchanged. Existing asset paths and region hashes remain stable. The
 recording-compatible playback route, Music/Sound effects separation and
 physical microphone acceptance requirements above remain in force.
 
+## 2026-10-04 cross-platform microphone and loudness follow-up
+
+The owner's subsequent device review reports missed voice/clap triggers and
+quieter ascent scenes on either side of Mountain Camp. This supersedes the
+voice-processing part of the earlier audio amendment. Chapter 5 now captures
+unprocessed PCM (no voice-chat echo/noise suppression or automatic gain) and
+uses the bounded, calibrated energy detector to reject the background. This
+also avoids iOS voice processing's attenuation of separately played music;
+[Apple describes that behavior in WWDC23](https://developer.apple.com/videos/play/wwdc2023/10235/).
+No microphone is started in the camp or summit merely to equalize playback.
+Alpine uses the same recording-compatible playback category across all six
+regions, with independent Music and Sound effects controls.
+
+All background routes share the prior Foothills reference of -46 integrated
+LUFS at master volume 100%; First Snow's former extra -2 dB compensation is
+removed. PCM assets and musical dynamics are unchanged. The existing generated
+measurement profile and hash checks remain authoritative for digital gains.
+Real speaker/headphone loudness and acoustic feedback rejection require a new
+physical-device listening pass; those are not inferred from the unit tests.
+
 ## 2026-10-04 ordinary shared-mechanism amendment
 
 The user approved opening gate, railPlatform, windField, stabilityBridge,
@@ -184,39 +204,34 @@ authoring unions are now 27, 28 and 22 respectively; the previous six shared
 mechanisms remain available. Paper Theatre's 42-item authoring palette retains
 its membership, while its execution manifest gains flame, slide, fall and
 elevator support. Keep authoring and execution profiles independently explicit.
-Reviewed profiles accept slide, compass, elevator and spike versions 1/2;
-flame and fall remain version 1. Asset pack IDs, snapshot protocol envelopes,
+Reviewed profiles accept compass, elevator and spike versions 1/2;
+slide, flame and fall remain version 1 after the withdrawal below. Asset pack IDs, snapshot protocol envelopes,
 community/report lifecycle and ordinary-map resource limits remain unchanged.
 This supersedes earlier narrower ordinary-map capability statements only for
 these nine kinds. Official campaign composition and controllers remain separate.
 
-A new `slideZone` uses definition version 2 with exact parameters `{speed,
-direction}`; `direction` is `left`, `right` or `both` and defaults to `both`.
-Version 1 retains the exact `{speed}` key set and its original rightward branch.
-A version-aware parameter resolver is shared by TypeScript validation/defaults,
-JSON Schema, Dart catalogue validation and Details. The footprint, speed range,
-`tiltX` source and authored activation contract stay unchanged. The selected
-**Upgrade slide controls** command adds version 2 with `direction: right`,
-preserving route intent and all other authored fields as one undoable edit.
-Imports, opens, restores and theme changes never migrate slides. Historical
-fixtures and the official Glowworm generator explicitly retain version 1,
-preserving fixed snapshot hashes.
+### Slide withdrawal — owner decision, 4 October 2026
 
-Slide V2 separates crouched posture from signed drive. A usable neutral sample
-with absolute tilt below 120 prepares the gesture. Fifteen fixed ticks of the
-same allowed sign above 420 start it; signed tilt above 220 maintains it.
-Neutral/opposite/invalid input ends drive. Reversal needs a fresh neutral and a
-new dwell. A blocked standing body keeps the 8-pixel half-height, preserves its
-feet and decelerates with zero drive. Jump input edges remain unchanged.
-Explicit tilt targeting wins; otherwise retain the overlapping owner until
-exit, then use authored order. Owner changes clear drive, candidate and dwell
-behind a slide-only freshness barrier, leaving independent lamp/bridge input
-available. Transport/station priority stays in force. Pause, discarded input,
-retry and checkpoint restore clear gesture state; no gesture clocks or owner
-are saved. Desktop snapshots expose `slideDriveDirection` and `slideOwnerId`
-alongside posture/facing so presentation can distinguish movement from crouch.
-Fall and Alpine hazard overlap use the effective traveller body, including its
-crouched size, while retaining the existing authored hazard rules.
+This decision supersedes the bidirectional Slide portion of PR #135 and the
+initial official/Workshop isolation approach in PR #142. Completely withdraw
+Slide V2, its direction parameter, upgrade command and signed-drive state
+machine. Every supported Slide uses V1 with the exact `{speed}` parameters.
+Retain the other universal traversal mechanisms and their theme artwork.
+
+Restore `CavernMechanics`, live input selection, `LevelSimulation` and Alpine
+mechanics to PR #142's pre-merge revision `90862d8`. This preserves the tested
+rightward gesture, 64 px sign approach, valid fresh-neutral arming, 15-tick dwell,
+rightward low-ceiling continuation, input priority and collision behavior.
+No separate Workshop gesture branch can affect the official campaign.
+
+Validation, JSON Schema and both runtime capability manifests reject retired
+V2 Slide snapshots. Do not silently downgrade stored or published documents:
+author a corrected Working Draft when needed. Official maps, save identity and
+V1 canonical fixtures remain unchanged. The retired fixtures are retained only
+as rejection-test inputs. Desktop/painter cue metadata is derived read-only
+from the existing slide posture and overlapping reach, never stored as gesture
+ownership or fed back into movement.
+
 
 The themed Web/Flutter presentations consume authoritative flame phases,
 compass angle/quality/lock, elevator position/docking, spike geometry and slide
@@ -246,9 +261,33 @@ The selected reach presentation uses tapered horizontal flow traces for slide
 and fine descending strokes/dust for fall. A complete fine boundary remains
 visible during play; selection adds the normal editor outline. Traces are
 clipped to the region, anchored in world coordinates and drawn for visible
-cells only. Actual slide owner/drive controls gold emphasis; Left/Right/Both
-and V1 rightward behavior retain their existing rules. Dark-cave cues paint
+cells only. Read-only rightward slide cues control gold emphasis;
+V1 behavior retains its existing rules. Dark-cave cues paint
 after darkness. No collision, fatal-drop rule, parameter, snapshot format,
 HTTP route or database migration is introduced.
 
 See [verification and remaining native acceptance](../evidence/2026-10-04-universal-transports-reach-art/README.md).
+
+## 2026-10-04 official Slide preservation after PR #135
+
+The owner's final direction withdraws bidirectional Slide completely, including
+ordinary Workshop maps, superseding the intermediate isolation-only plan.
+See the [Slide withdrawal decision](#slide-withdrawal--owner-decision-4-october-2026)
+above. No campaign map, checkpoint identity, asset or native input configuration
+changes as part of this withdrawal.
+
+## 2026-10-04 calibration playback follow-up
+
+The owner reports that speaker music resets the quiet countdown. When Chapter
+5 capture plays music while listening, apply a temporary 0.25 multiplier to the
+existing normalized/user gain during the original two-second noise-floor
+measurement. Fade to the original gain over 400 ms, suppress input during the
+fade, and require at least twelve fresh 50 ms windows at restored playback
+before enabling sound actions. The bounded upper background percentile updates
+the baseline; clipping, missing samples and excessive background remain visible
+failures, never a wall-clock-only success. Checkpoint cues coalesce until ready.
+Stop/scene replacement cancels pending fades and cues. Keep both native audio
+contexts, recorder settings, haptic options, Music/Sound effects preferences,
+track gains and assets unchanged. Muted music, author input and existing
+no-playback microphone routes retain their original calibration path. This is
+energy calibration, not echo cancellation; physical acoustic testing remains.

@@ -76,6 +76,50 @@ For normal play, choose **Play Official Levels → 1-1 · Firstlight Quay → St
 
 **Settings** on Home and Pause saves camera/Home reduced motion, tilt/rotation sensitivity, audio and haptics immediately. **Controls** opens a static mechanism-free 5-1 pasture preview with independent joystick/action sizes and opacities, bounded action dragging, side swapping and Tap to hold. These controls use a local draft: Save waits for the serialized write, Undo restores the last saved values, and dirty Back offers Save/Discard/Keep editing. Changes preserve and pause the active level; Continue resumes it. System Reduce Motion is respected independently. See [preferences and recovery](../../docs/SWAYBOUND_PREFERENCES.md). Version 3 migrates v1/v2 settings while preserving original files; campaign/story/progress storage and platform installation identities remain unchanged.
 
+Android display rotation is normalized at the native sensor boundary so both
+landscape grips keep right tilt positive and forward tilt upward on elevators.
+The shared gameplay processors and iOS mapping retain their existing semantics.
+See [Android direction regression evidence](../../docs/evidence/2026-10-04-android-tilt/README.md).
+
+On Android, short landscape windows use a chapter rail and a contained stage grid. **Story gallery**
+(the book icon in Your journey) has its own page, preserving CG unlocks and replay
+progress. Settings groups **Controls**, **Audio and haptics**, and **Motion and
+sensors**. Controls reserves space for Save/Undo/Back and uses adjustment dialogs
+when inline inspectors would cover the preview. Short pause menus arrange actions
+in two columns; enlarged text and constrained windows retain accessible scrolling.
+Layout follows window constraints, safe insets and text scale, with no device-model
+checks. See [Android playtest follow-up evidence](../../docs/evidence/2026-10-04-android-playtest/README.md).
+
+Android sensor dependencies keep a bounded 100 ms history so asynchronous Android gravity,
+gyroscope and fused-attitude callbacks do not repeatedly clear prism alignment.
+Samples retain their acquisition times; pause, reset and staleness still clear input.
+Android sound effects mix with the active game's music instead of claiming permanent
+audio focus from it. Android haptics respect the system touch-feedback setting. The existing iOS menu
+layout, dependency sampling and audio context remain unchanged.
+
+Chapter 5 Android checkpoint melodies, Echo replies and scenic performances also
+mix without interrupting capture or the background loop. Android gameplay hints
+reserve less vertical space and keep calibration/selection actions accessible;
+checkpoint notices appear beside them. CG02 and ordinary 5-1 entry share the
+complete atlas, including the optional meeting's actors and props on both
+platforms. See [cave, audio and hint regression evidence](../../docs/evidence/2026-10-04-mobile-cave-audio-hints/README.md).
+
+Chapter 5's updated microphone path uses raw, in-memory PCM and energy-only
+extraction, avoiding speech suppression of claps and iOS voice-processing music
+ducking. Two seconds of valid quiet samples establish the background; brief
+knocks do not erase all progress or permanently raise the trigger threshold.
+Clear short claps can trigger once, while weaker peaks require two windows.
+Ordinary chapters retain pitch extraction, accept genuine silent PCM and keep
+the calibrated baseline after a clipped sound. Pause, missing/poor capture,
+permission and feedback-output guards remain enforced. Chapter 5 also uses
+Android's bounded asynchronous motion history for prism bridges; iOS retains
+its existing motion path. All background music
+uses the same Foothills loudness reference; Alpine keeps a consistent playback
+category across microphone-enabled scenes and quiet rests. Official Levels'
+two-second sound recommendation now fits on one centred line, scaling its
+compact icon/text group to the available width. See
+[sound, music, entrance and notice follow-up evidence](../../docs/evidence/2026-10-04-mobile-sound-followup/README.md).
+
 V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
 Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture. Fixed marks and version-one moving mechanisms restart available input on return during active play; version-two moving platforms require **Use platform** as described below. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.
@@ -360,8 +404,7 @@ profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sk
 Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
 orchard before 5-3 can finish. Journey story controls unlock at those boundaries
 and allow standalone replay. Existing profiles receive eligible replays without
-an introductory backlog. Workshop/public play and independent experiments do not
-trigger official stories.
+an introductory backlog. Workshop/public play does not trigger official stories.
 
 Each complete page leads into separately illustrated phone landscape shots.
 Pause, previous/next, transcript and skip support reading at your own pace;
@@ -467,3 +510,51 @@ background and recovery still require Continue. Weather is quieter and sparse,
 Auckland uses gentle crowd cheering, and Te Paki uses sea only. Scenic walking
 effects are removed. Sky Tower's flat title and Attempt are white; Milford Sound
 is unchanged. See [current artwork, audio and delivery evidence](../../docs/evidence/2026-10-04-wanderfold-painted-assets-feedback/README.md).
+
+## Campaign entry and regional artwork follow-up (#130)
+
+Each Home → **Play Official Levels** entry shows a black, two-second sound
+recommendation with a white headphones icon before the usual story/campaign
+flow. The interval pauses in the background. All gameplay titles, Attempt counters
+and death notices use flat white text. Friends Crossing now loads its chase
+ledge artwork based on the actual map entities. Production-atlas sweeps cover
+all 42 official maps/regions. The retirement audit confirms Device experiments
+and Built-in workshop sample remain absent while ordinary chapter selection,
+Workshop play and old-save compatibility remain supported. See
+[verification and captures](../../docs/evidence/2026-10-04-mobile-scene-polish/README.md).
+
+The shared painted-atlas renderer also isolates missing decoded sheets: a
+visible paper placeholder remains until a bounded repair restores the original
+art. Recovery retains decode limits, repaints stationary views and discards
+late results after disposal. Missing-sheet diagnostics remain visible to tests;
+normal production sweeps require zero recovery events. Official campaign
+landings are silent while landing haptics remain enabled. The orchard sluice
+uses its painted artwork without the former flat green overlay. Follow-up
+fault-injection evidence is included in the verification record above.
+
+The next 5-1 review removes the single Depths spike overlapping its first Slide
+sign, with exact migration for known checkpoints and unchanged slide geometry.
+Ferry shore movement now forwards jump/landing feedback. Android native capture
+also preserves the next stage's listener when the completed route disposes;
+iOS keeps its existing native lifecycle. See [reproduction and validation](../../docs/evidence/2026-10-04-depths-ferry-handoff/README.md).
+
+### Rightward Slide preservation
+
+Slide definition version 2 and the Workshop direction upgrade are withdrawn.
+All new and existing supported Slide reaches use V1's speed-only parameters.
+The shared gesture, low-ceiling behavior, sign approach, fresh-neutral checks
+and proximity input selection are restored to the pre-merge Mobile revision
+`90862d8`. Other Workshop mechanisms remain available. Retired V2 snapshots are
+rejected without rewriting them; official map bytes and save identities stay
+unchanged. Rendering derives read-only rightward cue metadata and cannot alter
+input ownership or movement.
+
+### Quiet calibration with speaker music
+
+Chapter 5 temporarily lowers simultaneous background playback during its two
+quiet seconds, then restores the original gain over 0.4 seconds and checks
+about 0.6 seconds of the restored music before enabling sound actions. The
+brief second phase says **Stay quiet while music returns.** Checkpoint melodies
+wait until ready. Pause, leaving and scene changes cancel pending restoration;
+volume preferences and both platforms' native recording/haptic settings stay
+unchanged. Music-off and non-listening scenes retain their existing behavior.

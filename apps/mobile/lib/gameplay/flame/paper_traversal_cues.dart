@@ -2,13 +2,8 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../../levels/component_catalogue.dart';
-import '../../levels/level_document_v2.dart';
 import '../../presentation/paper_palette.dart';
 import '../world/mechanism_simulation.dart';
-
-String slideDirection(LevelEntity entity) => entity.definitionVersion == 1
-    ? 'right'
-    : entity.parameters['direction'] as String? ?? 'both';
 
 /// Flow traces expose the complete authored reach without suggesting a solid
 /// surface. Patterns stay anchored to the entity as the camera moves; only
@@ -28,13 +23,11 @@ void paintSlideReachCue(
   final clip = rect.intersect(visible);
   if (clip.isEmpty) return;
   final owner = ownerId == state.entity.id;
-  final direction = slideDirection(state.entity);
-  final signs = direction == 'both' ? [-1, 1] : [direction == 'left' ? -1 : 1];
+  const signs = [1];
   canvas.save();
   canvas.clipRect(clip);
   _reachBoundary(canvas, rect, ink);
-  // A short trace also fits the minimum 64 x 32 slide footprint. Two lanes
-  // distinguish Both without arrowheads or a filled directional badge.
+  // A rightward trace also fits the minimum 64 x 32 slide footprint.
   for (
     var row = math.max(0, ((clip.top - rect.top - 32) / 56).floor());
     rect.top + row * 56 < clip.bottom;
@@ -49,7 +42,7 @@ void paintSlideReachCue(
       final x = rect.left + 32 + column * 88;
       for (final sign in signs) {
         final responding = owner && driveDirection == sign;
-        final center = Offset(x, y + (signs.length == 2 ? sign * 5.0 : 0));
+        final center = Offset(x, y);
         final line = Paint()
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round
