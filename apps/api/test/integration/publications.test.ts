@@ -69,7 +69,7 @@ describe('local publication lifecycle on PostgreSQL', () => {
     const replies = await Promise.all([request(fresh, 'PUT', '/api/v1/author-profile', body), request(fresh, 'PUT', '/api/v1/author-profile', body)])
     expect(replies.map(reply => reply.statusCode).sort()).toEqual([200, 409])
     const profile = replies.find(reply => reply.statusCode === 200)!.json().profile
-    expect(profile.id).not.toBe(fresh.id); expect(Object.keys(profile).sort()).toEqual(['bio', 'displayName', 'id', 'revision'])
+    expect(profile.id).not.toBe(fresh.id); expect(Object.keys(profile).sort()).toEqual(['avatarId', 'bio', 'displayName', 'id', 'revision'])
     const publicProfile = await request(guest(), 'GET', `/api/v1/community/authors/${profile.id}`)
     expect(publicProfile.statusCode).toBe(200); expect(publicProfile.body).not.toContain(fresh.email); expect(publicProfile.body).not.toContain(fresh.id)
     expect((await request(fresh, 'PUT', '/api/v1/author-profile', { ...body, role: 'admin' })).statusCode).toBe(400)

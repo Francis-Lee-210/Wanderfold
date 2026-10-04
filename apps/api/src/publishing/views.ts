@@ -1,13 +1,17 @@
+import { avatarIdFromImage } from '@journalocracy/contracts'
 import type { AuthorProfile, CommunityReport, PlaytestSnapshot, Publication, PublicationVersion } from '../generated/prisma/client.js'
 import type { AuthorProfile as ProfileView, CommunityReport as ReportView, ManagedPublication, PublicVersion, Submission } from '@journalocracy/contracts'
 
 export const snapshotSelection = { id: true, title: true, contentHash: true, schemaVersion: true, rulesVersion: true, assetPackId: true, draftRevision: true } as const
 type Snapshot = Pick<PlaytestSnapshot, keyof typeof snapshotSelection>
 type Version = PublicationVersion & { snapshot: Snapshot }
-export const publicAuthor = (row: AuthorProfile) => ({ id: row.id, displayName: row.displayName, bio: row.bio })
-export const profileView = (row: AuthorProfile): ProfileView => ({ ...publicAuthor(row), revision: row.revision })
+export const authorInclude = { user: { select: { image: true } } } as const
+type ProfileWithAvatar = AuthorProfile & { user: { image: string | null } }
+export const legacyPublicAuthor = (row: AuthorProfile) => ({ id: row.id, displayName: row.displayName, bio: row.bio })
+export const publicAuthor = (row: ProfileWithAvatar) => ({ ...legacyPublicAuthor(row), avatarId: avatarIdFromImage(row.user.image) })
+export const profileView = (row: ProfileWithAvatar): ProfileView => ({ ...publicAuthor(row), revision: row.revision })
 export const snapshotView = (row: Snapshot) => ({ id: row.id, title: row.title, contentHash: row.contentHash, schemaVersion: row.schemaVersion, rulesVersion: row.rulesVersion, assetPackId: row.assetPackId })
-export const managedView = (row: Publication & { author: AuthorProfile }): ManagedPublication => ({
+export const managedView = (row: Publication & { author: ProfileWithAvatar }): ManagedPublication => ({
   id: row.id, draftId: row.draftId, revision: row.revision, currentVersionId: row.currentVersionId,
   hiddenAt: row.hiddenAt?.toISOString() ?? null, blockedAt: row.blockedAt?.toISOString() ?? null,
   blockedReason: row.blockedReason, author: publicAuthor(row.author),

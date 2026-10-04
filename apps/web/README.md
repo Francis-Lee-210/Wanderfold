@@ -682,3 +682,19 @@ affordance, panel placement, independent settings/material scrolling, full
 visibility of keyboard-focused categories and existing below-900px guidance. Use
 `THEME_PANEL_EVIDENCE_DIRECTORY` to select an evidence directory. See the
 [combined current-Main evidence](../../docs/evidence/2026-10-04-sensor-controls-layout/main-integration/README.md).
+## Account avatars
+
+Account Settings offers the default App icon and all 31 chapter portraits in a
+modal with chapter filters, an unsaved preview, Save and Cancel. The server owns
+the saved choice; reopening, reloading or signing in again retrieves it. The
+shared header and community bylines show circular portraits beside names. Session
+broadcasts refresh other tabs; focus/poll checks retrieve a changed account avatar
+without replacing an unsaved author-profile draft.
+
+The UI loads 32 versioned 256 × 256 WebP exports (556 KiB total), not the original
+PNG gallery. Regenerate/check with `scripts/build-account-avatars.mjs` at the
+repository root. For the live Chrome check, run the API at 3013 and Vite at 5183
+with `VITE_API_ORIGIN=http://127.0.0.1:3013`, configure only the dedicated loopback
+`swaybound_test` database, then run
+`node apps/web/scripts/account-avatar-browser-check.mjs` from the root. The script
+creates and removes its own fictional identity. See [evidence](../../docs/evidence/2026-10-04-account-avatars/README.md).

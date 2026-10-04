@@ -50,7 +50,7 @@ describe('Local API browser boundary', () => {
   it('accepts username-only and pending-email identities but rejects a fictitious verified-email state', async () => {
     const identity = { id: 'alice', name: 'Alice', username: 'paper.alice', email: null, emailVerified: false, pendingEmail: 'alice@swaybound.test', role: 'author' }
     const transport = vi.fn<typeof fetch>().mockImplementation(async () => new Response(JSON.stringify(identity)))
-    await expect(new LocalApi(transport).me()).resolves.toEqual(identity)
+    await expect(new LocalApi(transport).me()).resolves.toEqual({ ...identity, avatarId: 'app-icon' })
     transport.mockImplementation(async () => new Response(JSON.stringify({ ...identity, emailVerified: true })))
     await expect(new LocalApi(transport).me()).rejects.toThrow('Invalid account response')
     transport.mockImplementation(async () => new Response(JSON.stringify({ ...identity, pendingEmail: 7 })))
@@ -59,6 +59,6 @@ describe('Local API browser boundary', () => {
   it('keeps older email-only response fixtures compatible while defaulting optional identity fields', async () => {
     const identity = { id: 'alice', name: 'Alice', email: 'alice@swaybound.test', emailVerified: true, role: 'author' }
     const transport = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify(identity)))
-    await expect(new LocalApi(transport).me()).resolves.toEqual({ ...identity, username: null, pendingEmail: null })
+    await expect(new LocalApi(transport).me()).resolves.toEqual({ ...identity, username: null, pendingEmail: null, avatarId: 'app-icon' })
   })
 })
