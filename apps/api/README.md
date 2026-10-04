@@ -184,3 +184,20 @@ bytes. Counts for entities/channels/links/tracks remain bounded as before. The
 `test/integration/large-maps.test.ts` checks four extreme aspect ratios through
 HTTP, persistence, later revision edits and fixed playtest resolution; invalid
 updates must leave the stored revision and content hash unchanged.
+
+## Account avatars
+
+`PATCH /api/v1/me/avatar` accepts exactly `{ "avatarId": "53-tekapo" }` for one
+of the shared `AVATARS` catalogue IDs and returns the current account view.
+The route requires a signed-in, eligible account, trusted origin and matching
+`X-Swaybound-Account` when supplied. `app-icon` restores the default. The existing
+nullable `User.image` stores the allowlisted relative asset path (null for the
+default); no schema migration or arbitrary image upload/URL is introduced.
+`GET /api/v1/me` returns `avatarId`; missing or legacy image values use `app-icon`.
+
+Profiles, forum bylines, replies, player reviews and rankings project the current
+user portrait. Ranking pages hydrate it at read time, even for an existing cursor.
+Public publication browse and version/detail routes opt into the extra author
+field with `?avatars=1`. Without that option their exact author shape remains
+compatible with existing Mobile/public-play parsers; play grants are unchanged.
+See [account-avatar evidence](../../docs/evidence/2026-10-04-account-avatars/README.md).

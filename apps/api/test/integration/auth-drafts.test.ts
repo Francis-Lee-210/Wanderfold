@@ -156,7 +156,7 @@ describe('real Better Auth / PostgreSQL / authoring transactions', () => {
     expect(String(signedIn.headers['set-cookie'])).toMatch(/samesite=lax/i)
     const me = await request(alice, 'GET', '/api/v1/me')
     expect(me.statusCode).toBe(200)
-    expect(Object.keys(me.json()).sort()).toEqual(['email', 'emailVerified', 'id', 'name', 'pendingEmail', 'role', 'username'])
+    expect(Object.keys(me.json()).sort()).toEqual(['avatarId', 'email', 'emailVerified', 'id', 'name', 'pendingEmail', 'role', 'username'])
     expect(me.json().role).toBe('author')
     const credential = await services.database.account.findFirstOrThrow({ where: { userId: alice.id } })
     expect(credential.password).not.toBe(password)

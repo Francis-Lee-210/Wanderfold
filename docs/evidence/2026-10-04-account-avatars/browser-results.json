@@ -1,0 +1,37 @@
+{
+  "browser": "154.0.8037.93",
+  "realApi": true,
+  "database": "dedicated loopback swaybound_test",
+  "checks": [
+    "32 loaded square exports; 5-4 includes 10 scenes plus default; preview/cancel do not save; focus returns",
+    "Saving updates account, existing forum post and author portrait across three tabs without discarding biography",
+    "Selection persists through page reload and a fresh signed-in session; Escape closes the picker",
+    "390px layout has no horizontal overflow; circular portraits and save controls fit; default restores null storage"
+  ],
+  "pageErrors": [],
+  "dimensions": {
+    "viewport": 390,
+    "page": 390,
+    "dialog": {
+      "x": 12,
+      "y": 12,
+      "width": 366,
+      "height": 820,
+      "top": 12,
+      "right": 378,
+      "bottom": 832,
+      "left": 12
+    },
+    "footer": {
+      "x": 13,
+      "y": 689,
+      "width": 364,
+      "height": 142,
+      "top": 689,
+      "right": 377,
+      "bottom": 831,
+      "left": 13
+    },
+    "circle": "50%"
+  }
+}

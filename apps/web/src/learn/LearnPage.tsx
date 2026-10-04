@@ -25,9 +25,11 @@ export function LearnPage() {
       void localApi.me(request.signal).then(value => { if (!request.signal.aborted) setAccount(value) }).catch(() => { if (!request.signal.aborted) setAccount(null) })
     }
     refresh()
+    const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('swaybound-session')
+    if (channel) channel.onmessage = refresh
     window.addEventListener('focus', refresh)
     window.addEventListener(ACCESS_CHANGED_EVENT, refresh)
-    return () => { controller?.abort(); window.removeEventListener('focus', refresh); window.removeEventListener(ACCESS_CHANGED_EVENT, refresh) }
+    return () => { channel?.close(); controller?.abort(); window.removeEventListener('focus', refresh); window.removeEventListener(ACCESS_CHANGED_EVENT, refresh) }
   }, [])
   const [chapterNavigation, setChapterNavigation] = useState(0)
   const previousTopic = useRef(topic.id)
