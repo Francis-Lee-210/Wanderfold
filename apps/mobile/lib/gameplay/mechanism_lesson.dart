@@ -36,11 +36,21 @@ class MechanismLesson {
       'Lights guiding the route',
       Icons.auto_awesome_outlined,
     ),
-    ComponentKind.slideZone => const MechanismLesson(
-      'Centre the phone, then tilt right to slide',
-      'Hold the tilt through the low passage, then centre to stand when clear.',
+    ComponentKind.slideZone => MechanismLesson(
+      e.definitionVersion == 1
+          ? 'Centre the phone, then tilt right to slide'
+          : 'Centre, then tilt ${e.choice('direction') == 'both' ? 'left or right' : e.choice('direction')} to slide',
+      e.definitionVersion == 1
+          ? 'Hold the tilt through the low passage, then centre to stand when clear.'
+          : 'Hold to slide. Centre to slow down; centre again before reversing. Stay crouched under a low ceiling until clear.',
       'Slide through the passage',
       Icons.screen_rotation,
+    ),
+    ComponentKind.fallZone => const MechanismLesson(
+      'Keep the drop within the safe distance',
+      'A long downward fall inside this reach can be fatal before landing. Climbing and confirmed rope protection reset the fall.',
+      'Find a safe landing',
+      Icons.height,
     ),
     ComponentKind.blizzard => const MechanismLesson(
       'Make a steady sound on the slope',
@@ -102,7 +112,7 @@ class MechanismLesson {
       clockBridge
           ? 'Point the clock hand to 12 to align the bridge'
           : 'Point ${e.choice('direction')} to align the bridge',
-      '${clockBridge ? 'Turn the phone like a compass until the hand points to 12 (north).' : 'Turn the phone like a compass.'} Aim inside the gold arc, then hold for ${(e.integer('dwellMs') / 1000).toStringAsFixed(1)} s until both clasps lock.',
+      '${clockBridge ? 'Turn the phone like a compass; 12 (north) is the target.' : 'Turn the phone like a compass.'} Point away from the target briefly to prepare, then aim inside the gold arc and hold for ${(e.integer('dwellMs') / 1000).toStringAsFixed(1)} s until both clasps lock.',
       'Bridge locked — safe to cross',
       Icons.explore_outlined,
       clockBridge: clockBridge,

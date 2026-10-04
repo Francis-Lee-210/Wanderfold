@@ -1,6 +1,6 @@
 import type { CaptureRequest, RestoreRequest } from './api'
 
-export type VersionAttempt = { kind: 'capture'; input: CaptureRequest } | { kind: 'restore'; versionId: string; input: RestoreRequest } | { kind: 'duplicate'; versionId: string; requestId: string }
+export type VersionAttempt = { kind: 'capture'; input: CaptureRequest; contentHash?: string } | { kind: 'restore'; versionId: string; input: RestoreRequest } | { kind: 'duplicate'; versionId: string; requestId: string }
 const uuid = (value: unknown) => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)
 export class VersionAttempts {
   readonly key: string
@@ -38,6 +38,9 @@ function valid(value: VersionAttempt) {
   if (value.kind !== 'capture' && value.kind !== 'restore') return false
   const input = value.input
   if (!input || !uuid(input.requestId) || !Number.isSafeInteger(input.expectedRevision) || input.expectedRevision < 1) return false
+  // Old retries predate this client-only acknowledgement check. Keep their
+  // original request rather than assigning the hash of a later draft revision.
+  if (value.kind === 'capture' && value.contentHash !== undefined && (typeof value.contentHash !== 'string' || !/^[a-f0-9]{64}$/.test(value.contentHash))) return false
   return value.kind === 'restore' ? uuid(value.versionId) : typeof value.input.name === 'string' && value.input.name.trim().length > 0 && value.input.name.length <= 80 && typeof value.input.notes === 'string' && value.input.notes.length <= 1000
 }
 export function versionTabStorage() { try { return window.sessionStorage } catch { return null } }

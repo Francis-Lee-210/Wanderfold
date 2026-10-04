@@ -74,3 +74,32 @@ it('keeps manual pan, zoom and selection while staging and cancelling a shifted 
   expect(vi.mocked(renderPaperMap).mock.lastCall?.[2]).toEqual(manual)
   expect(model.getSnapshot()).toBe(snapshot)
 })
+
+it('picks highlighted destinations without selecting, moving or placing components and keeps middle-button pan', () => {
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
+  vi.stubGlobal('PointerEvent', class extends MouseEvent { pointerId: number; constructor(type: string, init: PointerEventInit = {}) { super(type, init); this.pointerId = init.pointerId ?? 1 } })
+  HTMLCanvasElement.prototype.setPointerCapture = vi.fn(); HTMLCanvasElement.prototype.hasPointerCapture = () => true; HTMLCanvasElement.prototype.releasePointerCapture = vi.fn()
+  const ctx = { setTransform: vi.fn(), save: vi.fn(), restore: vi.fn(), fillRect: vi.fn(), strokeRect: vi.fn(), setLineDash: vi.fn() }
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx as unknown as CanvasRenderingContext2D)
+  const model = new EditorModel(blankSheet()), source = model.place('resonanceSwitch', { x: 4, y: 6 }), gate = model.place('gate', { x: 16, y: 6 })
+  model.select([source])
+  const snapshot = model.getSnapshot(), onConnectionTarget = vi.fn(), report = vi.fn(), onRegion = vi.fn()
+  const connection = { sourceId: source, targetIds: [gate], targetId: null }
+  render(<MapCanvas model={model} snapshot={snapshot} tool="place" brush={{ layer: 'terrain', value: 'solid' }} component="checkpoint" clipboard={null} region={null} layers={{ grid: true, back: true, front: true, links: false, activation: true }} resizePreview={null} paletteDrag={null} onPaletteDragChange={vi.fn()} onPaletteDragEnd={vi.fn()} onRegion={onRegion} onActivationPlaced={vi.fn()} report={report} run={action => action()} connection={connection} onConnectionTarget={onConnectionTarget} />)
+  const canvas = screen.getByLabelText('Level map canvas'), view = fitViewport({ width: 800, height: 600 }, 32, 18)
+  const point = { clientX: view.x + 16.5 * 32 * view.scale, clientY: view.y + 6.5 * 32 * view.scale, button: 0, pointerId: 5 }
+  fireEvent.pointerDown(canvas, point); fireEvent.pointerMove(canvas, { ...point, clientX: point.clientX + 60 }); fireEvent.pointerUp(canvas, point)
+  expect(onConnectionTarget).toHaveBeenCalledExactlyOnceWith(gate)
+  expect(model.getSnapshot()).toBe(snapshot); expect(onRegion).not.toHaveBeenCalled()
+  expect(vi.mocked(renderPaperMap).mock.lastCall?.[4].connection).toEqual(connection)
+  expect(vi.mocked(renderPaperMap).mock.lastCall?.[4].placement).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Move component' })).not.toBeInTheDocument()
+  fireEvent.pointerDown(canvas, { ...point, clientX: view.x + 4.5 * 32 * view.scale })
+  expect(report).toHaveBeenCalledWith('Choose a highlighted destination, or use the destination selector in Details.')
+  expect(onConnectionTarget).toHaveBeenCalledTimes(1)
+  fireEvent.pointerDown(canvas, { ...point, button: 1, pointerId: 8 })
+  fireEvent.pointerMove(canvas, { ...point, button: 1, pointerId: 8, clientX: point.clientX + 40 })
+  fireEvent.pointerUp(canvas, { ...point, button: 1, pointerId: 8, clientX: point.clientX + 40 })
+  expect(vi.mocked(renderPaperMap).mock.lastCall?.[2].x).toBe(view.x + 40)
+  expect(model.getSnapshot()).toBe(snapshot)
+})

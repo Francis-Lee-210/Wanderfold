@@ -5,6 +5,9 @@ import { renderApp } from '../test/render-app'
 import { blankSheet } from '../editor/view/browser-draft'
 import type { Account, ServerDraft } from './api'
 
+// Collection behavior tests do not exercise Canvas artwork; visual checks do.
+vi.mock('../editor/view/MapThumbnail', () => ({ MapThumbnail: () => null }))
+
 // The private editor is replaced with a marker: these regressions are about whether
 // account-private state can be reached, not about how the editor renders.
 vi.mock('./ProjectEditor', () => ({ ProjectEditor: ({ record }: { record: ServerDraft }) => <main><h1>Editing {record.title}</h1></main> }))

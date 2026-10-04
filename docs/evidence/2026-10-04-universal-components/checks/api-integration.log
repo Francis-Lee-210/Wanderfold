@@ -1,0 +1,453 @@
+
+> @journalocracy/api@0.0.0 test:integration
+> npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 217ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+
+ ❯ test/integration/publications.test.ts (14 tests | 14 skipped) 338ms
+ ❯ test/integration/public-play.test.ts (11 tests | 11 skipped) 290ms
+ ❯ test/integration/auth-drafts.test.ts (23 tests | 23 failed) 359ms
+     × rejects direct weak signup (too short) without creating an account or returning the password 21ms
+     × rejects direct weak signup (no uppercase letter) without creating an account or returning the password 2ms
+     × rejects direct weak signup (no lowercase letter) without creating an account or returning the password 1ms
+     × rejects direct weak signup (no number) without creating an account or returning the password 1ms
+     × rejects direct weak signup (non-ASCII uppercase only) without creating an account or returning the password 1ms
+     × rejects direct weak signup (non-ASCII lowercase only) without creating an account or returning the password 1ms
+     × rejects direct weak signup (non-ASCII number only) without creating an account or returning the password 1ms
+     × rejects direct weak signup (too long) without creating an account or returning the password 1ms
+     × registers and verifies an 8-character password through the actual auth API 1ms
+     × registers and verifies an 8-character password through the actual auth API 1ms
+     × continues signing in an existing account whose password predates the creation policy 0ms
+     × rejects a stale account precondition before creating, reading or modifying any project 1ms
+     × requires captured email verification before login and never exposes session credentials through me 1ms
+     × creates multiple drafts, deduplicates creation retry and preserves the editor hash 1ms
+     × keeps ownership server-side and rejects cross-account read/write/archive and cursors 0ms
+     × commits exactly one concurrent revision and reports authoritative conflict metadata 0ms
+     × stores valid incomplete V2 authoring and rejects invalid data without changing the revision 0ms
+     × archives and restores with revision checks without deleting content 0ms
+     × rejects hostile and absent mutation origins, oversized bodies and spoofed IP bypasses 0ms
+     × resets through captured recovery mail, invalidates old sessions and rejects expired sessions 0ms
+     × keeps the accepted local reply neutral when capture storage fails and reports the failure on the health surface 77ms
+     × answers recovery and verification requests identically for known and unknown addresses through capture failure and recovery 1ms
+     × enforces stored invariants in PostgreSQL and revokes logout sessions 4ms
+ ❯ test/integration/playtests.test.ts (12 tests | 12 skipped) 313ms
+ ❯ test/integration/saved-versions.test.ts (9 tests | 9 skipped) 272ms
+(node:46213) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ❯ test/integration/map-boundaries.test.ts (1 test | 1 skipped) 277ms
+ ❯ test/integration/large-maps.test.ts (5 tests | 5 skipped) 299ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/large-maps.test.ts [ test/integration/large-maps.test.ts ]
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/integration/large-maps.test.ts:34:29
+     32|   services = createServices({ ...config, mailDirectory: directory }); …
+     33|   const signup = await request('POST', '/api/auth/sign-up/email', { na…
+     34|   expect(signup.statusCode).toBe(200); id = signup.json().user.id
+       |                             ^
+     35|   await services.mail.flush()
+     36|   const url = new URL((await services.mail.list()).find(mail => mail.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  test/integration/map-boundaries.test.ts [ test/integration/map-boundaries.test.ts ]
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/map-boundaries.test.ts:31:29
+     29|   const password = 'Fictional-boundary-account-734!'
+     30|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     31|   expect(signup.statusCode).toBe(200); client.id = signup.json().user.…
+       |                             ^
+     32|   await services.mail.flush()
+     33|   const verification = (await services.mail.list()).find(mail => mail.…
+ ❯ test/integration/map-boundaries.test.ts:102:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  test/integration/playtests.test.ts [ test/integration/playtests.test.ts ]
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/playtests.test.ts:29:29
+     27|   const client: Client = { ...guest(), email: `${name}-${run}@swayboun…
+     28|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     29|   expect(signup.statusCode).toBe(200); client.id = signup.json().user.…
+       |                             ^
+     30|   await services.mail.flush()
+     31|   const url = new URL((await services.mail.list()).find(mail => mail.t…
+ ❯ test/integration/playtests.test.ts:49:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  test/integration/public-play.test.ts [ test/integration/public-play.test.ts ]
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/public-play.test.ts:29:29
+     27|   const client = { ...guest(), email: `${name}-${run}@swaybound.test` }
+     28|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     29|   expect(signup.statusCode).toBe(200); client.id = signup.json().user.…
+       |                             ^
+     30|   await services.mail.flush()
+     31|   const url = new URL((await services.mail.list()).find(mail => mail.t…
+ ❯ test/integration/public-play.test.ts:61:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  test/integration/publications.test.ts [ test/integration/publications.test.ts ]
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/publications.test.ts:26:29
+     24|   const client: Client = { ...guest(), email: `${name}-${run}@swayboun…
+     25|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     26|   expect(signup.statusCode).toBe(200); client.id = signup.json().user.…
+       |                             ^
+     27|   await services.mail.flush()
+     28|   const url = new URL((await services.mail.list()).find(mail => mail.t…
+ ❯ test/integration/publications.test.ts:51:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  test/integration/saved-versions.test.ts [ test/integration/saved-versions.test.ts ]
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/saved-versions.test.ts:24:29
+     22|   const password = 'Saved-version-fixture-734!'
+     23|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     24|   expect(signup.statusCode).toBe(200); client.id = signup.json().user.…
+       |                             ^
+     25|   await services.mail.flush()
+     26|   const url = new URL((await services.mail.list()).find(mail => mail.t…
+ ❯ test/integration/saved-versions.test.ts:46:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (too short) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (no uppercase letter) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (no lowercase letter) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (no number) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (non-ASCII uppercase only) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (non-ASCII lowercase only) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (non-ASCII number only) without creating an account or returning the password
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects direct weak signup (too long) without creating an account or returning the password
+AssertionError: expected 403 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 403
+
+ ❯ test/integration/auth-drafts.test.ts:90:33
+     88|     const client = { email: `weak-signup-${address}-${run}@swaybound.t…
+     89|     const response = await request(client, 'POST', '/api/auth/sign-up/…
+     90|     expect(response.statusCode).toBe(400)
+       |                                 ^
+     91|     expect(response.json()).toMatchObject({ code: 'INVALID_PASSWORD_PO…
+     92|     expect(response.body).not.toContain(weakPassword)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > registers and verifies an 8-character password through the actual auth API
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > registers and verifies an 8-character password through the actual auth API
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/auth-drafts.test.ts:50:29
+     48|   const client = { email: `${name}-${run}@swaybound.test`, id: '', ip:…
+     49|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     50|   expect(signup.statusCode).toBe(200)
+       |                             ^
+     51|   client.id = signup.json().user.id
+     52|   createdUsers.push(client.id)
+ ❯ test/integration/auth-drafts.test.ts:99:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > continues signing in an existing account whose password predates the creation policy
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/auth-drafts.test.ts:50:29
+     48|   const client = { email: `${name}-${run}@swaybound.test`, id: '', ip:…
+     49|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     50|   expect(signup.statusCode).toBe(200)
+       |                             ^
+     51|   client.id = signup.json().user.id
+     52|   createdUsers.push(client.id)
+ ❯ test/integration/auth-drafts.test.ts:106:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects a stale account precondition before creating, reading or modifying any project
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/auth-drafts.test.ts:50:29
+     48|   const client = { email: `${name}-${run}@swaybound.test`, id: '', ip:…
+     49|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     50|   expect(signup.statusCode).toBe(200)
+       |                             ^
+     51|   client.id = signup.json().user.id
+     52|   createdUsers.push(client.id)
+ ❯ test/integration/auth-drafts.test.ts:117:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > requires captured email verification before login and never exposes session credentials through me
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/auth-drafts.test.ts:50:29
+     48|   const client = { email: `${name}-${run}@swaybound.test`, id: '', ip:…
+     49|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     50|   expect(signup.statusCode).toBe(200)
+       |                             ^
+     51|   client.id = signup.json().user.id
+     52|   createdUsers.push(client.id)
+ ❯ test/integration/auth-drafts.test.ts:133:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > creates multiple drafts, deduplicates creation retry and preserves the editor hash
+TypeError: Cannot read properties of undefined (reading 'ip')
+ ❯ request test/integration/auth-drafts.test.ts:33:130
+     31|
+     32| function request(client: Client, method: InjectOptions['method'], url:…
+     33|   return app.inject({ method, url, ...(payload === undefined ? {} : { …
+       |                                                                                                                                  ^
+     34|     host: '127.0.0.1:3000', origin: services.config.webOrigin, 'conten…
+     35|   } })
+ ❯ test/integration/auth-drafts.test.ts:168:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > keeps ownership server-side and rejects cross-account read/write/archive and cursors
+TypeError: Cannot read properties of undefined (reading 'ip')
+ ❯ request test/integration/auth-drafts.test.ts:33:130
+     31|
+     32| function request(client: Client, method: InjectOptions['method'], url:…
+     33|   return app.inject({ method, url, ...(payload === undefined ? {} : { …
+       |                                                                                                                                  ^
+     34|     host: '127.0.0.1:3000', origin: services.config.webOrigin, 'conten…
+     35|   } })
+ ❯ test/integration/auth-drafts.test.ts:184:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > commits exactly one concurrent revision and reports authoritative conflict metadata
+TypeError: Cannot read properties of undefined (reading 'ip')
+ ❯ request test/integration/auth-drafts.test.ts:33:130
+     31|
+     32| function request(client: Client, method: InjectOptions['method'], url:…
+     33|   return app.inject({ method, url, ...(payload === undefined ? {} : { …
+       |                                                                                                                                  ^
+     34|     host: '127.0.0.1:3000', origin: services.config.webOrigin, 'conten…
+     35|   } })
+ ❯ test/integration/auth-drafts.test.ts:193:86
+ ❯ test/integration/auth-drafts.test.ts:193:71
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > stores valid incomplete V2 authoring and rejects invalid data without changing the revision
+TypeError: Cannot read properties of undefined (reading 'ip')
+ ❯ request test/integration/auth-drafts.test.ts:33:130
+     31|
+     32| function request(client: Client, method: InjectOptions['method'], url:…
+     33|   return app.inject({ method, url, ...(payload === undefined ? {} : { …
+       |                                                                                                                                  ^
+     34|     host: '127.0.0.1:3000', origin: services.config.webOrigin, 'conten…
+     35|   } })
+ ❯ test/integration/auth-drafts.test.ts:205:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > archives and restores with revision checks without deleting content
+TypeError: Cannot read properties of undefined (reading 'ip')
+ ❯ request test/integration/auth-drafts.test.ts:33:130
+     31|
+     32| function request(client: Client, method: InjectOptions['method'], url:…
+     33|   return app.inject({ method, url, ...(payload === undefined ? {} : { …
+       |                                                                                                                                  ^
+     34|     host: '127.0.0.1:3000', origin: services.config.webOrigin, 'conten…
+     35|   } })
+ ❯ test/integration/auth-drafts.test.ts:217:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > rejects hostile and absent mutation origins, oversized bodies and spoofed IP bypasses
+TypeError: Cannot read properties of undefined (reading 'ip')
+ ❯ request test/integration/auth-drafts.test.ts:33:130
+     31|
+     32| function request(client: Client, method: InjectOptions['method'], url:…
+     33|   return app.inject({ method, url, ...(payload === undefined ? {} : { …
+       |                                                                                                                                  ^
+     34|     host: '127.0.0.1:3000', origin: services.config.webOrigin, 'conten…
+     35|   } })
+ ❯ test/integration/auth-drafts.test.ts:224:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > resets through captured recovery mail, invalidates old sessions and rejects expired sessions
+TypeError: Cannot read properties of undefined (reading 'cookie')
+ ❯ test/integration/auth-drafts.test.ts:235:27
+    233|
+    234|   it('resets through captured recovery mail, invalidates old sessions …
+    235|     const oldCookie = bob.cookie
+       |                           ^
+    236|     expect((await request(bob, 'POST', '/api/auth/request-password-res…
+    237|     const unknown = await request(bob, 'POST', '/api/auth/request-pass…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > keeps the accepted local reply neutral when capture storage fails and reports the failure on the health surface
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ test/integration/auth-drafts.test.ts:283:34
+    281|       const created = await signup()
+    282|       const duplicate = await signup()
+    283|       expect(created.statusCode).toBe(200)
+       |                                  ^
+    284|       expect(duplicate.statusCode).toBe(created.statusCode)
+    285|       expect(created.json().code).toBeUndefined()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > answers recovery and verification requests identically for known and unknown addresses through capture failure and recovery
+AssertionError: expected 403 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 403
+
+ ❯ register test/integration/auth-drafts.test.ts:50:29
+     48|   const client = { email: `${name}-${run}@swaybound.test`, id: '', ip:…
+     49|   const signup = await request(client, 'POST', '/api/auth/sign-up/emai…
+     50|   expect(signup.statusCode).toBe(200)
+       |                             ^
+     51|   client.id = signup.json().user.id
+     52|   createdUsers.push(client.id)
+ ❯ test/integration/auth-drafts.test.ts:306:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/29]⎯
+
+ FAIL  test/integration/auth-drafts.test.ts > real Better Auth / PostgreSQL / authoring transactions > enforces stored invariants in PostgreSQL and revokes logout sessions
+AssertionError: promise resolved "+0" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+0
+
+ ❯ test/integration/auth-drafts.test.ts:358:107
+    356|   })
+    357|   it('enforces stored invariants in PostgreSQL and revokes logout sess…
+    358|     await expect(services.database.$executeRaw`UPDATE draft SET revisi…
+       |                                                                                                           ^
+    359|     expect((await request(alice, 'GET', `/api/v1/drafts/${draftId}`)).…
+    360|     expect((await request(alice, 'POST', '/api/auth/sign-out', {})).st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/29]⎯
+
+
+ Test Files  7 failed | 3 passed (10)
+      Tests  23 failed | 30 passed | 52 skipped (105)
+   Start at  16:36:15
+   Duration  23.40s (transform 490ms, setup 0ms, import 4.74s, tests 17.48s, environment 1ms)
+
+npm error Lifecycle script `test:integration` failed with error:
+npm error code 1
+npm error path /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+npm error workspace @journalocracy/api@0.0.0
+npm error location /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+npm error command failed
+npm error command sh -c npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts

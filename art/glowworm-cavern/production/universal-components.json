@@ -1,0 +1,50 @@
+{
+  "id": "universal-components-v1",
+  "file": "universal-components-v1.png",
+  "source": "/Users/LITC/.codex/generated_images/01a10439-98a0-7f53-91e6-f4e50544a736/exec-afd2c377-e963-463b-b163-d227137d9bac.png",
+  "prompt": "prompts/universal-components-v1.txt",
+  "tool": "image_gen.imagegen",
+  "model": null,
+  "date": "2026-10-04",
+  "status": "current",
+  "transparent_background": true,
+  "deferred": true,
+  "width": 1254,
+  "height": 1254,
+  "sha256": "b1de10248a05eb73a7c5ad1b3d77b7dd7fc1462858116a50d20ccbc67d9190f3",
+  "promptSha256": "3dd5243accf0cd86b8652c25bab12b1df2463aced3c22f188631a83034e911c2",
+  "references": [
+    "art/glowworm-cavern/production/masters/mechanisms-atlas-v1.png"
+  ],
+  "referenceHashes": {
+    "art/glowworm-cavern/production/masters/mechanisms-atlas-v1.png": "3973554208d55d9104b13e679d8873e0579e4a6172b8662ee432dd3e1be29056"
+  },
+  "sprites": {
+    "shared-vent": [
+      99,
+      596,
+      580,
+      211
+    ],
+    "shared-spike": [
+      882,
+      427,
+      275,
+      375
+    ]
+  },
+  "cropReview": {
+    "method": "Read-only native alpha > 1 tight isolated-object measurement and visual review. Rectangles include painted support roots; original RGBA pixels remain unchanged."
+  },
+  "aliases": {
+    "shared-compass-ring": "ring",
+    "shared-slide-hero": "hero-9"
+  },
+  "anchors": {
+    "shared-slide-hero": {
+      "feet": 153,
+      "height": 153,
+      "pivot": 126.5
+    }
+  }
+}

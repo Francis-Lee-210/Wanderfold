@@ -49,8 +49,13 @@ or Approved Version.
 
 Paper Theatre retains its current entry and authoring tools. Cave (outdoors,
 cavern), Alpine (rain, snowline, storm, cliff) and Round Door (pastoral, volcanic)
-use `THEME_AUTHORING_COMPONENTS`: 15, 14 and 11 entity kinds respectively,
+use `THEME_AUTHORING_COMPONENTS`: 21, 20 and 16 entity kinds respectively,
 including spawn, goal and checkpoint. Each pack shares its union across scenes.
+All eight scenes offer Paper gate, Tilt rail, Folded wind, Steady light bridge,
+Resonance stone and Rhythm lock. Round Door keeps its existing gate artwork.
+Rail and wind support definition versions 1 and 2; the other four support 1.
+New placement keeps each component's existing current version. Resonance stone
+uses `motionPulse` (gentle shake); Rhythm lock uses `audioPulse` (sound rhythm).
 Terrain remains empty/solid/oneWay. Non-Paper packs offer no new Paper decoration;
 None still clears historical decoration.
 
@@ -75,6 +80,21 @@ Paper and historical Pixel. The user approved this scope adjustment on
 with the full integration suite verified in the test database.
 The production release must apply the same migration. It does not rewrite
 documents, snapshots or hashes.
+
+The 4 October 2026 shared-mechanism extension uses the same HTTP interfaces,
+pack IDs, V2 format and canonicalisation. Independent TypeScript/API and Mobile
+execution profiles explicitly add these six kinds. Ordinary-map Web and Flutter
+painters use matching theme roles and authoritative mechanism snapshots; moving
+rail visibility follows its current carriage. Station previews use the same
+theme selection with a transactional simulation fork. Three supplemental native
+RGBA atlases are deferred until the map or placement preview needs their sprite
+roles; wind and timer feedback is drawn from state. Official story callers keep
+their existing scene entry points. The additive
+`fixtures/v2/theme-shared-mechanisms.json` covers all eight scenes without
+regenerating historical canonical identities. See the [implementation and
+acceptance evidence](evidence/2026-10-04-shared-theme-mechanisms/README.md).
+Release matching clients and assets before enabling these profiles on the
+production API; physical QR/PIN completion remains a separate acceptance step.
 
 Terrain cells are `empty`, `solid` or `oneWay`. `decorations.back` and `decorations.front` use `none`, `grass`, `fan`, `cloud`, `gear` or `star`; they never create collision. Skin-specific tiles and neighbour-based edge selection belong to asset/rendering modules.
 

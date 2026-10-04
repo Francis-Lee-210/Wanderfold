@@ -1,0 +1,48 @@
+.paper-editor .inspector-identity {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper-surface, #fff9ed);
+  border-bottom: 1px solid var(--line);
+}
+.paper-editor .inspector-identity .inspector-title { padding-block: 10px; }
+.paper-editor .inspector-intent { margin: 0; color: var(--paper-ink, #223c42); }
+.paper-editor .inspector-advanced > summary,
+.paper-editor .inspector-checks-disclosure > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.paper-editor .inspector-advanced[open] > summary { margin-bottom: 12px; }
+.paper-editor .inspector-advanced .inspector-section { padding-inline: 0; }
+.paper-editor .connection-output > span { font-weight: 600; }
+.paper-editor .connection-output ul { list-style: none; padding: 0; margin: 6px 0; }
+.paper-editor .connection-output li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-block: 5px; }
+.paper-editor .connection-output li > button:first-child { flex: 1; min-width: 0; text-align: left; }
+.paper-editor .connection-output li span,
+.paper-editor .connection-output li small { display: block; overflow-wrap: anywhere; }
+.paper-editor .connection-output li small { color: var(--paper-muted, #526864); font-size: 12px; }
+.paper-editor .connection-output > button { min-height: 36px; }
+.paper-editor .connection-picker { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 12px; }
+.paper-editor .connection-picker h4 { margin-top: 0; }
+.paper-editor .connection-picker-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.paper-editor .connection-picker-actions button { min-height: 36px; }
+.paper-editor .connection-error { color: var(--paper-danger, #aa5250); font-size: 12px; }
+.paper-editor .connection-replacement { color: var(--paper-ink, #223c42); font-size: 12px; }
+.paper-editor .connection-port-details { margin-top: 12px; font-size: 12px; }
+.paper-editor .connection-port-details summary { cursor: pointer; }
+.paper-editor .connection-canvas-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 48px;
+  z-index: 4;
+  max-width: 540px;
+  padding: 8px 12px;
+  border: 1px solid var(--paper-green, #5c8b7a);
+  border-radius: 6px;
+  background: var(--paper-surface, #fff9ed);
+  color: var(--paper-ink, #223c42);
+  font-size: 12px;
+  pointer-events: none;
+}

@@ -1,0 +1,742 @@
+{
+  "baseline": false,
+  "environment": "Isolated fictional transport fixtures; no real accounts or database",
+  "browsers": [
+    {
+      "name": "chromium",
+      "layouts": [
+        {
+          "page": "editor",
+          "width": 1440,
+          "height": 900,
+          "editing": true,
+          "controlsHeight": 182.1875
+        },
+        {
+          "page": "editor",
+          "width": 1280,
+          "height": 720,
+          "editing": true,
+          "controlsHeight": 182.1875
+        },
+        {
+          "page": "editor",
+          "width": 1024,
+          "height": 768,
+          "editing": true,
+          "controlsHeight": 223.578125
+        },
+        {
+          "page": "editor",
+          "width": 900,
+          "height": 600,
+          "editing": true,
+          "controlsHeight": 223.578125
+        },
+        {
+          "page": "editor",
+          "width": 899,
+          "height": 600,
+          "editing": false,
+          "controlsHeight": null
+        },
+        {
+          "page": "editor",
+          "width": 1099,
+          "height": 768,
+          "editing": true,
+          "controlsHeight": 223.578125
+        },
+        {
+          "page": "editor",
+          "width": 1100,
+          "height": 768,
+          "editing": true,
+          "controlsHeight": 231.96875
+        },
+        {
+          "page": "/",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "readability": [
+        {
+          "label": "chromium library 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium editor 1440x900",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium editor 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium editor 1024x768",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium editor 900x600",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium editor 1099x768",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium editor 1100x768",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium selected palette",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium Saved Versions",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium Phone playtest",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium publication",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium stage detail",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium Learn mobile",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium / 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium /account 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium /community 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium /learn 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium / 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium /account 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium /community 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium /learn 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium guest sign in",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium create account",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium moderation",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium review",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium movement-only desktop playtest",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "chromium phone save and continue",
+          "violations": [],
+          "small": []
+        }
+      ],
+      "interactions": [
+        "Sidebar keyboard navigation, pending numeric input, palette search, selection, canvas, zoom, title and undo/redo retained",
+        "Editing during a held save retains newer input and unsaved state until its own acknowledgement",
+        "Saved Version history first, selected preview, preserved failed capture input, successful retry and focus return",
+        "Mobile chapter disclosure, search, stable chapter URL and article focus",
+        "Movement-only compiled desktop runtime has no empty sensor column; Pause, Resume and Return retain the editor",
+        "Visitor/author/admin permission states; loading, empty, failed and successful states; profile prerequisite; phone save-and-create retains panel and waits for revision acknowledgement; 125% zoom equivalent"
+      ],
+      "screenshots": []
+    },
+    {
+      "name": "webkit",
+      "layouts": [
+        {
+          "page": "editor",
+          "width": 1440,
+          "height": 900,
+          "editing": true,
+          "controlsHeight": 182.1875
+        },
+        {
+          "page": "editor",
+          "width": 1280,
+          "height": 720,
+          "editing": true,
+          "controlsHeight": 182.1875
+        },
+        {
+          "page": "editor",
+          "width": 1024,
+          "height": 768,
+          "editing": true,
+          "controlsHeight": 223.578125
+        },
+        {
+          "page": "editor",
+          "width": 900,
+          "height": 600,
+          "editing": true,
+          "controlsHeight": 223.578125
+        },
+        {
+          "page": "editor",
+          "width": 899,
+          "height": 600,
+          "editing": false,
+          "controlsHeight": null
+        },
+        {
+          "page": "editor",
+          "width": 1099,
+          "height": 768,
+          "editing": true,
+          "controlsHeight": 223.578125
+        },
+        {
+          "page": "editor",
+          "width": 1100,
+          "height": 768,
+          "editing": true,
+          "controlsHeight": 231.96875
+        },
+        {
+          "page": "/",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 1440,
+          "height": 900,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 1280,
+          "height": 720,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 900,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 899,
+          "height": 600,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 360,
+          "height": 780,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/account",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/community",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        },
+        {
+          "page": "/learn",
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "readability": [
+        {
+          "label": "webkit library 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit editor 1440x900",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit editor 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit editor 1024x768",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit editor 900x600",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit editor 1099x768",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit editor 1100x768",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit selected palette",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit Saved Versions",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit Phone playtest",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit publication",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit stage detail",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit Learn mobile",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit / 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit /account 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit /community 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit /learn 1280x720",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit / 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit /account 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit /community 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit /learn 360x780",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit guest sign in",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit create account",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit moderation",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit review",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit movement-only desktop playtest",
+          "violations": [],
+          "small": []
+        },
+        {
+          "label": "webkit phone save and continue",
+          "violations": [],
+          "small": []
+        }
+      ],
+      "interactions": [
+        "Sidebar keyboard navigation, pending numeric input, palette search, selection, canvas, zoom, title and undo/redo retained",
+        "Editing during a held save retains newer input and unsaved state until its own acknowledgement",
+        "Saved Version history first, selected preview, preserved failed capture input, successful retry and focus return",
+        "Mobile chapter disclosure, search, stable chapter URL and article focus",
+        "Movement-only compiled desktop runtime has no empty sensor column; Pause, Resume and Return retain the editor",
+        "Visitor/author/admin permission states; loading, empty, failed and successful states; profile prerequisite; phone save-and-create retains panel and waits for revision acknowledgement; 125% zoom equivalent"
+      ],
+      "screenshots": []
+    }
+  ]
+}

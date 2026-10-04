@@ -89,7 +89,7 @@ export class LocalApi {
     if (!Array.isArray(result.drafts) || !(result.nextCursor === null || typeof result.nextCursor === 'string')) throw new Error('Invalid project list response.')
     return { drafts: result.drafts.map(summary), nextCursor: result.nextCursor as string | null }
   }
-  async get(id: string) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`)) }
+  async get(id: string, signal?: AbortSignal) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, undefined, 'GET', signal)) }
   async create(document: LevelDocumentV1 | LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
   async save(id: string, expectedRevision: number, document: LevelDocumentV2) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, { expectedRevision, document }, 'PUT')) }
   async archive(draft: DraftSummary, archived: boolean) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(draft.id)}/archive`, { expectedRevision: draft.revision, archived }, 'PATCH')) }

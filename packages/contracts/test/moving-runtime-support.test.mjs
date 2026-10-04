@@ -30,9 +30,11 @@ test('moving platform v2 grants follow the reviewed pack and preserve legacy doc
       } };
       assert.equal(validateSnapshotV2(document, old).some(issue => issue.code === 'RUNTIME_COMPONENT'), version === 2);
       const outside = { ...document, assetPackId: 'glowworm-gouache-v1' };
-      assert.ok(validateSnapshotV2(outside, WORKSHOP_RUNTIME_SUPPORT).some(issue => issue.code === 'RUNTIME_COMPONENT'));
+      if (kind === 'railPlatform' || kind === 'tiltElevator') {
+        for (const assetPackId of ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1']) assert.deepEqual(validateSnapshotV2({ ...outside, assetPackId }, WORKSHOP_RUNTIME_SUPPORT), []);
+      } else assert.ok(validateSnapshotV2(outside, WORKSHOP_RUNTIME_SUPPORT).some(issue => issue.code === 'RUNTIME_COMPONENT'));
     }
   }
-  assert.ok(validateSnapshotV2(movingMap('tiltElevator', 'paper-theatre-v1', 2), WORKSHOP_RUNTIME_SUPPORT).some(issue => issue.code === 'RUNTIME_COMPONENT'));
+  assert.deepEqual(validateSnapshotV2(movingMap('tiltElevator', 'paper-theatre-v1', 2), WORKSHOP_RUNTIME_SUPPORT), []);
   assert.ok(validateSnapshotV2(movingMap('ferryPlatform', 'paper-theatre-v1', 2), WORKSHOP_RUNTIME_SUPPORT).some(issue => issue.code === 'RUNTIME_COMPONENT'));
 });

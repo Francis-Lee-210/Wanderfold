@@ -3,16 +3,19 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
-import { canonicalJson, parseLevelV2 } from '../../../packages/contracts/dist/index.js'
+import { canonicalJson, COMPONENTS, SHARED_THEME_COMPONENTS, parseLevelV2 } from '../../../packages/contracts/dist/index.js'
+import { waitForPlayableRuntime } from './issue50-browser-utils.mjs'
+import { runPreviewScenarios } from './theme-preview-browser-checks.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, 'docs/evidence/2026-10-03-theme-editor')
+const previewsOnly = process.env.THEME_AUTHORING_PREVIEWS_ONLY === '1'
+const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, previewsOnly ? 'docs/evidence/2026-10-04-web-authoring-usability/previews' : 'docs/evidence/2026-10-03-theme-editor')
 const resultsPath = join(evidence, 'browser-results.json')
 const apiOrigin = 'http://127.0.0.1:39997'
 const templatePath = join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json')
@@ -20,14 +23,43 @@ const mutableMovingKinds = ['railPlatform', 'pressureLift', 'ferryPlatform', 'ti
 const sourcePaths = [
   'apps/web/scripts/theme-authoring-browser-check.mjs',
   'apps/web/scripts/account-browser-fixture.mjs',
+  'apps/web/scripts/theme-preview-browser-checks.mjs',
+  'apps/web/scripts/preview-browser-fixture.mjs',
   'apps/web/src/editor/Workshop.tsx',
   'apps/web/src/editor/authoring-policy.ts',
   'apps/web/src/editor/core/editor-model.ts',
   'apps/web/src/editor/view/browser-draft.ts',
   'apps/web/src/editor/view/ThemeChangeDialog.tsx',
   'apps/web/src/editor/view/ThemeFields.tsx',
+  'apps/web/src/editor/view/MapThumbnail.tsx',
+  'apps/web/src/editor/view/static-map-preview.ts',
+  'apps/web/src/editor/view/static-alpine-preview.ts',
+  'apps/web/src/editor/view/map-preview.css',
+  'apps/web/src/editor/palette-usability.css',
+  'apps/web/src/projects/ProjectLibrary.tsx',
+  'apps/web/src/projects/StageCard.tsx',
+  'apps/web/src/projects/saved-preview-cache.ts',
+  'apps/web/src/projects/library-previews.css',
   'apps/web/src/editor/view/MapCanvas.tsx',
   'apps/web/src/editor/view/paper-renderer.ts',
+  'apps/web/src/editor/view/material-icons.tsx',
+  'apps/web/src/art/themed-mechanisms.ts',
+  'apps/web/src/art/themed-mechanism-assets.ts',
+  'apps/web/src/art/gouache-pack.ts',
+  'apps/web/src/art/alpine-pack.ts',
+  'apps/web/src/art/round-door-pack.ts',
+  'apps/web/src/desktop-playtest/gouache-renderer.ts',
+  'apps/web/src/desktop-playtest/alpine-renderer.ts',
+  'apps/web/src/desktop-playtest/round-door-renderer.ts',
+  'apps/web/src/desktop-playtest/desktop-playtest.css',
+  'apps/web/public/desktop-playtest/runtime.js',
+  'apps/web/public/art/glowworm/shared-mechanisms-v1.png',
+  'apps/web/public/art/glowworm/manifest.json',
+  'apps/web/public/art/alpine/shared-mechanisms-v1.png',
+  'apps/web/public/art/alpine/manifest.json',
+  'apps/web/public/art/round-door/shared-mechanisms-v1.png',
+  'apps/web/public/art/round-door/manifest.json',
+  'packages/contracts/fixtures/v2/theme-shared-mechanisms.json',
   'apps/web/src/art/alpine-modules.ts',
   'apps/web/src/art/cave-scene.ts',
   'packages/contracts/src/level-v2.ts',
@@ -55,10 +87,14 @@ const scenes = [
   { id: 'round-door-pastoral', pack: 'round-door-gouache-v1' },
   { id: 'round-door-volcanic', pack: 'round-door-gouache-v1' },
 ]
+const selectedScenes = process.env.THEME_AUTHORING_SCENE
+  ? scenes.filter(scene => scene.id === process.env.THEME_AUTHORING_SCENE) : scenes
+assert.ok(selectedScenes.length, 'THEME_AUTHORING_SCENE must name a registered scene.')
+const sharedOnly = process.env.THEME_AUTHORING_SHARED_ONLY === '1'
 const expectedPaletteCounts = {
-  'glowworm-gouache-v1': 15,
-  'alpine-gouache-v1': 14,
-  'round-door-gouache-v1': 11,
+  'glowworm-gouache-v1': 27,
+  'alpine-gouache-v1': 28,
+  'round-door-gouache-v1': 22,
 }
 const report = {
   suite: 'theme-authoring-browser-check',
@@ -68,16 +104,20 @@ const report = {
   sourceState: 'Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.',
   boundary: {
     app: 'Actual Vite-served Web source, actual browser editor, and actual canvas rendering.',
-    accountTransport: 'account-browser-fixture.mjs intercepts a fictional verified author and in-memory draft API. No local API listener, account, database, mail, publication, or deployment is used.',
+    accountTransport: 'account-browser-fixture.mjs and preview-browser-fixture.mjs intercept fictional verified authors and in-memory draft APIs. No local API listener, account, database, mail, publication, or deployment is used.',
     externalTraffic: 'Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.',
     nativeAcceptance: 'This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.',
     alpineArtwork: 'Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.',
-    oldImport: 'Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
-    mutableImport: 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.'
+    oldImport: previewsOnly ? 'Not exercised in previews-only mode; compatibility inputs are retained for the regular theme harness.' : 'Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
+    mutableImport: previewsOnly ? 'Not exercised in previews-only mode.' : 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.',
+    savedPreviews: 'Owner-bound summaries and GETs use separate fictional transport data. Failures and newer revisions are injected only at the fixture HTTP boundary; no browser recovery or application state is altered.',
   },
   requestedBrowsers: ['chromium', 'webkit'],
   expectedScenes,
   expectedPaletteCounts,
+  selectedScenes: selectedScenes.map(scene => scene.id),
+  includesLegacyScenarios: !sharedOnly && !previewsOnly,
+  includesPreviewScenarios: previewsOnly || !sharedOnly,
   results: [],
 }
 
@@ -101,7 +141,7 @@ async function archiveDocument(browserName, scenario, state, document) {
   await mkdir(join(evidence, 'compatibility', browserName, scenario), { recursive: true })
   const text = JSON.stringify(document, null, 2) + '\n'
   await writeFile(path, text)
-  return { path: path.substring(root.length).replace(/^\/+/, ''), sha256: sha256(text), canonicalSha256: documentHash(document) }
+  return { path: relative(root, path), sha256: sha256(text), canonicalSha256: documentHash(document) }
 }
 
 async function removePriorBrowserOutputs() {
@@ -127,11 +167,16 @@ async function exportDocument(page) {
 
 async function observeEditor(page) {
   await page.addInitScript(() => {
-    const result = window.__themeEditorObservation = { camera: null, mountainDraws: 0, mountainSourceHeights: {}, gouacheImageDraws: 0, roundDoorImageDraws: 0, drawnImagePaths: [] }
+    const result = window.__themeEditorObservation = { camera: null, mountainDraws: 0, mountainSourceHeights: {}, gouacheImageDraws: 0, roundDoorImageDraws: 0, editorSharedDraws: 0, playerSharedDraws: 0, drawnImagePaths: [] }
     const state = new WeakMap()
     for (const method of ['setTransform', 'translate', 'scale', 'drawImage']) {
       const original = CanvasRenderingContext2D.prototype[method]
       CanvasRenderingContext2D.prototype[method] = function (...args) {
+        if (method === 'drawImage' && args[0] instanceof HTMLImageElement && args[0].src.includes('/shared-mechanisms-v1.png')) {
+          const label = this.canvas?.getAttribute('aria-label') ?? ''
+          if (label === 'Level map canvas') result.editorSharedDraws++
+          if (label.startsWith('Playable level.')) result.playerSharedDraws++
+        }
         if (this.canvas?.getAttribute('aria-label') === 'Level map canvas') {
           if (method === 'setTransform') state.set(this, { translated: false, scaled: false })
           const transform = state.get(this)
@@ -204,6 +249,11 @@ async function waitForLibrary(page) {
   })
 }
 
+async function expandThemeSettings(page) {
+  const toggle = page.getByRole('button', { name: /^Theme and scene/ })
+  if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click()
+}
+
 async function createStage(page, scene, title) {
   await page.getByLabel('Name a new stage', { exact: true }).fill(title)
   await page.getByLabel('Theme', { exact: true }).selectOption(scene.pack)
@@ -268,7 +318,7 @@ async function waitForArtwork(page, type) {
 async function screenshot(page, name) {
   const path = join(evidence, name)
   await page.screenshot({ path, fullPage: true })
-  return path.substring(root.length).replace(/^\/+/, '')
+  return relative(root, path)
 }
 
 async function canvasSamples(page, points) {
@@ -551,10 +601,11 @@ async function runPaperConversion(browserName, browser, importPath, imported) {
     const { page } = session
     await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Theme conversion base')
     const editable = await importAndVerifyHistory(page, browserName, result, importPath, imported)
+    await expandThemeSettings(page)
     await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
     const firstDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await firstDialog.waitFor()
-    assert.match(await firstDialog.innerText(), /6 existing components outside the new palette will be retained/)
+    assert.match(await firstDialog.innerText(), /3 existing components outside the new palette will be retained/)
     result.screenshots = [await screenshot(page, browserName + '-theme-conversion-preview.png')]
     await firstDialog.getByRole('button', { name: 'Keep map', exact: true }).click()
     await firstDialog.waitFor({ state: 'detached' })
@@ -623,6 +674,7 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
     assert.equal(before.dimensions.height, 18)
     assert.equal(before.alpineBackground, undefined, 'The old document does not adopt background metadata on import.')
     result.imported = { dimensions: before.dimensions, themeId: before.themeId, alpineBackground: null, entityKinds: before.entities.map(entity => entity.kind) }
+    await expandThemeSettings(page)
     await page.getByRole('button', { name: 'Adopt extending mountain background', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await dialog.waitFor()
@@ -669,21 +721,219 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
   }
 }
 
+async function mapPoint(page, x, y) {
+  await frames(page)
+  const view = await page.evaluate(() => window.__themeEditorObservation.camera)
+  const box = await page.getByLabel('Level map canvas', { exact: true }).boundingBox()
+  assert.ok(box && view?.scale)
+  return { x: box.x + view.x + (x + .5) * 32 * view.scale, y: box.y + view.y + (y + .5) * 32 * view.scale }
+}
+
+async function zoomAtCell(page, x, y, factor) {
+  const point = await mapPoint(page, x, y)
+  await page.mouse.move(point.x, point.y)
+  await page.keyboard.down('Control')
+  try { await page.mouse.wheel(0, -Math.log(factor) / .003) }
+  finally { await page.keyboard.up('Control') }
+  await frames(page, 4)
+}
+
+async function installSharedRuntimeObserver(page) {
+  await page.addScriptTag({ url: new URL('/desktop-playtest/runtime.js', origin).href })
+  await page.evaluate(() => {
+    const realCreate = window.swayboundDesktopCreate
+    if (typeof realCreate !== 'function') throw new Error('Compiled shared Dart runtime is missing')
+    window.__sharedThemeRuntime = { rooms: [] }
+    // Forward exact bytes to the real engine. Observation never changes state.
+    window.swayboundDesktopCreate = documentJson => {
+      const invoke = realCreate(documentJson)
+      const room = { document: JSON.parse(documentJson), commands: [], last: null, gateOpenedState: null }
+      const gateId = room.document.entities.find(entity => entity.kind === 'gate')?.id
+      window.__sharedThemeRuntime.rooms.push(room)
+      return commandJson => {
+        const responseJson = invoke(commandJson)
+        const command = JSON.parse(commandJson), response = JSON.parse(responseJson)
+        if (command.type !== 'advance' && command.type !== 'state') room.commands.push({ command, response })
+        // Capture the actual first opening without changing frame timing.
+        if (!room.gateOpenedState && response.mechanisms?.some(item => item.id === gateId && item.active)) room.gateOpenedState = response
+        room.last = response
+        return responseJson
+      }
+    }
+  })
+}
+
+async function runSharedMechanisms(browserName, browser, scene, fixturePath, fixture) {
+  const result = { browser: browserName, scenario: 'shared-mechanisms-' + scene.id, status: 'running', checks: [], components: [] }
+  let session
+  try {
+    session = await openLibrary(browser)
+    const { page } = session
+    await createStage(page, scene, 'Shared mechanisms · ' + scene.id)
+    await fitAndHideGrid(page)
+    if (scene.pack === 'alpine-gouache-v1') await zoomAtCell(page, 16, 8, 2)
+    const palette = page.getByRole('complementary', { name: 'Tile palette', exact: true })
+    const search = palette.getByRole('searchbox', { name: 'Search palette', exact: true })
+    const positions = [[3, 4], [6, 8], [14, 4], [20, 8], [4, 11], [27, 11]]
+    const history = page.locator('.history-tools')
+    const select = async entity => {
+      await page.getByRole('button', { name: /^Select/ }).click()
+      await clickMapCell(page, entity.x, entity.y)
+      await page.locator('.inspector-title').getByRole('heading', { name: COMPONENTS[entity.kind].label, exact: true }).waitFor()
+      const advanced = page.locator('details.inspector-advanced')
+      if (!(await advanced.evaluate(panel => panel.open))) await advanced.locator(':scope > summary').click()
+    }
+    for (const [index, kind] of SHARED_THEME_COMPONENTS.entries()) {
+      const label = COMPONENTS[kind].label, [x, y] = positions[index]
+      await search.fill(label)
+      const option = palette.getByRole('button', { name: new RegExp('^' + label) })
+      assert.equal(await option.locator('svg[data-theme-icon]').getAttribute('data-theme-icon'), scene.id, 'Search uses the matching scene icon.')
+      await option.click()
+      await clickMapCell(page, x, y)
+      const placed = await exportDocument(page)
+      const entity = placed.entities.find(item => item.kind === kind)
+      assert.ok(entity, 'Actual palette placement added ' + kind)
+      assert.equal(entity.definitionVersion, COMPONENTS[kind].version, 'New placement uses the existing current definition version.')
+      await select(entity)
+      assert.equal(await page.locator('.inspector-title svg[data-theme-icon]').getAttribute('data-theme-icon'), scene.id)
+
+      const start = await mapPoint(page, entity.x, entity.y), end = await mapPoint(page, entity.x + 1, entity.y)
+      await page.mouse.move(start.x, start.y)
+      await page.mouse.down()
+      await page.mouse.move(end.x, end.y, { steps: 8 })
+      await page.mouse.up()
+      const moved = await exportDocument(page)
+      assert.equal(moved.entities.find(item => item.id === entity.id).x, entity.x + 1, 'Canvas drag moves ' + kind)
+      await history.getByRole('button', { name: /Undo/ }).click()
+      assert.deepEqual(await exportDocument(page), placed, 'Undo exactly restores the drag.')
+      await select(entity)
+
+      const behaviour = page.locator('.selected-properties .inspector-section').filter({ has: page.getByRole('heading', { name: 'Behaviour', exact: true }) })
+      const number = behaviour.locator('input[type="number"]').first()
+      if (await number.count()) {
+        const original = Number(await number.inputValue()), maximum = Number(await number.getAttribute('max'))
+        await number.fill(String(original < maximum ? original + 1 : original - 1))
+        await number.press('Tab')
+      } else await behaviour.getByRole('checkbox').first().click()
+      const configured = await exportDocument(page)
+      assert.notDeepEqual(configured.entities.find(item => item.id === entity.id).parameters, entity.parameters, 'Details edits ' + kind + ' parameters.')
+      await history.getByRole('button', { name: /Undo/ }).click()
+      assert.deepEqual(await exportDocument(page), placed, 'Undo restores the exact parameters.')
+      await select(entity)
+      await history.getByRole('button', { name: 'Copy', exact: true }).click()
+      await history.getByRole('button', { name: 'Paste', exact: true }).click()
+      await clickMapCell(page, entity.x, entity.y + 3)
+      const copied = await exportDocument(page)
+      assert.equal(copied.entities.filter(item => item.kind === kind).length, 2, 'Copy/paste adds a fresh ' + kind)
+      const clone = copied.entities.find(item => item.kind === kind && item.id !== entity.id)
+      assert.deepEqual(clone.parameters, entity.parameters)
+      assert.equal(clone.definitionVersion, entity.definitionVersion)
+      await history.getByRole('button', { name: /Undo/ }).click()
+      assert.deepEqual(await exportDocument(page), placed, 'Undo restores the exact document after paste.')
+      await page.keyboard.press('Escape')
+      result.components.push({ kind, definitionVersion: entity.definitionVersion, searched: true, placed: true, dragged: true, configured: true, copied: true, undone: true })
+    }
+    await search.fill('')
+    const authored = await exportDocument(page)
+    const gate = authored.entities.find(entity => entity.kind === 'gate')
+    const resonance = authored.entities.find(entity => entity.kind === 'resonanceSwitch')
+    const rhythm = authored.entities.find(entity => entity.kind === 'rhythmLock')
+    await select(gate)
+    await page.getByLabel('toggle signal source', { exact: true }).selectOption(resonance.id + '/pulse')
+    await page.getByLabel('open signal source', { exact: true }).selectOption(rhythm.id + '/active')
+    const wired = await exportDocument(page)
+    assert.ok(wired.links.some(link => link.from === resonance.id && link.to === gate.id && link.input === 'toggle'))
+    assert.ok(wired.links.some(link => link.from === rhythm.id && link.to === gate.id && link.input === 'open'))
+    result.exports = { authored: await archiveDocument(browserName, result.scenario, 'authored-and-wired', wired) }
+    await page.waitForFunction(() => window.__themeEditorObservation.editorSharedDraws > 0)
+    result.screenshots = [await screenshot(page, browserName + '-shared-' + scene.id + '-editor.png')]
+    result.checks.push('All six components searched with scene icons, placed at current versions, dragged, configured, copied/pasted and undone through actual editor UI; both typed gate links authored.')
+
+    await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(fixturePath)
+    await page.getByText(/Imported as an editable V2 document/).waitFor()
+    const imported = await exportDocument(page)
+    assert.deepEqual(imported, fixture, 'The shared playable fixture round-trips through actual import/export without changing identity.')
+    result.exports.playable = await archiveDocument(browserName, result.scenario, 'imported-playable', imported)
+    await fitAndHideGrid(page)
+    await zoomAtCell(page, 16, 59, 2)
+    await frames(page, 4)
+    result.screenshots.push(await screenshot(page, browserName + '-shared-' + scene.id + '-playable-editor.png'))
+    await installSharedRuntimeObserver(page)
+    await page.getByText('Play', { selector: 'summary', exact: true }).click()
+    await page.getByRole('button', { name: 'On this computer', exact: true }).click()
+    await waitForPlayableRuntime(page)
+    const dialog = page.locator('dialog.desktop-playtest-dialog[open]')
+    const resume = dialog.getByRole('button', { name: 'Resume', exact: true })
+    if (await resume.count()) await resume.click()
+    await page.waitForFunction(() => window.__sharedThemeRuntime.rooms.at(-1)?.last?.phase === 'playing')
+    await page.waitForFunction(() => window.__themeEditorObservation.playerSharedDraws > 0)
+    const initial = await page.evaluate(() => window.__sharedThemeRuntime.rooms.at(-1).last)
+    const sharedIds = fixture.entities.filter(entity => SHARED_THEME_COMPONENTS.includes(entity.kind)).map(entity => entity.id)
+    assert.equal(initial.mechanisms.filter(mechanism => sharedIds.includes(mechanism.id)).length, 6)
+    const canvas = dialog.locator('canvas[aria-label^="Playable level."]')
+    await canvas.focus()
+    await page.keyboard.down('ArrowRight')
+    try {
+      await page.waitForFunction(id => window.__sharedThemeRuntime.rooms.at(-1)?.last?.nearbyStations.includes(id), resonanceFixtureId(fixture), { timeout: 5000 })
+    } finally { await page.keyboard.up('ArrowRight') }
+    await dialog.getByRole('button', { name: 'Send Gentle motion pulse', exact: true }).click()
+    await page.waitForFunction(() => !!window.__sharedThemeRuntime.rooms.at(-1).gateOpenedState)
+    const operated = await page.evaluate(() => window.__sharedThemeRuntime.rooms.at(-1))
+    assert.deepEqual(operated.document, fixture)
+    assert.ok(operated.commands.some(({ command }) => command.type === 'input' && command.source === 'motionPulse' && command.pulse === true))
+    assert.equal(operated.commands.some(({ response }) => response.error), false)
+    result.runtime = { initial, gateOpenedAfterGentleShake: operated.gateOpenedState, latestState: operated.last, commands: operated.commands }
+    result.rendering = await page.evaluate(() => ({ editorSharedDraws: window.__themeEditorObservation.editorSharedDraws, playerSharedDraws: window.__themeEditorObservation.playerSharedDraws }))
+    const playerBox = await canvas.boundingBox(), dialogBox = await dialog.boundingBox()
+    assert.ok(playerBox.y >= dialogBox.y && playerBox.y + playerBox.height <= dialogBox.y + dialogBox.height, 'The desktop game stays visible while scrolling to lower sensor controls.')
+    result.screenshots.push(await screenshot(page, browserName + '-shared-' + scene.id + '-desktop.png'))
+    result.checks.push('Actual compiled Dart player loaded all six mechanisms and drew supplemental atlas pixels; equivalent gentle-shake input toggled the linked gate using real engine state.')
+    await dialog.getByRole('button', { name: /^Return to editor/ }).click()
+    assert.deepEqual(session.blockedRequests, [])
+    assert.deepEqual(session.pageErrors, [])
+    result.status = 'passed'
+  } catch (error) {
+    result.status = 'failed'
+    result.error = error instanceof Error ? error.message : String(error)
+    if (session) { result.pageErrors = session.pageErrors; result.blockedRequests = session.blockedRequests; await pageFailureScreenshot(session.page, browserName + '-shared-' + scene.id + '-failure.png', result) }
+  } finally {
+    await session?.context.close()
+    report.results.push(result)
+    await saveReport()
+    console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
+  }
+}
+
+function resonanceFixtureId(document) { return document.entities.find(entity => entity.kind === 'resonanceSwitch').id }
+
 async function runBrowser(browserName, browserType, importPath, imported, legacyPath, legacyDocument) {
   let browser
   try {
     browser = await browserType.launch({ headless: true })
+    if (previewsOnly || !sharedOnly) await runPreviewScenarios({ browserName, browser, origin, apiOrigin, scenes, source: sharedFixtures[0].document, evidence, root, onResult: async result => {
+      report.results.push(result); await saveReport()
+      console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
+    } })
+    if (previewsOnly) return
     const paletteCounts = {}, visualSamples = {}
-    for (const scene of scenes) await runScene(browserName, browser, scene, paletteCounts, visualSamples)
+    if (!sharedOnly) for (const scene of selectedScenes) await runScene(browserName, browser, scene, paletteCounts, visualSamples)
     report.browsers ??= {}
     report.browsers[browserName] = { paletteCounts, caveOutdoorPixelSamples: visualSamples }
-    await runPaperConversion(browserName, browser, importPath, imported)
-    await runLegacyAdoption(browserName, browser, legacyPath, legacyDocument)
+    if (!sharedOnly) {
+      await runPaperConversion(browserName, browser, importPath, imported)
+      await runLegacyAdoption(browserName, browser, legacyPath, legacyDocument)
+    }
+    for (const scene of selectedScenes) {
+      const entry = sharedFixtures.find(item => item.document.themeId === scene.id)
+      await runSharedMechanisms(browserName, browser, scene, join(evidence, 'fixtures', scene.id + '.v2.json'), entry.document)
+    }
   } catch (error) {
     report.results.push({ browser: browserName, scenario: 'browser-launch-or-harness', status: 'failed', error: error instanceof Error ? error.message : String(error) })
     await saveReport()
   } finally { await browser?.close() }
 }
+
+const sharedFixtures = JSON.parse(await readFile(join(root, 'packages/contracts/fixtures/v2/theme-shared-mechanisms.json'), 'utf8'))
 
 try {
   await removePriorBrowserOutputs()
@@ -700,7 +950,13 @@ try {
   for (const [name, path, document] of [['paper', importPath, imported], ['alpine', legacyPath, legacyAlpine]]) {
     const text = JSON.stringify(document, null, 2) + '\n'
     await writeFile(path, text)
-    report.fixtures[name] = { path: path.substring(root.length).replace(/^\/+/, ''), sha256: sha256(text), canonicalSha256: documentHash(document), dimensions: document.dimensions }
+    report.fixtures[name] = { path: relative(root, path), sha256: sha256(text), canonicalSha256: documentHash(document), dimensions: document.dimensions }
+  }
+  for (const entry of sharedFixtures) {
+    const path = join(fixtureDirectory, entry.document.themeId + '.v2.json')
+    const text = JSON.stringify(entry.document, null, 2) + '\n'
+    await writeFile(path, text)
+    report.fixtures[entry.document.themeId] = { path: relative(root, path), sha256: sha256(text), canonicalSha256: entry.sha256, dimensions: entry.document.dimensions }
   }
   process.env.VITE_API_ORIGIN = apiOrigin
   server = await createServer({

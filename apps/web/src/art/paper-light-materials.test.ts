@@ -27,7 +27,7 @@ function canvas() {
 }
 const whole = { left: 0, top: 0, right: 1024, bottom: 576 }
 const runtime: Pick<DesktopState, 'elapsedSeconds' | 'cavern'> = {
-  elapsedSeconds: 1, cavern: { sliding: false, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] },
+  elapsedSeconds: 1, cavern: { sliding: false, slideDriveDirection: 0, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] },
 }
 beforeEach(() => vi.clearAllMocks())
 
