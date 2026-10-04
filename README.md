@@ -1,131 +1,126 @@
-# Swaybound · 倾光之境
+# Swaybound
 
-Swaybound combines a paper-style mobile platform game with a desktop level
-editor and an account/sharing backend. The first public deployment candidate,
-named **Wanderfold**, is available at **https://wanderfold.app**. Full release
-acceptance remains open; see the [deployment guide](GUIDE.md).
+Swaybound is a paper-style mobile platform game that uses your phone's sensors as part of the puzzles, paired with a web-based level editor where players can build, playtest and share their own stages. The web side is live at **https://wanderfold.app**.
 
-**For Android/iPhone testing against the public API, start with the
-[deployed mobile guide](docs/DEPLOYED_MOBILE_TESTING.md).** Fresh builds default
-to Wanderfold once the deployment changes are merged into `main`. The
-[Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md) remains a reference
-for local tools, isolated services and offline testing.
+## Features
 
-Source repository: [UOA-CS734-S2-2026/project-implementation-journalocracy](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy).
-Mobile testing currently uses source builds with each tester's own platform
-tooling and iOS signing. App Store, TestFlight and Play Store distribution are
-not configured by this deployment.
+- Story campaign and device labs pre-loaded and playable offline
+- Touch controls and sensor-driven puzzles (tilt, motion and other phone sensors)
+- Local progress and settings saved on the device
+- Web level editor (Paper Workshop) for creating, editing and exporting stages
+- Accounts with saved stage revisions
+- Phone playtest: send a stage from the web editor to the app by QR code or PIN, with results reported back to the web
+- Community sharing of reviewed stages, with basic moderation tools
 
-## What you can try
+## How to Run 
+The simplest way to run is to use the deployed services:
+- **Web:** https://wanderfold.app
 
-| Route | Experience | Requirements |
-|---|---|---|
-| [Public workshop and phone playtest](docs/DEPLOYED_MOBILE_TESTING.md) | Hosted Web editor, shared accounts, fixed snapshots and phone results | Browser; Flutter and platform tooling for the mobile app |
-| [Offline App](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app) | Story stages, touch movement, device puzzles, settings and local progress | Flutter plus Android tooling, or a Mac with Xcode for iOS |
-| [Web editor](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor) | Create/import an account stage, edit it, export JSON and use **Play here** | Node/npm, Flutter's Dart compiler and Bash; verified local account and backend |
-| [Full local workshop](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop) | Accounts, saved revisions, phone playtest snapshots/results and reviewed community stages | Web tools plus Python 3 and PostgreSQL 16; supported local device connection |
+- **Mobile:** download the APK [here] and install it on an Android phone. *(TODO: Build and link apk or remove this)*
 
-The bundled campaign currently contains **19 story stages and 4 device labs**.
-The author reports manually checking App levels **1-1 through 2-2**; other
-levels still need polishing. The current menu skips number 2-2, so include the
-stage title and Git commit when reporting results. **The author has not manually
-tested the Web side.** Automated checks and earlier simulator/browser evidence
-are separate from that statement and from physical-device acceptance.
+Basic instructions for running the project yourself are below. For more detail and troubleshooting use the [docs guide here](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/blob/main/docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md)
 
-The [release verification record](docs/SWAYBOUND_RELEASE_VERIFICATION.md) records
-checks actually performed for this trial. Windows, WSL and physical sensor
-behaviour must not be inferred from a successful Mac build or simulator run.
+## Mobile - Clone and Run  
+To run the mobile side from your computer, you will need to have Flutter (3.47.2) and either Android SDK or Xcode installed. 
 
-## Clone and choose a route
-
-```text
-git clone --branch main https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy.git
-cd project-implementation-journalocracy
-git rev-parse --short HEAD
-```
-
-Clone the whole repository. Mobile uses the sibling `packages/swaybound_sensors`
-plugin, and Web compiles the shared game simulation from Mobile source.
-
-Use the project toolchain baseline:
-
-| Tool | Version |
-|---|---|
-| Node.js | `24.20.0` |
-| npm | `11.19.0` |
-| Flutter | `3.47.2` stable |
-| Dart | `3.13.2`, supplied by that Flutter SDK |
-| PostgreSQL | `16`, needed only for the full local workshop |
-
-Install npm dependencies with `npm ci` from the repository root and Flutter
-dependencies with `flutter pub get` from `apps/mobile`. For an App-only trial,
-Node, npm and PostgreSQL are unnecessary. Follow the guide's platform-specific
-steps before running either application: Web's build/start hooks require Bash
-and resolved Mobile packages, so Node alone is insufficient.
-
-## Code navigation
-
-| Path | Responsibility |
-|---|---|
-| [apps/mobile](apps/mobile/README.md) | Flutter/Flame Android and iOS app, campaign, controls and local progress |
-| `apps/mobile/lib/gameplay/world` | Pure Dart level/mechanism simulation used by both players |
-| [apps/web](apps/web/README.md) | React/TypeScript Paper Workshop, local account views and author tools |
-| `apps/web/src/desktop-playtest` | Browser player presentation/input; `desktop-runtime` bridges to the Dart core |
-| [apps/api](apps/api/README.md) | Fastify, Better Auth, Prisma/PostgreSQL, snapshots, results and moderation |
-| [packages/contracts](packages/contracts/README.md) | Shared JSON schemas, catalogue, validators and fixtures |
-| [packages/swaybound_sensors](packages/swaybound_sensors/README.md) | Native iOS/Android sensor bridge |
-| [art/paper-theatre](art/paper-theatre/README.md) / [art/audio](art/audio/README.md) | Shared editable artwork and original game audio |
-| `docs` | Playtest instructions, design references, reviews and dated evidence |
-
-Web, API and contracts are npm workspaces. Mobile and its sensor plugin are
-separate Flutter packages. Internal `@journalocracy/*` package names and some
-platform identifiers retain the project's earlier foundation naming.
-
-## Development checks
-
-After completing the relevant setup in the playtest guide, run the JavaScript
-and TypeScript suite from the repository root:
+### clone the entire repository
+Then navigate to the /apps/mobile. 
+To do both in the command line interface run:
 
 ```bash
-bash scripts/node-tool.sh npm run check
-bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
+git clone https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy.git
+cd project-implementation-journalocracy/apps/mobile
 ```
 
-The wrapper commands above use the prepared macOS/Linux Node toolchain. In a
-shell already using the pinned Node/npm, the corresponding `npm run ...`
-commands work directly. Mobile checks run separately from `apps/mobile`:
+### Install the flutter dependencies:
 
-```text
-flutter analyze
-flutter test
+```bash
+flutter pub get
 ```
 
-The API also has a separate PostgreSQL integration suite; the [backend
-README](apps/api/README.md#verify) documents migration and test commands.
-Passing these checks does not establish phone sensor behaviour, touch comfort,
-all-level playability or online deployment.
+### Run the app using flutter. 
+You will need to connect/emulate your device using Android SDK or Xcode
 
-Keep local environment files, credentials, databases, signing settings,
-dependencies and generated build output out of commits. iPhone testers use
-their own signing team; see the guide before changing Xcode settings.
+If your device is the default (e.g. linked using an IDE)
 
-## Further reading
+```bash
+flutter run
+```
 
-- [Swaybound Mechanism Design Preview — English artwork and issue planning](docs/SWAYBOUND_MECHANISM_DESIGN_PREVIEW.md)
+If you need to find your device use:
+```bash
+flutter devices
+```
 
-- [Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md)
-- [Release verification](docs/SWAYBOUND_RELEASE_VERIFICATION.md)
-- [Codex Security scan and coverage note](docs/evidence/2026-09-15-release-security/README.md)
-- [Player review](docs/SWAYBOUND_PLAYER_REVIEW.md), [code review](docs/SWAYBOUND_CODE_REVIEW.md) and [course functionality review](docs/SWAYBOUND_COURSE_FUNCTION_REVIEW.md)
-- [Campaign guide](docs/SWAYBOUND_CAMPAIGN.md)
-- [Workshop editing guide](docs/SWAYBOUND_WORKSHOP_GUIDE.md)
-- [Local backend setup and recovery](docs/SWAYBOUND_LOCAL_BACKEND.md)
-- [Community/version/result flows](docs/SWAYBOUND_COMMUNITY_GUIDE.md)
-- [Sensor interaction](docs/SWAYBOUND_SENSOR_INTERACTION.md)
-- [Chinese master plan](docs/SWAYBOUND_MASTER_PLAN_ZH.md) and [English implementation companion](docs/SWAYBOUND_IMPLEMENTATION_PLAN.md)
-- [Implementation history and dated evidence](docs/SWAYBOUND_EXECUTION_LOG.md)
-- [Foundation maintenance](docs/FOUNDATION_MAINTENANCE_NOTES.md) and [contribution guidelines](CONTRIBUTING.md)
+Then paste the device number after this:
+```bash
+flutter run -d 
+```
 
-The planning and foundation documents retain their historical context. This
-README and the Team Playtest Guide describe the current personal-repository
-trial; adopting the prototype as the group's project remains a group decision.
+### Troubleshooting 
+
+**Expected to find project root in current working directory.**
+Your working directory is incorrect - flutter needs to run from the apps/mobile directory inside the project.
+
+## Run the Web editor Locally
+Note: You don't need to do this to access the web editor - https://wanderfold.app is simplest.
+
+You will need npm (11.19.0) and Node.js (24.20.0). 
+
+**WINDOWS USERS** you will need to use WSL to run the scripts, and you must use the *linux filesystem* for the project **and** for all installed tools
+
+From the repository root run the setup scripts:
+```bash
+bash scripts/setup-node.sh
+bash scripts/node-tool.sh npm ci
+```
+
+Then find your flutter installation and export it as $SWAYBOUND_FLUTTER_SDK - for example:
+```bash
+export SWAYBOUND_FLUTTER_SDK="$HOME/flutter"
+```
+
+Then run the scripts to set up flutter and run the web client:
+```bash
+bash scripts/flutter-tool.sh pub get
+bash scripts/node-tool.sh npm run dev --workspace @journalocracy/web -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+The locally hosted website should be reachable at http://127.0.0.1:5173/ 
+
+### Troubleshooting
+
+Anything with pipefail using WSL - likely a line endings issue - try removing the incorrect fileendings:
+```bash
+sed -i 's/\r$//' scripts/*.sh
+```
+
+## Run the Workshop including Backend
+This requires the web editor to be setup first. You will also need PostgreSQL 16.
+
+If PostgreSQL is not on the path, use this to tell the script where it is (It will add the required tools onto the path) - for example
+```bash
+export SWAYBOUND_PG_BIN="/usr/lib/postgresql/16/bin"
+```
+
+From the repository root - run setup scripts:
+```bash
+python3 scripts/local-db.py start
+bash scripts/node-tool.sh npm run db:migrate --workspace @journalocracy/api
+bash scripts/node-tool.sh npm run build --workspace @journalocracy/api
+```
+
+Then start the API and Web together:
+```bash
+bash scripts/node-tool.sh npm run local:start
+bash scripts/node-tool.sh npm run local:status
+```
+
+The web client should now be reachable at http://127.0.0.1:5173/ and will connect to your local database. 
+
+
+
+## Testing
+
+**TODO**
+
