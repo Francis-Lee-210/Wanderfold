@@ -19,6 +19,9 @@ function cell(name,asset,index){const m=measure[asset].cells[index];sprites[name
 function rect(name,asset,bounds){sprites[name]={asset,rect:bounds};}
 function ink(name,asset,index){const m=measure[asset].cells[index],b=m.inkBounds;rect(name,asset,[m.rect[0]+b[0],m.rect[1]+b[1],b[2]-b[0],b[3]-b[1]]);}
 for(const row of sources.filter(s=>s.status==='current'))for(const [name,bounds] of Object.entries(row.sprites ?? {}))rect(name,row.id,bounds);
+for(const row of sources.filter(s=>s.status==='current')) {
+ Object.assign(anchors,row.anchors ?? {});Object.assign(inkBounds,row.inkBounds ?? {});
+}
 for(const outfit of ['bare','cloak'])['idle','walk-0','walk-1','walk-2','walk-3','jump','fall','sit'].forEach((name,i)=>cell(`hero-${outfit}-${name}`,`hero-${outfit}-v1`,i));
 // Front-facing poses belong exclusively to story scenes.
 cell('front-bare','hero-gifts-v1',0);cell('front-cloak','hero-gifts-v1',1);
@@ -86,7 +89,7 @@ output(new URL('manifest.json',pack),JSON.stringify(manifest,null,2)+'\n');
 for(const target of ['apps/mobile/assets/art/round-door/','apps/web/public/art/round-door/']){
   const dir=new URL(target,root);if(!check)mkdirSync(dir,{recursive:true});
   const web=target.startsWith('apps/web'),shared=new Set(['hero-cloak-v1','hero-motion-v2','terrain-props-v1','volcanic-props-v2','basalt-crumble-v2','flame-frames-v1','mordor-distance-v1',
-    'hero-bare-v1','meadow-village-day-v2','village-props-v2','rescue-gate-v1','volcanic-spikes-v1','orchard-fittings-v1','shared-mechanisms-v1']);
+    'hero-bare-v1','meadow-village-day-v2','village-props-v2','rescue-gate-v1','volcanic-spikes-v1','orchard-fittings-v1','shared-mechanisms-v1','universal-components-v1','universal-flames-v1']);
   const chosen=Object.fromEntries(Object.entries(files).filter(([id])=>!web||shared.has(id)));
   // Remove only previously exported pack files, never unrelated workspace files.
   const priorPath=new URL('manifest.json',dir);

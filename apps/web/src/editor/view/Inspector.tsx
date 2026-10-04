@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
-import { CHANNELS, COMPONENTS, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
+import { CHANNELS, COMPONENTS, componentParameters, V2_LIMITS, maxV2Dimension } from '@journalocracy/contracts'
 import type { ChannelSource, LevelDocumentV2, LevelEntity, ParameterDefinition } from '@journalocracy/contracts'
 import type { EditorModel, EditorSnapshot } from '../core/editor-model'
 import type { ResizeAnalysis } from '../core/resize-analysis'
@@ -135,15 +135,16 @@ export function Inspector({ snapshot, model, run, placingShore, onPlaceShore, re
     </div>
     {item && definition ? <div className="selected-properties" key={item.id}>
       <section className="inspector-section"><p className="inspector-intent">{findTopic(topicForComponent(item.kind)).sections.find(section => section.title === 'Steps')?.paragraphs[0]}</p><p className="micro-copy">{findTopic(topicForComponent(item.kind)).hint}</p></section>
-      {!!Object.keys(definition.parameters).length && <section className="inspector-section"><h3>Behaviour</h3>{Object.entries(definition.parameters).map(([key, parameter]) => item.kind === 'slope' && key === 'risesRight'
+      {!!Object.keys(componentParameters(item.kind, item.definitionVersion)).length && <section className="inspector-section"><h3>Behaviour</h3>{Object.entries(componentParameters(item.kind, item.definitionVersion)).map(([key, parameter]) => item.kind === 'slope' && key === 'risesRight'
         ? <div className="slope-direction" role="group" aria-label="Slope direction" key={key}><p>Choose which end is higher.</p>{([false, true] as const).map(right => <button type="button" key={String(right)} aria-pressed={item.parameters.risesRight === right} onClick={() => run(() => model.parameters(item.id, { risesRight: right }))}><span aria-hidden="true">{right ? '◢' : '◣'}</span> {right ? 'Right high' : 'Left high'}</button>)}</div>
         : <ParameterField key={key} definition={parameter} value={item.parameters[key]} commit={value => run(() => model.parameters(item.id, { [key]: value }))} />)}</section>}
-      {componentDirectionGuidance(item.kind) && <p className="micro-copy">{componentDirectionGuidance(item.kind)}</p>}
+      {componentDirectionGuidance(item.kind, item.definitionVersion) && <p className="micro-copy">{componentDirectionGuidance(item.kind, item.definitionVersion)}</p>}
       {item.kind === 'compassBeacon' && <p className="micro-copy">Legacy compass beacon: this imported component remains editable. Use Compass bridge for new direction mechanisms.</p>}
       {!!definition.sources.length && <section className="inspector-section"><div className="guide-heading"><h3>Input and activation area</h3><HelpButton topic="activation" onOpen={onHelp} /></div>
         {sensorSources(item).length > 1 ? <label className="field"><span>Input control</span><select value={document.channels.find(channel => channel.id === item.binding)?.source ?? ''} onChange={event => run(() => model.bind(item.id, event.target.value as ChannelSource))}>{sensorSources(item).map(source => <option key={source} value={source}>{CHANNELS[source].label}</option>)}</select></label> : <p className="micro-copy">Input: {CHANNELS[sensorSources(item)[0]].label}.</p>}
         {isMovingMarkedShore(item) && <p className="micro-copy">Marked shore is automatic: it follows the board, matches its width, and covers the board cell plus four cells above. Resize the board or drag a track point on the map.</p>}
         {isWindFieldControl(item) && <p className="micro-copy">The entire wind field accepts input, including while jumping. Move or resize the field to change both its wind reach and its Marked shore. In overlapping fields, choose the wind you want to control.</p>}
+        {item.kind === 'slideZone' && item.definitionVersion === 1 && <><p className="micro-copy">Legacy slides keep their original rightward gesture. Upgrade this reach to choose left, right or both directions and require a fresh neutral tilt before reversing. The upgrade initially keeps Right.</p><button className="shore-place-button" onClick={() => run(() => model.upgradeSlideControls(item.id))}>Upgrade slide controls</button></>}
         {item.kind === 'windField' && item.definitionVersion === 1 && <><p className="micro-copy">Legacy wind uses a separate fixed Marked shore and its original input rules. Upgrade this wind to control it from anywhere inside its field. Saved Versions and publications keep their original wind.</p><button className="shore-place-button" onClick={() => run(() => { model.upgradeWindControls(item.id); if (placingShore) onPlaceShore() })}>Upgrade wind controls</button></>}
         {!isMovingMarkedShore(item) && (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator') && <p className="micro-copy">The activation rectangle is saved at the starting position and follows this vehicle during play. Moving the vehicle or its first track point moves that rectangle too.</p>}
         {item.activation && <div className="marked-shore-editor"><h4>Marked shore <small>activation area · tiles</small></h4>

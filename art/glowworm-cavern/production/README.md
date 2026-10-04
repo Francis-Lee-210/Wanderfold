@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-21 selected PNG files provide 89 named frames: traveller poses and supplemental
+23 selected PNG files provide 99 named frames: traveller poses and supplemental
 walk sequences, ferryman poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 21 张选用 PNG 共提供 89 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 23 张选用 PNG 共提供 99 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -32,6 +32,20 @@ and cave props. No external image download was used. Each output has its exact
 prompt in this directory. AI 生成，参考本项目选定的 P1 概念图，没有引入外部下载图像。
 
 ## Export and verify / 导出与检查
+
+`universal-components.json` records the original 1254×1254 RGBA generation,
+exact prompt, limestone/iron references, hashes and tight native-alpha crops
+for the upward vent and canonical upward fang. Compass rings and crouched
+travellers alias the approved `ring` and `hero-9` crops. Four spike directions
+rotate the same supported fang; collision geometry remains versioned.
+
+`universal-flames.json` records byte-identical reuse of the existing Round Door
+six-frame flame atlas, its original source and measured ink bounds/anchors.
+It was copied without generation or pixel edits. Both supplemental files are
+deferred and requested only by maps containing their corresponding kinds.
+Their combined source RGBA budget is 12.00 MiB; shared-six maps keep their
+previous texture selection. Runtime cues supply direction, flame phases and
+compass locks.
 
 From the repository root / 在仓库根目录执行:
 

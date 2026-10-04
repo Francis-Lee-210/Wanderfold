@@ -88,6 +88,13 @@ for(let i=0;i<4;i++) {
  manifest.sceneFeet[npc]=412;manifest.sceneHeights[npc]=[403,401,403,400][i];manifest.scenePivots[npc]=[230,218,216,236][i];
 }
 Object.assign(manifest.scenePivots,{'npc-rest':210,'npc-wave':216,'npc-point':218,'npc-idle':228});
+// Supplemental traversal artwork uses measured native crops. Keep existing
+// story anchors intact while sharing flame and crouch metadata with both clients.
+manifest.anchors=Object.assign({},...provenance.map(row=>row.anchors ?? {}));
+manifest.inkBounds=Object.assign({},...provenance.map(row=>row.inkBounds ?? {}));
+for(const [name,anchor] of Object.entries(manifest.anchors)) {
+ manifest.sceneFeet[name]=anchor.feet;manifest.sceneHeights[name]=anchor.height;manifest.scenePivots[name]=anchor.pivot;
+}
 function output(url, bytes) {
   const data = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
   if (check) { if (!readFileSync(url).equals(data)) throw Error(`Stale alpine artwork: ${url}`); }

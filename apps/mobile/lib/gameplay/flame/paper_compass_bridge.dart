@@ -139,9 +139,23 @@ void paintPaperCompassBridge(
       canvas,
       shore: shore,
       extendsRight: !left,
-      locked: view.locked,
+      locked: view.locked && view.materialized,
       lockedAgeMs: view.lockedAgeMs,
       scale: .75,
+    );
+  }
+  if (view.blocked) {
+    canvas.drawLine(
+      center + const Offset(-7, -7),
+      center + const Offset(7, 7),
+      stroke
+        ..color = PaperPalette.danger
+        ..strokeWidth = 3,
+    );
+    canvas.drawLine(
+      center + const Offset(-7, 7),
+      center + const Offset(7, -7),
+      stroke,
     );
   }
 }

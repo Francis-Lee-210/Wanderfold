@@ -46,6 +46,9 @@ void main() {
       ('railPlatform', 'round-door-gouache-v1'),
       ('pressureLift', 'paper-theatre-v1'),
       ('tiltElevator', 'round-door-gouache-v1'),
+      ('tiltElevator', 'glowworm-gouache-v1'),
+      ('tiltElevator', 'alpine-gouache-v1'),
+      ('tiltElevator', 'paper-theatre-v1'),
     ]) {
       for (final version in [1, 2]) {
         final source = movingMap(kind, pack, version);
@@ -56,13 +59,13 @@ void main() {
         source['assetPackId'] = 'glowworm-gouache-v1';
         expect(
           () => validateLocalPlaytestRuntime(LevelDocumentV2.parse(source)),
-          kind == 'railPlatform'
+          kind == 'railPlatform' || kind == 'tiltElevator'
               ? returnsNormally
               : throwsA(isA<PlaytestFormatException>()),
         );
       }
     }
-    for (final kind in ['ferryPlatform', 'tiltElevator']) {
+    for (final kind in ['ferryPlatform']) {
       expect(
         () => validateLocalPlaytestRuntime(
           LevelDocumentV2.parse(movingMap(kind, 'paper-theatre-v1', 2)),

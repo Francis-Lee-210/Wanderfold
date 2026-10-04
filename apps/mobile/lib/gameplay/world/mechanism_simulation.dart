@@ -532,7 +532,14 @@ class MechanismSimulation {
               state.transport == null ||
               _riding(state, carried, tuning) ||
               (remotelyControlledTransports.contains(id) && carried.grounded));
-      state.inputValue = inArea && state.enabled ? observed?.value : null;
+      state.inputValue =
+          inArea &&
+              state.enabled &&
+              (entity.kind != ComponentKind.compassBridge ||
+                  (observed != null &&
+                      observed.quality >= entity.integer('minQuality')))
+          ? observed?.value
+          : null;
       if (stationEntities == null &&
           !entity.fieldWindControl &&
           state.stationGrace > 0 &&

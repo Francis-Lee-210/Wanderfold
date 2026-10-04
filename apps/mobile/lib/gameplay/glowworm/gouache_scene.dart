@@ -224,8 +224,14 @@ class GouacheScene extends CustomPainter {
         assets,
         view,
         activeTargetId: activeTargetId,
-        nearbyTargetIds: world.nearbyStations.toSet(),
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
         paintFeedback: false,
+        world: world,
+        reducedMotion: reducedMotion,
       );
     }
     for (final v in mechanisms.views) {
@@ -261,8 +267,14 @@ class GouacheScene extends CustomPainter {
         assets,
         view,
         activeTargetId: activeTargetId,
-        nearbyTargetIds: world.nearbyStations.toSet(),
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
         paintBodies: false,
+        world: world,
+        reducedMotion: reducedMotion,
       );
     }
     if (run?.completed ?? false) {
@@ -567,6 +579,9 @@ class GouacheScene extends CustomPainter {
 
   String get heroPose {
     final p = run?.player ?? world.player;
+    if (run == null && (world.cavern?.sliding ?? false)) {
+      return sharedGouacheSprite(world.mechanisms!.level, 'slide-hero');
+    }
     final frame = run?.completed ?? false
         ? 15
         : run?.onBoat ?? false

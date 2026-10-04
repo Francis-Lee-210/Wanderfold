@@ -358,7 +358,7 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
   signalThreads(ctx, document, entities, views)
   for (const view of state.mechanisms) {
     const entity = entities.get(view.id)
-    if (!entity || entity.kind === 'playerSpawn' || entity.kind === 'goal' || entity.kind === 'checkpoint' || entity.kind === 'slope' || entity.kind.startsWith('spike') || isPaperHazardKind(entity.kind)) continue
+    if (!entity || entity.kind === 'playerSpawn' || entity.kind === 'goal' || entity.kind === 'checkpoint' || entity.kind === 'slope' || entity.kind === 'flameVent' || entity.kind.startsWith('spike') || isPaperHazardKind(entity.kind)) continue
     if (isPaperJourneyKind(entity.kind) || isPaperLightMaterialKind(entity.kind)) {
       if (!isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
       continue
@@ -391,7 +391,7 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
   const frame = pose === 'idle' || pose === 'run' ? Math.floor(clock * (pose === 'idle' ? 1.6 : 12)) % count : pose === 'finish' || pose === 'death' ? count - 1 : 0
   // The shared core lowers the sliding body to an 8px half-height. Compress
   // existing artwork around those real feet; normal poses keep the 14px anchor.
-  const leftFacing = !sliding && player.velocityX < -1
+  const leftFacing = (state.cavern?.facing ?? (player.velocityX < -1 ? -1 : 1)) < 0
   ctx.save(); ctx.translate(player.x, player.y + (sliding ? 8 : 14))
   if (leftFacing) ctx.scale(-1, 1)
   const spriteHeight = sliding ? 24 : 40

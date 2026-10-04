@@ -60,8 +60,25 @@ iron. `shared-gate-frame` and `shared-gate-leaf` alias the unchanged approved
 
 The new master and exports preserve the original bytes without pixel edits.
 Its `deferred: true` metadata keeps official scenes from decoding it unless
-requested. It adds 6 MiB of source RGBA when used. Current exports are 29 Mobile
+requested. It adds 6 MiB of source RGBA when used. The original shared-six exports were 29 Mobile
 masters / 123 logical sprites and 14 Web masters / 68 sprites, with 46 preserved
 generation masters. The read-only measurement script resolves historical
 machine paths through the already recorded reference hashes; old provenance
 paths and measurements remain unchanged.
+
+## Universal traversal
+
+`universal-components-v1` is one unchanged 1536×1024 built-in imagegen RGBA
+output. Its exact prompt, existing village/volcanic style references, hashes
+and seven isolated-object crop measurements are retained. Village vents,
+wood/iron rings and supported stakes have corresponding basalt/iron variants;
+the crouched traveller retains the cream angular hood and sage cloak. Four
+spike directions rotate the canonical upward fang.
+
+`universal-flames-v1` is a byte-identical deferred reuse of `flame-frames-v1`,
+with its original six cells and measured ink bounds/anchors. Warning, active
+fire and cooling are separate authoritative phases. Exporters never repaint
+or remove alpha pixels. The two deferred additions cost 12 MiB of source RGBA
+when requested. Current exports are 31 Mobile masters / 143 sprites and 16 Web
+masters / 88 sprites; 48 provenance masters remain recorded. Historical story
+sprites, scene entrances and measurements stay intact.

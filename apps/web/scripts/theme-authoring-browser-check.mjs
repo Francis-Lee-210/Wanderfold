@@ -92,9 +92,9 @@ const selectedScenes = process.env.THEME_AUTHORING_SCENE
 assert.ok(selectedScenes.length, 'THEME_AUTHORING_SCENE must name a registered scene.')
 const sharedOnly = process.env.THEME_AUTHORING_SHARED_ONLY === '1'
 const expectedPaletteCounts = {
-  'glowworm-gouache-v1': 21,
-  'alpine-gouache-v1': 20,
-  'round-door-gouache-v1': 16,
+  'glowworm-gouache-v1': 27,
+  'alpine-gouache-v1': 28,
+  'round-door-gouache-v1': 22,
 }
 const report = {
   suite: 'theme-authoring-browser-check',

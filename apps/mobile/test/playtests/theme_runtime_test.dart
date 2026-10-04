@@ -75,14 +75,28 @@ void main() {
   });
 
   test('theme runtime unions remain reviewed, and client overrides cannot widen them', () {
-    expect(localPlaytestComponentsByPack['glowworm-gouache-v1']!.length, 21);
-    expect(localPlaytestComponentsByPack['alpine-gouache-v1']!.length, 20);
-    expect(localPlaytestComponentsByPack['round-door-gouache-v1']!.length, 16);
+    expect(localPlaytestComponentsByPack['glowworm-gouache-v1']!.length, 27);
+    expect(localPlaytestComponentsByPack['alpine-gouache-v1']!.length, 28);
+    expect(localPlaytestComponentsByPack['round-door-gouache-v1']!.length, 22);
     expect(
       localPlaytestComponentsByPack['paper-theatre-v1'],
       contains(ComponentKind.regionStar),
     );
     for (final kinds in localPlaytestComponentsByPack.values) {
+      expect(
+        kinds,
+        containsAll([
+          ComponentKind.flameVent,
+          ComponentKind.slideZone,
+          ComponentKind.compassBridge,
+          ComponentKind.fallZone,
+          ComponentKind.tiltElevator,
+          ComponentKind.spikeUp,
+          ComponentKind.spikeDown,
+          ComponentKind.spikeLeft,
+          ComponentKind.spikeRight,
+        ]),
+      );
       expect(kinds, isNot(contains(ComponentKind.colourLens)));
       expect(kinds, isNot(contains(ComponentKind.shadowGate)));
     }
@@ -108,7 +122,7 @@ void main() {
       expect(() => validateLocalPlaytestRuntime(level), returnsNormally);
       final protocol = read('playtests/v2') as Map;
       final resolved = protocol['resolved'] as Map;
-        (resolved['snapshot'] as Map).addAll(<String, dynamic>{
+      (resolved['snapshot'] as Map).addAll(<String, dynamic>{
         'title': document['title'],
         'assetPackId': document['assetPackId'],
         'contentHash': entry['sha256'],
@@ -128,7 +142,7 @@ void main() {
       stage['version']['sources'] =
           level.channels.map((channel) => channel.source.name).toSet().toList()
             ..sort();
-        (stage['version']['snapshot'] as Map).addAll(<String, dynamic>{
+      (stage['version']['snapshot'] as Map).addAll(<String, dynamic>{
         'title': document['title'],
         'assetPackId': document['assetPackId'],
         'contentHash': entry['sha256'],

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { COMPONENT_KINDS, DECORATION_KINDS, TERRAIN_KINDS, LEVEL_THEMES, SHARED_THEME_COMPONENTS } from '@journalocracy/contracts'
+import { COMPONENT_KINDS, DECORATION_KINDS, TERRAIN_KINDS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
 import { MATERIAL_ICON_IDS, MaterialIcon, type MaterialIconId } from './material-icons'
 
 function svg(id: MaterialIconId) {
@@ -10,9 +10,9 @@ function svg(id: MaterialIconId) {
 }
 
 describe('shared material palette icons', () => {
-  it('uses self-contained theme artwork for the six shared mechanisms in every scene', () => {
+  it('uses self-contained theme artwork for shared mechanisms and universal traversal in every scene', () => {
     for (const [themeId, { assetPackId }] of Object.entries(LEVEL_THEMES)) {
-      for (const kind of SHARED_THEME_COMPONENTS) {
+      for (const kind of [...SHARED_THEME_COMPONENTS, ...UNIVERSAL_TRAVERSAL_COMPONENTS]) {
         const theme = { assetPackId, themeId } as Parameters<typeof MaterialIcon>[0]['theme']
         const markup = renderToStaticMarkup(<MaterialIcon id={`component:${kind}`} theme={theme} />)
         const root = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement

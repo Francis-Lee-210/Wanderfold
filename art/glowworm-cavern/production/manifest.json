@@ -130,6 +130,20 @@
       "height": 1024,
       "sha256": "1af3338e579c18bc7f5e47571da34ca3453096ddd755092511d7ef2b269deb6c",
       "deferred": true
+    },
+    "universal-components-v1": {
+      "file": "universal-components-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b1de10248a05eb73a7c5ad1b3d77b7dd7fc1462858116a50d20ccbc67d9190f3",
+      "deferred": true
+    },
+    "universal-flames-v1": {
+      "file": "universal-flames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+      "deferred": true
     }
   },
   "sprites": {
@@ -933,6 +947,96 @@
         319,
         249
       ]
+    },
+    "shared-vent": {
+      "asset": "universal-components-v1",
+      "rect": [
+        99,
+        596,
+        580,
+        211
+      ]
+    },
+    "shared-spike": {
+      "asset": "universal-components-v1",
+      "rect": [
+        882,
+        427,
+        275,
+        375
+      ]
+    },
+    "shared-compass-ring": {
+      "asset": "mechanisms-atlas-v1",
+      "rect": [
+        844,
+        47,
+        425,
+        408
+      ]
+    },
+    "shared-slide-hero": {
+      "asset": "hero-atlas-v1",
+      "rect": [
+        344,
+        750,
+        253,
+        153
+      ]
+    },
+    "shared-flame-0": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-1": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-2": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-3": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-flame-4": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-flame-5": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
     }
   },
   "terrainThemes": {
@@ -996,6 +1100,81 @@
       0.19953596287703015,
       0.39408866995073893,
       0.7749419953596288
+    ]
+  },
+  "anchors": {
+    "shared-slide-hero": {
+      "feet": 153,
+      "height": 153,
+      "pivot": 126.5
+    },
+    "shared-flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "shared-flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "shared-flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "shared-flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "shared-flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "shared-flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    }
+  },
+  "inkBounds": {
+    "shared-flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "shared-flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "shared-flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "shared-flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "shared-flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "shared-flame-5": [
+      204,
+      101,
+      359,
+      487
     ]
   }
 }

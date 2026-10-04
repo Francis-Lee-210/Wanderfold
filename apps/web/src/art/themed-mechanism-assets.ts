@@ -6,17 +6,21 @@ export function sharedMechanismAssets(pack: MechanismPack): ReadonlySet<string> 
   return new Set(Object.entries(pack.sprites).filter(([role, sprite]) => /^(?:rain-|volcanic-)?shared-/.test(role) && pack.files[sprite.asset]?.deferred).map(([, sprite]) => sprite.asset))
 }
 
-const pending = new WeakMap<Map<string, HTMLImageElement>, Promise<void>>()
-export function loadSharedMechanismImages(pack: MechanismPack, images: Map<string, HTMLImageElement>, path: string): Promise<void> {
-  const previous = pending.get(images)
-  if (previous) return previous
-  const assets = sharedMechanismAssets(pack)
-  const request = Promise.all(Object.entries(pack.files).filter(([id]) => assets.has(id) && !images.has(id)).map(([id, file]) => new Promise<void>((resolve, reject) => {
+export type SharedArtworkRequest = boolean | readonly string[]
+const pending = new WeakMap<Map<string, HTMLImageElement>, Map<string, Promise<void>>>()
+/** Deduplicate by asset, so a later new component loads only its missing sheet. */
+export function loadSharedMechanismImages(pack: MechanismPack, images: Map<string, HTMLImageElement>, path: string, roles: SharedArtworkRequest = true): Promise<void> {
+  const assets = roles === true ? sharedMechanismAssets(pack) : new Set((roles || []).flatMap(role => pack.sprites[role] ? [pack.sprites[role].asset] : []))
+  let requests = pending.get(images)
+  if (!requests) { requests = new Map(); pending.set(images, requests) }
+  return Promise.all(Object.entries(pack.files).filter(([id]) => assets.has(id) && !images.has(id)).map(([id, file]) => {
+    const previous = requests!.get(id); if (previous) return previous
+    const request = new Promise<void>((resolve, reject) => {
     const image = new Image()
     image.onload = () => { images.set(id, image); resolve() }
     image.onerror = () => reject(new Error(`Artwork missing: ${id}`))
     image.src = `${path}/${file.file}`
-  }))).then(() => undefined).catch(error => { pending.delete(images); throw error })
-  pending.set(images, request)
-  return request
+    }).catch(error => { requests!.delete(id); throw error })
+    requests!.set(id, request); return request
+  })).then(() => undefined)
 }

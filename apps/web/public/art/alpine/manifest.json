@@ -110,6 +110,20 @@
       "height": 1024,
       "sha256": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
       "deferred": true
+    },
+    "universal-components-v2": {
+      "file": "universal-components-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "b0c4051ae7e37665f8e44153a11f7a84082e6f0de4eb111e181204265bf4cc73",
+      "deferred": true
+    },
+    "universal-flames-v1": {
+      "file": "universal-flames-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+      "deferred": true
     }
   },
   "sprites": {
@@ -219,6 +233,186 @@
         739,
         270,
         234
+      ]
+    },
+    "shared-vent": {
+      "asset": "universal-components-v2",
+      "rect": [
+        121,
+        219,
+        337,
+        129
+      ]
+    },
+    "shared-compass-ring": {
+      "asset": "universal-components-v2",
+      "rect": [
+        609,
+        48,
+        316,
+        293
+      ]
+    },
+    "shared-spike": {
+      "asset": "universal-components-v2",
+      "rect": [
+        1149,
+        92,
+        182,
+        264
+      ]
+    },
+    "rain-shared-vent": {
+      "asset": "universal-components-v2",
+      "rect": [
+        115,
+        572,
+        349,
+        126
+      ]
+    },
+    "rain-shared-compass-ring": {
+      "asset": "universal-components-v2",
+      "rect": [
+        611,
+        410,
+        316,
+        282
+      ]
+    },
+    "rain-shared-spike": {
+      "asset": "universal-components-v2",
+      "rect": [
+        1153,
+        436,
+        179,
+        280
+      ]
+    },
+    "shared-slide-hero": {
+      "asset": "universal-components-v2",
+      "rect": [
+        163,
+        747,
+        305,
+        229
+      ]
+    },
+    "rain-shared-slide-hero": {
+      "asset": "universal-components-v2",
+      "rect": [
+        163,
+        747,
+        305,
+        229
+      ]
+    },
+    "shared-flame-0": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-1": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-2": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "shared-flame-3": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-flame-4": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "shared-flame-5": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "rain-shared-flame-0": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "rain-shared-flame-1": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        0,
+        512,
+        512
+      ]
+    },
+    "rain-shared-flame-2": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        0,
+        512,
+        512
+      ]
+    },
+    "rain-shared-flame-3": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "rain-shared-flame-4": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        512,
+        512,
+        512,
+        512
+      ]
+    },
+    "rain-shared-flame-5": {
+      "asset": "universal-flames-v1",
+      "rect": [
+        1024,
+        512,
+        512,
+        512
       ]
     },
     "hero-torch-idle": {
@@ -957,7 +1151,21 @@
     "hero-walk-2": 426,
     "hero-walk-3": 428,
     "hero-jump": 378,
-    "hero-fall": 393
+    "hero-fall": 393,
+    "shared-slide-hero": 229,
+    "rain-shared-slide-hero": 229,
+    "shared-flame-0": 499,
+    "shared-flame-1": 499,
+    "shared-flame-2": 500,
+    "shared-flame-3": 488,
+    "shared-flame-4": 488,
+    "shared-flame-5": 487,
+    "rain-shared-flame-0": 499,
+    "rain-shared-flame-1": 499,
+    "rain-shared-flame-2": 500,
+    "rain-shared-flame-3": 488,
+    "rain-shared-flame-4": 488,
+    "rain-shared-flame-5": 487
   },
   "scenePivots": {
     "camp-hero-stride-0": 240,
@@ -970,7 +1178,21 @@
     "hero-walk-2": 231,
     "hero-walk-3": 244,
     "hero-jump": 230,
-    "hero-fall": 222
+    "hero-fall": 222,
+    "shared-slide-hero": 152.5,
+    "rain-shared-slide-hero": 152.5,
+    "shared-flame-0": 265.5,
+    "shared-flame-1": 252.5,
+    "shared-flame-2": 264,
+    "shared-flame-3": 287.5,
+    "shared-flame-4": 283,
+    "shared-flame-5": 281.5,
+    "rain-shared-flame-0": 265.5,
+    "rain-shared-flame-1": 252.5,
+    "rain-shared-flame-2": 264,
+    "rain-shared-flame-3": 287.5,
+    "rain-shared-flame-4": 283,
+    "rain-shared-flame-5": 281.5
   },
   "animation": {
     "groundFeet": 484,
@@ -989,6 +1211,166 @@
     "camp-hero-stride-0": 409,
     "camp-hero-stride-1": 412,
     "camp-hero-stride-2": 410,
-    "camp-hero-stride-3": 410
+    "camp-hero-stride-3": 410,
+    "shared-slide-hero": 229,
+    "rain-shared-slide-hero": 229,
+    "shared-flame-0": 350,
+    "shared-flame-1": 433,
+    "shared-flame-2": 477,
+    "shared-flame-3": 454,
+    "shared-flame-4": 433,
+    "shared-flame-5": 386,
+    "rain-shared-flame-0": 350,
+    "rain-shared-flame-1": 433,
+    "rain-shared-flame-2": 477,
+    "rain-shared-flame-3": 454,
+    "rain-shared-flame-4": 433,
+    "rain-shared-flame-5": 386
+  },
+  "anchors": {
+    "shared-slide-hero": {
+      "feet": 229,
+      "height": 229,
+      "pivot": 152.5
+    },
+    "rain-shared-slide-hero": {
+      "feet": 229,
+      "height": 229,
+      "pivot": 152.5
+    },
+    "shared-flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "shared-flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "shared-flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "shared-flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "shared-flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "shared-flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    },
+    "rain-shared-flame-0": {
+      "feet": 499,
+      "height": 350,
+      "pivot": 265.5
+    },
+    "rain-shared-flame-1": {
+      "feet": 499,
+      "height": 433,
+      "pivot": 252.5
+    },
+    "rain-shared-flame-2": {
+      "feet": 500,
+      "height": 477,
+      "pivot": 264
+    },
+    "rain-shared-flame-3": {
+      "feet": 488,
+      "height": 454,
+      "pivot": 287.5
+    },
+    "rain-shared-flame-4": {
+      "feet": 488,
+      "height": 433,
+      "pivot": 283
+    },
+    "rain-shared-flame-5": {
+      "feet": 487,
+      "height": 386,
+      "pivot": 281.5
+    }
+  },
+  "inkBounds": {
+    "shared-flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "shared-flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "shared-flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "shared-flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "shared-flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "shared-flame-5": [
+      204,
+      101,
+      359,
+      487
+    ],
+    "rain-shared-flame-0": [
+      178,
+      149,
+      353,
+      499
+    ],
+    "rain-shared-flame-1": [
+      96,
+      66,
+      409,
+      499
+    ],
+    "rain-shared-flame-2": [
+      134,
+      23,
+      394,
+      500
+    ],
+    "rain-shared-flame-3": [
+      127,
+      34,
+      448,
+      488
+    ],
+    "rain-shared-flame-4": [
+      99,
+      55,
+      467,
+      488
+    ],
+    "rain-shared-flame-5": [
+      204,
+      101,
+      359,
+      487
+    ]
   }
 }

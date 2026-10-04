@@ -1,4 +1,4 @@
-import { SHARED_THEME_COMPONENTS } from '@journalocracy/contracts'
+import { isThemedMechanismKind } from '../../art/themed-mechanisms'
 import type { ComponentKind, DecorationKind, TerrainKind, LevelDocumentV2 } from '@journalocracy/contracts'
 import type { ReactNode } from 'react'
 
@@ -193,7 +193,7 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
   </>,
   'component:slideZone': <>
     <Reach /><path d="M9 9L16 6L19 15L12 18Z" fill={C.paper} />
-    <path d="M10 22L18 27L10 32L13 27ZM23 22L31 27L23 32L26 27Z" fill={C.teal} />
+    <path d="M17 22L9 27L17 32L14 27ZM23 22L31 27L23 32L26 27Z" fill={C.teal} />
   </>,
   'component:headlamp': <>
     <path d="M6 25V19A10 10 0 0 1 24 13L26 25Z" fill={C.paper} />
@@ -328,6 +328,42 @@ function ThemedGlyph({ id, theme }: { id: MaterialIconId; theme: NonNullable<Mat
   const metal = volcanic ? '#b37f57' : '#d5b573'
   const light = cave ? '#8fd9c8' : '#f1d18d'
   switch (id) {
+    case 'component:flameVent': return <>
+      <path d="M7 31L10 25H30L33 31V35H7Z" fill={stone} /><path d="M11 26H29" stroke={metal} strokeWidth="3" />
+      <path d="M14 24Q9 19 16 12Q15 18 19 17Q16 9 23 5Q21 12 27 17Q31 22 27 25Z" fill="#eb873e" stroke="#c76d37" />
+      <path d="M18 25Q15 22 21 17Q20 21 24 24" fill="#ffde91" stroke="#ffde91" />
+      {snowy && <path d="M8 31L12 29L16 31M27 31L30 29L33 31" stroke="#edf2ef" />}
+    </>
+    case 'component:slideZone': return <>
+      <path d="M10 5H5V10M30 5H35V10M5 30V35H10M35 30V35H30" stroke={stone} />
+      <path d="M15 14L8 20L15 26M25 14L32 20L25 26M9 20H31" stroke={metal} strokeWidth="2.5" />
+      <path d="M18 9L22 7L25 13L21 15Z" fill={stone} stroke={light} strokeWidth="1.3" />
+    </>
+    case 'component:fallZone': return <>
+      <path d="M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29" stroke="#cb755d" />
+      <path d="M20 11V19M13 17L20 24L27 17M15 25L20 30L25 25" stroke="#cb755d" />
+    </>
+    case 'component:compassBridge': return <>
+      <circle cx="20" cy="20" r="15" fill={stone} /><circle cx="20" cy="20" r="11" fill="none" stroke={metal} />
+      <path d="M5 22H35V26H5Z" fill={wood} /><path d="M10 23V25M17 23V25M24 23V25M31 23V25" stroke={metal} strokeWidth="1" />
+      <path d="M20 21L20 10L16 15M20 10L24 15" stroke={light} /><circle cx="20" cy="21" r="2.5" fill={metal} />
+      <path d="M3 28V23H7M37 28V23H33" stroke={metal} />
+    </>
+    case 'component:tiltElevator': return <>
+      <path d="M7 5V35M33 5V35M5 10H9M31 10H35M5 30H9M31 30H35" stroke={metal} />
+      <path d="M11 13H29M12 13V24M28 13V24" stroke={stone} />
+      <path d="M8 24H32V29H8Z" fill={wood} /><path d="M14 24V28M21 24V28M28 24V28" stroke={metal} />
+      <path d="M17 8L20 5L23 8M17 33L20 36L23 33" stroke={light} />
+      {snowy && <path d="M9 23L15 22L20 23L26 22L31 23" stroke="#edf2ef" strokeWidth="2.5" />}
+    </>
+    case 'component:spikeUp': case 'component:spikeDown': case 'component:spikeLeft': case 'component:spikeRight': {
+      const turn = id === 'component:spikeDown' ? 180 : id === 'component:spikeLeft' ? -90 : id === 'component:spikeRight' ? 90 : 0
+      return <g transform={`rotate(${turn} 20 20)`}>
+        <path d="M9 32L20 5L31 32Z" fill={stone} /><path d="M20 5L18 29L11 32M20 5L25 27" stroke={metal} strokeWidth="1.2" />
+        <path d="M8 32H32V35H8Z" fill={volcanic ? stone : alpine ? stone : wood} />
+        {snowy && <path d="M8 32L13 30L17 32M25 32L29 30L32 32" stroke="#edf2ef" strokeWidth="1.8" />}
+      </g>
+    }
     case 'component:gate': return <>
       <path d="M6 35V16Q6 5 20 4Q34 5 34 16V35H28V16Q28 10 20 10Q12 10 12 16V35Z" fill={stone} />
       <path d="M14 15H26V34H14Z" fill={wood} /><path d="M18 16V33M22 16V33M14 22H26M14 29H26" stroke={metal} />
@@ -365,7 +401,7 @@ function ThemedGlyph({ id, theme }: { id: MaterialIconId; theme: NonNullable<Mat
 
 /** The palette and offline atlas serialize this same, self-contained SVG. */
 export function MaterialIcon({ id, className, theme }: MaterialIconProps) {
-  const themed = theme && ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'].includes(theme.assetPackId) && SHARED_THEME_COMPONENTS.some(kind => id === `component:${kind}`)
+  const themed = theme && ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'].includes(theme.assetPackId) && id.startsWith('component:') && isThemedMechanismKind(id.slice('component:'.length))
   return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="32" height="32"
     className={className ? `material-icon ${className}` : 'material-icon'} data-material-icon={id}
     data-theme-icon={themed ? theme.themeId ?? theme.assetPackId : undefined}

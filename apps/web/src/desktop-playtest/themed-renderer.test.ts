@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { COMPONENTS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, componentDefaults, createLevelV2 } from '@journalocracy/contracts'
+import { COMPONENTS, LEVEL_THEMES, componentDefaults, createLevelV2 } from '@journalocracy/contracts'
+import { THEMED_MECHANISM_KINDS } from '../art/themed-mechanisms'
 import type { LevelDocumentV2, LevelEntity, LevelThemeId } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
 import { renderAlpineRuntime } from './alpine-renderer'
@@ -25,7 +26,7 @@ function context() {
   return new Proxy({}, { get: (_, key) => { if (!values.has(key)) values.set(key, vi.fn()); return values.get(key) }, set: (_, key, value) => { values.set(key, value); return true } }) as CanvasRenderingContext2D
 }
 function map(scene: LevelThemeId) {
-  const original = createLevelV2(), entities: LevelEntity[] = SHARED_THEME_COMPONENTS.map((kind, i) => {
+  const original = createLevelV2(), entities: LevelEntity[] = THEMED_MECHANISM_KINDS.map((kind, i) => {
     const c = COMPONENTS[kind], x = kind === 'railPlatform' ? 70 : 30 + i * 3
     return { id: kind, kind, definitionVersion: c.version, x, y: 8, width: c.width[2], height: c.height[2], rotation: 0,
       parameters: componentDefaults(kind), binding: null, activation: null, track: kind === 'railPlatform' ? [{ x: 70, y: 8 }, { x: 5, y: 8 }] : [] }
@@ -56,4 +57,42 @@ it.each(Object.keys(LEVEL_THEMES) as LevelThemeId[])('renders six components onc
   expect(calls.filter(([, id]) => id.endsWith('shared-resonance'))).toHaveLength(1)
   expect(calls.filter(([, id]) => id.endsWith('shared-rhythm'))).toHaveLength(1)
   expect(JSON.stringify({ d, s })).toBe(before)
+})
+
+it.each(Object.keys(LEVEL_THEMES) as LevelThemeId[])('anchors %s crouch artwork to eight-pixel feet and preserves left-facing posture after drive release', scene => {
+  const { d, s } = map(scene), ctx = context(), runtime: DesktopState = { ...s, cavern: { sliding: true, slideDriveDirection: 0, slideOwnerId: null, facing: -1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
+  if (d.assetPackId === 'glowworm-gouache-v1') renderGouacheRuntime(ctx, { width: 800, height: 432 }, d, runtime)
+  else if (d.assetPackId === 'alpine-gouache-v1') renderAlpineRuntime(ctx, { width: 800, height: 432 }, d, runtime, vi.fn())
+  else renderRoundDoorRuntime(ctx, { width: 800, height: 432 }, d, runtime, vi.fn())
+  const sprite = d.assetPackId === 'glowworm-gouache-v1' ? gouacheSprite : d.assetPackId === 'alpine-gouache-v1' ? alpineSprite : roundSprite
+  expect(vi.mocked(sprite).mock.calls.filter(([, role]) => role.endsWith('shared-slide-hero')).map(call => call.slice(1))).toEqual([[`${scene === 'alpine-rain' ? 'rain-' : scene === 'round-door-volcanic' ? 'volcanic-' : ''}shared-slide-hero`, -18, -24, 36, 24]])
+  expect(ctx.translate).toHaveBeenCalledWith(runtime.player.x, runtime.player.y + 8)
+  expect(ctx.scale).toHaveBeenCalledWith(-1, 1)
+})
+
+it('keeps cave compass feedback readable after the darkness layer without redrawing its ring or deck', () => {
+  const { d, s } = map('glowworm-cave'), ctx = context(), light = context()
+  const c = COMPONENTS.compassBridge, compass: LevelEntity = { id: 'compass', kind: 'compassBridge', definitionVersion: 2, x: 35, y: 5, width: c.width[2], height: c.height[2], rotation: 0, parameters: componentDefaults('compassBridge'), binding: null, activation: null, track: [] }
+  const lamp: LevelEntity = { id: 'lamp', kind: 'headlamp', definitionVersion: COMPONENTS.headlamp.version, x: 1, y: 1, width: 3, height: 2, rotation: 0, parameters: componentDefaults('headlamp'), binding: null, activation: null, track: [] }
+  const runtime: DesktopState = { ...s, mechanisms: [{ ...s.mechanisms[0], id: compass.id, x: compass.x * 32, y: compass.y * 32, progress: .4, bridgeAngle: .6, materialized: false }], cavern: { sliding: false, slideDriveDirection: 0, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
+  const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(light)
+  vi.stubGlobal('Path2D', class { moveTo() {} lineTo() {} closePath() {} })
+  try {
+    renderGouacheRuntime(ctx, { width: 800, height: 432 }, { ...d, entities: [compass, lamp] }, runtime)
+    expect(ctx.drawImage).toHaveBeenCalledOnce()
+    expect(vi.mocked(ctx.arc).mock.invocationCallOrder.at(-1)).toBeGreaterThan(vi.mocked(ctx.drawImage).mock.invocationCallOrder[0])
+    const roles = vi.mocked(gouacheSprite).mock.calls.map(([, role]) => role)
+    expect(roles.filter(role => role === 'shared-compass-ring')).toHaveLength(1)
+    expect(roles.filter(role => role === 'shared-deck')).toHaveLength(1)
+  } finally { getContext.mockRestore(); vi.unstubAllGlobals() }
+})
+
+it.each((['alpine-rain', 'alpine-snow', 'alpine-storm', 'alpine-cliff'] as const).flatMap(scene => [-1, 0, 1].map(drive => [scene, drive] as const)))('preserves %s authoritative crouch facing in a blizzard with drive %s', (scene, drive) => {
+  const { d, s } = map(scene), ctx = context(), facing = drive === 1 ? 1 : -1
+  const blizzard: LevelEntity = { id: 'storm', kind: 'blizzard', definitionVersion: COMPONENTS.blizzard.version, x: 30, y: 8, width: 12, height: 8, rotation: 0, parameters: { ...componentDefaults('blizzard'), blowsLeft: facing < 0 }, binding: null, activation: null, track: [] }
+  const runtime: DesktopState = { ...s, cavern: { sliding: true, slideDriveDirection: drive as -1 | 0 | 1, slideOwnerId: drive ? 'slide' : null, facing, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] }, alpine: { climbing: false, resisting: true, ropeTaut: false, hammerSeconds: 0, confirmed: [], anchor: null, storm: blizzard.id, hazards: [] } }
+  renderAlpineRuntime(ctx, { width: 800, height: 432 }, { ...d, entities: [blizzard] }, runtime, vi.fn())
+  expect(ctx.scale).toHaveBeenCalledWith(facing, 1)
+  expect(ctx.scale).not.toHaveBeenCalledWith(-facing, 1)
+  expect(vi.mocked(alpineSprite).mock.calls.some(([, role]) => role.endsWith('shared-slide-hero'))).toBe(true)
 })

@@ -2984,5 +2984,360 @@
         0.7452229299363057
       ]
     }
+  },
+  {
+    "id": "universal-components-v1",
+    "file": "universal-components-v1.png",
+    "source": "/Users/LITC/.codex/generated_images/01a10439-98a0-7f53-91e6-f4e50544a736/exec-c6df1625-5c03-4553-98ca-8a08f5da4d76.png",
+    "prompt": "prompts/universal-components-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "archived",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "ea1ed80eb164af00163bd16ba041054fd915c8dc6b22d2110727da6c20963c73",
+    "promptSha256": "bb0ee8282ff1ad7030362dd5e718ace60ec7e5d9199f691f0ee70bde25edde66",
+    "references": [
+      "art/alpine-ascent/production/masters/shared-mechanisms-v1.png",
+      "art/alpine-ascent/production/masters/traveller-ground-v3.png"
+    ],
+    "referenceHashes": {
+      "art/alpine-ascent/production/masters/shared-mechanisms-v1.png": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+      "art/alpine-ascent/production/masters/traveller-ground-v3.png": "b1a0c32fd1e037217458c7f8516cd1720f5996aca795e1a0f171c340d8394784"
+    },
+    "sprites": {},
+    "cropReview": {
+      "method": "Read-only native alpha > 1 tight isolated-object measurement and visual review. Rectangles include painted support roots; original RGBA pixels remain unchanged."
+    },
+    "reason": "Replaced tall front-facing vents with low upward-facing openings. Original generation and prompt retained."
+  },
+  {
+    "id": "universal-components-v2",
+    "file": "universal-components-v2.png",
+    "source": "/Users/LITC/.codex/generated_images/01a10439-98a0-7f53-91e6-f4e50544a736/exec-1900ac51-55b0-4929-bab2-8373eba9822f.png",
+    "prompt": "prompts/universal-components-v2.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "b0c4051ae7e37665f8e44153a11f7a84082e6f0de4eb111e181204265bf4cc73",
+    "promptSha256": "26c9a919570a2721fed1a35adfb04f142fec92f0a3e4b3d3f37cc19806fab917",
+    "references": [
+      "art/alpine-ascent/production/masters/universal-components-v1.png"
+    ],
+    "referenceHashes": {
+      "art/alpine-ascent/production/masters/universal-components-v1.png": "ea1ed80eb164af00163bd16ba041054fd915c8dc6b22d2110727da6c20963c73"
+    },
+    "sprites": {
+      "shared-vent": [
+        121,
+        219,
+        337,
+        129
+      ],
+      "shared-compass-ring": [
+        609,
+        48,
+        316,
+        293
+      ],
+      "shared-spike": [
+        1149,
+        92,
+        182,
+        264
+      ],
+      "rain-shared-vent": [
+        115,
+        572,
+        349,
+        126
+      ],
+      "rain-shared-compass-ring": [
+        611,
+        410,
+        316,
+        282
+      ],
+      "rain-shared-spike": [
+        1153,
+        436,
+        179,
+        280
+      ],
+      "shared-slide-hero": [
+        163,
+        747,
+        305,
+        229
+      ],
+      "rain-shared-slide-hero": [
+        163,
+        747,
+        305,
+        229
+      ]
+    },
+    "cropReview": {
+      "method": "Read-only native alpha > 1 tight isolated-object measurement and visual review. Rectangles include painted support roots; original RGBA pixels remain unchanged."
+    },
+    "anchors": {
+      "shared-slide-hero": {
+        "feet": 229,
+        "height": 229,
+        "pivot": 152.5
+      },
+      "rain-shared-slide-hero": {
+        "feet": 229,
+        "height": 229,
+        "pivot": 152.5
+      }
+    }
+  },
+  {
+    "id": "universal-flames-v1",
+    "file": "universal-flames-v1.png",
+    "source": "/Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/art/round-door-journey/production/masters/flame-frames-v1.png",
+    "prompt": "prompts/universal-flames-v1.txt",
+    "tool": "byte-identical source reuse",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "promptSha256": "3d3beba02ec2e1aeac653630d35b466343815379e6c5d45f6f4782a791c5f199",
+    "references": [
+      "art/round-door-journey/production/masters/flame-frames-v1.png"
+    ],
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/flame-frames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    },
+    "sprites": {
+      "shared-flame-0": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "shared-flame-1": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "shared-flame-2": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "shared-flame-3": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "shared-flame-4": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "shared-flame-5": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "rain-shared-flame-0": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "rain-shared-flame-1": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "rain-shared-flame-2": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "rain-shared-flame-3": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "rain-shared-flame-4": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "rain-shared-flame-5": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "anchors": {
+      "shared-flame-0": {
+        "feet": 499,
+        "height": 350,
+        "pivot": 265.5
+      },
+      "shared-flame-1": {
+        "feet": 499,
+        "height": 433,
+        "pivot": 252.5
+      },
+      "shared-flame-2": {
+        "feet": 500,
+        "height": 477,
+        "pivot": 264
+      },
+      "shared-flame-3": {
+        "feet": 488,
+        "height": 454,
+        "pivot": 287.5
+      },
+      "shared-flame-4": {
+        "feet": 488,
+        "height": 433,
+        "pivot": 283
+      },
+      "shared-flame-5": {
+        "feet": 487,
+        "height": 386,
+        "pivot": 281.5
+      },
+      "rain-shared-flame-0": {
+        "feet": 499,
+        "height": 350,
+        "pivot": 265.5
+      },
+      "rain-shared-flame-1": {
+        "feet": 499,
+        "height": 433,
+        "pivot": 252.5
+      },
+      "rain-shared-flame-2": {
+        "feet": 500,
+        "height": 477,
+        "pivot": 264
+      },
+      "rain-shared-flame-3": {
+        "feet": 488,
+        "height": 454,
+        "pivot": 287.5
+      },
+      "rain-shared-flame-4": {
+        "feet": 488,
+        "height": 433,
+        "pivot": 283
+      },
+      "rain-shared-flame-5": {
+        "feet": 487,
+        "height": 386,
+        "pivot": 281.5
+      }
+    },
+    "inkBounds": {
+      "shared-flame-0": [
+        178,
+        149,
+        353,
+        499
+      ],
+      "shared-flame-1": [
+        96,
+        66,
+        409,
+        499
+      ],
+      "shared-flame-2": [
+        134,
+        23,
+        394,
+        500
+      ],
+      "shared-flame-3": [
+        127,
+        34,
+        448,
+        488
+      ],
+      "shared-flame-4": [
+        99,
+        55,
+        467,
+        488
+      ],
+      "shared-flame-5": [
+        204,
+        101,
+        359,
+        487
+      ],
+      "rain-shared-flame-0": [
+        178,
+        149,
+        353,
+        499
+      ],
+      "rain-shared-flame-1": [
+        96,
+        66,
+        409,
+        499
+      ],
+      "rain-shared-flame-2": [
+        134,
+        23,
+        394,
+        500
+      ],
+      "rain-shared-flame-3": [
+        127,
+        34,
+        448,
+        488
+      ],
+      "rain-shared-flame-4": [
+        99,
+        55,
+        467,
+        488
+      ],
+      "rain-shared-flame-5": [
+        204,
+        101,
+        359,
+        487
+      ]
+    },
+    "grid": [
+      3,
+      2
+    ],
+    "cropReview": {
+      "method": "Reused the six approved 512x512 flame cells and original alpha > 100 ink bounds/feet/pivot. Source pixels unchanged."
+    }
   }
 ]

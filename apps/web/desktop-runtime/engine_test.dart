@@ -275,6 +275,88 @@ void advance(
 }
 
 void main() {
+  test('Slide V2 desktop snapshot and gestures match Mobile through direction and pause changes', () {
+    final room = Room();
+    (room.data['entities']! as List<Map<String, Object?>>).first['x'] = 16;
+    room.add(ComponentKind.slideZone, 'slide', 0, 0)
+      ..['width'] = 32
+      ..['height'] = 18;
+    final document = LevelDocumentV2.parse(room.data);
+    final desktop = DesktopPlaytestEngine(document),
+        mobile = LevelSimulation.fromV2(document);
+    final input = EquivalentWorldInput([ChannelSource.tiltX]);
+    void run(int? value, int count) {
+      desktop.invoke({
+        'type': 'input',
+        'source': 'tiltX',
+        'enabled': value != null,
+        if (value != null) 'value': value,
+      });
+      input.setEnabled(ChannelSource.tiltX, value != null);
+      if (value != null) input.setValue(ChannelSource.tiltX, value);
+      for (var i = 0; i < count; i++) {
+        desktop.invoke({'type': 'step'});
+        mobile.step(
+          PlayerInputFrame.idle,
+          worldInput: input.takeFrame(mobile.ticks + 1),
+        );
+        final cavern = desktop.snapshot()['cavern']! as Map;
+        equal(
+          cavern['slideDriveDirection'],
+          mobile.cavern!.slideDriveDirection,
+          'Signed drive parity',
+        );
+        equal(
+          cavern['slideOwnerId'],
+          mobile.cavern!.slideOwnerId,
+          'Owner parity',
+        );
+        equal(cavern['sliding'], mobile.cavern!.sliding, 'Posture parity');
+        equal(desktop.simulation.player.x, mobile.player.x, 'Position parity');
+      }
+    }
+
+    run(null, 10);
+    rejects(
+      () => desktop.invoke({'type': 'station', 'id': 'slide'}),
+      'World slide cannot enter station preview',
+    );
+    run(0, 1);
+    run(-700, 25);
+    equal(mobile.cavern!.slideDriveDirection, -1, 'Drive left');
+    run(700, 20);
+    equal(
+      mobile.cavern!.slideDriveDirection,
+      0,
+      'Opposite stops without reversing',
+    );
+    run(0, 1);
+    run(700, 15);
+    equal(mobile.cavern!.slideDriveDirection, 1, 'Fresh neutral enables right');
+    desktop.invoke({'type': 'pause', 'paused': true});
+    mobile.setPaused(true);
+    equal(
+      (desktop.snapshot()['cavern']! as Map)['slideDriveDirection'],
+      0,
+      'Pause clears drive',
+    );
+    equal(
+      (desktop.snapshot()['cavern']! as Map)['slideOwnerId'],
+      null,
+      'Pause clears owner',
+    );
+    desktop.invoke({'type': 'pause', 'paused': false});
+    mobile.setPaused(false);
+    run(700, 20);
+    equal(
+      mobile.cavern!.slideDriveDirection,
+      0,
+      'Resume held tilt cannot rearm',
+    );
+    run(0, 1);
+    run(-700, 15);
+    equal(mobile.cavern!.slideDriveDirection, -1, 'Resume after neutral');
+  });
   test('eight shared-mechanism scenes retain Mobile state and linked motion-pulse station behavior', () {
     final fixtures = jsonDecode(
       File('packages/contracts/fixtures/v2/theme-shared-mechanisms.json')

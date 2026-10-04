@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { LEVEL_THEMES, SHARED_THEME_COMPONENTS, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, isMovingMarkedShore, isWindFieldControl, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
+import { LEVEL_THEMES, SHARED_THEME_COMPONENTS, ALPINE_BACKGROUND, alpineModuleLayout, createLevelV2, CHANNELS, COMPONENTS, COMPONENT_KINDS, RULES_VERSION, ASSET_PACKS, TERRAIN_KINDS, DECORATION_KINDS, V2_LIMITS, componentDefaults, componentParameters, isMovingMarkedShore, isWindFieldControl, canonicalJson, canonicalHash, parseLevelV2 } from '../dist/index.js';
 
 // Run explicitly after reviewing an intentional format change. Tests consume the
 // committed files and never rewrite expected values during a test run.
@@ -22,7 +22,7 @@ for (const [index, kind] of COMPONENT_KINDS.filter(kind => !additiveKinds.includ
   // Keep the shared legacy fixture on version 1; version 2 has separate checks.
   document.entities.push({ id: `component-${kind}`, kind, definitionVersion: 1, x, y,
     width: definition.width[2], height: definition.height[2], rotation: 0,
-    parameters: componentDefaults(kind), binding,
+    parameters: componentDefaults(kind, 1), binding,
     activation: source ? { x, y: y + 4, width: 4, height: 3 } : null,
     track: definition.track === 'none' ? [] : [{ x, y }, { x: x + (definition.track === 'horizontal' ? 5 : 0), y: y + (definition.track === 'vertical' ? 5 : 0) }],
   });
@@ -35,7 +35,7 @@ document.links = [
 parseLevelV2(document, 'playable');
 const components = document.entities.map((valid, index) => {
   const invalid = structuredClone(valid);
-  const first = Object.entries(COMPONENTS[valid.kind].parameters)[0];
+  const first = Object.entries(componentParameters(valid.kind, valid.definitionVersion))[0];
   let code;
   if (first) {
     const [name, definition] = first;
@@ -71,15 +71,17 @@ const rect = object({ ...point.properties, width: int(1, V2_LIMITS.maxWidth), he
 const layer = kinds => ({ type: 'array', minItems: V2_LIMITS.minWidth * V2_LIMITS.minHeight, maxItems: V2_LIMITS.cells, items: { enum: kinds } });
 const entities = COMPONENT_KINDS.flatMap(kind => {
   const definition = COMPONENTS[kind];
-  const parameters = Object.fromEntries(Object.entries(definition.parameters).map(([key, parameter]) => [key,
-    parameter.type === 'integer' ? int(parameter.min, parameter.max) : parameter.type === 'boolean' ? { type: 'boolean' } : { enum: parameter.values }]));
-  const versions = isMovingMarkedShore({kind, definitionVersion: 2}) || isWindFieldControl({kind, definitionVersion: 2}) ? definition.supportedVersions : [null];
-  return versions.map(definitionVersion => object({ id, kind: { const: kind }, definitionVersion: definitionVersion === null ? {type: 'integer', enum: definition.supportedVersions} : { const: definitionVersion }, ...point.properties,
-    width: int(definition.width[0], definition.width[1]), height: int(definition.height[0], definition.height[1]), rotation: { const: 0 },
-    parameters: object(parameters), binding: definition.sources.length ? id : { type: 'null' },
-    activation: definition.sources.length && !isMovingMarkedShore({kind, definitionVersion}) && !isWindFieldControl({kind, definitionVersion}) ? rect : { type: 'null' },
-    track: { type: 'array', minItems: definition.track === 'none' ? 0 : 2, maxItems: definition.track === 'none' ? 0 : V2_LIMITS.trackPoints, items: point },
-  }));
+  const versions = definition.parametersByVersion || isMovingMarkedShore({ kind, definitionVersion: 2 }) || isWindFieldControl({ kind, definitionVersion: 2 }) ? definition.supportedVersions : [null];
+  return versions.map(definitionVersion => {
+    const parameters = Object.fromEntries(Object.entries(componentParameters(kind, definitionVersion ?? definition.version)).map(([key, parameter]) => [key,
+      parameter.type === 'integer' ? int(parameter.min, parameter.max) : parameter.type === 'boolean' ? { type: 'boolean' } : { enum: parameter.values }]));
+    return object({ id, kind: { const: kind }, definitionVersion: definitionVersion === null ? { type: 'integer', enum: definition.supportedVersions } : { const: definitionVersion }, ...point.properties,
+      width: int(definition.width[0], definition.width[1]), height: int(definition.height[0], definition.height[1]), rotation: { const: 0 },
+      parameters: object(parameters), binding: definition.sources.length ? id : { type: 'null' },
+      activation: definition.sources.length && !isMovingMarkedShore({kind, definitionVersion}) && !isWindFieldControl({kind, definitionVersion}) ? rect : { type: 'null' },
+      track: { type: 'array', minItems: definition.track === 'none' ? 0 : 2, maxItems: definition.track === 'none' ? 0 : V2_LIMITS.trackPoints, items: point },
+    });
+  });
 });
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'urn:swaybound:level:v2',
@@ -130,7 +132,7 @@ for (const [kind, x, y] of [['ferryPlatform', 6, 50], ['tiltElevator', 27, 50], 
   const definition = COMPONENTS[kind];
   travelling.entities.push({ id: `new-${kind}`, kind, definitionVersion: 1,
     x, y, width: definition.width[2], height: definition.height[2], rotation: 0,
-    parameters: componentDefaults(kind), binding: `ch-${definition.sources[0]}`,
+    parameters: componentDefaults(kind, 1), binding: `ch-${definition.sources[0]}`,
     activation: kind === 'prismBridge' ? { x: x - 3, y: y + 1, width: 3, height: 2 }
       : { x, y: y - 2, width: definition.width[2], height: 2 },
     track: kind === 'ferryPlatform' ? [{ x, y }, { x: x + 6, y }]
@@ -181,11 +183,20 @@ for (const [i, kind] of ['slope','slideZone','headlamp','lightSwarm','glowThread
   const source = d.sources[0];
   cavern.entities.push({id: `cavern-${kind}`, kind, definitionVersion: 1, x, y,
     width: Math.min(d.width[2], 24), height: Math.min(d.height[2], 12), rotation: 0,
-    parameters: componentDefaults(kind), binding: source ? `ch-${source}` : null,
+    parameters: componentDefaults(kind, 1), binding: source ? `ch-${source}` : null,
     activation: source ? {x, y, width: 24, height: 12} : null, track: []});
 }
 cavern.channels = cavern.channels.filter(c => cavern.entities.some(e => e.binding === c.id));
 parseLevelV2(cavern, 'playable');
+const slideControls = await Promise.all(['left', 'right', 'both'].map(async direction => {
+  const document = structuredClone(cavern);
+  document.title = `Directional slide ${direction}`;
+  const slide = document.entities.find(entity => entity.kind === 'slideZone');
+  slide.definitionVersion = 2;
+  slide.parameters = { ...componentDefaults('slideZone', 2), direction };
+  parseLevelV2(document, 'playable');
+  return { document, canonical: canonicalJson(document), sha256: await canonicalHash(document) };
+}));
 const alpine = structuredClone(document);
 alpine.title = 'Reusable alpine mechanisms';
 alpine.assetPackId = 'alpine-gouache-v1';
@@ -249,6 +260,7 @@ const outputs = {
   '../fixtures/v2/theme-shared-mechanisms.json': sharedThemeDocuments,
   '../fixtures/v2/theme-authoring.json': themeDocuments,
   '../fixtures/v2/alpine-modules.json': [12, 17, 31, 64, 65, 512].map(height => ({ height, placements: alpineModuleLayout(height) })),
+  '../fixtures/v2/slide-controls.json': slideControls,
   '../fixtures/v2/wind-controls.json': {document:windControls,canonical:canonicalJson(windControls),sha256:await canonicalHash(windControls)},
   '../fixtures/v2/moving-shores.json': {document:movingShores,canonical:canonicalJson(movingShores),sha256:await canonicalHash(movingShores)},
   '../fixtures/v2/flame-vent.json': {document:flame,canonical:canonicalJson(flame),sha256:await canonicalHash(flame)},

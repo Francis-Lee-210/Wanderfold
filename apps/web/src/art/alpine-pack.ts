@@ -5,13 +5,14 @@ import type { TerrainTheme } from './gouache-pack'
 import { drawGouacheTerrain, drawGouacheFill, type TerrainArt } from './gouache-terrain'
 import { loadSharedMechanismImages, sharedMechanismAssets } from './themed-mechanism-assets'
 import type { GateOpening } from './themed-mechanism-assets'
+import type { SharedArtworkRequest } from './themed-mechanism-assets'
 
-interface Pack { sceneFeet: Record<string,number>; scenePivots: Record<string,number>; files: Record<string, { file: string; deferred?: boolean }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme>; sharedGateOpenings?: Record<string, GateOpening> }
+interface Pack { sceneFeet: Record<string,number>; scenePivots: Record<string,number>; files: Record<string, { file: string; deferred?: boolean }>; sprites: Record<string, { asset: string; rect: [number, number, number, number] }>; terrainThemes: Record<string, TerrainTheme>; sharedGateOpenings?: Record<string, GateOpening>; inkBounds?: Record<string, readonly [number, number, number, number]> }
 let pack: Pack | null = null
 let pending: Promise<void> | null = null
 const images = new Map<string, HTMLImageElement>()
 let rockSource: HTMLCanvasElement | null = null
-export function loadAlpinePack(includeSharedMechanisms = false): Promise<void> {
+export function loadAlpinePack(includeSharedMechanisms: SharedArtworkRequest = false): Promise<void> {
   if (typeof Image === 'undefined') return Promise.resolve()
   const base = pending ??= fetch('/art/alpine/manifest.json').then(async response => {
     if (!response.ok) throw new Error('Alpine artwork unavailable')
@@ -24,7 +25,7 @@ export function loadAlpinePack(includeSharedMechanisms = false): Promise<void> {
     })))
     pack = metadata
   }).catch(error => { pending = null; throw error })
-  return includeSharedMechanisms ? base.then(() => loadSharedMechanismImages(pack!, images, '/art/alpine')) : base
+  return includeSharedMechanisms ? base.then(() => loadSharedMechanismImages(pack!, images, '/art/alpine', includeSharedMechanisms)) : base
 }
 export function alpineSprite(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number): boolean {
   const sprite = pack?.sprites[name], image = sprite && images.get(sprite.asset)
@@ -47,6 +48,12 @@ export function alpineHero(ctx:CanvasRenderingContext2D,pose:string) {
   alpineSprite(ctx,pose,-pivot*unit,-feet*unit,r[2]*unit,r[3]*unit)
 }
 export function alpineGateOpening(rainy = false) { return pack?.sharedGateOpenings?.[`${rainy ? 'rain-' : ''}shared-gate-frame`] }
+export function alpineInkSprite(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, width: number, height: number): boolean {
+  const s = pack?.sprites[name], b = pack?.inkBounds?.[name]
+  if (!s || !b) return alpineSprite(ctx, name, x, y, width, height)
+  const sx = width / (b[2] - b[0]), sy = height / (b[3] - b[1])
+  return alpineSprite(ctx, name, x - b[0] * sx, y - b[1] * sy, s.rect[2] * sx, s.rect[3] * sy)
+}
 const art: TerrainArt = { sprite: alpineSprite, source: name => pack?.sprites[name]?.rect, theme: name => pack?.terrainThemes[name] }
 export const alpineMaterial = (level: LevelDocumentV2) => level.themeId === 'alpine-rain' ? 'wet-rock' : level.themeId === 'alpine-cliff' ? 'ice-rock' : 'snow-rock'
 export function drawAlpineTerrain(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, view: {left:number;top:number;right:number;bottom:number}) {

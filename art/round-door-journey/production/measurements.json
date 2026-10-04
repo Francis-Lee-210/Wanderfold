@@ -4312,5 +4312,249 @@
         "pivot": 152.5
       }
     ]
+  },
+  "universal-components-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "23bbbb78835227fe6642980eec3b44d53747f4296d58122886fa581ea671e5a6",
+    "promptSha256": "4698633341ca3e03d0512569c2fd2b22926072e9ae1b3ab6049dce6c55d4fd3a",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+      "art/round-door-journey/production/masters/hero-bare-v1.png": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+    },
+    "cells": [
+      {
+        "rect": [
+          145,
+          128,
+          327,
+          191
+        ],
+        "inkBounds": [
+          3,
+          7,
+          324,
+          185
+        ],
+        "feet": 185,
+        "height": 178,
+        "pivot": 163.5
+      },
+      {
+        "rect": [
+          621,
+          18,
+          295,
+          301
+        ],
+        "inkBounds": [
+          2,
+          5,
+          293,
+          296
+        ],
+        "feet": 296,
+        "height": 291,
+        "pivot": 147.5
+      },
+      {
+        "rect": [
+          1174,
+          22,
+          170,
+          297
+        ],
+        "inkBounds": [
+          3,
+          2,
+          168,
+          291
+        ],
+        "feet": 291,
+        "height": 289,
+        "pivot": 85.5
+      },
+      {
+        "rect": [
+          137,
+          477,
+          342,
+          179
+        ],
+        "inkBounds": [
+          2,
+          2,
+          339,
+          176
+        ],
+        "feet": 176,
+        "height": 174,
+        "pivot": 170.5
+      },
+      {
+        "rect": [
+          622,
+          352,
+          293,
+          303
+        ],
+        "inkBounds": [
+          2,
+          3,
+          290,
+          301
+        ],
+        "feet": 301,
+        "height": 298,
+        "pivot": 146.0
+      },
+      {
+        "rect": [
+          1172,
+          354,
+          181,
+          302
+        ],
+        "inkBounds": [
+          5,
+          1,
+          179,
+          299
+        ],
+        "feet": 299,
+        "height": 298,
+        "pivot": 92.0
+      },
+      {
+        "rect": [
+          115,
+          721,
+          380,
+          269
+        ],
+        "inkBounds": [
+          4,
+          2,
+          378,
+          264
+        ],
+        "feet": 264,
+        "height": 262,
+        "pivot": 191.0
+      }
+    ]
+  },
+  "universal-flames-v1": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "promptSha256": "3d3beba02ec2e1aeac653630d35b466343815379e6c5d45f6f4782a791c5f199",
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/flame-frames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    },
+    "cells": [
+      {
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          178,
+          149,
+          353,
+          499
+        ],
+        "feet": 499,
+        "height": 350,
+        "pivot": 265.5
+      },
+      {
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          96,
+          66,
+          409,
+          499
+        ],
+        "feet": 499,
+        "height": 433,
+        "pivot": 252.5
+      },
+      {
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "inkBounds": [
+          134,
+          23,
+          394,
+          500
+        ],
+        "feet": 500,
+        "height": 477,
+        "pivot": 264.0
+      },
+      {
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          127,
+          34,
+          448,
+          488
+        ],
+        "feet": 488,
+        "height": 454,
+        "pivot": 287.5
+      },
+      {
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          99,
+          55,
+          467,
+          488
+        ],
+        "feet": 488,
+        "height": 433,
+        "pivot": 283.0
+      },
+      {
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "inkBounds": [
+          204,
+          101,
+          359,
+          487
+        ],
+        "feet": 487,
+        "height": 386,
+        "pivot": 281.5
+      }
+    ]
   }
 }

@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { COMPONENTS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, componentDefaults, createLevelV2 } from '@journalocracy/contracts'
+import { COMPONENTS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS, componentDefaults, createLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV2, LevelEntity, LevelThemeId } from '@journalocracy/contracts'
 import { alpineEntity, alpineSprite } from '../../art/alpine-pack'
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
@@ -19,7 +19,7 @@ function context() {
   const values = new Map<PropertyKey, unknown>([['globalAlpha', 1]])
   return new Proxy({}, { get: (_, key) => { if (!values.has(key)) values.set(key, vi.fn()); return values.get(key) }, set: (_, key, value) => { values.set(key, value); return true } }) as CanvasRenderingContext2D
 }
-it.each((Object.keys(LEVEL_THEMES) as LevelThemeId[]).flatMap(scene => SHARED_THEME_COMPONENTS.map(kind => [scene, kind] as const)))('shares %s / %s theme art across selected, moved and invalid placement previews', (scene, kind) => {
+it.each((Object.keys(LEVEL_THEMES) as LevelThemeId[]).flatMap(scene => [...SHARED_THEME_COMPONENTS, ...UNIVERSAL_TRAVERSAL_COMPONENTS].map(kind => [scene, kind] as const)))('shares %s / %s theme art across selected, moved and invalid placement previews', (scene, kind) => {
   const c = COMPONENTS[kind], e: LevelEntity = { id: kind, kind, definitionVersion: c.version, x: 3, y: 5, width: c.width[2], height: c.height[2], rotation: 0,
     parameters: componentDefaults(kind), binding: null, activation: null, track: kind === 'railPlatform' ? [{ x: 3, y: 5 }, { x: 14, y: 5 }] : [] }
   const original = createLevelV2(), d: LevelDocumentV2 = { ...original, themeId: scene, assetPackId: LEVEL_THEMES[scene].assetPackId, terrain: original.terrain.map(() => 'empty'), entities: [e] }
@@ -32,8 +32,9 @@ it.each((Object.keys(LEVEL_THEMES) as LevelThemeId[]).flatMap(scene => SHARED_TH
   expect(drawPaperSprite).not.toHaveBeenCalled()
   const sprite = d.assetPackId === 'glowworm-gouache-v1' ? gouacheSprite : d.assetPackId === 'alpine-gouache-v1' ? alpineSprite : roundSprite
   if (kind === 'windField') expect(ctx.quadraticCurveTo).toHaveBeenCalled()
+  else if (kind === 'slideZone' || kind === 'fallZone') { expect(ctx.stroke).toHaveBeenCalled(); expect(vi.mocked(sprite).mock.calls.some(([, id]) => id.includes('shared-'))).toBe(false) }
   else {
-    const role = kind === 'gate' ? 'gate-leaf' : kind === 'railPlatform' || kind === 'stabilityBridge' ? 'shared-deck' : kind === 'resonanceSwitch' ? 'shared-resonance' : 'shared-rhythm'
+    const role = kind === 'gate' ? 'gate-leaf' : kind === 'railPlatform' || kind === 'tiltElevator' || kind === 'stabilityBridge' ? 'shared-deck' : kind === 'resonanceSwitch' ? 'shared-resonance' : kind === 'compassBridge' ? 'shared-compass-ring' : kind.startsWith('spike') ? 'shared-spike' : kind === 'flameVent' ? 'shared-vent' : 'shared-rhythm'
     expect(vi.mocked(sprite).mock.calls.filter(([, id]) => id.endsWith(role))).toHaveLength(3)
   }
   expect(ctx.strokeRect).toHaveBeenCalledWith(20 * 32 - 2, 10 * 32 - 2, e.width * 32 + 4, e.height * 32 + 4)

@@ -1,19 +1,41 @@
-import { SHARED_THEME_COMPONENTS, isMovingMarkedShore } from '@journalocracy/contracts'
+import { isMovingMarkedShore } from '@journalocracy/contracts'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { MechanismState } from '../desktop-playtest/types'
 import { alpineGateOpening, alpineSprite } from './alpine-pack'
 import { gouacheGateOpening, gouacheSprite } from './gouache-pack'
 import { roundSprite } from './round-door-pack'
+import { drawThemedTraversal, drawThemedTraversalFeedback, UNIVERSAL_TRAVERSAL_KINDS, isThemedTraversalKind, themeRolePrefix } from './themed-traversal'
+import type { DesktopState } from '../desktop-playtest/types'
 
-export const THEMED_MECHANISM_KINDS = SHARED_THEME_COMPONENTS
-export const isThemedMechanismKind = (kind: string) => (THEMED_MECHANISM_KINDS as readonly string[]).includes(kind)
+// Each list describes an implemented painter, independently of authoring profiles.
+export const THEMED_MECHANISM_KINDS = ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock'] as const
+export const isThemedMechanismKind = (kind: string) => (THEMED_MECHANISM_KINDS as readonly string[]).includes(kind) || isThemedTraversalKind(kind)
+export { UNIVERSAL_TRAVERSAL_KINDS, isThemedTraversalKind }
 const themedPack = (level: Pick<LevelDocumentV2, 'assetPackId'>) => ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'].includes(level.assetPackId)
 /** Wind is procedural; Round Door gates keep their existing base-pack textures. */
-export const usesSharedMechanismAtlas = (assetPackId: LevelDocumentV2['assetPackId'], kind: string) => themedPack({ assetPackId }) && isThemedMechanismKind(kind) && kind !== 'windField' && !(assetPackId === 'round-door-gouache-v1' && kind === 'gate')
+export const usesSharedMechanismAtlas = (assetPackId: LevelDocumentV2['assetPackId'], kind: string) => themedPack({ assetPackId }) && isThemedMechanismKind(kind) && kind !== 'windField' && kind !== 'fallZone' && !(assetPackId === 'round-door-gouache-v1' && kind === 'gate')
 export const needsSharedMechanismArt = (level: Pick<LevelDocumentV2, 'assetPackId' | 'entities'>) => level.entities.some(e => usesSharedMechanismAtlas(level.assetPackId, e.kind))
+/** Select roles before decoding; six-only maps retain their existing texture set. */
+export function sharedMechanismRoles(level: Pick<LevelDocumentV2, 'assetPackId' | 'themeId' | 'entities'>, runtime = false, extraKinds: readonly string[] = []): readonly string[] {
+  if (!themedPack(level)) return []
+  const prefix = themeRolePrefix(level), roles = new Set<string>()
+  const add = (...names: string[]) => names.forEach(name => roles.add(`${prefix}shared-${name}`))
+  for (const kind of [...level.entities.map(e => e.kind), ...extraKinds]) switch (kind) {
+    case 'gate': if (level.assetPackId !== 'round-door-gouache-v1') add('gate-frame', 'gate-leaf'); break
+    case 'railPlatform': case 'tiltElevator': add('deck', 'rail-fitting'); break
+    case 'stabilityBridge': add('deck'); break
+    case 'resonanceSwitch': add('resonance'); break
+    case 'rhythmLock': add('rhythm'); break
+    case 'compassBridge': add('compass-ring', 'deck'); break
+    case 'slideZone': if (runtime) add('slide-hero'); break
+    case 'spikeUp': case 'spikeDown': case 'spikeLeft': case 'spikeRight': add('spike'); break
+    case 'flameVent': add('vent'); if (runtime) for (let i = 0; i < 6; i++) add(`flame-${i}`); break
+  }
+  return [...roles]
+}
 
 export interface MechanismArtView { left: number; top: number; right: number; bottom: number }
-interface Appearance { mechanism?: MechanismState; elapsedSeconds?: number; view?: MechanismArtView; outline?: string; feedback?: boolean }
+interface Appearance { mechanism?: MechanismState; runtime?: DesktopState; elapsedSeconds?: number; view?: MechanismArtView; outline?: string; feedback?: boolean }
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const overlaps = (a: MechanismArtView, b: MechanismArtView) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
 const mod = (value: number, size: number) => ((value % size) + size) % size
@@ -34,8 +56,9 @@ function art(level: LevelDocumentV2) {
 }
 
 function geometry(e: LevelEntity, mechanism?: MechanismState) {
-  return { x: e.kind === 'railPlatform' ? mechanism?.x ?? e.x * 32 : e.x * 32,
-    y: e.kind === 'railPlatform' ? mechanism?.y ?? e.y * 32 : e.y * 32, width: e.width * 32, height: e.height * 32 }
+  const moving = e.kind === 'railPlatform' || e.kind === 'tiltElevator'
+  return { x: moving ? mechanism?.x ?? e.x * 32 : e.x * 32,
+    y: moving ? mechanism?.y ?? e.y * 32 : e.y * 32, width: e.width * 32, height: e.height * 32 }
 }
 function gateFrame(level: LevelDocumentV2, b: ReturnType<typeof geometry>) {
   if (level.assetPackId === 'round-door-gouache-v1') return { x: b.x + b.width / 2 - 48, y: b.y + b.height - 150, width: 96, height: 150 }
@@ -51,6 +74,7 @@ function gateFrame(level: LevelDocumentV2, b: ReturnType<typeof geometry>) {
 /** Includes the current carriage and painted fixtures, rather than its authored start. */
 export function themedMechanismBounds(level: LevelDocumentV2, e: LevelEntity, mechanism?: MechanismState): MechanismArtView {
   const b = geometry(e, mechanism)
+  if (e.kind === 'tiltElevator') return { left: b.x - 18, top: b.y - 34, right: b.x + b.width + 18, bottom: b.y + 36 }
   if (e.kind === 'gate') { const frame = gateFrame(level, b); return { left: Math.min(b.x, frame.x), top: Math.min(b.y, frame.y), right: Math.max(b.x + b.width, frame.x + frame.width), bottom: Math.max(b.y + b.height + 8, frame.y + frame.height) } }
   return { left: b.x - 8, top: b.y - 12, right: b.x + b.width + 8, bottom: b.y + b.height + 32 }
 }
@@ -139,6 +163,7 @@ export function drawThemedMechanismFeedback(ctx: CanvasRenderingContext2D, level
   const material = art(level)
   // A stationary Marked shore can be detached from its device's painted bounds.
   staticMarkedShore(ctx, e, m, material, view)
+  if (isThemedTraversalKind(e.kind)) { drawThemedTraversalFeedback(ctx, level, e, m, view); return }
   if (view && !overlaps(themedMechanismBounds(level, e, m), view)) return
   const b = geometry(e, m), cx = b.x + b.width / 2, cy = b.y + b.height / 2
   ctx.save(); ctx.setLineDash([])
@@ -184,6 +209,7 @@ export function drawThemedMechanismFeedback(ctx: CanvasRenderingContext2D, level
 /** Paint reads snapshots only. Source art and every support position are independent of collision. */
 export function drawThemedMechanism(ctx: CanvasRenderingContext2D, level: LevelDocumentV2, e: LevelEntity, appearance: Appearance = {}): boolean {
   if (!themedPack(level) || !isThemedMechanismKind(e.kind)) return false
+  if (isThemedTraversalKind(e.kind)) return drawThemedTraversal(ctx, level, e, appearance)
   const m = appearance.mechanism, material = art(level), b = geometry(e, m), visible = !appearance.view || overlaps(themedMechanismBounds(level, e, m), appearance.view)
   ctx.save()
   if (appearance.view) { ctx.beginPath(); ctx.rect(appearance.view.left, appearance.view.top, appearance.view.right - appearance.view.left, appearance.view.bottom - appearance.view.top); ctx.clip() }

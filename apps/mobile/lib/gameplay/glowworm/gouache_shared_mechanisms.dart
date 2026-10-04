@@ -5,8 +5,11 @@ import 'package:flutter/painting.dart';
 import '../../levels/component_catalogue.dart';
 import '../../levels/level_document_v2.dart';
 import '../flame/paper_activation_area.dart';
+import '../world/level_geometry.dart';
+import '../world/level_simulation.dart';
 import '../world/mechanism_simulation.dart';
 import 'gouache_assets.dart';
+import 'gouache_traversal_mechanisms.dart';
 
 const sharedThemeMechanismKinds = {
   ComponentKind.gate,
@@ -15,6 +18,7 @@ const sharedThemeMechanismKinds = {
   ComponentKind.stabilityBridge,
   ComponentKind.resonanceSwitch,
   ComponentKind.rhythmLock,
+  ...universalTraversalKinds,
 };
 
 String sharedGouacheSprite(LevelDocumentV2 level, String role) {
@@ -40,6 +44,17 @@ Set<String> sharedGouacheSpriteIds(LevelDocumentV2 level) => {
       ComponentKind.stabilityBridge => ['deck'],
       ComponentKind.resonanceSwitch => ['resonance'],
       ComponentKind.rhythmLock => ['rhythm'],
+      ComponentKind.flameVent => [
+        'vent',
+        for (var i = 0; i < 6; i++) 'flame-$i',
+      ],
+      ComponentKind.compassBridge => ['compass-ring', 'deck'],
+      ComponentKind.tiltElevator => ['deck', 'rail-fitting'],
+      ComponentKind.slideZone => ['slide-hero'],
+      ComponentKind.spikeUp ||
+      ComponentKind.spikeDown ||
+      ComponentKind.spikeLeft ||
+      ComponentKind.spikeRight => ['spike'],
       _ => <String>[],
     })
       sharedGouacheSprite(level, role),
@@ -57,6 +72,8 @@ void paintSharedGouacheMechanisms(
   bool paintLinks = true,
   bool paintBodies = true,
   bool paintFeedback = true,
+  LevelSimulation? world,
+  bool reducedMotion = false,
 }) {
   final level = simulation.level;
   final ink = level.themeId == 'round-door-volcanic'
@@ -75,6 +92,21 @@ void paintSharedGouacheMechanisms(
       throw StateError('Missing theme mechanism sprite: $name');
     }
     assets.draw(canvas, name, rect, opacity: opacity);
+  }
+
+  final geometry = world?.geometry ?? LevelGeometry.fromV2(level);
+  if (world != null && (paintBodies || paintFeedback)) {
+    paintGouacheFlames(
+      canvas,
+      world,
+      assets,
+      visible,
+      sprite: sprite,
+      spriteId: (role) => sharedGouacheSprite(level, role),
+      reducedMotion: reducedMotion,
+      paintBodies: paintBodies,
+      paintFeedback: paintFeedback,
+    );
   }
 
   for (final state in simulation.views) {
@@ -124,6 +156,25 @@ void paintSharedGouacheMechanisms(
         selected: activeTargetId == entity.id,
       );
       canvas.restore();
+    }
+    if (universalTraversalKinds.contains(entity.kind)) {
+      paintGouacheTraversalMechanism(
+        canvas,
+        state,
+        assets,
+        level,
+        visible,
+        sprite: sprite,
+        ink: ink,
+        gold: gold,
+        danger: danger,
+        geometry: geometry,
+        world: world,
+        paintBodies: paintBodies,
+        paintFeedback: paintFeedback,
+        reducedMotion: reducedMotion,
+      );
+      continue;
     }
     // A rail can move far from its authored start. Culling follows its current
     // view, while the fixed track and moving activation mark remain visible.

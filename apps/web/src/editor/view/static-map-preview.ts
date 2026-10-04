@@ -2,7 +2,7 @@ import { upgradeV1ToV2, type LevelDocumentV1, type LevelDocumentV2 } from '@jour
 import { loadAlpinePack } from '../../art/alpine-pack'
 import { loadGouachePack } from '../../art/gouache-pack'
 import { loadRoundDoorPack } from '../../art/round-door-pack'
-import { needsSharedMechanismArt } from '../../art/themed-mechanisms'
+import { sharedMechanismRoles } from '../../art/themed-mechanisms'
 import { OVERVIEW_ZOOM, TILE, type SurfaceSize, type Viewport } from './viewport'
 
 export function previewDocument(document: LevelDocumentV1 | LevelDocumentV2, title: string): LevelDocumentV2 {
@@ -22,7 +22,7 @@ export function previewIsOverview(size: SurfaceSize, document: LevelDocumentV2) 
 
 export function loadPreviewArtwork(document: LevelDocumentV2, overview = false): Promise<void> {
   if (overview) return Promise.resolve()
-  const shared = needsSharedMechanismArt(document)
+  const shared = sharedMechanismRoles(document)
   switch (document.assetPackId) {
     case 'glowworm-gouache-v1': return loadGouachePack(shared)
     case 'alpine-gouache-v1': return loadAlpinePack(shared)

@@ -60,7 +60,10 @@ export function requiredSensorAction(entity: LevelEntity, source?: ChannelSource
   if (entity.kind === 'proximityWard') return `Send an uncover pulse for ${Number(p.durationMs) / 1000} s of protection.`
   if (entity.kind === 'pressureLift') return `Change pressure around ballast ${p.ballast} to move the island.${isMovingMarkedShore(entity) ? ' Control continues while jumping inside its moving Marked shore.' : ''}`
   if (entity.kind === 'regionStar') return 'Choose a coarse region value to seed its constellation.'
-  if (entity.kind === 'slideZone') return 'Enter this reach, return tilt to Neutral, then hold Tilt right to start a forward-right slide. Keep holding right to continue.'
+  if (entity.kind === 'slideZone') {
+    const direction = entity.definitionVersion < 2 ? 'right' : p.direction === 'both' ? 'left or right' : String(p.direction)
+    return `Enter this reach, return tilt to Neutral, then hold Tilt ${direction} to slide. Keep holding that direction to continue; return to Neutral before reversing.`
+  }
   if (entity.kind === 'headlamp') return 'Send a short sound pulse inside this reach to light the headlamp.'
   if (entity.kind === 'lightSwarm') return 'Send a short sound pulse near the colony to guide its lights.'
   if (entity.kind === 'piton') return 'Send a short sound while climbing within reach to set this safety piton.'
@@ -77,6 +80,16 @@ const fraction = (value: number) => Math.min(1, Math.max(0, value))
 export function sensorFeedback(entity: LevelEntity, state: DesktopState): SensorFeedback {
   if (state.station && state.station.id !== entity.id) return { text: 'Paused outside this isolated preview' }
   const mechanism = state.mechanisms.find(item => item.id === entity.id)
+  if (entity.kind === 'slideZone') {
+    if (state.paused) return { text: 'Paused · slide input released' }
+    const c = state.cavern
+    if (c?.slideOwnerId === entity.id && c.slideDriveDirection) return { text: `Sliding ${c.slideDriveDirection < 0 ? 'left' : 'right'} · keep holding the direction` }
+    const p = state.player, half = c?.sliding ? 8 : 14
+    const inside = p.x + 10 > entity.x * 32 && p.x - 10 < (entity.x + entity.width) * 32 && p.y + half > entity.y * 32 && p.y - half < (entity.y + entity.height) * 32
+    if (!inside) return { text: 'Move into this slide reach' }
+    if (c?.sliding) return { text: 'Crouched under a low ceiling · slide drive released' }
+    return { text: 'Return tilt to Neutral, then hold an allowed direction' }
+  }
   const moving = isMovingMarkedShore(entity)
   if (isWindFieldControl(entity)) {
     if (mechanism && !mechanism.enabled) return { text: 'Disabled by a linked signal' }

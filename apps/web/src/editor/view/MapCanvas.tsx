@@ -17,7 +17,7 @@ import type { ConnectionOverlay } from './paper-renderer'
 import { BoundaryHandles } from './BoundaryHandles'
 import { EntityHandles } from './EntityHandles'
 import { loadGouachePack } from '../../art/gouache-pack'
-import { needsSharedMechanismArt, usesSharedMechanismAtlas } from '../../art/themed-mechanisms'
+import { sharedMechanismRoles } from '../../art/themed-mechanisms'
 
 export type EditorTool = 'select' | 'brush' | 'line' | 'rectangle' | 'fill' | 'erase' | 'pan' | 'place' | 'paste' | 'activation'
 export interface Layers { grid: boolean; back: boolean; front: boolean; links: boolean; activation: boolean }
@@ -55,18 +55,18 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
   const [geometryPreview, setGeometryPreview] = useState<EntityGeometryPreview | null>(null)
   const selectedEntity = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const [artRevision, setArtRevision] = useState(0)
-  const needsAtlas = (kind: string) => usesSharedMechanismAtlas(snapshot.document.assetPackId, kind)
-  const needsSharedArt = needsSharedMechanismArt(snapshot.document)
-    || tool === 'place' && needsAtlas(component)
-    || !!paletteDrag && needsAtlas(paletteDrag.kind)
-    || tool === 'paste' && !!clipboard && clipboard.entities.some(entity => needsAtlas(entity.kind))
+  const artworkKey = sharedMechanismRoles(snapshot.document, false, [
+    ...(tool === 'place' ? [component] : []), ...(paletteDrag ? [paletteDrag.kind] : []),
+    ...(tool === 'paste' && clipboard ? clipboard.entities.map(entity => entity.kind) : []),
+  ]).join('|')
   useEffect(() => subscribeAlpineModules(error => { if (error) report(error.message); else setArtRevision(value => value + 1) }), [report])
   useEffect(() => {
     if (!['glowworm-gouache-v1','alpine-gouache-v1','round-door-gouache-v1'].includes(snapshot.document.assetPackId)) return
     let alive = true
-    void (snapshot.document.assetPackId === 'round-door-gouache-v1' ? loadRoundDoorPack(needsSharedArt) : snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack(needsSharedArt) : loadGouachePack(needsSharedArt)).then(() => { if (alive) setArtRevision(v => v + 1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
+    const roles = artworkKey ? artworkKey.split('|') : []
+    void (snapshot.document.assetPackId === 'round-door-gouache-v1' ? loadRoundDoorPack(roles) : snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack(roles) : loadGouachePack(roles)).then(() => { if (alive) setArtRevision(v => v + 1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
     return () => { alive = false }
-  }, [snapshot.document.assetPackId, needsSharedArt, report])
+  }, [snapshot.document.assetPackId, artworkKey, report])
   const dragRef = useRef(paletteDrag)
   useEffect(() => { dragRef.current = paletteDrag }, [paletteDrag])
   const view = manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)

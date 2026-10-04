@@ -8,13 +8,13 @@ import { drawGouacheTerrain } from '../art/gouache-terrain'
 import { isCaveScene } from '../art/cave-scene'
 import { drawPaperSprite } from '../art/paper-atlas'
 import { decorationVisibility } from '../art/decoration-visibility'
-import { drawThemedMechanism, drawThemedMechanismFeedback, needsSharedMechanismArt, isThemedMechanismKind } from '../art/themed-mechanisms'
-let loading = false
-let sharedLoading = false
+import { drawThemedMechanism, drawThemedMechanismFeedback, sharedMechanismRoles, isThemedMechanismKind } from '../art/themed-mechanisms'
+import { drawThemedSlideFeedback } from '../art/themed-traversal'
+let artworkKey: string | null = null
 let lightLayer: HTMLCanvasElement | null = null
 export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width: number; height: number}, level: LevelDocumentV2, state: DesktopState) {
-  const shared = needsSharedMechanismArt(level)
-  if (!loading || (shared && !sharedLoading)) { loading = true; sharedLoading ||= shared; void loadGouachePack(shared).catch(() => { loading = false; sharedLoading = false }) }
+  const roles = sharedMechanismRoles(level, true), key = roles.join('|')
+  if (artworkKey !== key) { artworkKey = key; void loadGouachePack(roles).catch(() => { artworkKey = null }) }
   const scale=size.width/800, height=size.height/scale
   const cameraX=Math.max(0,Math.min(level.dimensions.width*32-800,state.player.x-280))
   const cameraY=Math.max(0,Math.min(level.dimensions.height*32-height,state.player.y-height*.63))
@@ -39,16 +39,17 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
     if(e.kind==='lightSwarm'&&state.cavern)continue
     if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
     const mechanism = state.mechanisms.find(v=>v.id===e.id)
-    if (!drawThemedMechanism(ctx,level,e,{mechanism,view,elapsedSeconds:state.elapsedSeconds,feedback:false})) gouacheEntity(ctx,e,mechanism)
+    if (!drawThemedMechanism(ctx,level,e,{mechanism,runtime:state,view,elapsedSeconds:state.elapsedSeconds,feedback:false})) gouacheEntity(ctx,e,mechanism)
   }
   const c=state.cavern
   for(const swarm of c?.swarms??[]) {
     for(let i=0;i<9;i++) {ctx.fillStyle='#d4f3db';ctx.beginPath();ctx.arc(swarm.x+Math.sin(i*2.1+state.elapsedSeconds)*14,swarm.y+Math.cos(i*1.7+state.elapsedSeconds*.6)*12,2,0,Math.PI*2);ctx.fill()}
   }
   decorations('front')
-  const frame=c?.sliding?9:!state.player.grounded?(state.player.velocityY<0?5:6):Math.abs(state.player.velocityX)>5?1+Math.floor(state.elapsedSeconds*9)%4:0
-  ctx.save();ctx.translate(state.player.x,state.player.y+(c?.sliding?8:14));ctx.scale(c?.facing??1,1)
-  gouacheSprite(ctx,`hero-${frame}`,-18,c?.sliding?-24:-42,36,c?.sliding?24:42);ctx.restore()
+  const sliding=state.phase==='playing'&&c?.sliding===true
+  const frame=!state.player.grounded?(state.player.velocityY<0?5:6):Math.abs(state.player.velocityX)>5?1+Math.floor(state.elapsedSeconds*9)%4:0
+  ctx.save();ctx.translate(state.player.x,state.player.y+(sliding?8:14));ctx.scale(c?.facing??1,1)
+  gouacheSprite(ctx,sliding?'shared-slide-hero':`hero-${frame}`,-18,sliding?-24:-42,36,sliding?24:42);ctx.restore()
   if(cave&&c&&level.entities.some(entity=>entity.kind==='headlamp')) {
     // Subtract each source on a separate layer: overlapping lights form a union.
     lightLayer ??= document.createElement('canvas')
@@ -86,8 +87,9 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   for (const e of level.entities) if (isThemedMechanismKind(e.kind)) {
     const mechanism = state.mechanisms.find(v=>v.id===e.id)
     if (mechanism) drawThemedMechanismFeedback(ctx,level,e,mechanism,view)
+    if (e.kind === 'slideZone') drawThemedSlideFeedback(ctx,level,e,state,view)
   }
   paintMovingMarkedShores(ctx,level,state)
-  paintFlameVents(ctx,state)
+  paintFlameVents(ctx,state,level)
   ctx.restore()
 }

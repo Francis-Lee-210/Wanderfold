@@ -11,6 +11,8 @@ import {
   parsePublicPlayResult,
   parsePublicStage,
   parseResolvedPlaytest,
+  LEVEL_THEMES,
+  UNIVERSAL_TRAVERSAL_COMPONENTS,
 } from '@journalocracy/contracts'
 import { loadLocalEnvironment, readConfig } from '../dist/config.js'
 import { buildApp } from '../dist/app.js'
@@ -95,7 +97,10 @@ async function rawRequest(client, path, body, method = body === undefined ? 'GET
 async function request(client, path, body, method = body === undefined ? 'GET' : 'POST', expected = 200, extraHeaders = {}) {
   const response = await rawRequest(client, path, body, method, extraHeaders)
   const choices = Array.isArray(expected) ? expected : [expected]
-  assert.ok(choices.includes(response.status), `${method} ${safePath(new URL(path, config.authUrl).pathname)} returned ${response.status}; expected ${choices.join(' or ')}`)
+  if (!choices.includes(response.status)) {
+    const error = await response.clone().json().catch(() => ({}))
+    assert.fail(`${method} ${safePath(new URL(path, config.authUrl).pathname)} returned ${response.status} (${error.code ?? 'unknown'}); expected ${choices.join(' or ')}`)
+  }
   return response
 }
 
@@ -167,12 +172,15 @@ async function register(name) {
   return client
 }
 
-const sharedMechanismFixtures = JSON.parse(await readFile(new URL('../../../packages/contracts/fixtures/v2/theme-shared-mechanisms.json', import.meta.url), 'utf8'))
+const universal = process.env.SWAYBOUND_THEME_CHAIN_UNIVERSAL === '1'
+record.fixtureScope = universal ? 'nine components across Paper Theatre and all eight ordinary scenes' : 'six shared mechanisms across three representative scenes'
+const sharedMechanismFixtures = JSON.parse(await readFile(new URL(`../../../packages/contracts/fixtures/v2/${universal ? 'theme-universal-components' : 'theme-shared-mechanisms'}.json`, import.meta.url), 'utf8'))
 function levelFor({ assetPackId, themeId, title }) {
   const fixture = sharedMechanismFixtures.find(entry => entry.document.assetPackId === assetPackId && entry.document.themeId === themeId)
-  assert.ok(fixture, 'A reviewed six-mechanism scene fixture is required')
+  assert.ok(fixture, 'A reviewed scene fixture is required')
   const document = { ...structuredClone(fixture.document), title }
-  assert.equal(document.entities.filter(entity => ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock'].includes(entity.kind)).length, 6)
+  const kinds = universal ? UNIVERSAL_TRAVERSAL_COMPONENTS : ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock']
+  assert.equal(document.entities.filter(entity => kinds.includes(entity.kind)).length, kinds.length)
   const spawn = document.entities.find(entity => entity.kind === 'playerSpawn')
   const goal = document.entities.find(entity => entity.kind === 'goal')
   assert.ok(spawn && goal, 'Protocol fixtures must have a spawn and goal')
@@ -196,20 +204,20 @@ function syntheticCompletion(resolved, durationMs) {
   }
 }
 
-const themes = [
+const themes = universal ? [{assetPackId:'paper-theatre-v1',height:24}, ...Object.entries(LEVEL_THEMES).map(([themeId, theme])=>({assetPackId:theme.assetPackId,themeId,editedThemeId:Object.keys(LEVEL_THEMES).find(id=>id!==themeId && LEVEL_THEMES[id].assetPackId===theme.assetPackId),height:24}))] : [
   { assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-cave', editedThemeId: 'glowworm-outdoor', height: 64 },
   { assetPackId: 'alpine-gouache-v1', themeId: 'alpine-storm', editedThemeId: 'alpine-rain', height: 64, alpine: true },
   { assetPackId: 'round-door-gouache-v1', themeId: 'round-door-volcanic', editedThemeId: 'round-door-pastoral', height: 64 },
 ]
 
 async function verifyTheme(author, reviewer, reader, scenario) {
-  activeTheme = scenario.themeId
-  const title = `Theme protocol fixture ${scenario.themeId}`
+  activeTheme = scenario.themeId ?? 'paper-theatre'
+  const title = `Theme protocol fixture ${activeTheme}`
   const document = levelFor({ ...scenario, title })
   const created = await request(author, '/api/v1/drafts', { requestId: randomUUID(), document }, 'POST', 201)
   const draft = await created.json()
   assert.equal(draft.document.themeId, scenario.themeId)
-  assert.equal(draft.document.dimensions.width, 32)
+  assert.equal(draft.document.dimensions.width, universal ? 64 : 32)
   assert.equal(draft.document.dimensions.height, scenario.height)
   const contentHash = await canonicalHash(document)
   assert.equal(draft.contentHash, contentHash)
@@ -266,6 +274,7 @@ async function verifyTheme(author, reviewer, reader, scenario) {
   assert.deepEqual(publicGrant.document, document)
 
   const editedDocument = { ...document, title: `${title} edited`, themeId: scenario.editedThemeId }
+  if (!scenario.editedThemeId) delete editedDocument.themeId
   if (scenario.alpine) delete editedDocument.alpineBackground
   const editedDraft = await (await request(author, `/api/v1/drafts/${draft.id}`, {
     expectedRevision: 1, document: editedDocument,
@@ -279,6 +288,11 @@ async function verifyTheme(author, reviewer, reader, scenario) {
   assert.equal(sessionState.session.snapshot.contentHash, contentHash)
   assert.equal(sessionState.session.snapshot.assetPackId, scenario.assetPackId)
   assert.equal(sessionState.results.length, 2)
+  // Record only credential availability booleans. Raw PINs and tokens stay out
+  // of evidence even if another integration runner changes the test DB.
+  const storedSession = await services.database.playtestSession.findUnique({ where: {id: playtest.session.id}, select: {pinLookup:true,revokedAt:true,expiresAt:true} })
+  assert.ok(storedSession?.pinLookup, 'The active test session must still own its PIN allocation before re-entry')
+  assert.equal(storedSession.revokedAt, null)
   const resolvedAfterEdit = await parseResolvedPlaytest(await (await resolvePlaytest({ pin: playtest.access.pin })).json(), LOCAL_PLAYTEST_RUNTIME)
   assert.deepEqual(resolvedAfterEdit.snapshot.document, document)
   assert.equal(resolvedAfterEdit.snapshot.contentHash, contentHash)
@@ -321,6 +335,13 @@ async function verifyTheme(author, reviewer, reader, scenario) {
   assert.equal(ownerResults.items[0].versionNumber, 1)
   assert.equal(ownerResults.items[0].clientClaimed, true)
 
+  // Nine scenes exceed the eight-active-session author budget. Each completed
+  // disposable protocol session is explicitly revoked before the next scene.
+  if (universal) {
+    const revoked = await (await request(author, `/api/v1/playtest-sessions/${playtest.session.id}/revoke`, {}, 'POST', 200)).json()
+    assert.equal(revoked.session.state, 'revoked')
+  }
+
   return {
     themeId: scenario.themeId,
     assetPackId: scenario.assetPackId,
@@ -340,6 +361,7 @@ async function verifyTheme(author, reviewer, reader, scenario) {
     publicSyntheticReceiptStatus: 201,
     ownerCanReadReceipt: true,
     otherAccountCannotReadReceipt: readerDenied.status === 404,
+    ...(universal ? {completedFixtureSessionRevoked:true} : {}),
     snapshotHash: contentHash,
   }
 }

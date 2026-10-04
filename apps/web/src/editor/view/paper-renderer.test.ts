@@ -204,7 +204,10 @@ describe('theme artwork with workshop placement previews', () => {
     renderPaperMap(ctx, size, view, { ...createLevelV2(), assetPackId: 'glowworm-gouache-v1', entities: [placed] }, {
       ...overlay, move: { ids: [placed.id], dx: 1, dy: -1, entities: [resolved], valid: true },
     })
-    expect(vi.mocked(gouacheEntity).mock.calls.map(([, entity]) => [entity.x, entity.y])).toEqual([[9, 8], [9, 7]])
+    expect(gouacheEntity).not.toHaveBeenCalled()
+    expect(vi.mocked(gouacheSprite).mock.calls.filter(([, role]) => role === 'shared-spike')).toHaveLength(2)
+    expect(ctx.translate).toHaveBeenCalledWith(9 * 32 + 16, 8 * 32 + 16)
+    expect(ctx.translate).toHaveBeenCalledWith(9 * 32 + 16, 7 * 32 + 16)
     expect(ctx.strokeRect).toHaveBeenCalledWith(9 * 32, 7 * 32, 32, 32)
   })
 

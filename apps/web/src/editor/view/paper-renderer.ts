@@ -241,7 +241,7 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   }
   const drawEntity = (item: LevelEntity, selected: boolean, preview = false, valid?: boolean, previewDocument = document) => {
     if (gouache && isThemedMechanismKind(item.kind)) {
-      drawThemedMechanism(ctx, document, item, {
+      drawThemedMechanism(ctx, previewDocument, item, {
         view: { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE },
         outline: valid === false ? PAPER.danger : valid === true ? PAPER.moss : undefined,
       })
@@ -308,8 +308,8 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   for (const item of document.entities) {
     const selected = overlay.selectedIds.includes(item.id)
     const trackVisible = item.track.length && Math.min(...item.track.map(p => p.x)) <= x1 && Math.max(...item.track.map(p => p.x)) + item.width >= x0 && Math.min(...item.track.map(p => p.y)) <= y1 && Math.max(...item.track.map(p => p.y)) + item.height >= y0
-    if (!overview && trackVisible && (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator')) vehicleTrack(ctx, item, y0*TILE, y1*TILE)
-    else if (!overview && trackVisible && !(gouache && item.kind === 'railPlatform')) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
+    if (!overview && trackVisible && (item.kind === 'ferryPlatform' || (!gouache && item.kind === 'tiltElevator'))) vehicleTrack(ctx, item, y0*TILE, y1*TILE)
+    else if (!overview && trackVisible && !(gouache && (item.kind === 'railPlatform' || item.kind === 'tiltElevator'))) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
     const markedShore = markedShoreBounds(item)
     if ((selected || overlay.activation) && markedShore) activationArea(ctx, markedShore, selected)
     const ceilingVisible = item.kind === 'lowArch' && lowArchSolidRects(item).some(column => column.right >= x0 && column.left <= x1 && column.bottom >= y0 && column.top <= y1)

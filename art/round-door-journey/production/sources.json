@@ -1115,5 +1115,381 @@
       "shared-gate-frame": "gate-frame",
       "shared-gate-leaf": "gate-leaf"
     }
+  },
+  {
+    "id": "universal-components-v1",
+    "file": "universal-components-v1.png",
+    "source": "/Users/LITC/.codex/generated_images/01a10439-98a0-7f53-91e6-f4e50544a736/exec-677f9f1e-2cd7-413c-952a-395e565884a1.png",
+    "prompt": "prompts/universal-components-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "23bbbb78835227fe6642980eec3b44d53747f4296d58122886fa581ea671e5a6",
+    "promptSha256": "4698633341ca3e03d0512569c2fd2b22926072e9ae1b3ab6049dce6c55d4fd3a",
+    "references": [
+      "art/round-door-journey/production/masters/shared-mechanisms-v1.png",
+      "art/round-door-journey/production/masters/hero-bare-v1.png"
+    ],
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+      "art/round-door-journey/production/masters/hero-bare-v1.png": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+    },
+    "sprites": {
+      "shared-vent": [
+        145,
+        128,
+        327,
+        191
+      ],
+      "shared-compass-ring": [
+        621,
+        18,
+        295,
+        301
+      ],
+      "shared-spike": [
+        1174,
+        22,
+        170,
+        297
+      ],
+      "volcanic-shared-vent": [
+        137,
+        477,
+        342,
+        179
+      ],
+      "volcanic-shared-compass-ring": [
+        622,
+        352,
+        293,
+        303
+      ],
+      "volcanic-shared-spike": [
+        1172,
+        354,
+        181,
+        302
+      ],
+      "shared-slide-hero": [
+        115,
+        721,
+        380,
+        269
+      ],
+      "volcanic-shared-slide-hero": [
+        115,
+        721,
+        380,
+        269
+      ]
+    },
+    "cropReview": {
+      "method": "Read-only native alpha > 1 tight isolated-object measurement and visual review. Rectangles include painted support roots; original RGBA pixels remain unchanged."
+    },
+    "anchors": {
+      "shared-slide-hero": {
+        "feet": 269,
+        "height": 269,
+        "pivot": 190
+      },
+      "volcanic-shared-slide-hero": {
+        "feet": 269,
+        "height": 269,
+        "pivot": 190
+      }
+    },
+    "grid": [
+      7,
+      1
+    ],
+    "cells": [
+      [
+        145,
+        128,
+        327,
+        191
+      ],
+      [
+        621,
+        18,
+        295,
+        301
+      ],
+      [
+        1174,
+        22,
+        170,
+        297
+      ],
+      [
+        137,
+        477,
+        342,
+        179
+      ],
+      [
+        622,
+        352,
+        293,
+        303
+      ],
+      [
+        1172,
+        354,
+        181,
+        302
+      ],
+      [
+        115,
+        721,
+        380,
+        269
+      ]
+    ]
+  },
+  {
+    "id": "universal-flames-v1",
+    "file": "universal-flames-v1.png",
+    "source": "/Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/art/round-door-journey/production/masters/flame-frames-v1.png",
+    "prompt": "prompts/universal-flames-v1.txt",
+    "tool": "byte-identical source reuse",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "promptSha256": "3d3beba02ec2e1aeac653630d35b466343815379e6c5d45f6f4782a791c5f199",
+    "references": [
+      "art/round-door-journey/production/masters/flame-frames-v1.png"
+    ],
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/flame-frames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+    },
+    "sprites": {
+      "shared-flame-0": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "shared-flame-1": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "shared-flame-2": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "shared-flame-3": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "shared-flame-4": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "shared-flame-5": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "volcanic-shared-flame-0": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "volcanic-shared-flame-1": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "volcanic-shared-flame-2": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "volcanic-shared-flame-3": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "volcanic-shared-flame-4": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "volcanic-shared-flame-5": [
+        1024,
+        512,
+        512,
+        512
+      ]
+    },
+    "anchors": {
+      "shared-flame-0": {
+        "feet": 499,
+        "height": 350,
+        "pivot": 265.5
+      },
+      "shared-flame-1": {
+        "feet": 499,
+        "height": 433,
+        "pivot": 252.5
+      },
+      "shared-flame-2": {
+        "feet": 500,
+        "height": 477,
+        "pivot": 264
+      },
+      "shared-flame-3": {
+        "feet": 488,
+        "height": 454,
+        "pivot": 287.5
+      },
+      "shared-flame-4": {
+        "feet": 488,
+        "height": 433,
+        "pivot": 283
+      },
+      "shared-flame-5": {
+        "feet": 487,
+        "height": 386,
+        "pivot": 281.5
+      },
+      "volcanic-shared-flame-0": {
+        "feet": 499,
+        "height": 350,
+        "pivot": 265.5
+      },
+      "volcanic-shared-flame-1": {
+        "feet": 499,
+        "height": 433,
+        "pivot": 252.5
+      },
+      "volcanic-shared-flame-2": {
+        "feet": 500,
+        "height": 477,
+        "pivot": 264
+      },
+      "volcanic-shared-flame-3": {
+        "feet": 488,
+        "height": 454,
+        "pivot": 287.5
+      },
+      "volcanic-shared-flame-4": {
+        "feet": 488,
+        "height": 433,
+        "pivot": 283
+      },
+      "volcanic-shared-flame-5": {
+        "feet": 487,
+        "height": 386,
+        "pivot": 281.5
+      }
+    },
+    "inkBounds": {
+      "shared-flame-0": [
+        178,
+        149,
+        353,
+        499
+      ],
+      "shared-flame-1": [
+        96,
+        66,
+        409,
+        499
+      ],
+      "shared-flame-2": [
+        134,
+        23,
+        394,
+        500
+      ],
+      "shared-flame-3": [
+        127,
+        34,
+        448,
+        488
+      ],
+      "shared-flame-4": [
+        99,
+        55,
+        467,
+        488
+      ],
+      "shared-flame-5": [
+        204,
+        101,
+        359,
+        487
+      ],
+      "volcanic-shared-flame-0": [
+        178,
+        149,
+        353,
+        499
+      ],
+      "volcanic-shared-flame-1": [
+        96,
+        66,
+        409,
+        499
+      ],
+      "volcanic-shared-flame-2": [
+        134,
+        23,
+        394,
+        500
+      ],
+      "volcanic-shared-flame-3": [
+        127,
+        34,
+        448,
+        488
+      ],
+      "volcanic-shared-flame-4": [
+        99,
+        55,
+        467,
+        488
+      ],
+      "volcanic-shared-flame-5": [
+        204,
+        101,
+        359,
+        487
+      ]
+    },
+    "grid": [
+      3,
+      2
+    ],
+    "cropReview": {
+      "method": "Reused the six approved 512x512 flame cells and original alpha > 100 ink bounds/feet/pivot. Source pixels unchanged."
+    }
   }
 ]

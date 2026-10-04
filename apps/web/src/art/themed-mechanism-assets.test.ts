@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { LEVEL_THEMES } from '@journalocracy/contracts'
-import { sharedMechanismAssets } from './themed-mechanism-assets'
+import { loadSharedMechanismImages, sharedMechanismAssets } from './themed-mechanism-assets'
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules() })
 const packs = ['glowworm', 'alpine', 'round-door'] as const
@@ -64,7 +64,7 @@ it.each(Object.entries(LEVEL_THEMES))('has exported artwork for every renderer r
     sprites: Record<string, { asset: string; rect: [number, number, number, number] }>
   }
   const prefix = scene === 'alpine-rain' ? 'rain-' : scene === 'round-door-volcanic' ? 'volcanic-' : ''
-  const roles = ['deck', 'resonance', 'rhythm', 'rail-fitting'].map(role => `${prefix}shared-${role}`)
+  const roles = ['deck', 'resonance', 'rhythm', 'rail-fitting', 'vent', 'compass-ring', 'spike', 'slide-hero', ...Array.from({ length: 6 }, (_, i) => `flame-${i}`)].map(role => `${prefix}shared-${role}`)
   roles.push(...(folder === 'round-door' ? ['gate-frame', 'gate-leaf'] : [`${prefix}shared-gate-frame`, `${prefix}shared-gate-leaf`]))
   for (const role of roles) {
     const sprite = manifest.sprites[role]
@@ -76,5 +76,29 @@ it.each(Object.entries(LEVEL_THEMES))('has exported artwork for every renderer r
     expect(x, role).toBeGreaterThanOrEqual(0); expect(y, role).toBeGreaterThanOrEqual(0)
     expect(x + width, role).toBeLessThanOrEqual(file.width); expect(y + height, role).toBeLessThanOrEqual(file.height)
   }
-  expect([...sharedMechanismAssets(manifest)]).toEqual(['shared-mechanisms-v1'])
+  expect([...sharedMechanismAssets(manifest)].sort()).toEqual(['shared-mechanisms-v1', `universal-components-v${folder === 'alpine' ? 2 : 1}`, 'universal-flames-v1'].sort())
+})
+
+it('decodes only requested role sheets and can extend an already warm request', async () => {
+  const paths: string[] = []
+  vi.stubGlobal('Image', class { onload: (() => void) | null = null; set src(path: string) { paths.push(path); queueMicrotask(() => this.onload?.()) } })
+  const pack = { files: { old: { file: 'old.png', deferred: true }, traversal: { file: 'traversal.png', deferred: true }, flames: { file: 'flames.png', deferred: true } },
+    sprites: { 'shared-deck': { asset: 'old' }, 'shared-vent': { asset: 'traversal' }, 'shared-spike': { asset: 'traversal' }, 'shared-flame-0': { asset: 'flames' } } }
+  const images = new Map<string, HTMLImageElement>()
+  await loadSharedMechanismImages(pack, images, '/art/example', ['shared-deck'])
+  expect(paths).toEqual(['/art/example/old.png'])
+  await Promise.all([loadSharedMechanismImages(pack, images, '/art/example', ['shared-vent']), loadSharedMechanismImages(pack, images, '/art/example', ['shared-spike'])])
+  expect(paths).toEqual(['/art/example/old.png', '/art/example/traversal.png'])
+  await loadSharedMechanismImages(pack, images, '/art/example', ['shared-flame-0'])
+  expect(paths).toEqual(['/art/example/old.png', '/art/example/traversal.png', '/art/example/flames.png'])
+})
+
+it('loads Paper flame pixels without acquiring the Round Door map or story assets', async () => {
+  const paths: string[] = [], metadata = { files: { 'flame-frames-v1': { file: 'flames.png' }, 'hero-bare-v1': { file: 'hero.png' }, 'terrain-props-v1': { file: 'terrain.png' } },
+    sprites: { 'flame-1': { asset: 'flame-frames-v1', rect: [0, 0, 32, 32] } }, terrainThemes: {}, inkBounds: {}, anchors: {} }
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => metadata })))
+  vi.stubGlobal('Image', class { onload: (() => void) | null = null; set src(path: string) { paths.push(path); queueMicrotask(() => this.onload?.()) } })
+  const { loadRoundDoorFlames } = await import('./round-door-pack')
+  await Promise.all([loadRoundDoorFlames(), loadRoundDoorFlames()])
+  expect(paths).toEqual(['/art/round-door/flames.png'])
 })

@@ -2,8 +2,8 @@
 
 Issue #55. The selected [concepts](../p1/SELECTION.md), short ochre parka,
 diamond hood and opaque gouache treatment define the final visual baseline.
-The current runtime pack has 97 Mobile masters / 103 named frames and 18 Web
-masters / 77 frames. `masters/` also retains nine geology inputs needed to
+The current runtime pack has 99 Mobile masters / 123 named frames and 20 Web
+masters / 97 frames. `masters/` also retains nine geology inputs needed to
 reproduce the official mountains; these are not runtime overlays.
 
 `sources.json` records exact prompts, tool outputs and references. All painted
@@ -59,5 +59,22 @@ and rail fitting remain side-view world objects.
 All source pixels and alpha are preserved byte-for-byte. Both client manifests
 include `sharedGateOpenings` for the central door bay; upper pulley fittings are
 frame overlays. This atlas is `deferred: true` and adds 6 MiB of source RGBA only
-when requested. Current exports are 97 Mobile masters / 103 named frames and
-18 Web masters / 77 frames; existing scenery crops and files are unchanged.
+when requested. This describes the original shared-six addition; its scenery
+crops and files remain unchanged.
+
+## Universal traversal
+
+`universal-components-v2` adds tight measured snow/wet vent, brass compass ring,
+supported rock fang and crouched traveller crops. The first native RGBA output
+and exact prompt remain archived as `universal-components-v1`; a targeted edit
+replaced its tall vents with low upward-facing openings. `sources.json` records
+both generations, their references, prompt/master hashes and crop review. The
+archived candidate is excluded from client exports.
+
+`universal-flames-v1` copies the existing approved six orange flame frames
+byte-for-byte, with their original ink bounds/feet/pivots. No raster pixels
+were changed during export or measurement. These two deferred 1536×1024 atlases
+add 12 MiB of source RGBA only when the corresponding map kinds request them.
+Current exports are 99 Mobile masters / 123 frames and 20 Web masters / 97
+frames. Direction, warnings, charging, catches and elevator state are runtime
+cues shared by the ordinary Workshop renderers.
