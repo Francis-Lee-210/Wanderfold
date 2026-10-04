@@ -17,6 +17,7 @@ import 'media_features.dart';
 class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
   MediaSensorDevice({
     this.experimentalEchoCancellation = false,
+    this.extractPitch = true,
     SensorDevice? native,
     AudioRecorder Function()? recorderFactory,
     int Function()? clockUs,
@@ -48,6 +49,7 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
 
   /// Opt-in P2 capture experiment; existing campaign capture remains unchanged.
   final bool experimentalEchoCancellation;
+  final bool extractPitch;
   final AudioRecorder Function() _recorderFactory;
   final int Function() _clock;
   final _events = StreamController<Object>.broadcast(sync: true);
@@ -187,7 +189,7 @@ class MediaSensorDevice with WidgetsBindingObserver implements SensorDevice {
         ),
       );
       if (!_current(generation)) return;
-      final pcm = PcmFeatureExtractor();
+      final pcm = PcmFeatureExtractor(extractPitch: extractPitch);
       var bytesReceived = 0;
       int? lastReceipt;
       _audioSubscription = stream.listen(

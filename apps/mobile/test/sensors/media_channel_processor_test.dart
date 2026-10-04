@@ -30,6 +30,43 @@ void main() {
     }
   }
 
+  test(
+    'silent PCM can calibrate and does not erase the baseline between sounds',
+    () {
+      for (var t = 0; t <= 2000000; t += 50000) {
+        audio(t, rms: 0);
+      }
+      expect(
+        value(audio(2050000, rms: .03), ChannelSource.audioPulse).value,
+        1,
+      );
+      for (var t = 2100000; t <= 3000000; t += 50000) {
+        expect(
+          value(audio(t, rms: 0), ChannelSource.audioPulse).state,
+          SensorSignalState.ready,
+        );
+      }
+      expect(
+        value(audio(3050000, rms: .03), ChannelSource.audioPulse).value,
+        1,
+      );
+    },
+  );
+  test('a clipped sound cannot erase an established baseline', () {
+    noiseBaseline();
+    expect(
+      value(
+        audio(2050000, rms: .8, clipped: .1),
+        ChannelSource.audioPulse,
+      ).value,
+      1,
+    );
+    expect(
+      value(audio(2100000), ChannelSource.audioPulse).state,
+      SensorSignalState.ready,
+    );
+    expect(value(audio(2200000, rms: .03), ChannelSource.audioPulse).value, 1);
+  });
   test('audio first calibrates, then produces a rearmed onset rather than repeated pulses', () {
     expect(
       audio(0).every((s) => s.state == SensorSignalState.calibrating),
@@ -68,7 +105,7 @@ void main() {
       SensorSignalIssue.audioClipped,
     );
     expect(
-      value(audio(700000, rms: 0), ChannelSource.audioPulse).issue,
+      value(audio(700000, quality: 0), ChannelSource.audioPulse).issue,
       SensorSignalIssue.audioMissing,
     );
     expect(
@@ -168,14 +205,12 @@ void main() {
       },
     );
   });
-  test('constant, clipped, poor-quality and gapped audio require a fresh noise baseline', () {
-    for (final defect in ['constant', 'clipped', 'quality', 'gap']) {
+  test('poor-quality and gapped audio require a fresh noise baseline', () {
+    for (final defect in ['quality', 'gap']) {
       features.reset();
       noiseBaseline();
       final invalid = audio(
         defect == 'gap' ? 3000000 : 2050000,
-        rms: defect == 'constant' ? 0 : 0.003,
-        clipped: defect == 'clipped' ? 0.5 : 0,
         quality: defect == 'quality' ? 0 : 1000,
       );
       expect(invalid.every((s) => s.state != SensorSignalState.ready), true);

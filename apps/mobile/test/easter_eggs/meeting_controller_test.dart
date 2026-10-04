@@ -19,6 +19,7 @@ class _Capture extends CavernCapture {
     bool caveAmbience = false,
     bool heading = false,
     bool rotation = false,
+    bool preserveRecordingRoute = false,
     String? ambienceAssetOverride,
     String? checkpointSound,
   }) {
@@ -31,6 +32,7 @@ class _Capture extends CavernCapture {
       caveAmbience: caveAmbience,
       heading: heading,
       rotation: rotation,
+      preserveRecordingRoute: preserveRecordingRoute,
       ambienceAssetOverride: ambienceAssetOverride,
     );
   }

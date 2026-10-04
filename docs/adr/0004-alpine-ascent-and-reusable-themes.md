@@ -155,3 +155,23 @@ scores without any rain or wind layer. Camp's warm melody and the summit score
 remain unchanged. Existing asset paths and region hashes remain stable. The
 recording-compatible playback route, Music/Sound effects separation and
 physical microphone acceptance requirements above remain in force.
+
+## 2026-10-04 cross-platform microphone and loudness follow-up
+
+The owner's subsequent device review reports missed voice/clap triggers and
+quieter ascent scenes on either side of Mountain Camp. This supersedes the
+voice-processing part of the earlier audio amendment. Chapter 5 now captures
+unprocessed PCM (no voice-chat echo/noise suppression or automatic gain) and
+uses the bounded, calibrated energy detector to reject the background. This
+also avoids iOS voice processing's attenuation of separately played music;
+[Apple describes that behavior in WWDC23](https://developer.apple.com/videos/play/wwdc2023/10235/).
+No microphone is started in the camp or summit merely to equalize playback.
+Alpine uses the same recording-compatible playback category across all six
+regions, with independent Music and Sound effects controls.
+
+All background routes share the prior Foothills reference of -46 integrated
+LUFS at master volume 100%; First Snow's former extra -2 dB compensation is
+removed. PCM assets and musical dynamics are unchanged. The existing generated
+measurement profile and hash checks remain authoritative for digital gains.
+Real speaker/headphone loudness and acoustic feedback rejection require a new
+physical-device listening pass; those are not inferred from the unit tests.

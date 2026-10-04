@@ -65,9 +65,7 @@ void main() {
       expect(c.capture.session.running, !c.run.section.scenic);
       expect(
         player.context!.iOS.category,
-        c.microphone
-            ? AVAudioSessionCategory.playAndRecord
-            : AVAudioSessionCategory.ambient,
+        AVAudioSessionCategory.playAndRecord,
       );
       await c.pause(save: false);
       expect(player.audible, false);

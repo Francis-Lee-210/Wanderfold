@@ -5,8 +5,8 @@ import 'package:swaybound_sensors/swaybound_sensors.dart';
 import '../../levels/component_catalogue.dart';
 import '../../sensors/sensor_features.dart';
 
-/// Water-envelope-v2, validated in the P2 native trial. This is an onset
-/// detector, not speech recognition. Older campaign stages keep their detector.
+/// Chapter 5 energy-envelope onset detector, evolved from the P2 trial.
+/// It performs no speech recognition. Older chapters retain their detector.
 class CavernSoundFeatures extends SensorFeatures {
   CavernSoundFeatures(
     super.sources, {
@@ -130,7 +130,7 @@ class CavernSoundDetector {
   static const calibrationUs = 2000000;
   static const minimumRms = .004;
   final _calibration = <double>[];
-  int? _first, _last, _candidate, _quietSince;
+  int? _first, _last, _quietSince, _lastQuiet;
   int _lastPulse = -1000000;
   int _candidateSamples = 0;
   double? _threshold;
@@ -140,12 +140,21 @@ class CavernSoundDetector {
   double? get threshold => _threshold;
   void reset() {
     _calibration.clear();
-    _first = _last = _candidate = _quietSince = null;
+    _first = _last = _quietSince = _lastQuiet = null;
     _lastPulse = -1000000;
     _candidateSamples = 0;
     _threshold = null;
     _rearm = 0;
     _armed = false;
+  }
+
+  void _discardOldQuiet(int time) {
+    // Ignore a brief knock without throwing away nearly two seconds of quiet.
+    // Sustained noise (or a real stream gap handled above) starts over.
+    if (_lastQuiet == null || time - _lastQuiet! > 150000) {
+      _calibration.clear();
+      _first = _lastQuiet = null;
+    }
   }
 
   /// Values are PCM-derived RMS/clipping, never retained audio buffers.
@@ -154,7 +163,6 @@ class CavernSoundDetector {
     final gap = _last == null ? 0 : r.timestampUs - _last!;
     if (gap > 500000) reset();
     if (gap > 100000) {
-      _candidate = null;
       _candidateSamples = 0;
       _quietSince = null;
     }
@@ -195,15 +203,21 @@ class CavernSoundDetector {
         calibrationRemainingMs: remaining,
       ),
     ];
-    if (r.quality < 500 || clipped >= .02) {
+    // A clear clap may saturate the mic briefly. Once calibrated, its energy
+    // can still be a valid onset; clipping must never train the noise floor.
+    final clearOnset = _threshold != null && rms >= _threshold! * 3;
+    if (r.quality < 500 || (clipped >= .02 && !clearOnset)) {
       // One loud/clipped window must not erase an already measured background.
-      _candidate = null;
       _candidateSamples = 0;
       _quietSince = null;
       _armed = false;
       if (_threshold == null) {
-        _calibration.clear();
-        _first = null;
+        if (r.quality < 500) {
+          _calibration.clear();
+          _first = _lastQuiet = null;
+        } else {
+          _discardOldQuiet(r.timestampUs);
+        }
       }
       return signals(
         state: SensorSignalState.degraded,
@@ -217,8 +231,7 @@ class CavernSoundDetector {
     }
     if (_threshold == null) {
       if (rms > .1) {
-        _calibration.clear();
-        _first = null;
+        _discardOldQuiet(r.timestampUs);
         return signals(
           state: SensorSignalState.degraded,
           reason: 'Background too loud for calibration. Lower playback volume and restart.',
@@ -226,6 +239,7 @@ class CavernSoundDetector {
         );
       }
       _first ??= r.timestampUs;
+      _lastQuiet = r.timestampUs;
       _calibration.add(rms);
       if (_calibration.length > 256) _calibration.removeAt(0);
       final remaining = math.max(0, calibrationUs - (r.timestampUs - _first!));
@@ -234,15 +248,23 @@ class CavernSoundDetector {
           state: SensorSignalState.calibrating,
           reason:
               'Stay quiet for ${((remaining + 999999) ~/ 1000000)} s. Listening to the cave.',
-          remaining: (remaining / 1000).ceil(),
+          remaining: math.max(
+            (remaining / 1000).ceil(),
+            math.max(0, 40 - _calibration.length) * 50,
+          ),
         );
       }
       final sorted = [..._calibration]..sort();
       final upperBackground = sorted[((sorted.length - 1) * .90).round()];
-      // Learn both steady flow and the strongest drip heard during calibration.
+      // Keep ordinary drips below the onset threshold, but cap a single
+      // knock's contribution relative to the sustained background. Otherwise
+      // one sound during warmup can make every later voice/clap unreachable.
       _threshold = math.max(
         minimumRms,
-        math.max(upperBackground * 4, sorted.last * 1.8),
+        math.max(
+          upperBackground * 4,
+          math.min(sorted.last * 1.8, upperBackground * 8),
+        ),
       );
       _rearm = _threshold! * .5;
       _calibration.clear();
@@ -250,7 +272,6 @@ class CavernSoundDetector {
       return signals(reason: 'Calibrated with water; make a short sound.');
     }
     if (rms <= _rearm) {
-      _candidate = null;
       _candidateSamples = 0;
       _quietSince ??= r.timestampUs;
       if (r.timestampUs - _quietSince! >= 150000) _armed = true;
@@ -262,7 +283,6 @@ class CavernSoundDetector {
     }
     _quietSince = null;
     if (rms < _threshold! || !_armed) {
-      _candidate = null;
       _candidateSamples = 0;
       return signals(
         reason: _armed
@@ -270,15 +290,14 @@ class CavernSoundDetector {
             : 'Let the sound fall before repeating.',
       );
     }
-    _candidate ??= r.timestampUs;
     _candidateSamples++;
-    // Each derived window is 50 ms. Require two fresh windows (~100 ms of
-    // sound), not repeated reads of one sample or a single leaking drip peak.
-    final sustained =
-        _candidateSamples >= 2 && r.timestampUs - _candidate! >= 45000;
+    // Each distinct PCM window already represents 50 ms of captured sound.
+    // Callback jitter must not turn two real windows into less than 100 ms.
+    // A strong single-window clap also counts; weaker drip peaks still need
+    // confirmation. Duplicate timestamps were rejected above.
+    final sustained = clearOnset || _candidateSamples >= 2;
     final pulse = sustained && r.timestampUs - _lastPulse >= 450000;
     if (sustained) {
-      _candidate = null;
       _candidateSamples = 0;
       _armed = false;
       if (pulse) _lastPulse = r.timestampUs;

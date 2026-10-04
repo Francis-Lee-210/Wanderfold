@@ -26,7 +26,10 @@ class CavernCapture extends ChangeNotifier {
   }) : _ambienceFactory = ambienceFactory ?? AudioPlayer.new,
        _feedbackFactory = feedbackFactory ?? AudioPlayer.new {
     session = SensorSession(
-      device: device ?? MediaSensorDevice(experimentalEchoCancellation: true),
+      // Gameplay uses an energy envelope, not voice-chat processing: platform
+      // speech suppression can remove claps and iOS voice processing ducks
+      // our separately played music. Calibrate against the audible background.
+      device: device ?? MediaSensorDevice(extractPitch: false),
       origin: WorldInputOrigin.native,
       clockUs: clockUs,
       featuresFactory: (sources) => CavernSoundFeatures(
@@ -104,10 +107,13 @@ class CavernCapture extends ChangeNotifier {
     bool caveAmbience = false,
     bool heading = false,
     bool rotation = false,
+    bool preserveRecordingRoute = false,
     String? ambienceAssetOverride,
     String? checkpointSound,
   }) {
     final generation = ++_generation;
+    final recordingPlayback =
+        microphone || caveAmbience || preserveRecordingRoute;
     final op = _tail.then((_) async {
       if (_closed || generation != _generation) return;
       error = null;
@@ -118,8 +124,8 @@ class CavernCapture extends ChangeNotifier {
               ? 'audio/glowworm-cave-water.wav'
               : 'audio/ambient.wav');
       try {
-        // Record's voice-processing engine shares AVAudioSession with playback.
-        // Finish its teardown before applying another playback configuration.
+        // Capture shares AVAudioSession with playback. Finish its teardown
+        // before applying another playback configuration.
         await session.stop();
         if (_closed || generation != _generation) return;
         _feedbackGuard.reset();
@@ -136,10 +142,10 @@ class CavernCapture extends ChangeNotifier {
                   audioFocus: AndroidAudioFocus.none,
                 ),
                 iOS: AudioContextIOS(
-                  category: microphone || caveAmbience
+                  category: recordingPlayback
                       ? AVAudioSessionCategory.playAndRecord
                       : AVAudioSessionCategory.ambient,
-                  options: microphone || caveAmbience
+                  options: recordingPlayback
                       ? {
                           AVAudioSessionOptions.defaultToSpeaker,
                           AVAudioSessionOptions.allowBluetooth,
@@ -174,13 +180,12 @@ class CavernCapture extends ChangeNotifier {
                   audioFocus: AndroidAudioFocus.none,
                 ),
                 iOS: AudioContextIOS(
-                  // Keep the same route throughout the cave, including the
-                  // river where capture is off. Switching to ambient after
-                  // voice processing can fail while iOS releases that route.
-                  category: microphone || caveAmbience
+                  // Keep one recording-compatible speaker route through the
+                  // cave and mountain, including rests without microphone input.
+                  category: recordingPlayback
                       ? AVAudioSessionCategory.playAndRecord
                       : AVAudioSessionCategory.ambient,
-                  options: microphone || caveAmbience
+                  options: recordingPlayback
                       ? {
                           AVAudioSessionOptions.defaultToSpeaker,
                           AVAudioSessionOptions.allowBluetooth,

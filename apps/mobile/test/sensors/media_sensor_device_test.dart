@@ -3,8 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/sensors/media_sensor_device.dart';
+import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:record/record.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 
@@ -160,6 +162,29 @@ void main() {
       expect(reading.values[3], greaterThan(0.95));
     },
   );
+  test('Chapter 5 avoids voice-chat ducking, clap suppression and unused pitch work', () async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final name in [
+      'swaybound/sensors/methods',
+      'swaybound/sensors/events',
+    ]) {
+      final channel = MethodChannel(name);
+      messenger.setMockMethodCallHandler(channel, (_) async => null);
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    }
+    final capture = CavernCapture();
+    final source = capture.session.device as MediaSensorDevice;
+    expect(source.extractPitch, false);
+    expect(source.experimentalEchoCancellation, false);
+    await capture.close();
+    // The default configuration actually passed to the recorder retains raw
+    // onset energy on both platforms, without gain or speech suppression.
+    await device.start({SensorFamily.microphone}, 1);
+    expect(recorder.config!.echoCancel, false);
+    expect(recorder.config!.noiseSuppress, false);
+    expect(recorder.config!.autoGain, false);
+  });
   test('P2 processing is opt-in and keeps PCM derived-only capture', () async {
     final experimental = MediaSensorDevice(
       native: FixtureNative(),

@@ -3,7 +3,7 @@
 const backgroundMusicGains = <String, double>{
   'audio/alpine-rain.wav': 0.253513,
   'audio/alpine-refuge.wav': 0.199297,
-  'audio/alpine-wind.wav': 0.210378,
+  'audio/alpine-wind.wav': 0.264850,
   'audio/ambient.wav': 0.150314,
   'audio/chapter5-birds.wav': 0.300608,
   'audio/chapter5-cliffs.wav': 0.273527,
