@@ -8,6 +8,7 @@ import 'package:journalocracy_mobile/gameplay/audio/background_music.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 class PlayerProbe extends Fake implements AudioPlayer {
+  void Function(PlayerProbe)? onPlay;
   final plays = <String>[];
   final volumes = <double>[];
   final positions = <Duration?>[];
@@ -48,6 +49,7 @@ class PlayerProbe extends Fake implements AudioPlayer {
     volumes.add(volume!);
     context = ctx;
     audible = true;
+    onPlay?.call(this);
   }
 
   @override
@@ -83,6 +85,51 @@ void main() {
       player.failStop = false;
     }
     await audio.dispose();
+  });
+
+  test('Android death effects do not permanently take focus from the music loop', () async {
+    await audio.setScene(active: true, music: true);
+    // audioplayers_android pauses the previous player on permanent focus loss;
+    // ending the new effect does not restart that previous player.
+    for (final player in players) {
+      player.onPlay = (owner) {
+        if (owner.context!.android.audioFocus == AndroidAudioFocus.gain) {
+          for (final other in players.where((p) => p != owner)) {
+            other.audible = false;
+          }
+        }
+      };
+    }
+    for (final cue in [
+      ...List.filled(4, SoundCue.death),
+      SoundCue.checkpoint,
+      SoundCue.mechanismSuccess,
+      SoundCue.gate,
+      SoundCue.completion,
+    ]) {
+      await audio.play(cue);
+      for (final effect in players.skip(1)) {
+        await effect.stop();
+      }
+      await audio.setScene(active: true, music: true); // Respawn into play.
+      expect(players.first.audible, isTrue);
+      expect(players.first.plays, [
+        'audio/ambient.wav',
+      ], reason: 'Keep the loop continuous, without restarting on each cue.');
+    }
+    expect(players.first.context!.android.audioFocus, AndroidAudioFocus.gain);
+    expect(
+      players
+          .skip(1)
+          .every((player) => player.context!.iOS == players.first.context!.iOS),
+      isTrue,
+      reason:
+          'iOS retains the same ambient audio session for music and effects.',
+    );
+    await audio.stop();
+    expect(players.every((p) => !p.audible), isTrue);
+    await audio.setScene(active: true, music: true);
+    expect(players.first.audible, isTrue);
   });
 
   test('fixed pool plays original cues; music, effects and haptics are independent', () async {

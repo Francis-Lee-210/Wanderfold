@@ -32,6 +32,12 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
       stayAwake: false,
     ),
   );
+  // Effects belong to the already-active game. Requesting permanent Android
+  // focus for each pooled player pauses the music owner, which the native
+  // backend does not resume when that short effect ends.
+  static final _effectContext = context.copy(
+    android: context.android.copy(audioFocus: AndroidAudioFocus.none),
+  );
 
   Future<void> _enqueue(Future<void> Function() work) {
     final result = _tail.then((_) => work());
@@ -48,7 +54,7 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
     for (var i = 0; i < 4; i++) {
       if (_players.length <= i) _players.add(_createPlayer());
       final player = _players[i];
-      await player.setAudioContext(context);
+      await player.setAudioContext(i == 0 ? context : _effectContext);
       await player.setReleaseMode(i == 0 ? ReleaseMode.loop : ReleaseMode.stop);
     }
     _ready = true;
@@ -182,7 +188,7 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
       await player.play(
         AssetSource(asset),
         volume: _settings.volume / 100,
-        ctx: context,
+        ctx: _effectContext,
       );
     });
   }
