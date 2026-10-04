@@ -118,6 +118,14 @@ class _ReleasingDevice extends FakeDevice {
   }
 }
 
+Future<void> _calibrate(WidgetTester tester, FakeDevice device) async {
+  for (var i = 0; i < 65; i++) {
+    device.time += 50000;
+    device.emit(SensorReadingKind.audioFeatures, [.001, 0, 0, 0]);
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   for (final arrival in ['cruise', 'skip', 'resume']) {
@@ -178,24 +186,33 @@ void main() {
       expect(controller.capture.session.running, false);
     });
   }
-  test(
+  testWidgets(
     'Android cave playback cannot interrupt music or microphone capture',
-    () async {
+    (tester) async {
       final focus = _AudioFocus();
       final water = _Water(focus), device = _RecordingDevice(focus);
       final cue = _FocusCue(focus);
       final capture = CavernCapture(
         device: device,
+        clockUs: () => device.time,
         ambienceFactory: () => water,
         feedbackFactory: () => cue,
       );
-      addTearDown(capture.close);
-      Future<void> start(bool microphone) => capture.start(
-        microphone: microphone,
-        tilt: microphone,
-        caveAmbience: true,
-        checkpointSound: 'audio/chapter5-checkpoint-5-1-entrance.wav',
-      );
+      addTearDown(() async {
+        final closing = capture.close();
+        await tester.pump();
+        await closing;
+      });
+      Future<void> start(bool microphone) async {
+        await capture.start(
+          microphone: microphone,
+          tilt: microphone,
+          caveAmbience: true,
+          checkpointSound: 'audio/chapter5-checkpoint-5-1-entrance.wav',
+        );
+        if (microphone) await _calibrate(tester, device);
+      }
+
       await start(true);
       expect(water.state, PlayerState.playing);
       await capture.checkpointMusic();
@@ -220,36 +237,46 @@ void main() {
       );
     },
   );
-  test('checkpoint melody is preloaded on the recording route and stop cancels queued replay', () async {
-    final device = FakeDevice(), water = _Water(), cue = CaptureCueProbe();
-    final capture = CavernCapture(
-      device: device,
-      ambienceFactory: () => water,
-      feedbackFactory: () => cue,
-    );
-    addTearDown(capture.close);
-    await capture.start(
-      microphone: true,
-      tilt: true,
-      caveAmbience: true,
-      checkpointSound: 'audio/chapter5-checkpoint-5-1-entrance.wav',
-    );
-    expect(cue.asset, 'audio/chapter5-checkpoint-5-1-entrance.wav');
-    expect(cue.context!.iOS.category, AVAudioSessionCategory.playAndRecord);
-    final before = device.requested.toList();
-    await capture.checkpointMusic();
-    expect(cue.resumes, 1);
-    expect(device.active, isTrue);
-    expect(device.requested, before);
-    final playing = capture.checkpointMusic();
-    final stopping = capture.stop();
-    await Future.wait([playing, stopping]);
-    expect(cue.resumes, 1);
-    expect(cue.stops, greaterThan(0));
-    capture.feedbackEnabled = false;
-    await capture.checkpointMusic();
-    expect(cue.resumes, 1);
-  });
+  testWidgets(
+    'checkpoint melody is preloaded on the recording route and stop cancels queued replay',
+    (tester) async {
+      final device = FakeDevice(), water = _Water(), cue = CaptureCueProbe();
+      final capture = CavernCapture(
+        device: device,
+        clockUs: () => device.time,
+        ambienceFactory: () => water,
+        feedbackFactory: () => cue,
+      );
+      addTearDown(() async {
+        final closing = capture.close();
+        await tester.pump();
+        await closing;
+      });
+      await capture.start(
+        microphone: true,
+        tilt: true,
+        caveAmbience: true,
+        checkpointSound: 'audio/chapter5-checkpoint-5-1-entrance.wav',
+      );
+      expect(cue.asset, 'audio/chapter5-checkpoint-5-1-entrance.wav');
+      expect(cue.context!.iOS.category, AVAudioSessionCategory.playAndRecord);
+      final before = device.requested.toList();
+      await capture.checkpointMusic();
+      expect(cue.resumes, 0);
+      await _calibrate(tester, device);
+      expect(cue.resumes, 1);
+      expect(device.active, isTrue);
+      expect(device.requested, before);
+      final playing = capture.checkpointMusic();
+      final stopping = capture.stop();
+      await Future.wait([playing, stopping]);
+      expect(cue.resumes, 1);
+      expect(cue.stops, greaterThan(0));
+      capture.feedbackEnabled = false;
+      await capture.checkpointMusic();
+      expect(cue.resumes, 1);
+    },
+  );
   test(
     'peaceful cave background follows Music independently from Sound effects',
     () async {
@@ -297,7 +324,7 @@ void main() {
       expect(capture.error, isNull);
       expect(device.requested, isNot(contains(SensorFamily.microphone)));
       expect(water.starts, 1);
-      expect(water.volumes, [.25, .12]);
+      expect(water.volumes, [.25 * .25, .12]);
       await capture.stop();
       await capture.start(microphone: false, tilt: false, caveAmbience: true);
       expect(water.starts, 2);

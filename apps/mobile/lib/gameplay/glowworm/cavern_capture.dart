@@ -32,8 +32,9 @@ class CavernCapture extends ChangeNotifier {
       device: device ?? MediaSensorDevice(extractPitch: false),
       origin: WorldInputOrigin.native,
       clockUs: clockUs,
-      featuresFactory: (sources) => CavernSoundFeatures(
+      featuresFactory: (sources) => _features = CavernSoundFeatures(
         sources,
+        calibratePlayback: _calibrationPlayback,
         motionSensitivity: motionSensitivity,
         asynchronousDependencies:
             !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
@@ -48,6 +49,23 @@ class CavernCapture extends ChangeNotifier {
   final AudioPlayer Function() _feedbackFactory;
   AudioPlayer? _ambience;
   AudioPlayer? _feedback;
+  CavernSoundFeatures? _features;
+  bool _calibrationPlayback = false, _checkpointPending = false;
+  double _ambienceGain = 1;
+  int _playbackEpoch = 0;
+  int? _restoreRevision;
+  Timer? _fadeTimer;
+  Completer<void>? _fadeWaiter;
+  void _cancelPlaybackRamp() {
+    ++_playbackEpoch;
+    _fadeTimer?.cancel();
+    _fadeTimer = null;
+    final waiter = _fadeWaiter;
+    _fadeWaiter = null;
+    if (waiter != null && !waiter.isCompleted) waiter.complete();
+  }
+
+  double get _backgroundGain => (backgroundVolume ?? volume).clamp(0, 1);
   bool _checkpointReady = false;
   final _feedbackGuard = FeedbackSoundGuard();
   bool feedbackEnabled = true;
@@ -65,7 +83,68 @@ class CavernCapture extends ChangeNotifier {
   int motionSensitivity = 100;
   String ambienceAsset = 'audio/ambient.wav';
   void _changed() {
-    if (!_closed) notifyListeners();
+    if (_closed) return;
+    _syncCalibrationPlayback();
+    if (_checkpointPending && session.running && !calibratingSound) {
+      _checkpointPending = false;
+      unawaited(checkpointMusic());
+    }
+    notifyListeners();
+  }
+
+  void _syncCalibrationPlayback() {
+    final sound = _features?.sound;
+    final player = _ambience;
+    if (!_calibrationPlayback ||
+        !session.running ||
+        sound == null ||
+        player == null) {
+      return;
+    }
+    final generation = _generation;
+    final revision = sound.revision;
+    if (sound.needsQuietPlayback &&
+        (_ambienceGain != .25 || _restoreRevision != null)) {
+      _cancelPlaybackRamp();
+      final epoch = _playbackEpoch;
+      _restoreRevision = null;
+      _ambienceGain = .25;
+      final op = _tail.then((_) async {
+        if (_closed || generation != _generation || epoch != _playbackEpoch) {
+          return;
+        }
+        await player.setVolume(_backgroundGain * .25);
+      });
+      _tail = op.catchError((Object e) {
+        if (!_closed && generation == _generation) audioDiagnostic = '$e';
+      });
+    } else if (sound.awaitingPlayback && _restoreRevision != revision) {
+      final epoch = ++_playbackEpoch;
+      _restoreRevision = revision;
+      bool current() =>
+          !_closed &&
+          generation == _generation &&
+          epoch == _playbackEpoch &&
+          sound.revision == revision;
+      final op = _tail.then((_) async {
+        for (var step = 1; step <= 5; step++) {
+          if (!current()) return;
+          final waiter = _fadeWaiter = Completer<void>();
+          _fadeTimer = Timer(const Duration(milliseconds: 80), waiter.complete);
+          await waiter.future;
+          if (!current()) return;
+          _ambienceGain = .25 + .75 * step / 5;
+          await player.setVolume(_backgroundGain * _ambienceGain);
+        }
+        if (current()) sound.playbackRestored();
+      });
+      _tail = op.catchError((Object e) {
+        if (!current()) return;
+        audioDiagnostic = '$e';
+        error = 'Music could not resume. Tap Continue to retry.';
+        notifyListeners();
+      });
+    }
   }
 
   String get status =>
@@ -83,6 +162,11 @@ class CavernCapture extends ChangeNotifier {
     if (author) return null;
     final s = session.signal(ChannelSource.audioPulse);
     if (calibratingSound) {
+      if (_features?.sound.preparingPlayback ?? false) {
+        return s.state == SensorSignalState.degraded
+            ? s.reason
+            : 'Stay quiet while music returns.';
+      }
       if (s.state == SensorSignalState.degraded) {
         return 'Stay quiet for 2 s. ${s.reason}';
       }
@@ -112,6 +196,10 @@ class CavernCapture extends ChangeNotifier {
     String? checkpointSound,
   }) {
     final generation = ++_generation;
+    _cancelPlaybackRamp();
+    _calibrationPlayback = false;
+    _checkpointPending = false;
+    _restoreRevision = null;
     final recordingPlayback =
         microphone || caveAmbience || preserveRecordingRoute;
     final op = _tail.then((_) async {
@@ -128,6 +216,13 @@ class CavernCapture extends ChangeNotifier {
         // before applying another playback configuration.
         await session.stop();
         if (_closed || generation != _generation) return;
+        _calibrationPlayback =
+            !author &&
+            microphone &&
+            audible &&
+            playbackWhenListening &&
+            _backgroundGain > 0;
+        _ambienceGain = _calibrationPlayback ? .25 : 1;
         _feedbackGuard.reset();
         _checkpointReady = false;
         if (checkpointSound != null && feedbackEnabled && volume > 0) {
@@ -171,7 +266,7 @@ class CavernCapture extends ChangeNotifier {
               player.state != PlayerState.playing) {
             await player.play(
               AssetSource(ambienceAsset),
-              volume: (backgroundVolume ?? volume).clamp(0, 1),
+              volume: _backgroundGain * _ambienceGain,
               ctx: AudioContext(
                 // Keep the loop on one mixing route through microphone starts,
                 // detours and respawns. Focus changes between two players in
@@ -196,7 +291,7 @@ class CavernCapture extends ChangeNotifier {
             );
             _playingAsset = ambienceAsset;
           } else {
-            await player.setVolume((backgroundVolume ?? volume).clamp(0, 1));
+            await player.setVolume(_backgroundGain * _ambienceGain);
           }
           if (_closed || generation != _generation) {
             _playingAsset = null;
@@ -268,6 +363,10 @@ class CavernCapture extends ChangeNotifier {
 
   Future<void> stop() {
     ++_generation;
+    _cancelPlaybackRamp();
+    _calibrationPlayback = false;
+    _checkpointPending = false;
+    _restoreRevision = null;
     _playingAsset = null;
     _feedbackGuard.reset();
     // Immediate cancellation invalidates native callbacks during an async start.
@@ -283,6 +382,10 @@ class CavernCapture extends ChangeNotifier {
 
   Future<void> checkpointMusic() {
     if (_closed || !_checkpointReady || !feedbackEnabled || volume <= 0) {
+      return Future.value();
+    }
+    if (calibratingSound) {
+      _checkpointPending = true;
       return Future.value();
     }
     final generation = _generation;

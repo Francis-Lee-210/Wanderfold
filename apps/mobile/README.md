@@ -547,3 +547,13 @@ Workshop V1 keeps its historical behavior; V2 supports Left/Right/Both,
 including in the Mobile player. Theme changes and map imports never grant
 official provenance or silently upgrade a Slide. Campaign map bytes and save
 identities are unchanged by this separation.
+
+### Quiet calibration with speaker music
+
+Chapter 5 temporarily lowers simultaneous background playback during its two
+quiet seconds, then restores the original gain over 0.4 seconds and checks
+about 0.6 seconds of the restored music before enabling sound actions. The
+brief second phase says **Stay quiet while music returns.** Checkpoint melodies
+wait until ready. Pause, leaving and scene changes cancel pending restoration;
+volume preferences and both platforms' native recording/haptic settings stay
+unchanged. Music-off and non-listening scenes retain their existing behavior.

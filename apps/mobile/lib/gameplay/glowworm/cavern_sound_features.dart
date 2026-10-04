@@ -10,12 +10,13 @@ import '../../sensors/sensor_features.dart';
 class CavernSoundFeatures extends SensorFeatures {
   CavernSoundFeatures(
     super.sources, {
+    bool calibratePlayback = false,
     super.motionSensitivity,
     super.rotationRangeDegrees = 180,
     super.asynchronousDependencies,
-  });
+  }) : sound = CavernSoundDetector(calibratePlayback: calibratePlayback);
   final tilt = CavernTiltDetector();
-  final sound = CavernSoundDetector();
+  final CavernSoundDetector sound;
 
   @override
   List<SensorSignal> ingest(SensorReading reading) {
@@ -127,6 +128,25 @@ class CavernTiltDetector {
 }
 
 class CavernSoundDetector {
+  CavernSoundDetector({this.calibratePlayback = false});
+  final bool calibratePlayback;
+  bool _awaitingPlayback = false, _measuringPlayback = false;
+  final _playbackSamples = <double>[];
+  int? _playbackFirst;
+  int revision = 0;
+  bool get awaitingPlayback => _awaitingPlayback;
+  bool get preparingPlayback => _awaitingPlayback || _measuringPlayback;
+  bool get needsQuietPlayback => calibratePlayback && _threshold == null;
+
+  /// Called only after the player's volume ramp has actually completed.
+  void playbackRestored() {
+    if (!_awaitingPlayback) return;
+    _awaitingPlayback = false;
+    _measuringPlayback = true;
+    _playbackFirst = null;
+    _playbackSamples.clear();
+  }
+
   static const calibrationUs = 2000000;
   static const minimumRms = .004;
   final _calibration = <double>[];
@@ -139,6 +159,10 @@ class CavernSoundDetector {
 
   double? get threshold => _threshold;
   void reset() {
+    revision++;
+    _awaitingPlayback = _measuringPlayback = false;
+    _playbackFirst = null;
+    _playbackSamples.clear();
     _calibration.clear();
     _first = _last = _quietSince = _lastQuiet = null;
     _lastPulse = -1000000;
@@ -165,6 +189,8 @@ class CavernSoundDetector {
     if (gap > 100000) {
       _candidateSamples = 0;
       _quietSince = null;
+      _playbackFirst = null;
+      _playbackSamples.clear();
     }
     _last = r.timestampUs;
     final rms = r.values[0], clipped = r.values[1];
@@ -174,6 +200,7 @@ class CavernSoundDetector {
     );
     List<SensorSignal> signals({
       bool pulse = false,
+      int? audioLevel,
       SensorSignalState state = SensorSignalState.ready,
       String reason = '',
       SensorSignalIssue? issue,
@@ -181,7 +208,7 @@ class CavernSoundDetector {
     }) => [
       SensorSignal(
         ChannelSource.audioLevel,
-        level,
+        audioLevel ?? level,
         r.timestampUs,
         state: state,
         quality: state == SensorSignalState.ready ? r.quality : 0,
@@ -197,20 +224,31 @@ class CavernSoundDetector {
         quality: state == SensorSignalState.ready ? r.quality : 0,
         reason: reason,
         issue: issue,
-        calibrationPhase: _threshold == null
+        calibrationPhase: _threshold == null || preparingPlayback
             ? SensorCalibrationPhase.audioNoiseFloor
             : null,
         calibrationRemainingMs: remaining,
       ),
     ];
+    // The low-volume baseline must never become a gameplay threshold while
+    // our music is fading back in. Queued samples remain non-actionable.
+    if (_awaitingPlayback) {
+      return signals(
+        state: SensorSignalState.calibrating,
+        reason: 'Stay quiet while music returns.',
+      );
+    }
     // A clear clap may saturate the mic briefly. Once calibrated, its energy
     // can still be a valid onset; clipping must never train the noise floor.
-    final clearOnset = _threshold != null && rms >= _threshold! * 3;
+    final clearOnset =
+        !preparingPlayback && _threshold != null && rms >= _threshold! * 3;
     if (r.quality < 500 || (clipped >= .02 && !clearOnset)) {
       // One loud/clipped window must not erase an already measured background.
       _candidateSamples = 0;
       _quietSince = null;
       _armed = false;
+      _playbackFirst = null;
+      _playbackSamples.clear();
       if (_threshold == null) {
         if (r.quality < 500) {
           _calibration.clear();
@@ -227,6 +265,39 @@ class CavernSoundDetector {
         issue: clipped >= .02
             ? SensorSignalIssue.audioClipped
             : SensorSignalIssue.audioMissing,
+      );
+    }
+    if (_measuringPlayback) {
+      _playbackFirst ??= r.timestampUs;
+      _playbackSamples.add(rms);
+      if (_playbackSamples.length > 20) _playbackSamples.removeAt(0);
+      if (_playbackSamples.length < 12 ||
+          r.timestampUs - _playbackFirst! < 550000) {
+        return signals(
+          state: SensorSignalState.calibrating,
+          reason: 'Stay quiet while music returns.',
+        );
+      }
+      final sorted = [..._playbackSamples]..sort();
+      final background = sorted[((sorted.length - 1) * .90).round()];
+      if (background > .15) {
+        return signals(
+          state: SensorSignalState.degraded,
+          reason: 'Lower device volume or use headphones.',
+          issue: SensorSignalIssue.audioTooNoisy,
+        );
+      }
+      // Measure the restored speaker bed instead of multiplying the quiet
+      // threshold: room noise is not attenuated with the game's player gain.
+      _threshold = math.max(_threshold!, background * 4);
+      _rearm = _threshold! * .5;
+      _measuringPlayback = false;
+      _playbackSamples.clear();
+      _armed = false;
+      _quietSince = null;
+      return signals(
+        audioLevel: 0,
+        reason: 'Music calibrated; make a short sound.',
       );
     }
     if (_threshold == null) {
@@ -268,7 +339,14 @@ class CavernSoundDetector {
       );
       _rearm = _threshold! * .5;
       _calibration.clear();
-      _armed = true;
+      _armed = !calibratePlayback;
+      if (calibratePlayback) {
+        _awaitingPlayback = true;
+        return signals(
+          state: SensorSignalState.calibrating,
+          reason: 'Stay quiet while music returns.',
+        );
+      }
       return signals(reason: 'Calibrated with water; make a short sound.');
     }
     if (rms <= _rearm) {

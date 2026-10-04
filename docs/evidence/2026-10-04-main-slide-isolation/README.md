@@ -39,3 +39,32 @@ Commands use Flutter `/Users/rione1/flutter` and Node
 Full Mobile and root checks are running against the merged source. Final
 results are recorded in the follow-up below before PR delivery. These automated
 checks do not establish physical-phone tilt comfort or acoustic behavior.
+
+## Initial combined full runs and audio follow-up
+
+The first integrated Mobile run completed with 1,408 passes, four conditional
+skips and two failures in `motion_mechanisms_native_gameplay_test.dart` (prism
+V2 and balance). The unchanged file passed all five cases when run separately.
+The first root check passed assets/lint/typecheck, 1,316 Web tests, 75 API tests
+and 86 contracts tests; the WorkshopNovice palette case exceeded its existing
+five-second timeout. No timeouts or assertions were weakened. A serial root
+recheck and final Mobile verification are pending; these first runs are not
+reported as complete success.
+
+The independent audio change lowers only simultaneous playback during the
+existing two quiet seconds, restores volume with a cancellable 400 ms ramp,
+and uses twelve fresh restored-music windows before enabling sound actions.
+It keeps user/scene gain, playback focus/categories and recorder/haptic settings.
+
+Focused command:
+`bash scripts/flutter-tool.sh test --no-pub --concurrency=1 --timeout=30s --reporter expanded test/glowworm/calibration_playback_test.dart test/glowworm/production_capture_test.dart test/alpine/regional_audio_test.dart test/glowworm/background_sound_detection_test.dart`
+
+Result: 22 passed. Tests cover both native platform variants, speaker leakage
+above the former calibration cutoff, no actions during restoration, later real
+sound, deferred/coalesced checkpoints, pause/scene cancellation, a real stream
+gap, muted music, regional gain, focus ownership and the five shipped digital
+background envelopes. Test audio/clock substitutes are not phone acceptance.
+
+The owner subsequently requested complete removal of bidirectional Slide,
+superseding the isolation-only scope above. That withdrawal and its final
+verification will be a separate commit; this record retains the chronology.

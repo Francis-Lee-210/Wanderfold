@@ -283,3 +283,19 @@ low-ceiling posture unchanged. Ordinary V1 retains historical compatibility;
 ordinary V2 retains directional dwell, ownership and neutral-before-reversal.
 Artwork or a JSON flag cannot grant trusted official provenance. No campaign
 map, checkpoint identity, asset or native input configuration changes here.
+
+## 2026-10-04 calibration playback follow-up
+
+The owner reports that speaker music resets the quiet countdown. When Chapter
+5 capture plays music while listening, apply a temporary 0.25 multiplier to the
+existing normalized/user gain during the original two-second noise-floor
+measurement. Fade to the original gain over 400 ms, suppress input during the
+fade, and require at least twelve fresh 50 ms windows at restored playback
+before enabling sound actions. The bounded upper background percentile updates
+the baseline; clipping, missing samples and excessive background remain visible
+failures, never a wall-clock-only success. Checkpoint cues coalesce until ready.
+Stop/scene replacement cancels pending fades and cues. Keep both native audio
+contexts, recorder settings, haptic options, Music/Sound effects preferences,
+track gains and assets unchanged. Muted music, author input and existing
+no-playback microphone routes retain their original calibration path. This is
+energy calibration, not echo cancellation; physical acoustic testing remains.

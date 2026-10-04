@@ -55,7 +55,8 @@ void main() {
       expect(player.audible, true);
       expect(
         player.volumes.last,
-        backgroundMusicVolume(chapterSoundscapes['5-2/$zone']!, 70),
+        backgroundMusicVolume(chapterSoundscapes['5-2/$zone']!, 70) *
+            (c.microphone ? .25 : 1),
       );
       expect(
         c.capture.volume,
