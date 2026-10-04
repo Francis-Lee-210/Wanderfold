@@ -1,55 +1,64 @@
 # Workshop controls review
 
-Baseline: `1bd0071be54d57c771dd854560b4ee4c3cc9950e`.
-Reviewed head: `0cc8c6f83ddb6792484b837aca6f94885e500560`.
-Verified implementation checkpoint: `f11320d597d9e547374b7c0873ad7641c93ce29a`.
+Baseline: `9e450a3b9f9f095913c1b291a4d2d18e25ae2a48`.
+Reviewed head: `0d56395ce9300059a1cf368f6099ebaccd5e943d`.
+Final Main integration checkpoint: `8dfe2c940c04fc81c8663a008bd9fd2511570cb1`.
+Browser verification checkpoint: `f11320d597d9e547374b7c0873ad7641c93ce29a`
+on Main `1bd0071be54d57c771dd854560b4ee4c3cc9950e`.
 
-Two independent Codex reviewers examined the fixed range on separate Standards
-and Spec axes. The evidence update after the implementation checkpoint changes
-documentation and acceptance artifacts only. This review-record commit also
-changes documentation only; the 22 source hashes identify the implementation.
+Two independent Codex reviewers refreshed the fixed range on separate Standards
+and Spec axes. The previously reviewed UI implementation is byte-identical;
+the final delta integrates upstream avatars and records compatibility and
+focused verification. This review-record commit changes documentation only.
+Neither reviewer ran additional tests, builds or browsers.
 
 ## Standards
 
 **0 actionable documented-standard violations. 0 actionable heuristic smells.**
 
-The previously identified keyboard-label clipping is resolved: roving focus
-scrolls the target fully into view while retaining manual activation. The
-checker asserts full containment, visible focus styling and exact Enter
-selection. All 30 recorded focus cases pass.
+The README conflict retains both the Sensor/Theme instructions and upstream
+Account avatars section. All 22 current source hashes, 19 additional Main source
+hashes, four compiled hashes and seven art hashes match. The earlier 12/3/7
+render/capability inputs and actual Dart runtime remain unchanged.
 
-The previously missing screenshot references are resolved by fresh reports.
-Their 34 recursive PNG references correspond to 24 unique archived images;
-every image exists, is valid and is committed. All 22 source hashes match the
-reviewed head, Theme hashes match before/after execution, and the Dart runtime
-hash matches the served artifact. The added 12 Main source, three compiled
-contracts/runtime and seven art-input hashes match; their before/after snapshots
-are identical.
+Original browser reports and their 24 screenshots are preserved. All 17 Sensor
+sources match; nine of ten Theme sources match. Only upstream App account
+callbacks changed. The supplement explicitly describes compatibility auditing,
+without relabeling prior reports as new full-HEAD browser acceptance. The earlier
+keyboard-label clipping and screenshot-reference findings remain resolved.
 
 ## Spec
 
 **0 actionable findings.**
 
-Both requests are satisfied: Sensor controls is simplified and independently
-scrolls while player geometry remains fixed; Theme and scene has a clear button
-appearance and settings begin 8px beneath it. All six desktop Theme cases retain
-48px of material space. Keyboard navigation, pointer selection, Main's
-PaperSelect controls and theme conversion remain available. Both below-900px
-cases retain the existing guidance and inert editor.
+The two requested behaviors and `WEB_OPTIMIZATION_SPEC.md` remain satisfied:
+Sensor controls is simplified and scrolls independently while the player remains
+fixed; Theme and scene is clearly clickable and settings begin 8px beneath it.
+Category keyboard visibility/manual activation, theme conversion, material space
+and narrow-screen guidance remain as previously verified.
+
+Avatar production files are inherited from Main and add no feature scope to this
+PR. Their account callback, PublicationPanel prop, default fixture avatar and
+scoped styles do not alter the requested UI paths.
 
 ## Verification and merge requirements
 
-The reviewers independently checked the committed reports, hashes and logs.
-The final full repository check exits 0 with 7 local-services checks, 1310 Web
-tests, 75 API tests, 84 contract tests, resources, lint, types and builds. Both
-browser commands exit 0: Sensor covers eight journeys and ten layouts; Theme
-covers six desktop cases, two narrow guidance cases and 30 keyboard focus cases.
-The earlier 551ba977 host-load timeouts and successful default-timeout retries are
-preserved in the [evidence record](./README.md).
+The latest full local attempt accurately records **exit 1**: 1312 Web tests
+passed and five exceeded their unchanged default 5000ms limit. Assets, audio,
+lint, types, seven local-service checks, 75 API tests and 86 contract tests passed.
+The two relevant WorkshopConnection/WorkshopGuide files were retried with one
+worker and default timeouts: five tests passed. The affected Web application and
+compiled Dart runtime built successfully.
 
-These checks use loopback fixtures and the real compiled Dart runtime. They do
-not establish all-theme Ferry V2, physical-phone sensing or production acceptance.
-The reused Flutter provenance audit is not a new device capture. Codex review
-does not replace the independent teammate approval required by CONTRIBUTING.md.
-Successful PR CI and fresh teammate review of the documented Main integration
-choices are required before merging.
+The three remaining LearnPage/CommunityDiscovery timeouts were not repeated;
+they remain a local verification gap. The earlier successful full check and
+browser matrices stay attached to their original `1bd0071` source checkpoint.
+The [evidence record](./README.md) distinguishes those results, current source
+compatibility and focused checks. Neither reviewer claims a complete latest-head
+local full-check pass.
+
+Final exact-head PR CI, one independent non-author teammate approval and
+confirmation of the README conflict resolution remain requirements before merge.
+Codex review does not replace teammate approval. Fixtures do not establish avatar
+saving/cross-tab account acceptance, all-theme Ferry V2, physical-phone sensing
+or production acceptance. The reused Flutter audit is not a new device capture.

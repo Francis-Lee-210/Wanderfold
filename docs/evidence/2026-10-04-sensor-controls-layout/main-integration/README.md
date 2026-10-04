@@ -73,9 +73,10 @@ sources, three compiled contracts/runtime files and seven Web art manifests or
 ferry atlases. Their recorded bytes also match the final avatar-Main integration.
 Archived console logs omit trailing whitespace only.
 
-[Independent Standards and Spec review](./code-review.md) records the previous
-pinned integration review and will be refreshed for the final supplement.
-Codex review does not replace teammate approval.
+[Independent Standards and Spec review](./code-review.md) found no actionable
+issues on the final pinned Main-to-evidence range, including the compatibility
+supplement and its explicit verification gaps. Codex review does not replace
+teammate approval.
 
 ## Final account-Main supplement
 
