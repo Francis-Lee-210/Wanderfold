@@ -241,8 +241,9 @@ recovery, pending/failed/conflicting saves and expired sessions cannot complete 
 The explicit Tilt rail practice action replaces the canvas as one Undo edit.
 Selected component fields precede the collapsed Map size and boundary controls;
 Next width / Next height configure click and palette-drag placement together.
-Alpine retains its curated horizontal palette, and existing direction limits are
-explained without changing physics. Help hints use a viewport-bounded fixed portal
+Alpine exposes its reviewed palette, including climbing walls, pitons and
+hazards. Its guides describe the compact falling snowball and existing movement
+and sensor rules. Help hints use a viewport-bounded fixed portal
 inside their owning modal or the editor body.
 
 Issue #87 browser and engine evidence is in
@@ -456,9 +457,22 @@ No additional runtime or test dependency was introduced.
 
 ## Reusable alpine themes (Issue #55)
 
-The palette's **Theme** selector offers Alpine wet rock and snow for ordinary horizontal maps. A selection persists `themeId` and `alpine-gouache-v1` as one undoable edit. **Open horizontal example** loads a 64×18 material example as an undoable transaction; if the map changes while the fetch is pending, the result is discarded. Import/export, local drafts and desktop playtesting retain the theme.
+The editor's **Theme** selector offers **Alpine gouache**; **Scene** offers
+**rainy foothills**, **snowline**, **upper mountain** and **climbing wall**. All
+four scenes share the reviewed 14-component palette, including climbing walls,
+pitons and authored hazards. New Alpine sheets start at 32 × 64 with the
+extending background. Legacy sheets retain their dimensions and appearance
+until adoption. The optional `mountain-modules-v1` background extends ordinary
+maps at a fixed width of 32 columns and a height of 12–512 rows; it adds scenery,
+not terrain or collision.
 
-The curated alpine palette supplies rock material, stone slabs, slopes, folding/prism bridges, crumbling ledges and lights alongside spawn/checkpoint/goal markers. It does not generate mountains or offer vertical alpine hazards/climbing components. Legacy storm/cliff themes and their entities remain importable and editable, with shared Dart behavior and bounded fallback artwork. Official mountain composition and camp/sunrise scenes are absent from the palette/templates; mountain masters are excluded from the Web asset export. See the scope amendment in [ADR 0004](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md).
+**Open horizontal example · undoable** remains available: rainy foothills opens
+the 64 × 18 rain example, while the other Alpine scenes open the 64 × 18 snow
+example. If the map changes while the example loads, the replacement is
+discarded; Undo restores the previous map. The official full-mountain composition
+and camp/summit sequences remain exclusive to Alpine Ascent, and official
+mountain masters remain excluded from Web export. See the scope amendment in
+[ADR 0004](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md).
 
 The published-map/API support gate is unchanged. Local theme support does not promise remote publication or mobile snapshot support through an unverified service. See [Alpine playtest handoff](../../docs/ALPINE_PLAYTEST.md).
 

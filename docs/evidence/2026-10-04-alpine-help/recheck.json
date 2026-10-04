@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "generatedAt": "2026-10-04T04:40:05.413Z",
+  "scope": "Local Web Learn rendering with intercepted fictional guest account API; no production service.",
+  "results": [
+    {
+      "browser": "chromium",
+      "deepLinks": 3,
+      "keyboardSearch": "snowball",
+      "widths": [
+        1440,
+        390
+      ],
+      "browserErrors": 0
+    },
+    {
+      "browser": "webkit",
+      "deepLinks": 3,
+      "keyboardSearch": "snowball",
+      "widths": [
+        1440,
+        390
+      ],
+      "browserErrors": 0
+    }
+  ]
+}
