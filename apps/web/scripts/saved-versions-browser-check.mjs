@@ -143,7 +143,7 @@ async function journey(browserType, name) {
     const download = await downloading
     const document = parseLevelV2(JSON.parse(await readFile(await download.path(), 'utf8')))
     const fileMenu = page.locator('.editor-action-file')
-    if (await fileMenu.getAttribute('open') !== null) await fileMenu.locator('summary').click()
+    if (await fileMenu.count() && await fileMenu.getAttribute('open') !== null) await fileMenu.locator('summary').click()
     return document
   }
   async function createStage(title) {
@@ -288,7 +288,7 @@ async function journey(browserType, name) {
     assert.equal((await registration.json()).status, true)
     account = await services.database.user.findUnique({ where: { email } })
     assert.ok(account, 'The fictional test registration must persist an account')
-    await page.getByRole('heading', { name: 'Check your local inbox.', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Check your email inbox.', exact: true }).waitFor()
     await services.mail.flush()
     const verification = (await services.mail.list()).find(mail => mail.to === email)
     assert.ok(verification, 'Registration must produce a local captured message')
@@ -302,6 +302,7 @@ async function journey(browserType, name) {
     await page.getByLabel('Username or email', { exact: true }).fill(email)
     await page.locator('input[name="password"]').fill(password)
     await page.getByRole('button', { name: /^Sign in/ }).click()
+    await page.getByRole('link', { name: 'My stages', exact: true }).click()
     await page.getByRole('button', { name: /^Create stage/ }).waitFor()
 
     const initial = await createStage(`${name} version workshop`)

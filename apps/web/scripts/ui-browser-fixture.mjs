@@ -58,6 +58,14 @@ export async function installUiBrowserFixture(page, origin, options = {}) {
       if (request.method() === 'PUT') { const body = request.postDataJSON(); profile = { ...author, displayName: body.displayName.trim(), bio: body.bio.trim(), revision: body.expectedRevision + 1 } }
       return json({ profile })
     }
+    if (path === '/api/v1/community/forum/posts' && request.method() === 'GET') return json({ items: [], nextCursor: null })
+    if (path === '/api/v1/moderation/community-reports') return json({ items: [], nextCursor: null })
+    if (path === '/api/v1/community/rankings') {
+      const rating = url.searchParams.get('sort') === 'rating'
+      return json({ sort: rating ? 'rating' : 'votes', formula: rating ? 'rating-v1' : null, minimumReviews: rating ? 5 : 0, priorMean: rating ? 3 : null, priorReviews: rating ? 5 : null, items: settings.empty || rating ? [] : [{ id: publication.id, versionNumber: 1, versionId: version.id, title: document.title, author: author.displayName, votes: 3, reviewCount: 0, averageRating: null, rankingScore: 3, createdAt: date }], nextCursor: null })
+    }
+    if (path === `/api/v1/community/publications/${publication.id}/feedback` || path === `/api/v1/community/publications/${publication.id}/my-feedback`) return json({ publicationId: publication.id, currentVersionId: version.id, voteCount: 3, voted: false, reviewCount: 0, averageRating: null, canVote: false, canReview: false })
+    if (path === `/api/v1/community/publications/${publication.id}/reviews`) return json({ items: [], nextCursor: null })
     if (path === '/api/v1/community/publications') return json({ items: settings.empty ? [] : [publication], nextCursor: null })
     if (path === `/api/v1/community/authors/${author.id}`) return json({ author })
     if (path === `/api/v1/community/publications/${publication.id}/versions`) return json({ items: [version], nextCursor: null })

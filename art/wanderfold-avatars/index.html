@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9df">
+  <title>Wanderfold · 头像图集</title>
+  <link rel="icon" href="../wanderfold-mobile-ui/production/images/launcher-icon-v1.png">
+  <style>
+    :root { color-scheme: light; --paper:#f5f1e9; --ink:#283b36; --muted:#61706a; --line:#d6d8ca; --panel:#e9e6dc; --accent:#244f46; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button { font:inherit; cursor:pointer; color:inherit; }
+    button:focus-visible,a:focus-visible { outline:3px solid #be6b3f; outline-offset:4px; }
+    a { color:inherit; text-underline-offset:4px; }
+    img { display:block; max-width:100%; }
+    .shell { max-width:1400px; margin:auto; padding:0 42px; }
+    header { padding-top:42px; padding-bottom:28px; }
+    .eyebrow { font-size:11px; font-weight:750; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+    .hero { display:flex; align-items:center; justify-content:space-between; gap:36px; margin-top:20px; }
+    h1 { margin:0 0 14px; font-size:clamp(30px,4vw,49px); line-height:1.15; font-weight:620; letter-spacing:-.04em; }
+    .intro { max-width:680px; color:var(--muted); font-size:14px; line-height:1.85; margin:0; }
+    .reference { display:flex; align-items:center; gap:16px; flex-shrink:0; font-size:12px; line-height:1.7; color:var(--muted); }
+    .reference img { width:88px; height:88px; border-radius:18px; box-shadow:0 6px 20px #243f3514; }
+    .reference strong { color:var(--ink); font-weight:650; display:block; }
+    .toolbar { border-block:1px solid var(--line); padding:16px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .chip { border:1px solid transparent; border-radius:100px; background:transparent; padding:8px 14px; font-size:12px; white-space:nowrap; }
+    .chip:hover { background:var(--panel); }
+    .chip[aria-pressed="true"] { background:var(--accent); color:#fff; }
+    .outline { border-color:var(--line); }
+    .review-note { display:flex; justify-content:space-between; gap:20px; padding:14px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
+    .chapter { padding:30px 0 12px; }
+    .chapter[hidden] { display:none; }
+    .chapter-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    h2 { font-size:21px; font-weight:640; margin:0; letter-spacing:-.025em; }
+    h2 span { color:var(--muted); font-size:12px; letter-spacing:0; margin-left:12px; font-weight:450; }
+    .count { font-size:11px; letter-spacing:.08em; color:var(--muted); }
+    .chapter-note { font-size:12px; color:var(--muted); margin:0 0 19px; line-height:1.8; }
+    .grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px 18px; }
+    .card { border:0; padding:0; text-align:left; background:transparent; width:100%; }
+    .art-wrap { background:var(--panel); padding:8px; border:1px solid var(--line); border-radius:4px; transition:background .15s; }
+    .card:hover .art-wrap { background:#cddbd1; }
+    .avatar { aspect-ratio:1; width:100%; height:auto; object-fit:cover; }
+    body[data-shape="circle"] .avatar { border-radius:50%; }
+    .card .label { display:block; margin:11px 0 4px; font-size:13px; font-weight:620; line-height:1.45; }
+    .card .caption { display:block; font-size:10px; color:var(--muted); line-height:1.5; }
+    .card .asset-id { display:block; margin-top:4px; font-size:9px; letter-spacing:.08em; color:var(--muted); font-family:ui-monospace,monospace; }
+    footer { margin:36px 0 0; padding:22px 0 35px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; line-height:1.8; }
+    .footer-row { display:flex; justify-content:space-between; gap:20px; }
+    dialog { border:1px solid var(--line); padding:0; width:min(1100px,calc(100vw - 36px)); max-height:calc(100dvh - 36px); color:var(--ink); background:var(--paper); border-radius:10px; box-shadow:0 18px 100px #07151070; }
+    dialog::backdrop { background:#122a26bd; backdrop-filter:blur(5px); }
+    .dialog-top { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); }
+    .dialog-top .chip { padding:7px 12px; }
+    .dialog-body { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr); gap:25px; padding:22px; align-items:start; }
+    .large { padding:12px; background:var(--panel); }
+    .detail h3 { margin:4px 0 5px; font-size:23px; letter-spacing:-.03em; }
+    .detail .english { color:var(--muted); font-size:12px; margin:0 0 20px; }
+    .detail h4 { font-size:11px; color:var(--muted); margin:24px 0 12px; font-weight:600; letter-spacing:.04em; }
+    .detail p { font-size:12px; line-height:1.8; }
+    .sizes { display:flex; gap:24px; align-items:end; padding:12px 0; }
+    figure { margin:0; }
+    figcaption { font-size:10px; color:var(--muted); margin-top:9px; text-align:center; }
+    .original-look { display:flex; gap:15px; align-items:center; padding-top:12px; border-top:1px solid var(--line); }
+    .original-look img { width:66px; height:66px; object-fit:contain; border-radius:6px; }
+    .original-look a { font-size:12px; }
+    .links { display:flex; flex-wrap:wrap; gap:18px; margin-top:19px; font-size:12px; }
+    #costume-copy { color:var(--muted); margin:0; }
+    body[data-surface="dark"] { --paper:#172723; --ink:#eeeee4; --muted:#b4c0b8; --line:#3c5047; --panel:#223a32; --accent:#558775; color-scheme:dark; }
+    body[data-surface="dark"] .card:hover .art-wrap { background:#415f51; }
+    @media(max-width:1100px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } .reference { flex-direction:column; gap:7px; text-align:center; } .reference img { width:72px; height:72px; } }
+    @media(max-width:700px) { .shell { padding:0 20px; } header { padding-top:26px; padding-bottom:22px; } .hero { align-items:flex-start; gap:18px; } .reference { display:none; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; } h2 span { display:block; margin:6px 0 0; } .review-note,.footer-row { flex-direction:column; gap:4px; } .dialog-body { display:block; padding:16px; } .detail { padding-top:20px; } .dialog-top { padding:10px; } .toolbar { gap:9px; } .chip { padding:8px 12px; } }
+    @media(prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important; } }
+  </style>
+</head>
+<body data-shape="square" data-surface="light">
+  <div class="shell">
+    <header>
+      <div class="eyebrow">Wanderfold / Chapter 05 / Portrait studies</div>
+      <div class="hero">
+        <div>
+          <h1>旅途里的每一个你</h1>
+          <p class="intro">31 款场景头像，沿用新 Mobile 图标的折纸兜帽与厚涂笔触。<br>先确认头像效果，再开展 Web 端的选择、保存与页面展示。</p>
+        </div>
+        <a class="reference" href="../wanderfold-mobile-ui/production/images/launcher-icon-v1.png" target="_blank" rel="noopener">
+          <img src="../wanderfold-mobile-ui/production/images/launcher-icon-v1.png" width="88" height="88" alt="新 Mobile 图标，绘画风格参考">
+          <span><strong>NEW MOBILE ICON</strong>人物与画风参考 ↗</span>
+        </a>
+      </div>
+    </header>
+    <nav class="toolbar" aria-label="图集预览设置">
+      <div class="controls" id="chapters" aria-label="章节筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部 31</button>
+      </div>
+      <div class="controls" aria-label="裁切与底色">
+        <button class="chip outline" data-shape="square" aria-pressed="true">方形 1:1</button>
+        <button class="chip outline" data-shape="circle" aria-pressed="false">圆形裁切</button>
+        <button class="chip outline" id="surface" aria-pressed="false">深色底</button>
+      </div>
+    </nav>
+    <div class="review-note"><span>点击任意头像，查看大图、原服装参考与实际小尺寸。</span><span id="visible-count" aria-live="polite">显示 31 款 · 原图 1254 × 1254 PNG</span></div>
+    <main id="gallery" aria-label="场景头像图集"></main>
+    <footer>
+      <div class="footer-row"><span>AVATAR COLLECTION · Web 头像素材<br>本页为素材图集；头像选择与保存请使用 Web 的 Account Settings。</span><span>4 章节 · 28 场景区域 · 31 款头像<br>AI 绘制；服装与场景依据仓库原始素材逐一对照。</span></div>
+      <p><a href="README.md">素材说明</a> · <a href="manifest.json">场景、原图与生成记录</a></p>
+    </footer>
+  </div>
+  <dialog id="viewer" aria-labelledby="detail-title">
+    <div class="dialog-top">
+      <div class="controls"><button class="chip outline" id="previous" aria-label="上一款头像">←</button><span class="count" id="position"></span><button class="chip outline" id="next" aria-label="下一款头像">→</button></div>
+      <button class="chip outline" id="modal-shape">切换圆形</button>
+      <button class="chip outline" id="close">关闭 ×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="large"><img id="detail-image" class="avatar" alt=""></div>
+      <div class="detail">
+        <span class="eyebrow" id="detail-id"></span>
+        <h3 id="detail-title"></h3>
+        <p class="english" id="detail-en"></p>
+        <p id="costume-copy"></p>
+        <h4>实际显示尺寸 · CSS 像素</h4>
+        <div class="sizes">
+          <figure><img class="avatar sample" width="32" height="32" style="width:32px" alt=""><figcaption>32 px</figcaption></figure>
+          <figure><img class="avatar sample" width="48" height="48" style="width:48px" alt=""><figcaption>48 px</figcaption></figure>
+          <figure><img class="avatar sample" width="96" height="96" style="width:96px" alt=""><figcaption>96 px</figcaption></figure>
+        </div>
+        <h4>原版角色设定</h4>
+        <div class="original-look"><a id="costume-link" target="_blank" rel="noopener"><img id="costume-image" alt="原版角色服装参考"></a><div><a id="costume-text-link" target="_blank" rel="noopener">打开原服装参考 ↗</a><p>概念表含多套服装时，请对照对应场景。</p></div></div>
+        <div class="links"><a id="png-link" target="_blank" rel="noopener">打开 PNG 原图 ↗</a><a id="prompt-link" target="_blank" rel="noopener">查看最终生成提示词 ↗</a></div>
+        <p class="count">方向键浏览 · Esc 关闭<br>圆形仅模拟裁切，原 PNG 始终为完整正方形。</p>
+      </div>
+    </div>
+  </dialog>
+  <script id="avatar-data" type="application/json">{
+  "schemaVersion": 1,
+  "title": "Wanderfold Chapter 5 Avatar Studies",
+  "status": "selected-for-web-account-avatars",
+  "scope": "31 original scene portraits selected by the user for Web account avatars, with the mobile App icon as the default. Runtime exports and verification are recorded separately.",
+  "issue": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/issues/128",
+  "baseCommit": "44d3d2cf3246f15b941a03441b3b69964577dc47",
+  "createdOn": "2026-10-04",
+  "timezone": "Pacific/Auckland",
+  "generator": "Built-in image_gen.imagegen; underlying model/version not exposed by the tool.",
+  "styleReference": {
+    "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+    "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+  },
+  "chapters": [
+    {
+      "id": "5-1",
+      "name": "萤火虫洞",
+      "en": "Glowworm Cavern",
+      "note": "从牧场到地下河，洞穴三款保留头灯与引路光球。",
+      "stage": "apps/mobile/assets/levels/glowworm-cavern.stage.json",
+      "sectionKey": "id",
+      "zones": [
+        "outside",
+        "entrance",
+        "depths",
+        "river"
+      ],
+      "count": 4
+    },
+    {
+      "id": "5-2",
+      "name": "高山之行",
+      "en": "Alpine Ascent",
+      "note": "六个区域，同一套 C01-B 原登山服装。",
+      "stage": "apps/mobile/assets/levels/alpine-ascent.stage.json",
+      "sectionKey": "zone",
+      "zones": [
+        "foothills",
+        "snowline",
+        "camp",
+        "upper",
+        "cliff",
+        "summit"
+      ],
+      "count": 6
+    },
+    {
+      "id": "5-3",
+      "name": "新西兰风景之旅",
+      "en": "New Zealand Journey",
+      "note": "十一处风景，分别沿用各地原服装；果园延续森林装。",
+      "stage": "apps/mobile/assets/levels/nz-scenic-journey.stage.json",
+      "sectionKey": "zone",
+      "zones": [
+        "forest",
+        "dunes",
+        "beach",
+        "geothermal",
+        "napier",
+        "queenstown",
+        "milford",
+        "tekapo",
+        "street",
+        "tower",
+        "orchard"
+      ],
+      "count": 11
+    },
+    {
+      "id": "5-4",
+      "name": "圆门之旅",
+      "en": "Round Door Journey",
+      "note": "七个区域与三个额外剧情状态。先赠披风，晚宴后才获得画笔。",
+      "stage": "apps/mobile/assets/levels/round-door-journey.stage.json",
+      "sectionKey": "zone",
+      "zones": [
+        "village",
+        "threshold",
+        "ash",
+        "causeway",
+        "companions",
+        "return",
+        "feast"
+      ],
+      "count": 10
+    }
+  ],
+  "avatars": [
+    {
+      "id": "51-outside",
+      "chapter": "5-1",
+      "zone": "outside",
+      "name": "Pasture Trail",
+      "zh": "洞外牧场",
+      "file": "images/51-outside.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2684261,
+      "sha256": "0d30b62a597e0c9783dcd2e6c256a344ce8438609eeba892981968fd375c6299",
+      "outfitZh": "青绿色披肩与围巾 · 奶油色前襟 · 棕色背包",
+      "costume": "Exact Mobile icon outfit: muted teal scarf and flared cloak, cream front with diagonal ochre trim and brown backpack straps; remove forehead lamp and cyan orb.",
+      "costumeReference": {
+        "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+        "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/51-outside.txt",
+          "promptSha256": "202f001f58bf3573e599326f2af7ea54e236b99abf889132ad8f02ef614f95aa",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-f7e34a38-6286-438f-bd93-5eb918c55397.png",
+          "outputSha256": "0d30b62a597e0c9783dcd2e6c256a344ce8438609eeba892981968fd375c6299",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "51-entrance",
+      "chapter": "5-1",
+      "zone": "entrance",
+      "name": "Cave Entrance",
+      "zh": "石灰岩洞口",
+      "file": "images/51-entrance.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2654838,
+      "sha256": "0416acf198e9148d492ca0a3d5195c1d5ea2181e60eb6b88e9d6dad5a61f166c",
+      "outfitZh": "青绿色披肩与围巾 · 奶油色前襟 · 棕色背包",
+      "costume": "Exact Mobile icon outfit, including its small brass forehead lamp and one small cyan guiding orb.",
+      "costumeReference": {
+        "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+        "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+      },
+      "caveEquipment": true,
+      "generation": [
+        {
+          "prompt": "prompts/51-entrance.txt",
+          "promptSha256": "cecc0052afc15f11b39c27a6c4871bf5062dda8f70852cd4869fadb5c43d3e66",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-502310b1-9f30-4be8-9412-03ca7bf9d1d6.png",
+          "outputSha256": "0416acf198e9148d492ca0a3d5195c1d5ea2181e60eb6b88e9d6dad5a61f166c",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "51-depths",
+      "chapter": "5-1",
+      "zone": "depths",
+      "name": "Glowworm Depths",
+      "zh": "萤火虫洞深处",
+      "file": "images/51-depths.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2572043,
+      "sha256": "d43a8b02b4875f835234eaa59c290982f6ec7995b46d2a09ac05361157d7a540",
+      "outfitZh": "青绿色披肩与围巾 · 奶油色前襟 · 棕色背包",
+      "costume": "Mobile icon cave outfit",
+      "costumeReference": {
+        "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+        "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+      },
+      "caveEquipment": true,
+      "generation": [
+        {
+          "prompt": "prompts/glowworm-cave-v1.txt",
+          "promptSha256": "e508f3bbf071a8b13aaf55d2fa68c807e50d2354886ec5869920a6e3b4f8a68f",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-f0292fc9-3818-4b24-89ca-aed97be67845.png",
+          "outputSha256": "d43a8b02b4875f835234eaa59c290982f6ec7995b46d2a09ac05361157d7a540",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "51-river",
+      "chapter": "5-1",
+      "zone": "river",
+      "name": "Underground River",
+      "zh": "地下河泛舟",
+      "file": "images/51-river.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2577536,
+      "sha256": "b07152db86efd0f2804a92b7c8435dab008e871a8fcd9b038343d82f07609b49",
+      "outfitZh": "青绿色披肩与围巾 · 奶油色前襟 · 棕色背包",
+      "costume": "Exact Mobile icon outfit, including its small brass forehead lamp and one small cyan guiding orb.",
+      "costumeReference": {
+        "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+        "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+      },
+      "caveEquipment": true,
+      "generation": [
+        {
+          "prompt": "prompts/51-river.txt",
+          "promptSha256": "39777e45505bc17e49c7fe149570453f3631e74db15769cc269ee7102aaeb7df",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-779bb513-5d64-4bae-9031-1c74e2d8b8b5.png",
+          "outputSha256": "b07152db86efd0f2804a92b7c8435dab008e871a8fcd9b038343d82f07609b49",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "52-foothills",
+      "chapter": "5-2",
+      "zone": "foothills",
+      "name": "Rainy Foothills",
+      "zh": "雨中山麓",
+      "file": "images/52-foothills.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2659218,
+      "sha256": "376b0d6aed40993897413d19926aeb316d9b520c0636ccd067d5aa7d39bc618f",
+      "outfitZh": "C01-B 赭黄登山外套 · 深青肩部 · 奶油色胸片",
+      "costume": "Match selected C01-B: short warm ochre mountain jacket, dark teal shoulder panels, cream central chest panel and dark teal tucked neck scarf, brown backpack straps. No red coat, no fur collar. The harness may only appear at lower crop edge; no invented gold pendant.",
+      "costumeReference": {
+        "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/52-foothills.txt",
+          "promptSha256": "5e17238809cf54e45dfa2dd9ebca9402b9678580fb5901835041c4feccbde761",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+              "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+            }
+          ],
+          "outputGeneratedFile": "exec-df6ce92a-e7a3-4b40-8261-fecb22f5501a.png",
+          "outputSha256": "376b0d6aed40993897413d19926aeb316d9b520c0636ccd067d5aa7d39bc618f",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "52-snowline",
+      "chapter": "5-2",
+      "zone": "snowline",
+      "name": "First Snow",
+      "zh": "初雪",
+      "file": "images/52-snowline.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2510740,
+      "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+      "outfitZh": "C01-B 赭黄登山外套 · 深青肩部 · 奶油色胸片",
+      "costume": "Match selected C01-B: short warm ochre mountain jacket, dark teal shoulder panels, cream central chest panel and dark teal tucked neck scarf, brown backpack straps. No red coat, no fur collar. The harness may only appear at lower crop edge; no invented gold pendant.",
+      "costumeReference": {
+        "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/alpine-snow-v1.txt",
+          "promptSha256": "f47d47d5c08b9828c1d45ac9d4afe7f3ea3fe34ef3862c77f64b6898f2d6029a",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-03fd9a9f-d374-4bbf-946c-af24540b8f4e.png",
+          "outputSha256": "73f09a37f5c99e466aa517edc18cc6170587c81f9c26508a0a83915ad841752d",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/alpine-snow-v2.txt",
+          "promptSha256": "13af5d79c6e3f3652cf982604675c9bf6eb5d5e509854eb0eac12a685d535141",
+          "references": [
+            {
+              "generatedFile": "exec-03fd9a9f-d374-4bbf-946c-af24540b8f4e.png",
+              "sha256": "73f09a37f5c99e466aa517edc18cc6170587c81f9c26508a0a83915ad841752d",
+              "retained": "tool-original"
+            },
+            {
+              "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+              "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+            }
+          ],
+          "outputGeneratedFile": "exec-b6be46f4-c3b4-4b5a-8cf9-97d63f999a7c.png",
+          "outputSha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "52-camp",
+      "chapter": "5-2",
+      "zone": "camp",
+      "name": "Mountain Shelter",
+      "zh": "温暖营地",
+      "file": "images/52-camp.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2698173,
+      "sha256": "5cf895db97aeb10635d886aab65edd3d863ab7ab513d443ec8c7a1e804fc783d",
+      "outfitZh": "C01-B 赭黄登山外套 · 深青肩部 · 奶油色胸片",
+      "costume": "Match selected C01-B: short warm ochre mountain jacket, dark teal shoulder panels, cream central chest panel and dark teal tucked neck scarf, brown backpack straps. No red coat, no fur collar. The harness may only appear at lower crop edge; no invented gold pendant.",
+      "costumeReference": {
+        "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/52-camp.txt",
+          "promptSha256": "acdc741e2431e521cf90e6cb90ac4fbe505d8b58554c12912e4fd3a1ec6c6fd6",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+              "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+            }
+          ],
+          "outputGeneratedFile": "exec-af833f07-ecbb-4971-97a2-b1af01dce2e4.png",
+          "outputSha256": "5cf895db97aeb10635d886aab65edd3d863ab7ab513d443ec8c7a1e804fc783d",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "52-upper",
+      "chapter": "5-2",
+      "zone": "upper",
+      "name": "Upper Blizzard",
+      "zh": "高山风雪",
+      "file": "images/52-upper.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2703519,
+      "sha256": "605ff4dfd7ef65ef5e4046a16ac87d2a81ee21f846d85b2db7fe27237e4a230f",
+      "outfitZh": "C01-B 赭黄登山外套 · 深青肩部 · 奶油色胸片",
+      "costume": "Match selected C01-B: short warm ochre mountain jacket, dark teal shoulder panels, cream central chest panel and dark teal tucked neck scarf, brown backpack straps. No red coat, no fur collar. The harness may only appear at lower crop edge; no invented gold pendant.",
+      "costumeReference": {
+        "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/52-upper.txt",
+          "promptSha256": "a20c6490b6e0f126205e0dd356bf07a026927e7d1411ca6af8e2dcd5864a36e9",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+              "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+            }
+          ],
+          "outputGeneratedFile": "exec-cbdcc594-8f0e-497c-9559-2f02b6bc3344.png",
+          "outputSha256": "605ff4dfd7ef65ef5e4046a16ac87d2a81ee21f846d85b2db7fe27237e4a230f",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "52-cliff",
+      "chapter": "5-2",
+      "zone": "cliff",
+      "name": "Cliff Traverse",
+      "zh": "峭壁与安全绳",
+      "file": "images/52-cliff.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2825509,
+      "sha256": "5518c408a4995cb544b4c8121782fd43a7e5e3bbb48b8ec1cada25c737c0779d",
+      "outfitZh": "C01-B 赭黄登山外套 · 深青肩部 · 奶油色胸片",
+      "costume": "Match selected C01-B: short warm ochre mountain jacket, dark teal shoulder panels, cream central chest panel and dark teal tucked neck scarf, brown backpack straps. No red coat, no fur collar. The harness may only appear at lower crop edge; no invented gold pendant.",
+      "costumeReference": {
+        "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/52-cliff.txt",
+          "promptSha256": "713a8cb94c8c30a2973c03ad254b6bba67b2444d2946ddd777b6ac80e657b4e9",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+              "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+            }
+          ],
+          "outputGeneratedFile": "exec-5685075c-8fb5-4469-8ff0-ee40eecba59f.png",
+          "outputSha256": "5518c408a4995cb544b4c8121782fd43a7e5e3bbb48b8ec1cada25c737c0779d",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "52-summit",
+      "chapter": "5-2",
+      "zone": "summit",
+      "name": "Summit Dawn",
+      "zh": "山巅日出",
+      "file": "images/52-summit.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2589988,
+      "sha256": "fea0b6c42fff7deaa1aa8a8f765fc943caba705df78c6291578d7c43f1f93cbf",
+      "outfitZh": "C01-B 赭黄登山外套 · 深青肩部 · 奶油色胸片",
+      "costume": "Match selected C01-B: short warm ochre mountain jacket, dark teal shoulder panels, cream central chest panel and dark teal tucked neck scarf, brown backpack straps. No red coat, no fur collar. The harness may only appear at lower crop edge; no invented gold pendant.",
+      "costumeReference": {
+        "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+        "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/52-summit.txt",
+          "promptSha256": "675ea67204b44aafa80512563510d9a62e5f211686e12b13ada0020bf45339b2",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
+              "sha256": "da7e951be70d76af1f08c84224499488be9ce47aaadf02935580b790815f5e8c"
+            }
+          ],
+          "outputGeneratedFile": "exec-46c846c8-142e-44e6-9612-e41f8b83feee.png",
+          "outputSha256": "fea0b6c42fff7deaa1aa8a8f765fc943caba705df78c6291578d7c43f1f93cbf",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-forest",
+      "chapter": "5-3",
+      "zone": "forest",
+      "name": "Waipoua Forest",
+      "zh": "Waipoua 森林",
+      "file": "images/53-forest.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2706820,
+      "sha256": "73ec054152af117e74fd438ecd104724ae1fd237a3b42b9b107c546ac319004f",
+      "outfitZh": "橄榄绿口袋背心 · 奶油色衬衣 · 赭黄围巾",
+      "costume": "Match R01 forest: olive utility VEST with flap pockets over a cream buttoned shirt with rolled sleeves, tucked ochre neck scarf and a small brown daypack with brown straps. No cloak, no leaf clasp, no pendant. Keep its casual field-work layers and exact colors.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/production/masters/hero-forest-v1.png",
+        "sha256": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/fern-forest-v1.txt",
+          "promptSha256": "7f14e1e3bc293942b1032f050280401607463de0aecf11cea04397634d83bde0",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-a502cead-e05d-4879-a8c4-5c52087e56a8.png",
+          "outputSha256": "41441687cfb4454a99b8e909ab9d524e71a92c29245afa30d1f03935b020c8be",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/fern-forest-v2.txt",
+          "promptSha256": "308840b21755811606029bff3a177f72cfa44417aa4c19235f9fdc28c801bf38",
+          "references": [
+            {
+              "generatedFile": "exec-a502cead-e05d-4879-a8c4-5c52087e56a8.png",
+              "sha256": "41441687cfb4454a99b8e909ab9d524e71a92c29245afa30d1f03935b020c8be",
+              "retained": "tool-original"
+            },
+            {
+              "path": "art/nz-scenic-journey/production/masters/hero-forest-v1.png",
+              "sha256": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a"
+            }
+          ],
+          "outputGeneratedFile": "exec-60e9be6d-27b8-408c-b270-86b948d30c63.png",
+          "outputSha256": "73ec054152af117e74fd438ecd104724ae1fd237a3b42b9b107c546ac319004f",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-dunes",
+      "chapter": "5-3",
+      "zone": "dunes",
+      "name": "Te Paki Dunes",
+      "zh": "Te Paki 沙丘",
+      "file": "images/53-dunes.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2473171,
+      "sha256": "d59d60b93b736a7851e1f8dfdcafffb56434a93d001d79d48635ec5794eeab97",
+      "outfitZh": "沙色长袖衬衣 · 开领 · 无背包",
+      "costume": "Use ONLY R02 DUNES outfit (middle column): sand-cream buttoned long-sleeve overshirt, open plain collar; terracotta rolled trousers only if visible. No scarf, vest, backpack, straps or pendant.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png",
+        "sha256": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-dunes.txt",
+          "promptSha256": "7b3c21fb03b97b95411d23ddfcfd01699f599b7774272f841648cadf9879e623",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-01-forest-dunes-beach-v3.png",
+              "sha256": "5823397f937f25dae509d6f7297d81c3748ea992af97ca81da4fbfa45f6f62f5"
+            }
+          ],
+          "outputGeneratedFile": "exec-c23c9776-96d1-4840-8166-c17f9cfb683e.png",
+          "outputSha256": "d59d60b93b736a7851e1f8dfdcafffb56434a93d001d79d48635ec5794eeab97",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-beach",
+      "chapter": "5-3",
+      "zone": "beach",
+      "name": "Abel Tasman Coast",
+      "zh": "Abel Tasman 海岸",
+      "file": "images/53-beach.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2598906,
+      "sha256": "d7fc0fac21186f2560c5a46257d82d9ae1734bf1733420bef0278b442da68fd3",
+      "outfitZh": "青绿叶纹短袖衬衣 · 无围巾与背包",
+      "costume": "Match R03 beach: turquoise short-sleeved open-collar shirt with LARGE CREAM tropical leaf pattern and small ochre buttons. Bare light warm beige-peach forearms may show at lower sides. No raincoat, no scarf, no backpack or straps, no necklace, no pendant. Coral shorts only if visible at bottom of upper-torso crop.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/production/masters/hero-beach-v1.png",
+        "sha256": "44c256989bf896146cf8c63a12214030ecb7ece22955c0b7c5d13d1c543f9b7c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/coastal-breeze-v1.txt",
+          "promptSha256": "90f96b248778e760e89b41d259e4c2a9173c2964ef0efb4acda984d460dcc856",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-9a11aa61-f248-4ef5-a7ea-41a6341073a5.png",
+          "outputSha256": "0f8a69a6b2fcd2b543624af7ef4088a895681b9e2438e687a32fc73739f0eab2",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/coastal-breeze-v2.txt",
+          "promptSha256": "1eb3f96bfdbc4c646e1a2adce9f7ee09adf366a15ab6ee179ecc2db9c475e86d",
+          "references": [
+            {
+              "generatedFile": "exec-9a11aa61-f248-4ef5-a7ea-41a6341073a5.png",
+              "sha256": "0f8a69a6b2fcd2b543624af7ef4088a895681b9e2438e687a32fc73739f0eab2",
+              "retained": "tool-original"
+            },
+            {
+              "path": "art/nz-scenic-journey/production/masters/hero-beach-v1.png",
+              "sha256": "44c256989bf896146cf8c63a12214030ecb7ece22955c0b7c5d13d1c543f9b7c"
+            }
+          ],
+          "outputGeneratedFile": "exec-4df444d5-13ab-4538-b145-f6423169dee3.png",
+          "outputSha256": "d7fc0fac21186f2560c5a46257d82d9ae1734bf1733420bef0278b442da68fd3",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-geothermal",
+      "chapter": "5-3",
+      "zone": "geothermal",
+      "name": "Rotorua Steam",
+      "zh": "Rotorua 地热",
+      "file": "images/53-geothermal.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2476751,
+      "sha256": "1b5ef09f92005c737ef383fbad8fdd1a81c6e83cbd7a46e50cdbf923aff1e019",
+      "outfitZh": "雾蓝防风外套 · 奶油色内搭",
+      "costume": "Use ONLY R04 GEOTHERMAL outfit (left column): mist-blue windbreaker over plain cream shirt, open collar, no scarf, no pack, no pendant.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+        "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-geothermal.txt",
+          "promptSha256": "7dea6ac1546fdf6eea8ef584a8820603d1277bd520240690e605d4421ba65a19",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+              "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+            }
+          ],
+          "outputGeneratedFile": "exec-deae463c-4d5e-4ec2-8a0b-31455a4dafd3.png",
+          "outputSha256": "1b5ef09f92005c737ef383fbad8fdd1a81c6e83cbd7a46e50cdbf923aff1e019",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-napier",
+      "chapter": "5-3",
+      "zone": "napier",
+      "name": "Napier at Dusk",
+      "zh": "Napier 黄昏",
+      "file": "images/53-napier.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2482501,
+      "sha256": "75ca0e24b9f826be134e00ae7d30cfca6c7b3c6269089211ec9dc249fc400014",
+      "outfitZh": "珊瑚色马甲 · 奶油色衬衣 · 薄荷绿口袋巾",
+      "costume": "Use ONLY R05 NAPIER outfit (middle column): coral waistcoat with brass buttons over cream rolled-sleeve shirt, mint pocket square. No scarf, backpack or pendant.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+        "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-napier.txt",
+          "promptSha256": "02c3f987dad0157faf819e489eeed46fd648c9c1c13096c458714c5521c5d057",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+              "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+            }
+          ],
+          "outputGeneratedFile": "exec-d96e2604-14c6-433b-82d4-237b5fa41c22.png",
+          "outputSha256": "75ca0e24b9f826be134e00ae7d30cfca6c7b3c6269089211ec9dc249fc400014",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-queenstown",
+      "chapter": "5-3",
+      "zone": "queenstown",
+      "name": "Queenstown Lakeside",
+      "zh": "Queenstown 湖畔",
+      "file": "images/53-queenstown.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2547603,
+      "sha256": "625efffb1d3e2c07a617162c83423d73b21d83050592beaa342dea817be9303c",
+      "outfitZh": "湖蓝绗缝背心 · 燕麦色针织衫 · 铁锈色围巾",
+      "costume": "Use ONLY R06 QUEENSTOWN outfit (right column): oatmeal cable-knit sweater with knitted sleeves, lake-blue padded sleeveless GILET and small tucked russet scarf. No backpack or pendant.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+        "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-queenstown.txt",
+          "promptSha256": "3d5e1ec2894a5dd1399ab2f7921398912e3a6341b179690d880cc100f836bc31",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-02-geothermal-napier-queenstown-v1.png",
+              "sha256": "21d4074ab6522615a11db375b1177ee6f1efe1d8494818980045ce0b76b3f2f4"
+            }
+          ],
+          "outputGeneratedFile": "exec-892f0e2f-0cf4-43d5-bca3-e8ab9895bb85.png",
+          "outputSha256": "625efffb1d3e2c07a617162c83423d73b21d83050592beaa342dea817be9303c",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-milford",
+      "chapter": "5-3",
+      "zone": "milford",
+      "name": "Milford Sound",
+      "zh": "Milford 峡湾",
+      "file": "images/53-milford.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2753081,
+      "sha256": "859afb9654205b1288c96fe15ba8e55410a72a2f7d05e27b8f3742af2ffc2879",
+      "outfitZh": "深青雨衣 · 橙红救生衣 · 双横扣带",
+      "costume": "Use ONLY R07 MILFORD outfit (left column): petrol-blue rainjacket, ORANGE RED foam life jacket outside with two pale buckled horizontal straps. No backpack, scarf or pendant.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-03-milford-tekapo-v1.png",
+        "sha256": "2245cdf221764d0cf133b00a976b6af67fb6f5e65506fc68653ca9686f9c7614"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-milford.txt",
+          "promptSha256": "02886df7c182754b3953683160fa66c18bef800090e2d4dcc77e815bd58921c4",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-03-milford-tekapo-v1.png",
+              "sha256": "2245cdf221764d0cf133b00a976b6af67fb6f5e65506fc68653ca9686f9c7614"
+            }
+          ],
+          "outputGeneratedFile": "exec-eff6863e-d0be-4b00-8a40-e506a3482ef1.png",
+          "outputSha256": "859afb9654205b1288c96fe15ba8e55410a72a2f7d05e27b8f3742af2ffc2879",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-tekapo",
+      "chapter": "5-3",
+      "zone": "tekapo",
+      "name": "Tekapo Stars",
+      "zh": "Tekapo 星空",
+      "file": "images/53-tekapo.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2522378,
+      "sha256": "9f742070d0af1e51975709a678f32037ad57e9f5819f4d83545ffe36ab98e228",
+      "outfitZh": "梅紫短羽绒外套 · 奶油色针织领 · 铁锈色围巾",
+      "costume": "Match R08 Tekapo: PLUM short padded quilted coat with baffles, cream knitted turtleneck collar, small tucked RUST ORANGE neck scarf. No long cloak, no lavender scarf, no silver edge, no backpack straps, no pendant. Show its recognizable quilted coat and collar.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/production/masters/hero-tekapo-v1.png",
+        "sha256": "af9925740f5943b54c735c4cc889f564782e91e8eb60c7e95495a348c07177f3"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/starlit-lake-v1.txt",
+          "promptSha256": "18e80950d4c3ba889902a0f89498d315e52228ec67e987ef1ff60ffccdfe3f3f",
+          "references": [
+            {
+              "path": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+              "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d"
+            }
+          ],
+          "outputGeneratedFile": "exec-d95d1169-5aa4-4d6f-b56f-e37a232a0bbd.png",
+          "outputSha256": "1cab4c27f9c2859d29e01d6fd4c60942a1cf14e59f1ec7355c9b4772d3af9d23",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/starlit-lake-v2.txt",
+          "promptSha256": "6af2a0c5a34b166ac4afeaa56a2fc4005c16d18c84a13bab3d2f0ab0ef8fe1ec",
+          "references": [
+            {
+              "generatedFile": "exec-d95d1169-5aa4-4d6f-b56f-e37a232a0bbd.png",
+              "sha256": "1cab4c27f9c2859d29e01d6fd4c60942a1cf14e59f1ec7355c9b4772d3af9d23",
+              "retained": "tool-original"
+            },
+            {
+              "path": "art/nz-scenic-journey/production/masters/hero-tekapo-v1.png",
+              "sha256": "af9925740f5943b54c735c4cc889f564782e91e8eb60c7e95495a348c07177f3"
+            }
+          ],
+          "outputGeneratedFile": "exec-1fbd74b3-6227-462e-852b-948dc4dead38.png",
+          "outputSha256": "9f742070d0af1e51975709a678f32037ad57e9f5819f4d83545ffe36ab98e228",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-street",
+      "chapter": "5-3",
+      "zone": "street",
+      "name": "Auckland Fireworks",
+      "zh": "Auckland 烟火",
+      "file": "images/53-street.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2595114,
+      "sha256": "69d239412673c858e851d5e989734486913862b992849da4797b833fde20fe42",
+      "outfitZh": "炭蓝夹克 · 琥珀色麻花针织衫",
+      "costume": "Use ONLY R09 STREET outfit (left column): charcoal-blue city jacket over amber CABLE KNIT sweater. No scarf, backpack, pendant or bow tie.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v3.png",
+        "sha256": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-street.txt",
+          "promptSha256": "84f031daca4437b83f30516cfc446d37d51f468d8c2eecf1b0f0aa42ebbc57f4",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v3.png",
+              "sha256": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48"
+            }
+          ],
+          "outputGeneratedFile": "exec-65fafcfa-9da3-46f5-8d43-c2dd0158f0f3.png",
+          "outputSha256": "69d239412673c858e851d5e989734486913862b992849da4797b833fde20fe42",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-tower",
+      "chapter": "5-3",
+      "zone": "tower",
+      "name": "Sky Tower Lookout",
+      "zh": "Sky Tower 观景台",
+      "file": "images/53-tower.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2306938,
+      "sha256": "6b354e710b75f8ac1a6fe5cd4d4a79ddb7ce63ebeaa6e05423a6fc4a2e04af83",
+      "outfitZh": "深蓝西装 · 浅灰马甲 · 酒红领结",
+      "costume": "Use ONLY R09 TOWER outfit (right column): midnight-navy tailored SUIT jacket, ivory shirt, light grey waistcoat, SMALL burgundy bow tie. No scarf, backpack or pendant.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v3.png",
+        "sha256": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-tower.txt",
+          "promptSha256": "7bc5ce11069f2524de4205ccaff88d283b1ca3afb540c07feb366b21410dbce2",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/p1/images/sc-c02-04-auckland-street-formal-v3.png",
+              "sha256": "2de15619b649e31b4afff9c2d4807db7ef646295ecddef2c243c366a8674dc48"
+            }
+          ],
+          "outputGeneratedFile": "exec-49555116-972b-4959-a1e4-aab54e313e8a.png",
+          "outputSha256": "f2499c10f76d03cc3806ec53cec171407954f7842fc14ef0ef4b0c06c976a0a7",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/53-tower-correction.txt",
+          "promptSha256": "e42026911149f6e0a65b0e6a7718458b609a432046652d3507fe224ae1d18c01",
+          "references": [
+            {
+              "generatedFile": "exec-49555116-972b-4959-a1e4-aab54e313e8a.png",
+              "sha256": "f2499c10f76d03cc3806ec53cec171407954f7842fc14ef0ef4b0c06c976a0a7",
+              "retained": "tool-original"
+            }
+          ],
+          "outputGeneratedFile": "exec-57bbd3dc-7790-44a1-881a-ce889182a8bf.png",
+          "outputSha256": "6b354e710b75f8ac1a6fe5cd4d4a79ddb7ce63ebeaa6e05423a6fc4a2e04af83",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "53-orchard",
+      "chapter": "5-3",
+      "zone": "orchard",
+      "name": "Orchard Arrival",
+      "zh": "归途果园",
+      "file": "images/53-orchard.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2617633,
+      "sha256": "5696a57acdfe5e6c408badc1085d8def6e8b2deeab069ce3542e0991dcf40be6",
+      "outfitZh": "延续森林服装：橄榄绿口袋背心与赭黄围巾",
+      "costume": "Match R01 forest: olive utility VEST with flap pockets over a cream buttoned shirt with rolled sleeves, tucked ochre neck scarf and a small brown daypack with brown straps. No cloak, no leaf clasp, no pendant. Keep its casual field-work layers and exact colors.",
+      "costumeReference": {
+        "path": "art/nz-scenic-journey/production/masters/hero-forest-v1.png",
+        "sha256": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/53-orchard.txt",
+          "promptSha256": "31d7f1615f17b660618a44783a94ffee44f7e94150f6b2bfc44e0db408cfcb3e",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/nz-scenic-journey/production/masters/hero-forest-v1.png",
+              "sha256": "ff85661950c9e6766919299ee48891bbf6febf2b2b51763e1c7f90d5db63773a"
+            }
+          ],
+          "outputGeneratedFile": "exec-f3eced19-1912-4750-b49f-e37c32546e37.png",
+          "outputSha256": "5696a57acdfe5e6c408badc1085d8def6e8b2deeab069ce3542e0991dcf40be6",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-village",
+      "chapter": "5-4",
+      "zone": "village",
+      "name": "Watermill Orchard",
+      "zh": "水车果园",
+      "file": "images/54-village.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2568416,
+      "sha256": "5e84ce7e855d23dad38b76ea939fc730b78bbcf2ea8366780ecc56701b0bd250",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带",
+      "costume": "Exact C01-C pre-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief held with a little brass leaf clasp and a diagonal brown satchel strap. NO CLOAK or shoulder cape; no paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-bare-v1.png",
+        "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-village.txt",
+          "promptSha256": "93889404c38b2e04e7cd1090ae54265321e3e4de9b60c1d0956f7b9d0328a66a",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-bare-v1.png",
+              "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+            }
+          ],
+          "outputGeneratedFile": "exec-481d87f6-fdc6-4763-9a68-13a8cb229eb3.png",
+          "outputSha256": "d1137df52dd131ab0fba01f705c261f3d796a65096fbebafef46e2ac58eebfb9",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/54-village-correction.txt",
+          "promptSha256": "2d4f531c652b98661ac682728a42f9cf9023c12cfbcca7db6cc6a88bf0a7822e",
+          "references": [
+            {
+              "generatedFile": "exec-481d87f6-fdc6-4763-9a68-13a8cb229eb3.png",
+              "sha256": "d1137df52dd131ab0fba01f705c261f3d796a65096fbebafef46e2ac58eebfb9",
+              "retained": "tool-original"
+            },
+            {
+              "generatedFile": "hero-bare-v1.png",
+              "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc",
+              "retained": "tool-original"
+            }
+          ],
+          "outputGeneratedFile": "exec-724433da-b61e-4271-997e-7e0704fab95a.png",
+          "outputSha256": "5e84ce7e855d23dad38b76ea939fc730b78bbcf2ea8366780ecc56701b0bd250",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-threshold-before",
+      "chapter": "5-4",
+      "zone": "threshold",
+      "name": "Before the Gift",
+      "zh": "圆门前 · 赠礼之前",
+      "file": "images/54-threshold-before.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2472504,
+      "sha256": "b638573aca75183c50e145fabe6588268b9fb5b926a9d09f13fc4bf9b0f7465c",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带",
+      "costume": "Exact C01-C pre-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief held with a little brass leaf clasp and a diagonal brown satchel strap. NO CLOAK or shoulder cape; no paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-bare-v1.png",
+        "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-threshold-before.txt",
+          "promptSha256": "eab0760522766665345f93a7a7815419962ea477a64c529ab2279809aebaceab",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-bare-v1.png",
+              "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc"
+            }
+          ],
+          "outputGeneratedFile": "exec-c7dac686-67ec-4ff5-af2f-62e71f390d23.png",
+          "outputSha256": "e4228ef7961426f4bdc64ab1f62bfaaa180f4a84a37ad4d4c81cb5bf0f01f46f",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        },
+        {
+          "prompt": "prompts/54-threshold-before-correction.txt",
+          "promptSha256": "c7b39dfe7c1efc1dacd7803e6f6f23c0d55db501d4aa4d6cc214f76aeb622925",
+          "references": [
+            {
+              "generatedFile": "exec-c7dac686-67ec-4ff5-af2f-62e71f390d23.png",
+              "sha256": "e4228ef7961426f4bdc64ab1f62bfaaa180f4a84a37ad4d4c81cb5bf0f01f46f",
+              "retained": "tool-original"
+            },
+            {
+              "generatedFile": "hero-bare-v1.png",
+              "sha256": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc",
+              "retained": "tool-original"
+            }
+          ],
+          "outputGeneratedFile": "exec-e602be3d-28d0-4c2d-9169-5df8a6cb250d.png",
+          "outputSha256": "b638573aca75183c50e145fabe6588268b9fb5b926a9d09f13fc4bf9b0f7465c",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-threshold-cloak",
+      "chapter": "5-4",
+      "zone": "threshold",
+      "name": "The Sage Cloak",
+      "zh": "圆门前 · 披风赠礼",
+      "file": "images/54-threshold-cloak.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2604037,
+      "sha256": "abe9cd6108c033373089676927b627eb557b3fc482868fec9ac94da36c4e99ac",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. No paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+        "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-threshold-cloak.txt",
+          "promptSha256": "748ee596cd22b616d5dd487ab742aa550e475afaf355a6c5cc091f49fd77bded",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+              "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+            }
+          ],
+          "outputGeneratedFile": "exec-c39d4b04-0c7b-47e5-98dd-c48b2db787d3.png",
+          "outputSha256": "abe9cd6108c033373089676927b627eb557b3fc482868fec9ac94da36c4e99ac",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-ash",
+      "chapter": "5-4",
+      "zone": "ash",
+      "name": "The Ash Road",
+      "zh": "灰烬之路",
+      "file": "images/54-ash.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2700698,
+      "sha256": "a722b5b7f8d46ed7aeaf00c4559c92bd6faa55336e83b924a0acd53a4463fa1d",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. No paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+        "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-ash.txt",
+          "promptSha256": "e8f01cce0194fa74e617a0e5204dbc201249db74eebee8cfae40b4935aaa3b05",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+              "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+            }
+          ],
+          "outputGeneratedFile": "exec-e14f95fb-d2a7-4da1-a7d7-a4d3ca8db9b1.png",
+          "outputSha256": "a722b5b7f8d46ed7aeaf00c4559c92bd6faa55336e83b924a0acd53a4463fa1d",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-causeway",
+      "chapter": "5-4",
+      "zone": "causeway",
+      "name": "Broken Causeway",
+      "zh": "熔岩断桥",
+      "file": "images/54-causeway.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2653886,
+      "sha256": "332354a8f616a153a2b6dcdfa6b01844e5f32827d2f8a9342a78f83fe510d771",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. No paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+        "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-causeway.txt",
+          "promptSha256": "fd130f5bb294e9a60aa88f6ddfb198e22604b6f5414c6471a160f10b5b0e554b",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+              "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+            }
+          ],
+          "outputGeneratedFile": "exec-94b39deb-f4c7-41d8-a549-59a8e6fd8825.png",
+          "outputSha256": "332354a8f616a153a2b6dcdfa6b01844e5f32827d2f8a9342a78f83fe510d771",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-companions",
+      "chapter": "5-4",
+      "zone": "companions",
+      "name": "A Passage for Friends",
+      "zh": "援助之桥",
+      "file": "images/54-companions.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2608194,
+      "sha256": "f06a826ed5f5df9d7e0efb40d25bd91ad544f20e2509b9467b5ce3a32c14b59c",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. No paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+        "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-companions.txt",
+          "promptSha256": "5f872ef5b40df688c95a7f619f04e6efee1a8ec8368bf70ca427f68ee038f098",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+              "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+            }
+          ],
+          "outputGeneratedFile": "exec-6421e7de-e376-4f5e-a08f-59eceeff057d.png",
+          "outputSha256": "f06a826ed5f5df9d7e0efb40d25bd91ad544f20e2509b9467b5ce3a32c14b59c",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-return",
+      "chapter": "5-4",
+      "zone": "return",
+      "name": "Obsidian Return",
+      "zh": "黑曜石归途",
+      "file": "images/54-return.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2698373,
+      "sha256": "7c1c15101c43cbffd58d07c91720dedaa3606f90274efad11d7e383b5002e24c",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. No paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+        "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-return.txt",
+          "promptSha256": "c88ca1e44fe0758aa6073f7e40692fc754202ff9b0c7806d73c9dbcb9d5496c8",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+              "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+            }
+          ],
+          "outputGeneratedFile": "exec-1897a7af-17b6-4c1c-887a-a63d1db622bb.png",
+          "outputSha256": "7c1c15101c43cbffd58d07c91720dedaa3606f90274efad11d7e383b5002e24c",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-feast",
+      "chapter": "5-4",
+      "zone": "feast",
+      "name": "Lantern Feast",
+      "zh": "灯下晚宴",
+      "file": "images/54-feast.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2588082,
+      "sha256": "65cbd1b89bf749f934dc640671c84e969c6ddc1d0956ca64712984eb708ccb95",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. No paintbrush yet. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+        "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-feast.txt",
+          "promptSha256": "3d72884c180a39d3c6154183688076dac3aba4661cfc39c6a013d46cbcb2dff0",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-cloak-v1.png",
+              "sha256": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288"
+            }
+          ],
+          "outputGeneratedFile": "exec-3c0f88d4-a469-4363-b048-f841a05fd1ec.png",
+          "outputSha256": "65cbd1b89bf749f934dc640671c84e969c6ddc1d0956ca64712984eb708ccb95",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-brush",
+      "chapter": "5-4",
+      "zone": "feast",
+      "name": "The Artist's Gift",
+      "zh": "晚宴后 · 画笔赠礼",
+      "file": "images/54-brush.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2606380,
+      "sha256": "b94e0480aed1b77f5ba6f84a5b96df19ec4e8fe4bfc7787b71d2c72ef2849f09",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风 · 青色画笔",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. Hold the original slender teal-handled artist paintbrush with a copper ferrule and pointed bristles tipped in cyan paint, vertically beside the LOWER shoulder, entirely inside the picture; this is a real brush, not a wand, no magic glow. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-brush-raise-v2.png",
+        "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-brush.txt",
+          "promptSha256": "b0ce49f8405cf4448eeae83363c2309f06fdd72540f62311049c2d3bda1ed79e",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-brush-raise-v2.png",
+              "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+            }
+          ],
+          "outputGeneratedFile": "exec-4a8bcf51-40e9-4842-becd-b89e1ae6e904.png",
+          "outputSha256": "b94e0480aed1b77f5ba6f84a5b96df19ec4e8fe4bfc7787b71d2c72ef2849f09",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    },
+    {
+      "id": "54-home",
+      "chapter": "5-4",
+      "zone": "feast",
+      "name": "The Final Door",
+      "zh": "最后一扇圆门",
+      "file": "images/54-home.png",
+      "width": 1254,
+      "height": 1254,
+      "opaque": true,
+      "bytes": 2651256,
+      "sha256": "087c383fa92e3682f298c6470e96c9f08981a6d03f219303a5fe7dccd6155aaa",
+      "outfitZh": "蕨绿马甲 · 奶油色衬衣 · 赤褐领巾 · 斜挎包肩带 · 鼠尾草绿披风 · 青色画笔",
+      "costume": "Exact C01-C post-gift outfit: fern-green buttoned waistcoat, cream rolled-sleeve shirt, small russet neckerchief, sage-green travelling cloak with ochre lining and a small brass leaf clasp, diagonal brown satchel strap. Hold the original slender teal-handled artist paintbrush with a copper ferrule and pointed bristles tipped in cyan paint, vertically beside the LOWER shoulder, entirely inside the picture; this is a real brush, not a wand, no magic glow. No diamond pendant.",
+      "costumeReference": {
+        "path": "art/round-door-journey/production/masters/hero-brush-raise-v2.png",
+        "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+      },
+      "caveEquipment": false,
+      "generation": [
+        {
+          "prompt": "prompts/54-home.txt",
+          "promptSha256": "b572c0295f156aa009fde98e0a4bc1c221e940584cde306daf120a3e1f802b2c",
+          "references": [
+            {
+              "path": "art/wanderfold-avatars/images/52-snowline.png",
+              "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+              "suppliedAs": "art/wanderfold-avatars/images/alpine-snow-v2.png"
+            },
+            {
+              "path": "art/round-door-journey/production/masters/hero-brush-raise-v2.png",
+              "sha256": "6227e856a814b043bf5c1794863afee31d3036e5866ecb9374211156bba3d37c"
+            }
+          ],
+          "outputGeneratedFile": "exec-fb44ac20-257d-4438-8c2d-536022ea6eca.png",
+          "outputSha256": "087c383fa92e3682f298c6470e96c9f08981a6d03f219303a5fe7dccd6155aaa",
+          "tool": "image_gen.imagegen",
+          "transparentBackground": false
+        }
+      ]
+    }
+  ]
+}</script>
+  <script>
+    const manifest = JSON.parse(document.querySelector('#avatar-data').textContent);
+    const gallery = document.querySelector('#gallery');
+    const viewer = document.querySelector('#viewer');
+    let filtered = manifest.avatars;
+    let activeId = null;
+    const byId = id => document.getElementById(id);
+    const text = (tag, value, className) => { const el=document.createElement(tag); el.textContent=value; if(className) el.className=className; return el; };
+    for (const chapter of manifest.chapters) {
+      const filter = text('button', chapter.id + ' · ' + chapter.count, 'chip');
+      filter.dataset.filter=chapter.id; filter.setAttribute('aria-pressed','false'); byId('chapters').append(filter);
+      const section=document.createElement('section'); section.className='chapter'; section.dataset.chapter=chapter.id; section.id='chapter-'+chapter.id;
+      const heading=text('div','','chapter-heading');
+      const title=text('h2',chapter.id+'  '+chapter.name); title.append(text('span',chapter.en));
+      heading.append(title,text('span',chapter.count+' PORTRAITS','count'));
+      section.append(heading,text('p',chapter.note,'chapter-note'));
+      const grid=text('div','','grid');
+      for (const a of manifest.avatars.filter(a=>a.chapter===chapter.id)) {
+        const card=text('button','','card'); card.dataset.id=a.id; card.setAttribute('aria-label','查看 '+a.zh+' / '+a.id);
+        const wrap=text('div','','art-wrap');
+        const img=document.createElement('img'); img.src=a.file; img.alt=a.zh; img.className='avatar'; img.width=a.width; img.height=a.height; img.decoding='async';
+        wrap.append(img); card.append(wrap,text('span',a.zh,'label'),text('span',a.name,'caption'),text('span',a.id,'asset-id'));
+        card.addEventListener('click',()=>{ show(a.id); viewer.showModal(); }); grid.append(card);
+      }
+      section.append(grid); gallery.append(section);
+    }
+    byId('chapters').addEventListener('click',e=>{
+      const b=e.target.closest('[data-filter]'); if(!b)return;
+      for(const button of byId('chapters').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===b));
+      filtered=manifest.avatars.filter(a=>b.dataset.filter==='all'||a.chapter===b.dataset.filter);
+      for(const section of gallery.querySelectorAll('.chapter')) section.hidden=b.dataset.filter!=='all'&&section.dataset.chapter!==b.dataset.filter;
+      byId('visible-count').textContent='显示 '+filtered.length+' 款 · 原图 1254 × 1254 PNG';
+    });
+    function shape(value) {
+      document.body.dataset.shape=value;
+      for(const b of document.querySelectorAll('button[data-shape]')) b.setAttribute('aria-pressed',String(b.dataset.shape===value));
+      byId('modal-shape').textContent=value==='circle'?'切换方形':'切换圆形';
+    }
+    for(const b of document.querySelectorAll('button[data-shape]')) b.addEventListener('click',()=>shape(b.dataset.shape));
+    byId('modal-shape').addEventListener('click',()=>shape(document.body.dataset.shape==='circle'?'square':'circle'));
+    byId('surface').addEventListener('click',e=>{ const dark=document.body.dataset.surface!=='dark'; document.body.dataset.surface=dark?'dark':'light'; e.currentTarget.setAttribute('aria-pressed',String(dark)); e.currentTarget.textContent=dark?'浅色底':'深色底'; });
+    function show(id) {
+      activeId=id; const a=manifest.avatars.find(a=>a.id===id);
+      byId('detail-image').src=a.file; byId('detail-image').alt=a.zh;
+      byId('detail-title').textContent=a.zh; byId('detail-en').textContent=a.name;
+      byId('detail-id').textContent=a.chapter+' / '+a.id;
+      byId('costume-copy').textContent=a.outfitZh;
+      byId('position').textContent=(filtered.findIndex(x=>x.id===id)+1)+' / '+filtered.length;
+      for(const img of document.querySelectorAll('.sample')) {img.src=a.file; img.alt=a.zh;}
+      const costume='../../'+a.costumeReference.path;
+      byId('costume-image').src=costume; byId('costume-link').href=costume; byId('costume-text-link').href=costume;
+      byId('png-link').href=a.file; byId('prompt-link').href=a.generation.at(-1).prompt;
+    }
+    function step(delta) { const current=filtered.findIndex(a=>a.id===activeId); show(filtered[(current+delta+filtered.length)%filtered.length].id); }
+    byId('previous').addEventListener('click',()=>step(-1)); byId('next').addEventListener('click',()=>step(1));
+    byId('close').addEventListener('click',()=>viewer.close());
+    viewer.addEventListener('click',e=>{ if(e.target===viewer) {const r=viewer.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();} });
+    viewer.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);} if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+  </script>
+</body>
+</html>

@@ -24,6 +24,22 @@ and older maps retain their rendering. Round Door ordinary maps have their own
 scene painter, without campaign story controllers. World headlamp, slide,
 light swarm, blizzard and piton input reuses the native foreground lifecycle;
 gold-marked station inputs retain their eligibility rules.
+All eight scenes now support gate, railPlatform (V1/V2), windField (V1/V2),
+stabilityBridge, resonanceSwitch and rhythmLock; the other four use V1. Ordinary
+scene rendering and transactional station previews share
+`gameplay/glowworm/ordinary_gouache_scene.dart` and the six-kind theme painter.
+The moving rail uses its live position for culling. Theme sprites load only the
+required deferred atlas, while state draws wind, charge, countdown, cooldown and
+rhythm feedback. Resonance remains gentle shake; rhythm remains microphone
+onsets. Official scene entries retain their existing rendering. See the
+[shared-mechanism checks and device acceptance](../../docs/evidence/2026-10-04-shared-theme-mechanisms/README.md).
+
+Issue #140 extends ordinary maps to Sway ferry V1/V2 in all four current packs.
+The existing Tilt elevator keeps its cross-theme support. Ordinary ferry drawing uses native fixed end
+caps and an extensible centre, endpoint docks and live transport feedback.
+Slide flow traces and fall dust retain full fine boundaries during play,
+including after the cave darkness pass. Both kinds keep their current physics
+and stored parameters. See [transport/reach verification](../../docs/evidence/2026-10-04-universal-transports-reach-art/README.md).
 
 Temporary and public entry validate the reviewed per-theme component profiles
 and background version before playing. Unsupported maps require a client
@@ -521,3 +537,13 @@ sign, with exact migration for known checkpoints and unchanged slide geometry.
 Ferry shore movement now forwards jump/landing feedback. Android native capture
 also preserves the next stage's listener when the completed route disposes;
 iOS keeps its existing native lifecycle. See [reproduction and validation](../../docs/evidence/2026-10-04-depths-ferry-handoff/README.md).
+
+### Official Slide isolation
+
+Official Glowworm regions retain the tested rightward Slide gesture, sign
+approach and fresh-neutral checks. Trusted official provenance selects that
+path before Workshop owner selection or V2 direction handling. Ordinary
+Workshop V1 keeps its historical behavior; V2 supports Left/Right/Both,
+including in the Mobile player. Theme changes and map imports never grant
+official provenance or silently upgrade a Slide. Campaign map bytes and save
+identities are unchanged by this separation.

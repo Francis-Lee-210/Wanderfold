@@ -1,0 +1,19 @@
+
+> @journalocracy/web@0.0.0 pretest:ui-polish
+> npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 build:desktop-playtest
+> bash ../../scripts/build-desktop-playtest.sh
+
+Compiled 11,045,681 input bytes (5,604,543 characters source) to 219,270 characters JavaScript in 1.23 seconds
+
+> @journalocracy/web@0.0.0 test:ui-polish
+> node scripts/ui-polish-browser-check.mjs
+
+chromium: layout, contrast, keyboard, dialogs and isolated role checks passed
+webkit: layout, contrast, keyboard, dialogs and isolated role checks passed

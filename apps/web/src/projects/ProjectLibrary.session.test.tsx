@@ -1,9 +1,12 @@
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
-import { afterEach, expect, it, vi } from 'vitest'
+import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import { canonicalHash } from '@journalocracy/contracts'
 import { renderApp } from '../test/render-app'
 import { blankSheet } from '../editor/view/browser-draft'
 import type { Account, ServerDraft } from './api'
+
+// Collection behavior tests do not exercise Canvas artwork; visual checks do.
+vi.mock('../editor/view/MapThumbnail', () => ({ MapThumbnail: () => null }))
 
 // The private editor is replaced with a marker: these regressions are about whether
 // account-private state can be reached, not about how the editor renders.
@@ -12,6 +15,7 @@ vi.mock('./ProjectEditor', () => ({ ProjectEditor: ({ record }: { record: Server
 const alice: Account = { id: 'alice', name: 'Alice', email: 'alice@swaybound.test', emailVerified: true, role: 'author' }
 const bob: Account = { id: 'bob', name: 'Bob', email: 'bob@swaybound.test', emailVerified: true, role: 'author' }
 
+beforeEach(() => { history.replaceState(null, '', '/projects') })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); history.replaceState(null, '', '/') })
 
 function deferred<T>() { let resolve!: (value: T) => void; const promise = new Promise<T>(yes => { resolve = yes }); return { promise, resolve } }

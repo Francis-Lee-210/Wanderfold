@@ -1,3 +1,4 @@
+import { AvatarName } from '../ui/Avatar'
 import { Link } from 'react-router'
 import { useState } from 'react'
 import type { BlockedPublication, CommunityApi } from './api'
@@ -24,7 +25,7 @@ export function BlockedPublications({ api }: { api: CommunityApi }) {
     <button disabled={task.busy} onClick={() => { void task.run(() => api.blocked(), accept) }}>Refresh blocked stages</button>
     {!loaded && !task.error && <p role="status">Opening blocked stages…</p>}
     <section className="community-grid" aria-label="Blocked stages">{items.map(item => <article key={item.id} className="community-card">
-      <header><p className="eyebrow">{item.author.displayName}</p><span className="community-status is-rejected">Blocked</span></header>
+      <header><p className="eyebrow"><AvatarName name={item.author.displayName} avatarId={item.author.avatarId} /></p><span className="community-status is-rejected">Blocked</span></header>
       <h2>{item.latestSubmission?.snapshot.title ?? 'Publication'}</h2>
       <p className="review-note">{item.blockedReason}</p>
       <p><small>Blocked {date(item.blockedAt!)}</small></p>

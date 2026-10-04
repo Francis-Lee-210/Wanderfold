@@ -5,6 +5,7 @@ import { isCreationPasswordValid, PASSWORD_POLICY_ERROR } from '@journalocracy/c
 import type { AppConfig } from '../config.js'
 import type { Database } from '../database.js'
 import type { MailCapture } from '../mail/capture.js'
+import { mailSubjects } from '../mail/template.js'
 import { authOptions } from './options.js'
 import { identityPlugin, isInternalEmail } from './identity.js'
 import { randomUUID } from 'node:crypto'
@@ -50,13 +51,13 @@ export function createAuth(config: AppConfig, database: Database, mail: MailCapt
     emailVerification: {
       ...authOptions.emailVerification,
       sendVerificationEmail: async ({ user, url }) => {
-        if (!isInternalEmail(user.email)) mail.enqueue({ to: user.email, subject: 'Verify your Swaybound email', url })
+        if (!isInternalEmail(user.email)) mail.enqueue({ to: user.email, subject: mailSubjects.verification, url })
       },
     },
     emailAndPassword: {
       ...authOptions.emailAndPassword,
       sendResetPassword: async ({ user, url }) => {
-        if (user.emailVerified && !isInternalEmail(user.email)) mail.enqueue({ to: user.email, subject: 'Reset your Swaybound password', url })
+        if (user.emailVerified && !isInternalEmail(user.email)) mail.enqueue({ to: user.email, subject: mailSubjects.passwordReset, url })
       },
       onPasswordReset: async ({ user }) => { await database.emailChange.deleteMany({ where: { userId: user.id } }) },
     },

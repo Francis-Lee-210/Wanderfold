@@ -1,0 +1,2 @@
+Chromium: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, direct entry/refresh and invalid-link guards passed
+WebKit: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, direct entry/refresh and invalid-link guards passed

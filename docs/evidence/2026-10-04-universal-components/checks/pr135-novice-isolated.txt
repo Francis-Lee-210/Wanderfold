@@ -1,0 +1,20 @@
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run src/editor/WorkshopNovice.test.tsx
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/3aa8/project-implementation-journalocracy/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:28:38
+   Duration  3.75s (transform 436ms, setup 154ms, import 567ms, tests 2.23s, environment 696ms)

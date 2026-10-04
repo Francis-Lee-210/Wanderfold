@@ -1,5 +1,5 @@
-import { canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
-import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
+import { DEFAULT_AVATAR_ID, isAvatarId, canonicalHash, parseLevelV1, parseLevelV2 } from '@journalocracy/contracts'
+import type { AvatarId, LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
 
 export function configuredApiOrigin(value: unknown, production = false): string {
   // Relative URLs keep the deployed bundle on its own HTTPS origin and avoid
@@ -16,7 +16,7 @@ export function configuredApiOrigin(value: unknown, production = false): string 
 }
 export const API_ORIGIN = configuredApiOrigin(import.meta.env.VITE_API_ORIGIN, import.meta.env.PROD)
 export const ACCESS_CHANGED_EVENT = 'swaybound-access-changed'
-export interface Account { id: string; name: string; username?: string | null; email: string | null; emailVerified: boolean; pendingEmail?: string | null; role: 'author' | 'admin' }
+export interface Account { avatarId?: AvatarId; id: string; name: string; username?: string | null; email: string | null; emailVerified: boolean; pendingEmail?: string | null; role: 'author' | 'admin' }
 export interface DraftSummary { id: string; title: string; schemaVersion: 1 | 2; revision: number; contentHash: string; archivedAt: string | null; createdAt: string; updatedAt: string }
 export interface ServerDraft extends DraftSummary { document: LevelDocumentV1 | LevelDocumentV2 }
 export class RequestError extends Error {
@@ -81,7 +81,8 @@ export class LocalApi {
       const value = object(await this.request('/api/v1/me', undefined, 'GET', signal))
       const nullableString = (item: unknown) => item === null || typeof item === 'string'
       if (![value.id, value.name].every(item => typeof item === 'string') || !nullableString(value.email) || typeof value.emailVerified !== 'boolean' || !nullableString(value.username ?? null) || !nullableString(value.pendingEmail ?? null) || !['author', 'admin'].includes(String(value.role)) || (value.email === null && value.emailVerified)) throw new Error('Invalid account response.')
-      return { ...value, username: value.username ?? null, pendingEmail: value.pendingEmail ?? null } as unknown as Account
+      if (value.avatarId !== undefined && !isAvatarId(value.avatarId)) throw new Error('Invalid account avatar.')
+      return { ...value, avatarId: value.avatarId ?? DEFAULT_AVATAR_ID, username: value.username ?? null, pendingEmail: value.pendingEmail ?? null } as unknown as Account
     } catch (error) { if (error instanceof RequestError && error.status === 401) return null; throw error }
   }
   async list(archived = false, cursor?: string) {
@@ -89,10 +90,13 @@ export class LocalApi {
     if (!Array.isArray(result.drafts) || !(result.nextCursor === null || typeof result.nextCursor === 'string')) throw new Error('Invalid project list response.')
     return { drafts: result.drafts.map(summary), nextCursor: result.nextCursor as string | null }
   }
-  async get(id: string) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`)) }
+  async get(id: string, signal?: AbortSignal) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, undefined, 'GET', signal)) }
   async create(document: LevelDocumentV1 | LevelDocumentV2, requestId: string) { return readServerDraft(await this.request('/api/v1/drafts', { requestId, document })) }
   async save(id: string, expectedRevision: number, document: LevelDocumentV2) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(id)}`, { expectedRevision, document }, 'PUT')) }
   async archive(draft: DraftSummary, archived: boolean) { return readServerDraft(await this.request(`/api/v1/drafts/${encodeURIComponent(draft.id)}/archive`, { expectedRevision: draft.revision, archived }, 'PATCH')) }
+  async setAvatar(avatarId: AvatarId): Promise<void> {
+    await this.request('/api/v1/me/avatar', { avatarId }, 'PATCH')
+  }
   auth(path: string, body: Record<string, unknown>) { return this.request(`/api/auth/${path}`, body) }
 }
 export const localApi = new LocalApi()

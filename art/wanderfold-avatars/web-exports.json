@@ -1,0 +1,326 @@
+{
+  "tool": "cwebp 1.6.0\nlibsharpyuv: 0.4.2",
+  "arguments": "-q 85 -m 6 -resize 256 256",
+  "exports": [
+    {
+      "id": "app-icon",
+      "source": "art/wanderfold-mobile-ui/production/images/launcher-icon-v1.png",
+      "sha256": "5f8df0f7f34713c8dd0e94f4584c9c5d41f7d716ac40e12342e0b3c3ef93420d",
+      "file": "apps/web/public/avatars/v1/app-icon.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "4873a3e55d0fa7591487c2c21edf5dc141bc8efdf5db36b1d84132ac6ae77cf9",
+      "bytes": 9464
+    },
+    {
+      "id": "51-outside",
+      "source": "art/wanderfold-avatars/images/51-outside.png",
+      "sha256": "0d30b62a597e0c9783dcd2e6c256a344ce8438609eeba892981968fd375c6299",
+      "file": "apps/web/public/avatars/v1/51-outside.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "b67c17789194aa3150b150713de59b6b5b0873f98785a714c889cb15344bf380",
+      "bytes": 16576
+    },
+    {
+      "id": "51-entrance",
+      "source": "art/wanderfold-avatars/images/51-entrance.png",
+      "sha256": "0416acf198e9148d492ca0a3d5195c1d5ea2181e60eb6b88e9d6dad5a61f166c",
+      "file": "apps/web/public/avatars/v1/51-entrance.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "acf6749faff0e6cc2f99db61865c88f2b69f3dcca1782b64afb9ad9a9d82f165",
+      "bytes": 15134
+    },
+    {
+      "id": "51-depths",
+      "source": "art/wanderfold-avatars/images/51-depths.png",
+      "sha256": "d43a8b02b4875f835234eaa59c290982f6ec7995b46d2a09ac05361157d7a540",
+      "file": "apps/web/public/avatars/v1/51-depths.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "cfd55b3d984d8c4a1e5618f2c075221a533a4a3916282a2ecc4c8adbde09c9a4",
+      "bytes": 15046
+    },
+    {
+      "id": "51-river",
+      "source": "art/wanderfold-avatars/images/51-river.png",
+      "sha256": "b07152db86efd0f2804a92b7c8435dab008e871a8fcd9b038343d82f07609b49",
+      "file": "apps/web/public/avatars/v1/51-river.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "2d7d3815c47769e3d374307b5c975b2cad35b4fe6b52373e6bcd425d4f8b594e",
+      "bytes": 16664
+    },
+    {
+      "id": "52-foothills",
+      "source": "art/wanderfold-avatars/images/52-foothills.png",
+      "sha256": "376b0d6aed40993897413d19926aeb316d9b520c0636ccd067d5aa7d39bc618f",
+      "file": "apps/web/public/avatars/v1/52-foothills.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "b161eb559dbdaf0eaaf27a25475304aae8c08f8afafe84f720250b089101f292",
+      "bytes": 18196
+    },
+    {
+      "id": "52-snowline",
+      "source": "art/wanderfold-avatars/images/52-snowline.png",
+      "sha256": "ef2f9d3d0900721398b509ec7e785174e269e0a2a9e4577d341f69e37619a96e",
+      "file": "apps/web/public/avatars/v1/52-snowline.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "321b47c4896e702f341e9e0923bde3a3a8cec0facce1766d4f14d2e604457f6d",
+      "bytes": 18284
+    },
+    {
+      "id": "52-camp",
+      "source": "art/wanderfold-avatars/images/52-camp.png",
+      "sha256": "5cf895db97aeb10635d886aab65edd3d863ab7ab513d443ec8c7a1e804fc783d",
+      "file": "apps/web/public/avatars/v1/52-camp.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "4787d73db9635f874ebf0c0855b1bd0f6cc873c43b339cafcd14477b647c70c4",
+      "bytes": 20172
+    },
+    {
+      "id": "52-upper",
+      "source": "art/wanderfold-avatars/images/52-upper.png",
+      "sha256": "605ff4dfd7ef65ef5e4046a16ac87d2a81ee21f846d85b2db7fe27237e4a230f",
+      "file": "apps/web/public/avatars/v1/52-upper.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "59368ed5f9cef27ff7ec7778297396c6a34f92c5cb81dd3200e73a0ec64b2b68",
+      "bytes": 19758
+    },
+    {
+      "id": "52-cliff",
+      "source": "art/wanderfold-avatars/images/52-cliff.png",
+      "sha256": "5518c408a4995cb544b4c8121782fd43a7e5e3bbb48b8ec1cada25c737c0779d",
+      "file": "apps/web/public/avatars/v1/52-cliff.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "78644b8c18dc455df58b9bcab1ba6fb2991c4f7ba80e324427c99898a1df620f",
+      "bytes": 21290
+    },
+    {
+      "id": "52-summit",
+      "source": "art/wanderfold-avatars/images/52-summit.png",
+      "sha256": "fea0b6c42fff7deaa1aa8a8f765fc943caba705df78c6291578d7c43f1f93cbf",
+      "file": "apps/web/public/avatars/v1/52-summit.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "00c206873c7d8940191641b4c03c60bfef1039c1d6d4558b6365ad21fe17a889",
+      "bytes": 16996
+    },
+    {
+      "id": "53-forest",
+      "source": "art/wanderfold-avatars/images/53-forest.png",
+      "sha256": "73ec054152af117e74fd438ecd104724ae1fd237a3b42b9b107c546ac319004f",
+      "file": "apps/web/public/avatars/v1/53-forest.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "746aa505f96a44387542a8f436736cd6deaab7918eec40a2cbb89f950f1553d9",
+      "bytes": 21588
+    },
+    {
+      "id": "53-dunes",
+      "source": "art/wanderfold-avatars/images/53-dunes.png",
+      "sha256": "d59d60b93b736a7851e1f8dfdcafffb56434a93d001d79d48635ec5794eeab97",
+      "file": "apps/web/public/avatars/v1/53-dunes.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "33210ef53198448bdaa9770867d79450596c1a6a9229f49fcdd7836c0f3d910e",
+      "bytes": 14842
+    },
+    {
+      "id": "53-beach",
+      "source": "art/wanderfold-avatars/images/53-beach.png",
+      "sha256": "d7fc0fac21186f2560c5a46257d82d9ae1734bf1733420bef0278b442da68fd3",
+      "file": "apps/web/public/avatars/v1/53-beach.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "f6d6532badd78f3009c0f2fc477de29ca0fc8fdb99e807172cf063fb69860790",
+      "bytes": 18044
+    },
+    {
+      "id": "53-geothermal",
+      "source": "art/wanderfold-avatars/images/53-geothermal.png",
+      "sha256": "1b5ef09f92005c737ef383fbad8fdd1a81c6e83cbd7a46e50cdbf923aff1e019",
+      "file": "apps/web/public/avatars/v1/53-geothermal.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "d94af4df72f35e554d04a01641c49bc494c5499b6ae9fb99bb9e9f6c893d2e83",
+      "bytes": 16984
+    },
+    {
+      "id": "53-napier",
+      "source": "art/wanderfold-avatars/images/53-napier.png",
+      "sha256": "75ca0e24b9f826be134e00ae7d30cfca6c7b3c6269089211ec9dc249fc400014",
+      "file": "apps/web/public/avatars/v1/53-napier.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "3ad422ebcbbc6244658490426e207d41983a7bc223478efa7dc643aaf9fb4109",
+      "bytes": 16778
+    },
+    {
+      "id": "53-queenstown",
+      "source": "art/wanderfold-avatars/images/53-queenstown.png",
+      "sha256": "625efffb1d3e2c07a617162c83423d73b21d83050592beaa342dea817be9303c",
+      "file": "apps/web/public/avatars/v1/53-queenstown.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "6285bf8ad057d3374d30dd5c751d1baf2294863ff2178dbef6b4ebfef7e821a4",
+      "bytes": 18344
+    },
+    {
+      "id": "53-milford",
+      "source": "art/wanderfold-avatars/images/53-milford.png",
+      "sha256": "859afb9654205b1288c96fe15ba8e55410a72a2f7d05e27b8f3742af2ffc2879",
+      "file": "apps/web/public/avatars/v1/53-milford.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "bcfe826e9f73d062bb16378d7ec9b014412dcb8de1805f26c4a04c2f68acaafe",
+      "bytes": 18574
+    },
+    {
+      "id": "53-tekapo",
+      "source": "art/wanderfold-avatars/images/53-tekapo.png",
+      "sha256": "9f742070d0af1e51975709a678f32037ad57e9f5819f4d83545ffe36ab98e228",
+      "file": "apps/web/public/avatars/v1/53-tekapo.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "21a3dc24dfd5dcdc11652e97e845522ed35b12c6c9e2579f0a05e57074749aff",
+      "bytes": 12794
+    },
+    {
+      "id": "53-street",
+      "source": "art/wanderfold-avatars/images/53-street.png",
+      "sha256": "69d239412673c858e851d5e989734486913862b992849da4797b833fde20fe42",
+      "file": "apps/web/public/avatars/v1/53-street.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "b2425d11c99ab63ba90dc2c12cdcdd677d658909dec09df01a9cd3ef3ed2d155",
+      "bytes": 16734
+    },
+    {
+      "id": "53-tower",
+      "source": "art/wanderfold-avatars/images/53-tower.png",
+      "sha256": "6b354e710b75f8ac1a6fe5cd4d4a79ddb7ce63ebeaa6e05423a6fc4a2e04af83",
+      "file": "apps/web/public/avatars/v1/53-tower.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "84bc328184e56560f9e0b392f8008a20c7954c254ad641de1bca895264e8e805",
+      "bytes": 15604
+    },
+    {
+      "id": "53-orchard",
+      "source": "art/wanderfold-avatars/images/53-orchard.png",
+      "sha256": "5696a57acdfe5e6c408badc1085d8def6e8b2deeab069ce3542e0991dcf40be6",
+      "file": "apps/web/public/avatars/v1/53-orchard.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "ee3d537d1138ef6946a3efb635be8a1c0cc7635e1ae9f0009b218850b6ea0849",
+      "bytes": 22224
+    },
+    {
+      "id": "54-village",
+      "source": "art/wanderfold-avatars/images/54-village.png",
+      "sha256": "5e84ce7e855d23dad38b76ea939fc730b78bbcf2ea8366780ecc56701b0bd250",
+      "file": "apps/web/public/avatars/v1/54-village.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "922011f2231e652f411aaded5d63e553e6c2541a661547c64fbc03178a9d596a",
+      "bytes": 21892
+    },
+    {
+      "id": "54-threshold-before",
+      "source": "art/wanderfold-avatars/images/54-threshold-before.png",
+      "sha256": "b638573aca75183c50e145fabe6588268b9fb5b926a9d09f13fc4bf9b0f7465c",
+      "file": "apps/web/public/avatars/v1/54-threshold-before.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "82bd81c143467117a0beb752200aed534b0799df97ffe80901e7dbd7d26e3484",
+      "bytes": 20438
+    },
+    {
+      "id": "54-threshold-cloak",
+      "source": "art/wanderfold-avatars/images/54-threshold-cloak.png",
+      "sha256": "abe9cd6108c033373089676927b627eb557b3fc482868fec9ac94da36c4e99ac",
+      "file": "apps/web/public/avatars/v1/54-threshold-cloak.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "43a74936f95fda95a18b3b3279ab5d70f3f20c231af51c57ed80ebe7292efe3f",
+      "bytes": 20170
+    },
+    {
+      "id": "54-ash",
+      "source": "art/wanderfold-avatars/images/54-ash.png",
+      "sha256": "a722b5b7f8d46ed7aeaf00c4559c92bd6faa55336e83b924a0acd53a4463fa1d",
+      "file": "apps/web/public/avatars/v1/54-ash.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "76e68e955f18f9b9a126f96571b9afa0eb3c021d94cfa82eccfb10548296603c",
+      "bytes": 15728
+    },
+    {
+      "id": "54-causeway",
+      "source": "art/wanderfold-avatars/images/54-causeway.png",
+      "sha256": "332354a8f616a153a2b6dcdfa6b01844e5f32827d2f8a9342a78f83fe510d771",
+      "file": "apps/web/public/avatars/v1/54-causeway.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "3d83081b96b04d0d46471cf327d3a39db88efef520e0e052541de5e2bf60619b",
+      "bytes": 18584
+    },
+    {
+      "id": "54-companions",
+      "source": "art/wanderfold-avatars/images/54-companions.png",
+      "sha256": "f06a826ed5f5df9d7e0efb40d25bd91ad544f20e2509b9467b5ce3a32c14b59c",
+      "file": "apps/web/public/avatars/v1/54-companions.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "e619c146e5c4d7476a3f0954b501543c15d648c08b993999db0a6ae7c7650eb7",
+      "bytes": 16818
+    },
+    {
+      "id": "54-return",
+      "source": "art/wanderfold-avatars/images/54-return.png",
+      "sha256": "7c1c15101c43cbffd58d07c91720dedaa3606f90274efad11d7e383b5002e24c",
+      "file": "apps/web/public/avatars/v1/54-return.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "a273302101ea9fc11b8a25626886de3a2aa1f93a98d90dcd6a98970d5ef9f20b",
+      "bytes": 16948
+    },
+    {
+      "id": "54-feast",
+      "source": "art/wanderfold-avatars/images/54-feast.png",
+      "sha256": "65cbd1b89bf749f934dc640671c84e969c6ddc1d0956ca64712984eb708ccb95",
+      "file": "apps/web/public/avatars/v1/54-feast.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "588304311a95aa212febf5d37e0d5065a2992a914020b97e0693daa7d836207e",
+      "bytes": 20288
+    },
+    {
+      "id": "54-brush",
+      "source": "art/wanderfold-avatars/images/54-brush.png",
+      "sha256": "b94e0480aed1b77f5ba6f84a5b96df19ec4e8fe4bfc7787b71d2c72ef2849f09",
+      "file": "apps/web/public/avatars/v1/54-brush.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "666aca36d4383a670db30a985dd14a3e714c51a218c0310f916850d615430fda",
+      "bytes": 19118
+    },
+    {
+      "id": "54-home",
+      "source": "art/wanderfold-avatars/images/54-home.png",
+      "sha256": "087c383fa92e3682f298c6470e96c9f08981a6d03f219303a5fe7dccd6155aaa",
+      "file": "apps/web/public/avatars/v1/54-home.webp",
+      "width": 256,
+      "height": 256,
+      "outputSha256": "b296f26edc4834a96eb9ccc47dc9834059e0fad0c540f93dd85eb9942f569144",
+      "bytes": 18836
+    }
+  ]
+}

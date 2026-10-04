@@ -10,15 +10,15 @@ describe('Account forms', () => {
   it('keeps login focused on account access without recovery or community cards', () => {
     render(<AuthGate onAuthenticated={async () => {}} resetToken={null} />)
     expect(screen.getByRole('link', { name: 'Wanderfold · Workshop' })).toHaveAttribute('href', '/')
-    expect(screen.getByRole('heading', { name: 'A blank page. A world of your own.' })).toBeInTheDocument()
-    expect(screen.getByText('Build a stage with paths, light and colour. Try it, refine it, and share it.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wander further. Unfold your world.' })).toBeInTheDocument()
+    expect(screen.getByText('Follow the light on your phone. Bring a little of that wonder back to a page of your own.')).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Browse published stages/ })).not.toBeInTheDocument()
     expect(screen.queryByText('Keep your previous browser draft.')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /sketchbook/i })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Create an account' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Forgot password?' })).toBeEnabled()
   })
-  it('sends registration to Better Auth and shows local verification before signing in', async () => {
+  it('sends registration to Better Auth and shows email verification before signing in', async () => {
     const auth = vi.spyOn(localApi, 'auth').mockResolvedValue({}); const signed = vi.fn(async () => {})
     render(<AuthGate onAuthenticated={signed} resetToken={null} />)
     fireEvent.click(screen.getByRole('button', { name: 'Create an account' }))
@@ -28,11 +28,11 @@ describe('Account forms', () => {
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'Fictional-password-734!' } })
     fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('If a new account was created'))
-    expect(screen.getByRole('heading', { name: 'Check your local inbox.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Check your email inbox.' })).toBeInTheDocument()
     expect(screen.getByText(/No session has started/)).toBeInTheDocument()
     expect(auth).toHaveBeenCalledWith('sign-up/identity', expect.objectContaining({ name: 'Paper author', email: 'paper@swaybound.test' }))
     expect(signed).not.toHaveBeenCalled()
-    expect(screen.getByRole('link', { name: /Open local inbox/ })).toHaveAttribute('href', 'http://127.0.0.1:8025/')
+    expect(screen.queryByRole('link', { name: /local inbox/i })).not.toBeInTheDocument()
   })
   it('keeps duplicate-registration guidance neutral and offers sign-in and resend', async () => {
     vi.spyOn(localApi, 'auth').mockResolvedValue({ user: { id: 'existing-user' }, token: null })
@@ -237,7 +237,7 @@ describe('Account forms', () => {
     if (method !== 'Username') fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'paper@swaybound.test' } })
     for (const label of ['Password', 'Confirm password']) fireEvent.input(screen.getByLabelText(label), { target: { value: 'Abcdefg1' } })
     fireEvent.submit(screen.getByRole('button', { name: /Create account/ }).closest('form')!)
-    await screen.findByRole('heading', { name: method === 'Username' ? 'Ready to sign in.' : 'Check your local inbox.' })
+    await screen.findByRole('heading', { name: method === 'Username' ? 'Ready to sign in.' : 'Check your email inbox.' })
     const payload = auth.mock.calls[0][1]
     expect(auth.mock.calls[0][0]).toBe('sign-up/identity')
     expect(payload).toMatchObject({ name: 'Paper author', password: 'Abcdefg1' })
@@ -246,7 +246,7 @@ describe('Account forms', () => {
     if (method === 'Username') {
       expect(payload).not.toHaveProperty('email')
       expect(screen.queryByRole('button', { name: 'Resend verification' })).not.toBeInTheDocument()
-      expect(screen.getByRole('status')).not.toHaveTextContent(/check the local inbox/i)
+      expect(screen.getByRole('status')).not.toHaveTextContent(/check your email inbox/i)
     } else expect(payload).toHaveProperty('email', 'paper@swaybound.test')
     expect(signed).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: 'Back to sign in' }))

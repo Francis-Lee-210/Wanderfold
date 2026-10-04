@@ -136,13 +136,12 @@ async function checkBrowser(name, browserType, origin) {
     await page.reload()
     await page.getByLabel('Level title').waitFor()
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
-    await page.locator('.editor-action-share > summary').click()
     await page.getByRole('button', { name: 'Copy project link' }).click()
     assert.equal(await page.evaluate(() => window.__copiedProjectLink), `${origin}/projects/${originalId}`)
     // Capture after the clipboard action so the evidence includes its confirmation.
     if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'project-link-chromium.png'), fullPage: true })
 
-    await page.goto(origin)
+    await page.goto(origin + '/projects')
     const openStage = page.getByRole('button', { name: /Open stage/ })
     try { await openStage.waitFor({ timeout: 5000 }) } catch { throw new Error(`${name}: collection did not show the expected stage. Page: ${await page.locator('body').innerText()}. API: ${apiRequests.join(', ')}`) }
     await openStage.click()
@@ -150,7 +149,7 @@ async function checkBrowser(name, browserType, origin) {
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
     await page.goBack()
     await page.getByRole('button', { name: /Open stage/ }).waitFor()
-    assert.equal(new URL(page.url()).pathname, '/')
+    assert.equal(new URL(page.url()).pathname, '/projects')
     await page.goForward()
     await page.getByLabel('Level title').waitFor()
     assert.equal(new URL(page.url()).pathname, `/projects/${originalId}`)
@@ -162,7 +161,7 @@ async function checkBrowser(name, browserType, origin) {
     await page.evaluate(() => { window.__holdRecovery = true; window.__historyEditor = document.querySelector('.project-editor') })
     await page.getByLabel('Level title').fill('Retained through rapid history')
     assert.ok(await page.getByLabel('Level title').evaluate(input => input === document.activeElement), 'History navigation must commit the still-focused title field')
-    await traverseHistory('back', '/')
+    await traverseHistory('back', '/projects')
     await waitForNavigation('delayed browser recovery did not request its Web Lock', () => window.__heldRecovery.length > 0)
     assert.ok(await page.evaluate(() => window.__historyEditor.isConnected), 'The editor must remain mounted while recovery is held')
     await waitForNavigation('blocked Back did not restore the editor URL', id => location.pathname === '/projects/' + id, originalId)
@@ -199,7 +198,7 @@ async function checkBrowser(name, browserType, origin) {
     assert.equal(await page.getByText(original.title, { exact: true }).count(), 0, `${name}: another account must not see the private map title`)
 
     activeUser = author
-    await page.goto(origin)
+    await page.goto(origin + '/projects')
     await page.getByRole('button', { name: /Open stage/ }).click()
     await page.getByLabel('Level title').waitFor()
     await page.evaluate(() => { window.__failRecovery = true })
@@ -211,14 +210,14 @@ async function checkBrowser(name, browserType, origin) {
     if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'guarded-navigation-chromium.png'), fullPage: true })
     await page.getByRole('button', { name: 'Leave without saving browser recovery' }).click()
     await page.getByRole('button', { name: /Open stage/ }).waitFor()
-    assert.equal(new URL(page.url()).pathname, '/')
+    assert.equal(new URL(page.url()).pathname, '/projects')
     assert.equal(await page.getByLabel('Level title').count(), 0)
     // Explicit discard is scoped to that leave; a later ordinary history
     // traversal must still reject a recovery failure and retain the editor.
     await page.getByRole('button', { name: /Open stage/ }).click()
     await page.getByLabel('Level title').waitFor()
     await page.getByLabel('Level title').fill('Recovery guard remains active')
-    await traverseHistory('back', '/')
+    await traverseHistory('back', '/projects')
     await page.getByText(/latest changes could not be saved to browser recovery/i).waitFor()
     await waitForNavigation('failed recovery did not restore the project URL', id => location.pathname === '/projects/' + id, originalId)
     assert.equal(new URL(page.url()).pathname, '/projects/' + originalId)
@@ -226,9 +225,8 @@ async function checkBrowser(name, browserType, origin) {
 
     await page.goto(`${origin}/projects/${originalId}`)
     await page.getByLabel('Level title').waitFor()
-    await page.locator('.editor-action-file > summary').click()
     await page.getByRole('button', { name: 'New sheet' }).click()
-    await page.getByText('2 to resolve').waitFor()
+    await page.getByRole('region', { name: 'Authoring checks' }).getByText('2 to resolve').waitFor()
     const palette = page.getByRole('searchbox', { name: 'Search palette' })
     await palette.fill('Rest lantern')
     await page.getByRole('button', { name: /^Rest lantern\b/ }).click()
@@ -237,7 +235,8 @@ async function checkBrowser(name, browserType, origin) {
     assert.ok(box)
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
     await page.getByRole('complementary', { name: 'Map inspector' }).getByRole('heading', { name: 'Rest lantern' }).waitFor()
-    await page.getByText('2 to resolve').waitFor()
+    await page.getByRole('complementary', { name: 'Map inspector' }).locator('details > summary').filter({ hasText: /^Authoring checks/ }).click()
+    await page.getByRole('region', { name: 'Authoring checks' }).getByText('2 to resolve').waitFor()
     assert.ok(await page.getByText(/Playable levels require exactly one spawn/).count() > 0)
     if (name === 'Chromium') await page.screenshot({ path: join(evidence, 'authoring-checks-with-selection-chromium.png'), fullPage: true })
 

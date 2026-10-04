@@ -1,10 +1,14 @@
 import 'dart:math' as math;
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../levels/level_document_v2.dart';
 import '../levels/component_catalogue.dart';
 import 'flame/level_paper_scene.dart';
+import 'alpine/alpine_module_cache.dart';
+import 'glowworm/gouache_assets.dart';
+import 'glowworm/ordinary_gouache_scene.dart';
 import 'station_controller.dart';
 
 /// The production scene, drawn from the station's transactional preview.
@@ -17,7 +21,10 @@ class StationScenePreview extends StatefulWidget {
 }
 
 class _StationScenePreviewState extends State<StationScenePreview> {
-  late LevelPaperScene _scene;
+  LevelPaperScene? _scene;
+  GouacheAssets? _assets;
+  AlpineModuleCache? _modules;
+  bool _loadFailed = false;
   Rect _visible = Rect.zero;
 
   @override
@@ -25,6 +32,10 @@ class _StationScenePreviewState extends State<StationScenePreview> {
     super.initState();
     final level = widget.controller.level;
     final document = level.mechanisms!.level;
+    if (isOrdinaryGouachePack(document)) {
+      unawaited(_loadTheme(document));
+      return;
+    }
     _scene = LevelPaperScene(
       terrain: document.terrain,
       columns: document.width,
@@ -39,19 +50,51 @@ class _StationScenePreviewState extends State<StationScenePreview> {
     );
   }
 
+  Future<void> _loadTheme(LevelDocumentV2 document) async {
+    GouacheAssets? assets;
+    AlpineModuleCache? modules;
+    try {
+      // A bounded diagnostic thumbnail must not duplicate the live game's
+      // full-resolution texture set while the parent level is paused.
+      assets = await loadOrdinaryGouacheAssets(document, maxDecodeWidth: 512);
+      if (document.alpineBackground != null) {
+        modules = AlpineModuleCache(assets, document);
+        await modules.prepare(_frame(const Size(768, 432)));
+      }
+      if (!mounted) {
+        modules?.dispose();
+        assets.dispose();
+        return;
+      }
+      setState(() {
+        _assets = assets;
+        _modules = modules;
+      });
+    } catch (_) {
+      modules?.dispose();
+      assets?.dispose();
+      if (mounted) setState(() => _loadFailed = true);
+    }
+  }
+
   Rect _frame(Size size) {
     final c = widget.controller;
     final entity = c.view.entity;
     final player = c.level.player;
-    Rect box(LevelEntity e) =>
-        Rect.fromLTWH(e.x * 32.0, e.y * 32.0, e.width * 32.0, e.height * 32.0);
-    var focus = box(entity).expandToInclude(
-      Rect.fromCenter(
-        center: Offset(player.x, player.y),
-        width: 40,
-        height: 64,
-      ),
-    );
+    final current = c.view.bounds;
+    var focus =
+        Rect.fromLTRB(
+          current.left,
+          current.top,
+          current.right,
+          current.bottom,
+        ).expandToInclude(
+          Rect.fromCenter(
+            center: Offset(player.x, player.y),
+            width: 40,
+            height: 64,
+          ),
+        );
     if (entity.kind == ComponentKind.foldingBridge) {
       focus = focus.expandToInclude(
         Rect.fromLTWH(
@@ -70,7 +113,15 @@ class _StationScenePreviewState extends State<StationScenePreview> {
     final level = c.level.mechanisms!.level;
     for (final link in level.links.where((l) => l.from == c.entityId)) {
       final target = level.entities.singleWhere((e) => e.id == link.to);
-      final union = focus.expandToInclude(box(target));
+      final targetView = c.preview.view(target.id).bounds;
+      final union = focus.expandToInclude(
+        Rect.fromLTRB(
+          targetView.left,
+          targetView.top,
+          targetView.right,
+          targetView.bottom,
+        ),
+      );
       // A distant result must not make the operated object too small to read.
       if (union.width <= 720 && union.height <= 440) focus = union;
     }
@@ -85,6 +136,13 @@ class _StationScenePreviewState extends State<StationScenePreview> {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       _visible = _frame(constraints.biggest);
+      if (_scene == null && _assets == null) {
+        return Center(
+          child: _loadFailed
+              ? const Text('The mechanism preview could not load.')
+              : const CircularProgressIndicator(),
+        );
+      }
       return Semantics(
         label: 'Live mechanism preview. The traveller waits on the shore.',
         image: true,
@@ -92,7 +150,13 @@ class _StationScenePreviewState extends State<StationScenePreview> {
           key: const ValueKey('station-scene-preview'),
           child: CustomPaint(
             size: constraints.biggest,
-            painter: _StationScenePainter(_scene, _visible),
+            painter: _StationScenePainter(
+              _scene,
+              _visible,
+              widget.controller,
+              assets: _assets,
+              modules: _modules,
+            ),
           ),
         ),
       );
@@ -101,23 +165,47 @@ class _StationScenePreviewState extends State<StationScenePreview> {
 
   @override
   void dispose() {
-    _scene.atlas.dispose();
+    _scene?.atlas.dispose();
+    _modules?.dispose();
+    _assets?.dispose();
     super.dispose();
   }
 }
 
 class _StationScenePainter extends CustomPainter {
-  _StationScenePainter(this.scene, this.visible);
-  final LevelPaperScene scene;
+  _StationScenePainter(
+    this.scene,
+    this.visible,
+    this.controller, {
+    this.assets,
+    this.modules,
+  }) : super(repaint: controller);
+  final LevelPaperScene? scene;
   final Rect visible;
+  final StationController controller;
+  final GouacheAssets? assets;
+  final AlpineModuleCache? modules;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (assets case final themeAssets?) {
+      paintOrdinaryGouacheScene(
+        canvas,
+        size,
+        themeAssets,
+        controller.level,
+        mechanismPreview: controller.preview,
+        viewport: visible,
+        activeTargetId: controller.entityId,
+        modules: modules,
+      );
+      return;
+    }
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     canvas.scale(size.width / visible.width, size.height / visible.height);
     canvas.translate(-visible.left, -visible.top);
-    scene.render(canvas);
+    scene!.render(canvas);
     canvas.restore();
   }
 

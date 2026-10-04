@@ -45,7 +45,7 @@ try {
       await page.getByRole('button', { name: 'Hide password', exact: true }).click()
       await confirm.fill('Aa12bb34')
       await page.getByRole('button', { name: 'Create account', exact: true }).click()
-      await page.getByRole('heading', { name: 'Check your local inbox.' }).waitFor()
+      await page.getByRole('heading', { name: 'Check your email inbox.' }).waitFor()
       assert.equal(submissions, 1)
       await page.goto(`${origin}/reset-password?token=synthetic-browser-fixture`)
       await page.getByRole('heading', { name: 'Set a new password', exact: true }).waitFor()

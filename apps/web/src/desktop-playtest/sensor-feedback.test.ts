@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { COMPONENTS, componentDefaults } from '@journalocracy/contracts'
 import type { ComponentKind, LevelEntity } from '@journalocracy/contracts'
-import { headingDirection, requiredSensorAction, sensorFeedback } from './sensor-feedback'
+import { headingDirection, nearbySensor, receivingSensorInput, reportsSensorInput, requiredSensorAction, sensorFeedback } from './sensor-feedback'
 import type { DesktopState, MechanismState } from './types'
 
 function entity(kind: ComponentKind): LevelEntity { const c = COMPONENTS[kind]; return { id: 'target', kind, definitionVersion: kind === 'windField' || c.track !== 'none' ? 1 : c.version, rotation: 0, track: [], x: 3, y: 5, width: c.width[2], height: c.height[2], parameters: componentDefaults(kind), binding: 'source', activation: { x: 2, y: 10, width: 3, height: 2 } } }
@@ -10,6 +10,18 @@ function current(patch: Partial<MechanismState> = {}, nearby = true): DesktopSta
   return { phase: 'playing', paused: false, tick: 1, fixedStep: 1 / 120, elapsedSeconds: 0, attempts: 1, deaths: 0, player: { x: 64, y: 512, velocityX: 0, velocityY: 0, grounded: true }, checkpoints: [], mechanisms: [mechanism], nearbyStations: nearby ? ['target'] : [], riddenTransport: null, station: null, inputs: [] }
 }
 describe('runtime-derived sensor feedback', () => {
+  it('describes versioned slide directions and uses the actual drive owner separately from posture', () => {
+    const slide: LevelEntity = { ...entity('slideZone'), definitionVersion: 2 }
+    expect(requiredSensorAction(slide)).toMatch(/Tilt left or right/)
+    expect(requiredSensorAction({ ...slide, parameters: { ...slide.parameters, direction: 'left' } })).toMatch(/Tilt left to slide/)
+    expect(requiredSensorAction({ ...slide, definitionVersion: 1, parameters: componentDefaults('slideZone', 1) })).toMatch(/Tilt right to slide/)
+    const s: DesktopState = { ...current(), player: { ...current().player, x: 110, y: 174 }, cavern: { sliding: true, slideOwnerId: slide.id, slideDriveDirection: -1, facing: -1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] } }
+    expect(sensorFeedback(slide, s).text).toBe('Sliding left · keep holding the direction')
+    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideDriveDirection: 1 } }).text).toBe('Sliding right · keep holding the direction')
+    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideOwnerId: 'another' } }).text).toBe('Crouched under a low ceiling · slide drive released')
+    expect(sensorFeedback(slide, { ...s, paused: true }).text).toBe('Paused · slide input released')
+    expect(sensorFeedback(slide, { ...s, cavern: { ...s.cavern!, slideDriveDirection: 0, slideOwnerId: null } }).text).toBe('Crouched under a low ceiling · slide drive released')
+  })
   it.each(['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'] as const)('describes %s automatic areas and distinguishes fresh input from airborne control', kind => {
     const moving: LevelEntity = { ...entity(kind), definitionVersion: 2, activation: null }
     const airborne = { ...current({ active: true, progress: .6 }), player: { ...current().player, grounded: false }, eligibleMovingIds: ['target'], needsFreshInputIds: [] }
@@ -85,5 +97,40 @@ describe('full-field wind feedback', () => {
     expect(sensorFeedback(wind, { ...selected(), needsFreshInputIds: ['target'] }).text).toMatch(/use a control again/)
     expect(sensorFeedback(wind, { ...selected(), paused: true }).text).toBe('Paused · wind input released')
     expect(sensorFeedback(wind, { ...selected(), player: { ...selected().player, grounded: false } }).text).toBe('Wind right · intensity 70%')
+  })
+})
+
+describe('control context and receiving counts', () => {
+  it('counts real enabled finite samples instead of active or materialized results', () => {
+    const bridge = entity('stabilityBridge')
+    expect(receivingSensorInput(bridge, current({ inputValue: 0, active: false }))).toBe(true)
+    expect(receivingSensorInput(bridge, current({ inputValue: null, active: true, materialized: true }))).toBe(false)
+    expect(receivingSensorInput(bridge, current({ inputValue: 750, enabled: false }))).toBe(false)
+    expect(receivingSensorInput(bridge, current({ inputValue: NaN }))).toBe(false)
+    expect(receivingSensorInput(bridge, { ...current(), paused: true })).toBe(false)
+    expect(receivingSensorInput(bridge, { ...current(), phase: 'completed' })).toBe(false)
+    expect(receivingSensorInput(bridge, { ...current(), station: { id: 'other', source: 'stability', tick: 0, canConfirm: false, ready: false } })).toBe(false)
+  })
+
+  it('requires eligible fresh moving and selected wind ownership before counting input', () => {
+    const rail: LevelEntity = { ...entity('railPlatform'), definitionVersion: 2, activation: null }
+    const moving = { ...current(), eligibleMovingIds: ['target'] }
+    expect(receivingSensorInput(rail, moving)).toBe(true)
+    expect(receivingSensorInput(rail, { ...moving, eligibleMovingIds: [] })).toBe(false)
+    expect(receivingSensorInput(rail, { ...moving, needsFreshInputIds: ['target'] })).toBe(false)
+    const wind: LevelEntity = { ...entity('windField'), definitionVersion: 2, activation: null }
+    const selected = { ...current(), eligibleWindIds: ['target'], controlledWindId: 'target' }
+    expect(receivingSensorInput(wind, selected)).toBe(true)
+    expect(receivingSensorInput(wind, { ...selected, controlledWindId: 'other' })).toBe(false)
+  })
+
+  it('prioritizes specialized authored reaches without inventing receiving input', () => {
+    const lamp = { ...entity('headlamp'), activation: null }
+    const near = { ...current({ inputValue: 700 }, false), player: { ...current().player, x: 100, y: 170 } }
+    expect(nearbySensor(lamp, near)).toBe(true)
+    expect(nearbySensor(lamp, { ...near, player: { ...near.player, x: 10000 } })).toBe(false)
+    expect(reportsSensorInput(lamp)).toBe(false)
+    expect(receivingSensorInput(lamp, near)).toBe(false)
+    expect(sensorFeedback(lamp, near).text).toBe('Use this input inside its authored reach')
   })
 })

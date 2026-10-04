@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import type { InjectOptions } from 'fastify'
-import { canonicalHash, createEmptyLevelV1, createLevelV2, parseResolvedPlaytest, parsePublicPlayGrant, parsePublicPlayResult, PUBLIC_PLAY_LIMITS, type LevelDocumentV2 } from '@journalocracy/contracts'
+import { canonicalHash, canonicalJson, createEmptyLevelV1, LEVEL_THEMES, parseResolvedPlaytest, parsePublicStage, parsePublicPlayGrant, parsePublicPlayResult, PUBLIC_PLAY_LIMITS, type LevelDocumentV2 } from '@journalocracy/contracts'
 import type { PublicPlayGrant, PublicPlayReport } from '@journalocracy/contracts'
 import { buildApp } from '../../src/app.js'
 import { readConfig } from '../../src/config.js'
@@ -51,6 +51,7 @@ const reportFor = (grant: PublicPlayGrant): PublicPlayReport => ({ publicationId
 const send = (grant: PublicPlayGrant, report = reportFor(grant)) => services.publicPlays.report(grant.resultGrant.id, grant.resultGrant.token, report)
 const startPath = (id: string, number = 1) => `/api/v1/community/publications/${id}/versions/${number}/play-grants`
 const resultPath = (grant: PublicPlayGrant) => `/api/v1/community/play-grants/${grant.resultGrant.id}/results`
+const transportScenes = [{ assetPackId: 'paper-theatre-v1' as const }, ...Object.entries(LEVEL_THEMES).map(([themeId, theme]) => ({ assetPackId: theme.assetPackId, themeId: themeId as LevelDocumentV2['themeId'] }))]
 
 beforeAll(async () => {
   const config = readConfig(); if (new URL(config.databaseUrl).pathname !== '/swaybound_test') throw new Error('Use the dedicated test database')
@@ -70,12 +71,92 @@ afterAll(async () => {
 })
 
 describe('public version play grants and correlated results on PostgreSQL', () => {
+  it.each(transportScenes)('freezes ferry V1/V2 in $assetPackId $themeId through saved versions, PIN/QR and approved public grants', async scene => {
+    const fixture = JSON.parse(await readFile(new URL('../../../../packages/contracts/fixtures/v2/universal-transports.json', import.meta.url), 'utf8')) as { document: LevelDocumentV2 }
+    const level = { ...fixture.document, ...scene }, canonical = canonicalJson(level), hash = await canonicalHash(level), mobile = guest()
+    expect(level.entities.filter(entity => entity.kind === 'ferryPlatform').map(entity => entity.definitionVersion)).toEqual([1, 2])
+    const created = await request(alice, 'POST', '/api/v1/drafts', { requestId: randomUUID(), document: level })
+    expect(created.statusCode).toBe(201); const map = created.json()
+    expect(map.contentHash).toBe(hash)
+    const captured = await request(alice, 'POST', `/api/v1/drafts/${map.id}/saved-versions`, { requestId: randomUUID(), expectedRevision: 1, name: 'Fixed transport route', notes: 'Disposable protocol fixture' })
+    expect(captured.statusCode).toBe(201); const saved = captured.json()
+    const session = await request(alice, 'POST', '/api/v1/playtest-sessions', { draftId: map.id, expectedRevision: 1, requestId: randomUUID() })
+    expect(session.statusCode).toBe(201); const shared = session.json()
+    const candidate = await request(alice, 'POST', `/api/v1/drafts/${map.id}/submissions`, submission())
+    expect(candidate.statusCode).toBe(201); const pending = candidate.json()
+    const changed = { ...level, title: 'Later ferry authoring revision' }
+    expect((await request(alice, 'PUT', `/api/v1/drafts/${map.id}`, { expectedRevision: 1, document: changed })).statusCode).toBe(200)
+    const fixed = await request(alice, 'GET', `/api/v1/drafts/${map.id}/saved-versions/${saved.id}`)
+    expect(fixed.statusCode).toBe(200)
+    expect(fixed.json()).toMatchObject({ contentHash: hash, sourceRevision: 1, document: level })
+    expect(canonicalJson(fixed.json().document)).toBe(canonical)
+    expect((await request(bob, 'GET', `/api/v1/drafts/${map.id}/saved-versions/${saved.id}`)).statusCode).toBe(404)
+    const pin = await request(mobile, 'POST', '/api/v1/playtest-sessions/resolve', { pin: shared.access.pin })
+    const token = await request(mobile, 'POST', '/api/v1/playtest-sessions/resolve', { token: shared.access.token })
+    expect(pin.statusCode).toBe(200); expect(token.statusCode).toBe(200)
+    const resolved = await parseResolvedPlaytest(pin.json(), LOCAL_PLAYTEST_RUNTIME, now)
+    const viaQr = await parseResolvedPlaytest(token.json(), LOCAL_PLAYTEST_RUNTIME, now)
+    expect(resolved.snapshot).toMatchObject({ draftRevision: 1, contentHash: hash, document: level })
+    expect(viaQr.snapshot).toEqual(resolved.snapshot)
+    expect(viaQr.resultGrant.token).not.toBe(resolved.resultGrant.token)
+    const ownerState = await request(alice, 'GET', `/api/v1/playtest-sessions/${shared.session.id}`)
+    expect(ownerState.statusCode).toBe(200)
+    expect(ownerState.body).not.toContain(shared.access.pin); expect(ownerState.body).not.toContain(shared.access.token)
+    const inspected = await request(moderator, 'GET', `/api/v1/submissions/${pending.submission.id}`)
+    expect(inspected.statusCode).toBe(200)
+    expect(canonicalJson(inspected.json().document)).toBe(canonical)
+    expect(inspected.json().submission.snapshot).toMatchObject({ draftRevision: 1, contentHash: hash })
+    expect((await request(alice, 'POST', `/api/v1/moderation/submissions/${pending.submission.id}/decision`, { decision: 'approved', reason: '' })).statusCode).toBe(403)
+    expect((await request(moderator, 'POST', `/api/v1/moderation/submissions/${pending.submission.id}/decision`, { decision: 'approved', reason: '' })).statusCode).toBe(200)
+    const publicVersion = await request(mobile, 'GET', `/api/v1/community/publications/${pending.publication.id}/versions/1`)
+    expect(publicVersion.statusCode).toBe(200)
+    const stage = await parsePublicStage(publicVersion.json(), LOCAL_PLAYTEST_RUNTIME)
+    expect(stage.document).toEqual(level); expect(stage.version.snapshot.contentHash).toBe(hash)
+    expect(stage.version.sources).toEqual(['tiltX', 'tiltY'])
+    const entered = await request(mobile, 'POST', startPath(stage.id), { versionId: stage.version.id, contentHash: hash })
+    expect(entered.statusCode).toBe(201)
+    const grant = await parsePublicPlayGrant(entered.json(), stage, LOCAL_PLAYTEST_RUNTIME, now)
+    expect(canonicalJson(grant.document)).toBe(canonical)
+    // These synthetic receipts verify transport and identity, not phone gameplay.
+    const completion = { clientResultId: randomUUID(), snapshotId: resolved.snapshot.id, contentHash: hash, rulesVersion: resolved.snapshot.rulesVersion, outcome: 'passed', attempts: 1, durationMs: 1000, inputUsage: { movement: ['replay'], world: [{ source: 'tiltX', origins: ['synthetic'] }, { source: 'tiltY', origins: ['synthetic'] }] } }
+    expect((await request(mobile, 'POST', `/api/v1/playtest-sessions/${resolved.sessionId}/results`, completion, { authorization: `Bearer ${resolved.resultGrant.token}` })).statusCode).toBe(201)
+    const report = { ...reportFor(grant), completion: { ...completion, clientResultId: randomUUID(), snapshotId: grant.version.snapshot.id } }
+    const receipt = await request(mobile, 'POST', resultPath(grant), report, { authorization: `Bearer ${grant.resultGrant.token}` })
+    expect(receipt.statusCode).toBe(201)
+    expect(receipt.json().result).toMatchObject({ versionId: stage.version.id, versionNumber: 1, completion: { snapshotId: grant.version.snapshot.id, contentHash: hash }, clientClaimed: true })
+    const results = await request(alice, 'GET', `/api/v1/author/publications/${stage.id}/play-results?version=1`)
+    expect(results.statusCode).toBe(200)
+    expect(results.body).not.toContain(grant.resultGrant.token)
+    expect((await services.drafts.get(alice.id, map.id)).revision).toBe(2)
+    expect((await services.playtests.resolve({ pin: shared.access.pin })).snapshot.document).toEqual(level)
+  })
+
+  it('rejects malformed ferry updates without changing the saved revision or fixed snapshot', async () => {
+    const fixture = JSON.parse(await readFile(new URL('../../../../packages/contracts/fixtures/v2/universal-transports.json', import.meta.url), 'utf8')) as { document: LevelDocumentV2 }
+    const level = { ...fixture.document, assetPackId: 'alpine-gouache-v1' as const, themeId: 'alpine-snow' as const }
+    const map = (await services.drafts.create(alice.id, randomUUID(), level)).draft
+    const shared = await services.playtests.create(alice.id, map.id, 1, randomUUID())
+    for (const version of [1, 2]) for (const futureVersion of [false, true]) {
+      const source = structuredClone(level), index = source.entities.findIndex(entity => entity.id === `ferry-v${version}`)
+      const invalid = { ...source, entities: source.entities.map((entity, i) => i !== index ? entity : futureVersion
+        ? { ...entity, definitionVersion: 3 }
+        : { ...entity, track: [entity.track[0]!, entity.track[1]!, { x: entity.track[1]!.x - 1, y: entity.y }] }) }
+      const rejected = await request(alice, 'PUT', `/api/v1/drafts/${map.id}`, { expectedRevision: 1, document: invalid })
+      expect(rejected.statusCode).toBe(422); expect(rejected.json().code).toBe('INVALID_LEVEL')
+      expect(rejected.json().details).toEqual(expect.arrayContaining([expect.objectContaining({ code: futureVersion ? 'DEFINITION_VERSION' : 'TRACK_DIRECTION' })]))
+      expect(await services.drafts.get(alice.id, map.id)).toMatchObject({ revision: 1, contentHash: map.contentHash, document: level })
+      expect((await services.playtests.resolve({ token: shared.access!.token })).snapshot).toMatchObject({ draftRevision: 1, contentHash: map.contentHash, document: level })
+    }
+  })
+
   it.each([
     ['glowworm-gouache-v1','glowworm-cave'],
     ['alpine-gouache-v1','alpine-storm'],
     ['round-door-gouache-v1','round-door-volcanic'],
   ] as const)('keeps %s identity through saved versions, QR/PIN, independent review and fixed public play', async (assetPackId,themeId) => {
-    const level:LevelDocumentV2={...createLevelV2('Theme protocol fixture'),assetPackId,themeId,...(assetPackId==='alpine-gouache-v1'?{alpineBackground:'mountain-modules-v1' as const}:{})}
+    const fixtures = JSON.parse(await readFile(new URL('../../../../packages/contracts/fixtures/v2/theme-shared-mechanisms.json', import.meta.url), 'utf8')) as { document: LevelDocumentV2 }[]
+    const level = fixtures.find(entry => entry.document.assetPackId === assetPackId && entry.document.themeId === themeId)!.document
+    expect(level.entities.filter(entity => ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock'].includes(entity.kind))).toHaveLength(6)
     const created=await request(alice,'POST','/api/v1/drafts',{requestId:randomUUID(),document:level})
     expect(created.statusCode).toBe(201); const map=created.json()
     const saved=await request(alice,'POST',`/api/v1/drafts/${map.id}/saved-versions`,{requestId:randomUUID(),expectedRevision:1,name:'Original theme',notes:'Protocol fixture'})

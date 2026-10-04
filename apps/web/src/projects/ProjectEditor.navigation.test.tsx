@@ -29,7 +29,7 @@ let pendingLocks: PendingLock[] = []
 const originalLocks = Object.getOwnPropertyDescriptor(navigator, 'locks')
 
 beforeEach(() => {
-  history.replaceState(null, '', '/')
+  history.replaceState(null, '', '/projects')
   deferLocks = false; pendingLocks = []
   Object.defineProperty(navigator, 'locks', { configurable: true, value: {
     request: (_name: string, action: () => void) => {
@@ -47,7 +47,7 @@ afterEach(() => {
   cleanup(); localStorage.clear(); vi.restoreAllMocks()
   if (originalLocks) Object.defineProperty(navigator, 'locks', originalLocks)
   else Reflect.deleteProperty(navigator, 'locks')
-  history.replaceState(null, '', '/')
+  history.replaceState(null, '', '/projects')
 })
 
 async function openEditor() {
@@ -96,7 +96,7 @@ describe('ProjectEditor guarded application navigation', () => {
     expect(screen.getByLabelText('Level title')).toBe(title)
     await act(async () => { pendingLocks[1].save() })
     await screen.findByRole('heading', { name: 'My stages' })
-    expect(location.pathname).toBe('/')
+    expect(location.pathname).toBe('/projects')
     await traverse(1)
     expect(await screen.findByLabelText('Level title')).toHaveValue('Latest edit')
     expect(location.pathname).toBe(`/projects/${record.id}`)
@@ -109,7 +109,7 @@ describe('ProjectEditor guarded application navigation', () => {
     fireEvent.click(screen.getByRole('button', { name: '← My stages' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Leave without saving browser recovery' }))
     await screen.findByRole('heading', { name: 'My stages' })
-    expect(location.pathname).toBe('/')
+    expect(location.pathname).toBe('/projects')
     fireEvent.click(screen.getByRole('button', { name: 'Open saved map' }))
     const reopened = await screen.findByLabelText('Level title')
     expect(reopened).toHaveValue('Saved map')
@@ -142,6 +142,6 @@ describe('ProjectEditor guarded application navigation', () => {
     await screen.findByRole('heading', { name: 'Editing Saved map' })
     await traverse(-1)
     await screen.findByRole('heading', { name: 'My stages' })
-    expect(location.pathname).toBe('/')
+    expect(location.pathname).toBe('/projects')
   })
 })

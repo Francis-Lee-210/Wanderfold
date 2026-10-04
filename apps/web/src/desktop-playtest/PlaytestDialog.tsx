@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import type { RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { COMPONENTS, isMovingMarkedShore, isWindFieldControl } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
@@ -22,17 +23,18 @@ function usesSensorControls(level: LevelDocumentV2) {
   return level.entities.some(entity => entity.kind === 'ferryPlatform' || entity.kind === 'tiltElevator') || level.channels.some(channel => sensorResponders(level, channel.source).length > 0)
 }
 
-export default function PlaytestDialog({ document: level, sourceLabel = 'Current draft', onClose, onProgress }: { document: LevelDocumentV2; sourceLabel?: string; onClose: () => void; onProgress?: (status: PlaytestProgress) => void }) {
+export default function PlaytestDialog({ document: level, sourceLabel = 'Current draft', onClose, onProgress, initialFocusedEntityId, returnFocusRef }: { document: LevelDocumentV2; sourceLabel?: string; onClose: () => void; onProgress?: (status: PlaytestProgress) => void; initialFocusedEntityId?: string | null; returnFocusRef?: RefObject<HTMLElement | null> }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [session, setSession] = useState<DesktopSession | null>(null)
   const [error, setError] = useState('')
   const [retry, setRetry] = useState(0)
   useEffect(() => {
     const previous = document.activeElement
+    const returnTarget = returnFocusRef?.current ?? previous
     const node = dialog.current!
     node.showModal()
-    return () => { node.close(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus() }
-  }, [])
+    return () => { node.close(); if (returnTarget instanceof HTMLElement && returnTarget.isConnected) returnTarget.focus() }
+  }, [returnFocusRef])
   useEffect(() => {
     let cancelled = false
     let current: DesktopSession | undefined
@@ -46,14 +48,14 @@ export default function PlaytestDialog({ document: level, sourceLabel = 'Current
     <header className="desktop-playtest-header paper-dialog__header"><div><span className="desktop-playtest-eyebrow">Desktop playtest · {sourceLabel}</span><h2 id="desktop-playtest-title">{level.title}</h2></div><button onClick={onClose}>Return to editor</button></header>
     <div className="paper-dialog__body-shell">
     <div className="paper-dialog__body desktop-playtest-content">
-    {session ? <PlaytestRun level={level} session={session} onProgress={onProgress} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
+    {session ? <PlaytestRun level={level} session={session} onProgress={onProgress} initialFocusedEntityId={initialFocusedEntityId} /> : <div className="desktop-playtest-loading" role={error ? 'alert' : 'status'}><p>{error || 'Preparing your stage…'}</p>{error && <button onClick={() => { setError(''); setRetry(value => value + 1) }}>Retry loading</button>}</div>}
     </div>
     </div>
     <footer className="desktop-playtest-footer">A / D or ← / → move · Space jumps{level.entities.some(e => e.kind === 'climbWall') && ' · W / S or ↑ / ↓ climb'} · R restarts · Escape pauses{usesSensorControls(level) && ' · E focuses sensor controls'}</footer>
   </dialog>, document.body)
 }
 
-function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; session: DesktopSession; onProgress?: (status: PlaytestProgress) => void }) {
+function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { level: LevelDocumentV2; session: DesktopSession; onProgress?: (status: PlaytestProgress) => void; initialFocusedEntityId?: string | null }) {
   const state = useSyncExternalStore(session.subscribe, session.getSnapshot)
   const canvas = useRef<HTMLCanvasElement>(null)
   const controls = useRef<HTMLElement>(null)
@@ -160,14 +162,14 @@ function PlaytestRun({ level, session, onProgress }: { level: LevelDocumentV2; s
         {!state.station && legacyTransport && <TransportControls key={legacyTransport.id} transport={legacyTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
         {!state.station && hasLegacyTransport && !legacyTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
         {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity, state.station?.source)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
-        <SensorControls level={level} state={state} disabled={paused || state.phase !== 'playing'} send={send} onHelp={openGuide} />
+        <SensorControls level={level} state={state} disabled={paused || state.phase !== 'playing'} send={send} onHelp={openGuide} initialFocusedEntityId={initialFocusedEntityId} />
         {!state.station && hasStationarySensor && <details className="desktop-playtest-inspect">
           <summary>Advanced tools</summary>
           <h4>Inspect mechanism</h4>
           <p>Optional author tool: freeze the traveller, inspect one mechanism, then keep or discard the result. Use the live controls above to test the normal journey.</p>
           {state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return <button className="desktop-playtest-station-entry" key={id} disabled={paused || state.phase !== 'playing'} onClick={() => send({ type: 'station', id })}>Inspect {COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</button> }) : <p className="desktop-playtest-muted">Stand inside a Marked shore to choose a mechanism.</p>}
         </details>}
-        <p className="desktop-playtest-muted">Return to the editor to make changes, then choose Play here again to try the updated draft.</p>
+        <p className="desktop-playtest-muted">Return to the editor to make changes, then start another playtest to try the updated draft.</p>
       </aside>}
     </div>
     {error && <p className="desktop-playtest-error" role="alert">{error}</p>}

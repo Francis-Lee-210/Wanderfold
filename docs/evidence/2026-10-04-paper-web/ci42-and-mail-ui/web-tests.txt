@@ -1,0 +1,25 @@
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v4.1.11 /Users/rione1/.codex/worktrees/41f2/project-implementation-journalocracy/apps/web
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+ Test Files  100 passed (100)
+      Tests  1272 passed (1272)
+   Start at  20:01:38
+   Duration  270.52s (transform 4.01s, setup 10.15s, import 17.61s, tests 146.45s, environment 78.21s)

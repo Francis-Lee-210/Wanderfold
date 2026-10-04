@@ -71,7 +71,7 @@ async function journey(browserType, name) {
     assert.equal((await signup.json()).status, true)
     account = await services.database.user.findUnique({ where: { email } })
     assert.ok(account, 'The fictional test registration must persist an account')
-    await page.getByRole('heading', { name: 'Check your local inbox.' }).waitFor()
+    await page.getByRole('heading', { name: 'Check your email inbox.' }).waitFor()
     await services.mail.flush()
     const verification = (await services.mail.list()).find(mail => mail.to === email)
     assert.ok(verification, 'Registration must produce a captured local message')

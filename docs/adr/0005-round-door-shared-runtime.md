@@ -50,3 +50,48 @@ route, and never restarts the microphone. A 2.4-second output/tail guard rejects
 self-generated pulse sequences while preserving motion. Pause/death cancels the
 phrase. Continuous rescue background music remains suppressed; mechanism locks
 and jumps are silent. Lantern Feast uses the existing 5-3 orchard soundtrack.
+
+
+Ordinary-map amendment, 2026-10-04: the approved [shared-mechanism extension](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-ordinary-shared-mechanism-amendment)
+explicitly expands Round Door authoring/execution to gate, railPlatform,
+windField, stabilityBridge, resonanceSwitch and rhythmLock across pastoral and
+volcanic scenes. The existing gate crops are reused. New ordinary-map rendering
+and station previews use thematic wood/basalt roles and live mechanism state;
+the official `RoundDoorRun` path and story identity retain their own painter.
+This supersedes earlier unchanged-publication-allowlist statements solely for
+these ordinary component combinations, under the existing snapshot protocols.
+
+## Ordinary universal traversal amendment — 4 October 2026
+
+The approved [universal traversal amendment](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-universal-traversal-amendment)
+adds flame vents, versioned directional slide reaches, compass bridges,
+dangerous fall reaches, tilt elevators and all four spike orientations to both
+ordinary Round Door scenes, for a 22-kind authoring/execution union. Existing
+shared mechanisms and their versions remain supported. These authored entities
+run through `LevelSimulation`; the theme supplies appearance only. No ordinary
+map invokes `RoundDoorRun`, acquires the cloak, starts a story encounter or
+inherits official lava/animal controllers.
+
+New slides default to V2 Both; legacy V1 slides keep their exact speed-only
+parameters and original rightward rules. Only the selected, undoable upgrade
+adds V2 Right. Fixed snapshots, import/open/recovery/restore/theme operations
+and official stage recipes preserve their existing component versions and
+hashes. Runtime crouch/drive/ownership is transient and is not checkpoint or
+publication data. Fall checks use the actual collision body, so crouching does
+not enlarge a dangerous reach.
+
+The existing playtest/publication/report protocols and pack identity remain
+unchanged. Release matching Web/Mobile code and atlases before enabling these
+ordinary combinations in the production API. Automated local verification does
+not establish physical phone sensing, public deployment or owner acceptance.
+
+## Ordinary universal ferry amendment — 4 October 2026
+
+Issue #140 extends both ordinary scenes to `ferryPlatform` V1/V2, producing a
+23-kind authoring union and explicit matching API/Dart runtime profiles.
+Pastoral oak/limestone and volcanic dark timber/basalt ferry parts use the
+ordinary shared painter, endpoint docks and authoritative transport state.
+The full-bounds slide-flow/fall-dust presentation follows the
+[shared amendment](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-universal-transport-and-reach-presentation-amendment).
+Official story controllers, encounter identity and transport rules retain
+their existing scope.

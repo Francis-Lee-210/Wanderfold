@@ -1,3 +1,4 @@
+import { selectPaperOption, paperOptionLabels } from '../test/paper-select'
 import { render } from '../test/router'
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -21,7 +22,7 @@ function open(seed?: LevelDocumentV2) {
   const draft = new BrowserDraft(store, async action => action(), seed ? { document: seed, baseRevision: null } : undefined)
   render(<Workshop draft={draft} />)
   fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
-  fireEvent.click(screen.getByText('File', { selector: 'summary' }))
+  fireEvent.click(screen.getByRole('button', { name: /^Theme and scene/ }))
   return { model: draft.model, draft, store }
 }
 function chooseComponent(label: string) {
@@ -29,10 +30,10 @@ function chooseComponent(label: string) {
   fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${label}`) }))
 }
 function chooseTheme(pack: LevelDocumentV2['assetPackId'], scene?: LevelDocumentV2['themeId']) {
-  fireEvent.change(screen.getByLabelText('Theme'), { target: { value: pack } })
+  selectPaperOption(screen.getByLabelText('Theme'), pack)
   const apply = screen.queryByRole('button', { name: 'Apply theme change' })
   if (apply) fireEvent.click(apply)
-  if (scene) fireEvent.change(screen.getByLabelText('Scene'), { target: { value: scene } })
+  if (scene) selectPaperOption(screen.getByLabelText('Scene'), scene)
 }
 function point(x: number, y: number) {
   const view = fitViewport({ width: 800, height: 600 }, 32, 18)
@@ -87,7 +88,7 @@ for (const [kind, label] of [['colourLens', 'Colour lens'], ['shadowGate', 'Shad
 }
 
 describe('Workshop responsive fallback', () => {
-  it('keeps the same draft, selection, history and recovery through viewport changes, with export available', () => {
+  it('keeps the same draft, selection, history and recovery through viewport changes', () => {
     let width = 1280
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(max-width: 899px)' && width < 900 }))
     const { model, draft } = open(blankSheet('Responsive draft'))
@@ -106,7 +107,6 @@ describe('Workshop responsive fallback', () => {
     expect(remote.getSnapshot().dirty).toBe(true)
     width = 390; act(() => { window.dispatchEvent(new Event('resize')) })
     expect(screen.getByRole('heading', { name: 'Continue editing on a wider screen.' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Export JSON/ })).toBeInTheDocument()
     expect(screen.getByLabelText('Level map canvas')).toBe(canvas)
     expect(model.getSnapshot()).toEqual(before)
     expect(draft.getSnapshot()).toEqual(recovery)
@@ -129,8 +129,7 @@ describe('Workshop responsive fallback', () => {
     await act(async () => { await Promise.resolve() })
     expect(flush).toHaveBeenCalledOnce()
     expect(back).not.toHaveBeenCalled()
-    expect(screen.getByRole('alert')).toHaveTextContent('Export JSON before leaving')
-    expect(screen.getByRole('button', { name: /Export JSON/ })).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Use a wider window if needed to export JSON before leaving')
   })
 })
 
@@ -138,20 +137,20 @@ describe('Workshop input and persistence integration', () => {
   it('preserves a retired-theme draft until an explicit undoable theme change', () => {
     const original = { ...blankSheet('Legacy theme draft'), assetPackId: 'pixel-ruins-v1' as const }
     const { model } = open(original)
-    const theme = screen.getByRole<HTMLSelectElement>('combobox', { name: 'Theme' })
+    const theme = screen.getByRole('combobox', { name: 'Theme' })
     expect(theme).toHaveValue('pixel-ruins-v1')
-    expect(theme.selectedOptions[0]).toHaveTextContent('Retired · choose a theme')
-    expect(theme.selectedOptions[0]).toHaveAttribute('hidden')
-    expect(theme.selectedOptions[0]).toBeDisabled()
+    expect(theme).toHaveTextContent('Retired · choose a theme')
+    expect(theme).toHaveTextContent('Retired')
+    expect(paperOptionLabels(theme)).not.toContain('Retired · choose a theme')
     expect(model.getSnapshot().document).toEqual(original)
     expect(model.getSnapshot().revision).toBe(0)
     expect(model.getSnapshot().undoLabel).toBeNull()
 
-    fireEvent.change(theme, { target: { value: 'paper-theatre-v1' } })
+    selectPaperOption(theme, 'paper-theatre-v1')
     expect(model.getSnapshot().document).toEqual(original)
     fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
     expect(model.getSnapshot().revision).toBe(0)
-    fireEvent.change(theme, { target: { value: 'paper-theatre-v1' } })
+    selectPaperOption(theme, 'paper-theatre-v1')
     fireEvent.click(screen.getByRole('button', { name: 'Apply theme change' }))
     const current = { ...original, assetPackId: 'paper-theatre-v1' }
     expect(model.getSnapshot().document).toEqual(current)
@@ -161,7 +160,7 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
     expect(model.getSnapshot().document).toEqual(original)
     expect(theme).toHaveValue('pixel-ruins-v1')
-    expect(theme.selectedOptions[0]).toHaveTextContent('Retired · choose a theme')
+    expect(theme).toHaveTextContent('Retired · choose a theme')
     fireEvent.click(screen.getByRole('button', { name: /Redo/ }))
     expect(model.getSnapshot().document).toEqual(current)
     expect(theme).toHaveValue('paper-theatre-v1')
@@ -847,7 +846,8 @@ describe('Workshop input and persistence integration', () => {
   it('moves the ferry and boarding area when its first track point is edited in the inspector', () => {
     const { model } = open()
     chooseComponent('Sway ferry'); clickCell(6, 10)
-    expect(screen.getByText(/return the phone to neutral/)).toBeInTheDocument()
+    expect(screen.getByText(/Board, centre briefly, then tilt toward the next shore/)).toBeInTheDocument()
+    fireEvent.click(document.querySelector('.inspector-advanced > summary')!)
     const pointOne = screen.getByLabelText('Point 1 column')
     fireEvent.change(pointOne, { target: { value: '7' } }); fireEvent.blur(pointOne)
     const ferry = model.getSnapshot().document.entities.find(entity => entity.kind === 'ferryPlatform')!
@@ -915,13 +915,15 @@ describe('Workshop input and persistence integration', () => {
     const { model } = open()
     chooseComponent('Folding bridge'); clickCell(8, 10)
     const bridge = model.getSnapshot().document.entities.find(item => item.kind === 'foldingBridge')!
+    fireEvent.click(document.querySelector('.inspector-advanced > summary')!)
     const length = screen.getByLabelText('Bridge length')
     fireEvent.change(length, { target: { value: '6' } }); fireEvent.blur(length)
-    fireEvent.change(screen.getByLabelText('Fold direction'), { target: { value: 'left' } })
+    selectPaperOption(screen.getByLabelText('Fold direction'), 'left')
     expect(model.getSnapshot().document.entities.find(item => item.id === bridge.id)).toMatchObject({ width: 6, parameters: { foldDirection: 'left' } })
     fireEvent.click(screen.getByRole('button', { name: 'Select tool' })); clickCell(13, 5)
     expect(model.getSnapshot().selectedIds).toEqual([bridge.id])
-    expect(screen.getByText(/Put the activation area on a solid shore/)).toBeInTheDocument()
+    expect(screen.getByText(/The gold area is where the traveller uses this sensor/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Place Marked shore on map' })).toBeInTheDocument()
   })
   it('copies a tile region, pastes it at a clicked destination and can undo a fresh sheet', () => {
     const { model } = open()
@@ -939,9 +941,9 @@ describe('Workshop input and persistence integration', () => {
     chooseComponent('Paper gate'); clickCell(20, 10)
     const select = screen.getByLabelText('open signal source')
     const source = model.getSnapshot().document.entities.find(item => item.kind === 'prismWheel')!
-    fireEvent.change(select, { target: { value: `${source.id}/active` } })
+    selectPaperOption(select, `${source.id}/active`)
     expect(model.getSnapshot().document.links).toHaveLength(1)
-    expect(within(select).getAllByRole('option')).toHaveLength(2)
+    expect(paperOptionLabels(select)).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: 'Delete component' }))
     expect(model.getSnapshot().document.links).toHaveLength(0)
     fireEvent.click(screen.getByRole('button', { name: /Undo/ })); expect(model.getSnapshot().document.links).toHaveLength(1)
@@ -983,8 +985,8 @@ describe('alpine theme workflow', () => {
     const {model}=open()
     chooseTheme('alpine-gouache-v1', 'alpine-snow')
     expect(model.getSnapshot().document.themeId).toBe('alpine-snow')
-    expect(screen.getByRole('option',{name:'climbing wall'})).toBeInTheDocument()
-    expect(screen.getByRole('option',{name:'upper mountain'})).toBeInTheDocument()
+    expect(paperOptionLabels(screen.getByLabelText('Scene'))).toContain('climbing wall')
+    expect(paperOptionLabels(screen.getByLabelText('Scene'))).toContain('upper mountain')
     for(const term of ['Avalanche','Blizzard','Climb','Piton','Falling rock','Dangerous fall']) {
       fireEvent.change(screen.getByRole('searchbox',{name:'Search palette'}),{target:{value:term}})
       expect(screen.queryByText(/No palette items match/)).not.toBeInTheDocument()
@@ -1023,10 +1025,10 @@ describe('theme and scene authoring', () => {
     chooseTheme('glowworm-gouache-v1', 'glowworm-cave')
     expect(model.getSnapshot().document.themeId).toBe('glowworm-cave')
     expect(screen.queryByRole('tab', { name: 'Device experiments' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('tab', { name: 'Sensor stations' })).not.toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Sensor stations' })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'colony' } })
     expect(screen.getByRole('button', { name: /^Guiding light colony/ })).toBeInTheDocument()
-    fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'glowworm-outdoor' } })
+    selectPaperOption(screen.getByLabelText('Scene'), 'glowworm-outdoor')
     expect(screen.getByRole('button', { name: /^Guiding light colony/ })).toBeInTheDocument()
     expect(model.getSnapshot().document.decorations.back[33]).toBe('star')
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search palette' }), { target: { value: 'gear' } })
@@ -1049,7 +1051,7 @@ describe('theme and scene authoring', () => {
     source.paint([{ x: 50, y: 1 }], { layer: 'terrain', value: 'solid' })
     const { model } = open(source.getSnapshot().document)
     const before = model.getSnapshot()
-    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'alpine-gouache-v1' } })
+    selectPaperOption(screen.getByLabelText('Theme'), 'alpine-gouache-v1')
     expect(screen.getByRole('dialog')).toHaveTextContent('Conversion blocked')
     expect(screen.getByRole('button', { name: 'Apply theme change' })).toBeDisabled()
     expect(model.getSnapshot()).toBe(before)
@@ -1057,7 +1059,7 @@ describe('theme and scene authoring', () => {
     expect(model.getSnapshot()).toBe(before)
     act(() => { model.move([outside], -30, 0) })
     const ready = model.getSnapshot()
-    fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'alpine-gouache-v1' } })
+    selectPaperOption(screen.getByLabelText('Theme'), 'alpine-gouache-v1')
     expect(screen.getByRole('dialog')).toHaveTextContent('1 existing components outside the new palette will be retained')
     expect(screen.getByRole('dialog')).toHaveTextContent('Terrain cells removed: 1')
     expect(model.getSnapshot()).toBe(ready)
@@ -1073,7 +1075,7 @@ describe('theme and scene authoring', () => {
     const legacy = blankThemeSheet('Legacy wide map', { assetPackId: 'alpine-gouache-v1', themeId: 'alpine-storm' }, { width: 64, height: 18, tileSize: 32 })
     const { model } = open(legacy)
     expect(screen.getByLabelText('Map columns')).toBeEnabled()
-    fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'alpine-cliff' } })
+    selectPaperOption(screen.getByLabelText('Scene'), 'alpine-cliff')
     expect(model.getSnapshot().document.dimensions).toEqual(legacy.dimensions)
     expect(model.getSnapshot().document).not.toHaveProperty('alpineBackground')
     fireEvent.click(screen.getByRole('button', { name: 'Adopt extending mountain background' }))

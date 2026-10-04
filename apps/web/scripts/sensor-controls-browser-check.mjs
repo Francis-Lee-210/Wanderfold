@@ -125,7 +125,7 @@ async function journey(browserType, name, fixtureName) {
     assert.ok(address && typeof address !== 'string')
     const origin = `http://127.0.0.1:${address.port}`
     const accountFixture = await installAccountBrowserFixture(page, origin, { document, apiOrigin })
-    await page.goto(origin)
+    await page.goto(origin + '/projects')
     await page.getByRole('button', { name: /^Open stage/ }).click()
     await page.getByRole('textbox', { name: 'Level title', exact: true }).waitFor()
     assert.equal(await page.getByRole('textbox', { name: 'Level title', exact: true }).inputValue(), document.title)

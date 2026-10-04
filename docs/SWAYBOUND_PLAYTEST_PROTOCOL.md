@@ -20,6 +20,21 @@ Legacy optional fields stay absent and fixed snapshots retain their original
 hashes. Protocol/equivalent-input checks and native phone acceptance remain
 separate; deployment follows client/runtime verification.
 
+The 4 October 2026 component extension explicitly adds gate, railPlatform
+(versions 1/2), windField (versions 1/2), stabilityBridge, resonanceSwitch and
+rhythmLock to all eight scenes. These maps use the existing saved-version,
+QR/PIN and fixed public-version protocols. The additive eight-scene fixture
+includes both gentle-shake and rhythm gate links; [current verification](evidence/2026-10-04-shared-theme-mechanisms/README.md)
+records immutable snapshots and separately identifies synthetic receipts.
+
+Issue #140 additionally reviews `ferryPlatform` V1/V2 in all four packs.
+The additive `universal-transports.json` fixture is checked across Paper and
+all eight gouache scenes through fixed versions, post-edit PIN/QR resolution,
+independent moderation and public result grants. Snapshot envelopes, routes,
+result correlation and existing database constraints remain unchanged. Matching
+clients/art must precede production capability enablement; synthetic test
+receipts do not establish physical-device completion.
+
 ## Theme integration handoff
 
 Phone QR/network connectivity and hosted transport are being implemented by

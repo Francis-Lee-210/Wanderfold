@@ -1,0 +1,1545 @@
+{
+  "suite": "theme-authoring-browser-check",
+  "startedAt": "2026-10-04T01:35:30.145Z",
+  "status": "passed",
+  "sourceCommit": "1d70d242b3ba3b54289d66265523297b63151dcf",
+  "sourceState": "Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.",
+  "boundary": {
+    "app": "Actual Vite-served Web source, actual browser editor, and actual canvas rendering.",
+    "accountTransport": "account-browser-fixture.mjs and preview-browser-fixture.mjs intercept fictional verified authors and in-memory draft APIs. No local API listener, account, database, mail, publication, or deployment is used.",
+    "externalTraffic": "Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.",
+    "nativeAcceptance": "This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.",
+    "alpineArtwork": "Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.",
+    "oldImport": "Not exercised in previews-only mode; compatibility inputs are retained for the regular theme harness.",
+    "mutableImport": "Not exercised in previews-only mode.",
+    "savedPreviews": "Owner-bound summaries and GETs use separate fictional transport data. Failures and newer revisions are injected only at the fixture HTTP boundary; no browser recovery or application state is altered."
+  },
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "expectedScenes": {
+    "glowworm-gouache-v1": [
+      "glowworm-outdoor",
+      "glowworm-cave"
+    ],
+    "alpine-gouache-v1": [
+      "alpine-rain",
+      "alpine-snow",
+      "alpine-storm",
+      "alpine-cliff"
+    ],
+    "round-door-gouache-v1": [
+      "round-door-pastoral",
+      "round-door-volcanic"
+    ]
+  },
+  "expectedPaletteCounts": {
+    "glowworm-gouache-v1": 21,
+    "alpine-gouache-v1": 20,
+    "round-door-gouache-v1": 16
+  },
+  "selectedScenes": [
+    "glowworm-cave",
+    "glowworm-outdoor",
+    "alpine-rain",
+    "alpine-snow",
+    "alpine-storm",
+    "alpine-cliff",
+    "round-door-pastoral",
+    "round-door-volcanic"
+  ],
+  "includesLegacyScenarios": false,
+  "includesPreviewScenarios": true,
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "creation-scene-previews",
+      "status": "passed",
+      "checks": [
+        "All requested Theme/Scene choices rendered real artwork before Create; representative scene pairs have different actual canvas pixels. No stage was created."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-glowworm-cave.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-glowworm-outdoor.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-alpine-rain.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-alpine-snow.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-alpine-storm.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-alpine-cliff.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-round-door-pastoral.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-create-preview-round-door-volcanic.png"
+      ],
+      "scenes": [
+        {
+          "scene": "glowworm-cave",
+          "label": "Glowworm \u00b7 cavern",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 299,
+            "sha256": "9082fb2d21f361cac329badf6a5b1d305419f4d41a8fec0781ebf50cc3b488bc"
+          },
+          "imagePaths": [
+            "/art/glowworm/cave-background-v1.png",
+            "/art/glowworm/terrain-atlas-v1.png"
+          ]
+        },
+        {
+          "scene": "glowworm-outdoor",
+          "label": "Glowworm \u00b7 outdoors",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 323,
+            "sha256": "8df5c6fc3d1875194d1a72ffff6175216fc902c4d02b5e15846a8ba5ddb6c983"
+          },
+          "imagePaths": [
+            "/art/glowworm/pasture-background-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-rain",
+          "label": "Alpine \u00b7 rainy foothills",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 275,
+            "sha256": "97fdb704ef4cc3f4d2f29995859e3065dc39423ce25b4b6210c14a3ae7624be1"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-snow",
+          "label": "Alpine \u00b7 snowline",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 270,
+            "sha256": "3b578ad86458397fb28ea03bcc4fbb6668f504949b6b76a5bfac05aa6d986d37"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-storm",
+          "label": "Alpine \u00b7 upper mountain",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 268,
+            "sha256": "a37c85729b15f25af8ccb18f906a8b96e622d621a342ee70a49c8cd04b3dfa24"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-top-v1.png",
+            "/art/alpine-mountain-modules/storm-connector-v1.png",
+            "/art/alpine-mountain-modules/storm-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-bottom-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-cliff",
+          "label": "Alpine \u00b7 climbing wall",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 273,
+            "sha256": "544c64871c4c9f65f0e50b3c88b32ad07fe14a1985ad6bd4dc9bcb7f0070caf1"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-top-v1.png",
+            "/art/alpine-mountain-modules/storm-connector-v1.png",
+            "/art/alpine-mountain-modules/storm-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-bottom-v1.png",
+            "/art/alpine-mountain-modules/cliff-top-v1.png",
+            "/art/alpine-mountain-modules/cliff-connector-v1.png",
+            "/art/alpine-mountain-modules/cliff-middle-a-v1.png",
+            "/art/alpine-mountain-modules/cliff-bottom-v1.png"
+          ]
+        },
+        {
+          "scene": "round-door-pastoral",
+          "label": "Round door \u00b7 pastoral",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 325,
+            "sha256": "e3303d1f60692afbb1ac0730f2684f646c62c2010b6617555dcb4e8cbd0b3758"
+          },
+          "imagePaths": [
+            "/art/round-door/meadow-village-day-v2.png",
+            "/art/round-door/terrain-props-v1.png"
+          ]
+        },
+        {
+          "scene": "round-door-volcanic",
+          "label": "Round door \u00b7 volcanic",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 323,
+            "sha256": "ec758652a700c6307b12390e295bfa632425641624a9482673b187928a857f2e"
+          },
+          "imagePaths": [
+            "/art/round-door/mordor-distance-v1.png",
+            "/art/round-door/terrain-props-v1.png"
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "saved-card-previews-and-retry",
+      "status": "passed",
+      "checks": [
+        "Eight explicit saved scenes and both extreme aspect ratios rendered; low-detail views name Whole map overview. Newer GET revision updated title, Scene, revision and picture together. GET and hash failures kept Open usable and recovered through Retry saved preview. Account cache reused a revisited record; at most two GETs overlapped. Four completed Alpine snapshots remained mounted without idle redraws after the shared bounded cache cycled through all scenes."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-glowworm-cave-0.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-glowworm-outdoor-1.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-alpine-rain-2.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-alpine-snow-3.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-alpine-storm-4.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-alpine-cliff-5.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-round-door-pastoral-6.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-round-door-volcanic-7.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-glowworm-cave-8.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-round-door-pastoral-9.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-round-door-volcanic-10.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-failure-11.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-glowworm-cave-11.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-failure-12.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-preview-round-door-volcanic-12.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-saved-alpine-snapshots-idle.png"
+      ],
+      "fixture": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/chromium-saved-preview-gallery.json",
+      "cards": [
+        {
+          "title": "Saved preview \u00b7 glowworm-cave",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "c824e068af6a2bea56785a67514139045abac9c94b901c0f7deb17416dca9b4b",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1493,
+            "sha256": "532b5a39e43d710c79a5cc47dd2c83cd58027384b203a0dbffde403765c4c473"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 glowworm-outdoor",
+          "themeId": "glowworm-outdoor",
+          "revision": 1,
+          "contentHash": "09ef74db7ea28494feb08d6e60ed155ffdd3ab81b406dc5708253eecd2263215",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2088,
+            "sha256": "498c7ba158690fd91b7f59cb00ae4366943844e232d846855b6b7177f130b054"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-rain",
+          "themeId": "alpine-rain",
+          "revision": 1,
+          "contentHash": "b642ce0124c9f0f41b0b092bdd6404342b6dcd0e7dc662c08bd5ba76b576f1cb",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1606,
+            "sha256": "8e3bec2bbeff858d070b7d01d07104dfd4fdaa9a0a2b19911fa07580c20582cc"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-snow",
+          "themeId": "alpine-snow",
+          "revision": 1,
+          "contentHash": "85e09396153a8ef1486ba751e536234941be4c92143043086cb22a71ba131cfd",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1560,
+            "sha256": "a357785b98ebacd28a1888c6042ade41448676e9272d0e19418219a08b7df464"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-storm",
+          "themeId": "alpine-storm",
+          "revision": 1,
+          "contentHash": "cf13eb7f0d502f37aae66631a3b59303f4171bb600eb6096250c71b615e970d2",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1524,
+            "sha256": "dedd4340c4d674d518c95e272992c63fefa8d31e847fb957c5868f40a43dc3d3"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-cliff",
+          "themeId": "alpine-cliff",
+          "revision": 1,
+          "contentHash": "2057ff75a0b8c52e64c5d5c286b0f641e74b4bd0784d5f8b9e776ec70a411b1c",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1584,
+            "sha256": "ae4c15f2225ef2823f9796bc2a408c506ca908530fbb446eeaca2606a6a4b272"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 round-door-pastoral",
+          "themeId": "round-door-pastoral",
+          "revision": 1,
+          "contentHash": "fd607d98fa476ae25c3661046e708715d04bb53503c1cdd8a7b267b3b1464e25",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2096,
+            "sha256": "461a59d6f2e5a0cb4656703fc7660c9952e96d4301177edbbe0213ff4c0c20af"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 round-door-volcanic",
+          "themeId": "round-door-volcanic",
+          "revision": 1,
+          "contentHash": "f80430d096b19be63f143dcdd8bb1d37c7113bd9c54f90c3aa642ba6fbe81412",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2028,
+            "sha256": "7edaa15376ff6719902f6e235ae89f89dc5825cef2676cfd91f37043976bd622"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Whole map \u00b7 16 by 1024",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "9ede0b744cb523f7e7a9d06ae366171c69f0175a2642cae753ad971d91a3bfe6",
+          "dimensions": {
+            "width": 16,
+            "height": 1024,
+            "tileSize": 32
+          },
+          "overview": true,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 7,
+            "sha256": "5b578a35073e43e4b0e8c6541efbeb545ea5b3b59bfee5f8cd8ae515c342cd2a"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Whole map \u00b7 1024 by 16",
+          "themeId": "round-door-pastoral",
+          "revision": 1,
+          "contentHash": "f9abf1b5542f30b64cb1a218f58418c55f69b49a755553e5f491e96284a01e62",
+          "dimensions": {
+            "width": 1024,
+            "height": 16,
+            "tileSize": 32
+          },
+          "overview": true,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 6,
+            "sha256": "12f05ac4c4a76e47b3444e8a8b893188db147c1418031e763d88e23455ff7268"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Updated revision \u00b7 volcanic",
+          "themeId": "round-door-volcanic",
+          "revision": 2,
+          "contentHash": "27e520fc886ee2c5d669c6e491703300bfa046845fabebf3d207f31f7eb980a6",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2028,
+            "sha256": "7edaa15376ff6719902f6e235ae89f89dc5825cef2676cfd91f37043976bd622"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Retry downloaded map",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "6214c562b43faed374c23790832401689d6a7e504bd691aa4713a2b14e1554ae",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1493,
+            "sha256": "532b5a39e43d710c79a5cc47dd2c83cd58027384b203a0dbffde403765c4c473"
+          },
+          "reads": 2
+        },
+        {
+          "title": "Retry content hash",
+          "themeId": "round-door-volcanic",
+          "revision": 1,
+          "contentHash": "27be38d60db8ad19ddb21426af1268545ac32dcdc64d7183c74c6afcbbba9881",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2028,
+            "sha256": "7edaa15376ff6719902f6e235ae89f89dc5825cef2676cfd91f37043976bd622"
+          },
+          "reads": 2
+        }
+      ],
+      "alpineIdlePaints": [
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-rain",
+          "before": 18,
+          "after": 18
+        },
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-snow",
+          "before": 19,
+          "after": 19
+        },
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-storm",
+          "before": 12,
+          "after": 12
+        },
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-cliff",
+          "before": 12,
+          "after": 12
+        }
+      ],
+      "transport": {
+        "activeReads": 0,
+        "maxActiveReads": 2,
+        "requests": [
+          {
+            "id": "62f5e139-993a-4065-a984-97330be55b51",
+            "attempt": 1
+          },
+          {
+            "id": "20c1f7cb-00c2-423f-99ab-60a93e2dabef",
+            "attempt": 1
+          },
+          {
+            "id": "1acbe2df-0bf2-4013-8de7-7e1e3bd7204f",
+            "attempt": 1
+          },
+          {
+            "id": "db71219a-8723-4a74-af9f-3141d3cb246d",
+            "attempt": 1
+          },
+          {
+            "id": "49a8c58d-30be-4738-9900-bc7ce91b36a9",
+            "attempt": 1
+          },
+          {
+            "id": "8440366d-65bf-477e-b089-f70a475dcc28",
+            "attempt": 1
+          },
+          {
+            "id": "808e83af-ca0b-42c3-8eab-a995fbd5b76d",
+            "attempt": 1
+          },
+          {
+            "id": "29f73520-d89b-4d0a-94b3-6933471806c1",
+            "attempt": 1
+          },
+          {
+            "id": "e23d64c6-86c3-4d53-9903-eab944994154",
+            "attempt": 1
+          },
+          {
+            "id": "4fa42e40-3b11-4955-b218-2d51010595f8",
+            "attempt": 1
+          },
+          {
+            "id": "df280ee7-b7ed-41bf-a6d8-9dd838dedb97",
+            "attempt": 1
+          },
+          {
+            "id": "0bf8a410-e85e-4e24-aa6d-dd41e396fe53",
+            "attempt": 1
+          },
+          {
+            "id": "0a1113da-c634-4b83-ad5e-12b44115aa9c",
+            "attempt": 1
+          },
+          {
+            "id": "0bf8a410-e85e-4e24-aa6d-dd41e396fe53",
+            "attempt": 2
+          },
+          {
+            "id": "0a1113da-c634-4b83-ad5e-12b44115aa9c",
+            "attempt": 2
+          }
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "artwork-preview-failure-and-retry",
+      "status": "passed",
+      "checks": [
+        "Synthetic atlas-manifest failure displayed an actionable fallback, retained Create stage, and redrew real artwork after Retry artwork preview."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-artwork-preview-failure.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/chromium-artwork-preview-recovered.png"
+      ],
+      "renderedAfterRetry": {
+        "width": 126,
+        "height": 71,
+        "sampledColours": 326,
+        "sha256": "9a4ec49c8c7ddee99d8f39ccfdd9c14acce77222279bf27adc1c52a27adc1946"
+      },
+      "assetResponses": [
+        {
+          "path": "/art/glowworm/manifest.json",
+          "status": 503
+        },
+        {
+          "path": "/art/glowworm/manifest.json",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hero-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/boat-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/npc-atlas-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/mechanisms-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/terrain-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/cave-props-atlas-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/pasture-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/cave-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hall-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/corridor-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/exit-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hero-walk-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/npc-motion-v3.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/npc-row-v3.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/boat-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/ceiling-pendant-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hero-walk-v4.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/river-cove-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/ceiling-variants-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/grass-surfaces-v3.png",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "creation-scene-previews",
+      "status": "passed",
+      "checks": [
+        "All requested Theme/Scene choices rendered real artwork before Create; representative scene pairs have different actual canvas pixels. No stage was created."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-glowworm-cave.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-glowworm-outdoor.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-alpine-rain.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-alpine-snow.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-alpine-storm.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-alpine-cliff.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-round-door-pastoral.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-create-preview-round-door-volcanic.png"
+      ],
+      "scenes": [
+        {
+          "scene": "glowworm-cave",
+          "label": "Glowworm \u00b7 cavern",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 303,
+            "sha256": "16afae6bcfbbc6b7cae511adf589dbe7050af8901b444dc26ec1e32204a338b3"
+          },
+          "imagePaths": [
+            "/art/glowworm/cave-background-v1.png",
+            "/art/glowworm/terrain-atlas-v1.png"
+          ]
+        },
+        {
+          "scene": "glowworm-outdoor",
+          "label": "Glowworm \u00b7 outdoors",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 324,
+            "sha256": "54bb2080fe93106b612ea10e6d07d17a7d0fc88103cf8e14b10002c160b04d47"
+          },
+          "imagePaths": [
+            "/art/glowworm/pasture-background-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-rain",
+          "label": "Alpine \u00b7 rainy foothills",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 278,
+            "sha256": "f15f55d4c5e68f1a78d5ee8863c48326a4f48e09bc03f0fb4aaf34182ed80d59"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-snow",
+          "label": "Alpine \u00b7 snowline",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 265,
+            "sha256": "b990c40ecfe967e927ce3536b6c0aaf1f6fdf3e2d8e94c2717bc9c914407bbb7"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-storm",
+          "label": "Alpine \u00b7 upper mountain",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 269,
+            "sha256": "c30cf11bb0578141f0fddc3a25a9b3373c5ac247b1c77da4c6e44aede58443d2"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-connector-v1.png",
+            "/art/alpine-mountain-modules/storm-top-v1.png",
+            "/art/alpine-mountain-modules/storm-bottom-v1.png",
+            "/art/alpine-mountain-modules/storm-middle-a-v1.png"
+          ]
+        },
+        {
+          "scene": "alpine-cliff",
+          "label": "Alpine \u00b7 climbing wall",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 273,
+            "sha256": "2a26c42900c5e644b57ac9a1333b00bc85043e6ae4e8200a130c089841f2cf56"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-connector-v1.png",
+            "/art/alpine-mountain-modules/storm-top-v1.png",
+            "/art/alpine-mountain-modules/storm-bottom-v1.png",
+            "/art/alpine-mountain-modules/storm-middle-a-v1.png",
+            "/art/alpine-mountain-modules/cliff-top-v1.png",
+            "/art/alpine-mountain-modules/cliff-connector-v1.png",
+            "/art/alpine-mountain-modules/cliff-bottom-v1.png",
+            "/art/alpine-mountain-modules/cliff-middle-a-v1.png"
+          ]
+        },
+        {
+          "scene": "round-door-pastoral",
+          "label": "Round door \u00b7 pastoral",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 325,
+            "sha256": "09da34d068d2019d3a078f9bf090ba33b67101ec93677aecc25139f2d4294374"
+          },
+          "imagePaths": [
+            "/art/round-door/meadow-village-day-v2.png",
+            "/art/round-door/terrain-props-v1.png"
+          ]
+        },
+        {
+          "scene": "round-door-volcanic",
+          "label": "Round door \u00b7 volcanic",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 321,
+            "sha256": "1486c320a7f06d31fcfb2e79b16d0d4550dcf8eadc4a7491652f46bae6c4168c"
+          },
+          "imagePaths": [
+            "/art/round-door/mordor-distance-v1.png",
+            "/art/round-door/terrain-props-v1.png"
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "saved-card-previews-and-retry",
+      "status": "passed",
+      "checks": [
+        "Eight explicit saved scenes and both extreme aspect ratios rendered; low-detail views name Whole map overview. Newer GET revision updated title, Scene, revision and picture together. GET and hash failures kept Open usable and recovered through Retry saved preview. Account cache reused a revisited record; at most two GETs overlapped. Four completed Alpine snapshots remained mounted without idle redraws after the shared bounded cache cycled through all scenes."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-glowworm-cave-0.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-glowworm-outdoor-1.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-alpine-rain-2.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-alpine-snow-3.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-alpine-storm-4.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-alpine-cliff-5.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-round-door-pastoral-6.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-round-door-volcanic-7.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-glowworm-cave-8.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-round-door-pastoral-9.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-round-door-volcanic-10.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-failure-11.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-glowworm-cave-11.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-failure-12.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-preview-round-door-volcanic-12.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-saved-alpine-snapshots-idle.png"
+      ],
+      "fixture": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/webkit-saved-preview-gallery.json",
+      "cards": [
+        {
+          "title": "Saved preview \u00b7 glowworm-cave",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "c824e068af6a2bea56785a67514139045abac9c94b901c0f7deb17416dca9b4b",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1544,
+            "sha256": "4ab0f4aacb034e76dd0e4e87fcc88c7dad2a8d5942e6d43cad2ff6a40cc79269"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 glowworm-outdoor",
+          "themeId": "glowworm-outdoor",
+          "revision": 1,
+          "contentHash": "09ef74db7ea28494feb08d6e60ed155ffdd3ab81b406dc5708253eecd2263215",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2083,
+            "sha256": "65fa5b354888e1533ef7cb9c144a1e93d49de53f5604bd4ff82de92061d6a189"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-rain",
+          "themeId": "alpine-rain",
+          "revision": 1,
+          "contentHash": "b642ce0124c9f0f41b0b092bdd6404342b6dcd0e7dc662c08bd5ba76b576f1cb",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1592,
+            "sha256": "8df7749e740250ec6defd6906c1e61ccb8e088d349ecdea92cac7b8afd2b624d"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-snow",
+          "themeId": "alpine-snow",
+          "revision": 1,
+          "contentHash": "85e09396153a8ef1486ba751e536234941be4c92143043086cb22a71ba131cfd",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1554,
+            "sha256": "aed7fe557e17befd36edc90e428fe9f81266390f543b62c59577424dd1922daf"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-storm",
+          "themeId": "alpine-storm",
+          "revision": 1,
+          "contentHash": "cf13eb7f0d502f37aae66631a3b59303f4171bb600eb6096250c71b615e970d2",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1531,
+            "sha256": "8733fe9c79903b5923ebce5eefcd6983320155b4c3495b2918cbbe71b2434b29"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 alpine-cliff",
+          "themeId": "alpine-cliff",
+          "revision": 1,
+          "contentHash": "2057ff75a0b8c52e64c5d5c286b0f641e74b4bd0784d5f8b9e776ec70a411b1c",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1596,
+            "sha256": "e24cf3a968e01e366c5b5f43a13d115bd3c84336e34f21bccf21e1729f7a507c"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 round-door-pastoral",
+          "themeId": "round-door-pastoral",
+          "revision": 1,
+          "contentHash": "fd607d98fa476ae25c3661046e708715d04bb53503c1cdd8a7b267b3b1464e25",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2092,
+            "sha256": "68ae01f76aa556746e8730b18d17d0858dea2bd60b41f6b8a51e53cd3d68d268"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview \u00b7 round-door-volcanic",
+          "themeId": "round-door-volcanic",
+          "revision": 1,
+          "contentHash": "f80430d096b19be63f143dcdd8bb1d37c7113bd9c54f90c3aa642ba6fbe81412",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2029,
+            "sha256": "8332fea5c2365f6f2c0dc6bd720d2ae331a38945120a8c882620b0a516d8b638"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Whole map \u00b7 16 by 1024",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "9ede0b744cb523f7e7a9d06ae366171c69f0175a2642cae753ad971d91a3bfe6",
+          "dimensions": {
+            "width": 16,
+            "height": 1024,
+            "tileSize": 32
+          },
+          "overview": true,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 7,
+            "sha256": "d1054ac221cde130053d782492dddf1ad66b23e5d0dd983dcca795ac8f032f96"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Whole map \u00b7 1024 by 16",
+          "themeId": "round-door-pastoral",
+          "revision": 1,
+          "contentHash": "f9abf1b5542f30b64cb1a218f58418c55f69b49a755553e5f491e96284a01e62",
+          "dimensions": {
+            "width": 1024,
+            "height": 16,
+            "tileSize": 32
+          },
+          "overview": true,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 6,
+            "sha256": "e6453542c529e2e8fa275eaaac822493362e56968e0b5c16ece0c80db21af358"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Updated revision \u00b7 volcanic",
+          "themeId": "round-door-volcanic",
+          "revision": 2,
+          "contentHash": "27e520fc886ee2c5d669c6e491703300bfa046845fabebf3d207f31f7eb980a6",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2029,
+            "sha256": "8332fea5c2365f6f2c0dc6bd720d2ae331a38945120a8c882620b0a516d8b638"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Retry downloaded map",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "6214c562b43faed374c23790832401689d6a7e504bd691aa4713a2b14e1554ae",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1544,
+            "sha256": "4ab0f4aacb034e76dd0e4e87fcc88c7dad2a8d5942e6d43cad2ff6a40cc79269"
+          },
+          "reads": 2
+        },
+        {
+          "title": "Retry content hash",
+          "themeId": "round-door-volcanic",
+          "revision": 1,
+          "contentHash": "27be38d60db8ad19ddb21426af1268545ac32dcdc64d7183c74c6afcbbba9881",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2029,
+            "sha256": "8332fea5c2365f6f2c0dc6bd720d2ae331a38945120a8c882620b0a516d8b638"
+          },
+          "reads": 2
+        }
+      ],
+      "alpineIdlePaints": [
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-rain",
+          "before": 18,
+          "after": 18
+        },
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-snow",
+          "before": 19,
+          "after": 19
+        },
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-storm",
+          "before": 12,
+          "after": 12
+        },
+        {
+          "label": "Saved map preview: Saved preview \u00b7 alpine-cliff",
+          "before": 12,
+          "after": 12
+        }
+      ],
+      "transport": {
+        "activeReads": 0,
+        "maxActiveReads": 2,
+        "requests": [
+          {
+            "id": "809afc04-8732-45b0-88d7-b2a47dbe1d0f",
+            "attempt": 1
+          },
+          {
+            "id": "87fe38fd-b9d1-47ef-a7a4-b4a139256141",
+            "attempt": 1
+          },
+          {
+            "id": "3948b63c-cf86-48ea-9b20-22e9a672bdce",
+            "attempt": 1
+          },
+          {
+            "id": "8a1943f6-a47a-4785-8b9d-7b79896c5ed5",
+            "attempt": 1
+          },
+          {
+            "id": "53515315-c3d3-484d-8586-a67769613f6c",
+            "attempt": 1
+          },
+          {
+            "id": "063ff1ea-a46e-4b2c-af9a-e12742cf6722",
+            "attempt": 1
+          },
+          {
+            "id": "2f43be1c-4804-44d3-bb98-66263d71102d",
+            "attempt": 1
+          },
+          {
+            "id": "b1310182-75a6-4f01-a57d-e9f496e39c0f",
+            "attempt": 1
+          },
+          {
+            "id": "fea019e4-a64f-4e25-8e2f-d6261d9693a0",
+            "attempt": 1
+          },
+          {
+            "id": "d6f5903a-084a-465c-9458-0c7b21b1c339",
+            "attempt": 1
+          },
+          {
+            "id": "8a29f494-a729-41bc-9a88-4a0f1e149d1c",
+            "attempt": 1
+          },
+          {
+            "id": "dcb3de7a-ca59-4138-bb14-d6c9af5823cc",
+            "attempt": 1
+          },
+          {
+            "id": "b73a75e3-3958-44d3-8d57-8d59b9e2a744",
+            "attempt": 1
+          },
+          {
+            "id": "dcb3de7a-ca59-4138-bb14-d6c9af5823cc",
+            "attempt": 2
+          },
+          {
+            "id": "b73a75e3-3958-44d3-8d57-8d59b9e2a744",
+            "attempt": 2
+          }
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "scenario": "artwork-preview-failure-and-retry",
+      "status": "passed",
+      "checks": [
+        "Synthetic atlas-manifest failure displayed an actionable fallback, retained Create stage, and redrew real artwork after Retry artwork preview."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-artwork-preview-failure.png",
+        "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/webkit-artwork-preview-recovered.png"
+      ],
+      "renderedAfterRetry": {
+        "width": 126,
+        "height": 71,
+        "sampledColours": 324,
+        "sha256": "54bb2080fe93106b612ea10e6d07d17a7d0fc88103cf8e14b10002c160b04d47"
+      },
+      "assetResponses": [
+        {
+          "path": "/art/glowworm/manifest.json",
+          "status": 503
+        },
+        {
+          "path": "/art/glowworm/manifest.json",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hero-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/npc-atlas-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/mechanisms-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/boat-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/cave-props-atlas-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/terrain-atlas-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/pasture-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/cave-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hall-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/corridor-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/exit-background-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hero-walk-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/npc-motion-v3.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/npc-row-v3.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/ceiling-pendant-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/boat-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/hero-walk-v4.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/river-cove-v2.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/ceiling-variants-v1.png",
+          "status": 200
+        },
+        {
+          "path": "/art/glowworm/grass-surfaces-v3.png",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/scripts/theme-authoring-browser-check.mjs": "08317910aea07bf94253f76dd92440e5f7882b280b1795795b920ba2ce6f85a4",
+    "apps/web/scripts/account-browser-fixture.mjs": "c43b26e41e330df3348688c42703d9f9c8a7701eb50a1063b9c5df253ce6e7fa",
+    "apps/web/scripts/theme-preview-browser-checks.mjs": "4e9936b9353e27d5667528efc03601cdae6bbc38dec65ff7a032b50eebe61c62",
+    "apps/web/scripts/preview-browser-fixture.mjs": "ec05ac0ca681ceb38f8294354ef404c0ce4262ada7c4570829cfa9a1920e105a",
+    "apps/web/src/editor/Workshop.tsx": "f5cdb75c0f583d444d8f3793bab365c1cceab39478f3b8762bd0481042d22309",
+    "apps/web/src/editor/authoring-policy.ts": "8cc634357cca0355ba3afbbb104741dc1d6a5edfa86a0648931fea57a32c4b7a",
+    "apps/web/src/editor/core/editor-model.ts": "b24ca29610fa77ddf5e56a9e65a7237c2e2f95bc92ee44a7f46bfd60bf9dec7a",
+    "apps/web/src/editor/view/browser-draft.ts": "82b979774ace561c60c03c21b130fd4da70d874e164d5ed5a8b8c09b30fda957",
+    "apps/web/src/editor/view/ThemeChangeDialog.tsx": "516d68b96e16959f8e293b2432b5184a50c4887c5a4faf6955de27b374539305",
+    "apps/web/src/editor/view/ThemeFields.tsx": "41d0fa4fd46e4ab44d1a829fdedb3e4ffd3d06e120771613db7d0d0e178c7a47",
+    "apps/web/src/editor/view/MapThumbnail.tsx": "da5bbb79b2183fbf876d759672ecf8b70696a54b3607285984d362765af5b0db",
+    "apps/web/src/editor/view/static-map-preview.ts": "b7877ff6fc575f379e0ce4b3a9351357610ac6b5e030194091d8eef6f05d67c4",
+    "apps/web/src/editor/view/static-alpine-preview.ts": "b4d75589debf7d92c34ad8d0a080291bb24b95eb56a5c2d3c8d077e7a0196111",
+    "apps/web/src/editor/view/map-preview.css": "71819959fa8768fb4dc9584851b2441e7561cb56498cf66f1241ced80dc6f284",
+    "apps/web/src/editor/palette-usability.css": "2c07267b52bc5b46e24f1e0981c438b9d7ece09b1c2ef627789fda73fb8c5fa2",
+    "apps/web/src/projects/ProjectLibrary.tsx": "ecff8a3a391a46f05abadd134ee0a489007f7397c695f797b2d6574987bd2811",
+    "apps/web/src/projects/StageCard.tsx": "b31d1b394de966cac62b1fab44d6f929bab3db0987c5ba8a768743eb5d5d614e",
+    "apps/web/src/projects/saved-preview-cache.ts": "775fc09c82102b07d2477952b312c5a015efcb9d614f880d8c3635ad497e052a",
+    "apps/web/src/projects/library-previews.css": "bd4d5f850a1fe1166b3f4d66cd5257b2c146b42ee5d53f9aae55425c1098d62b",
+    "apps/web/src/editor/view/MapCanvas.tsx": "45da7a0310e1f9b95a8ad05c0188d88553f62b1ff9b29ab69f3a46c534a7cc65",
+    "apps/web/src/editor/view/paper-renderer.ts": "d81abd9ba07c758c36dc9b16dd330a2393094689f33b73b55eb20a84cf6e743f",
+    "apps/web/src/editor/view/material-icons.tsx": "d569a713d3a53d7337222dd558d7912ffa71f8439053020e3ace667bf35c9d74",
+    "apps/web/src/art/themed-mechanisms.ts": "7dadac8a578c3034442efb4e1dbfba5b38c1b4f374dad7e7a10524885e2c22f9",
+    "apps/web/src/art/themed-mechanism-assets.ts": "3581e7bd94d685d71c8c27ca9d197317af7840b9a8b66caf1a889cd01238c7c3",
+    "apps/web/src/art/gouache-pack.ts": "1806feb3cfa67a4e8e4b4b6d01a1c33d6ecd16186810d138d5e0c42c196af598",
+    "apps/web/src/art/alpine-pack.ts": "78892c1cc032d399c04cc746bc9c5a61cd653003b6892dd35eaf22b9d5f2476d",
+    "apps/web/src/art/round-door-pack.ts": "7f6b6ec99d83ee903bdd216d8e2b5eab311439ef61bbf989b339d922ffd6fd8c",
+    "apps/web/src/desktop-playtest/gouache-renderer.ts": "a8fbb44bea5d580106c5b09525636463d84a29272d1098e5b4011afb30c5372b",
+    "apps/web/src/desktop-playtest/alpine-renderer.ts": "df0ab9cb726310f506364817a4ea2f63c6ad91fb19bc69c49784cc7520eb5e85",
+    "apps/web/src/desktop-playtest/round-door-renderer.ts": "d19bf098b94b61234ba19754448836a83704a4407b0388967bdf94202aaf71e5",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "6468ace4066181fb8ba41d940d6200f3f3c82984b05df7f6e839d9c1aa1a6b1a",
+    "apps/web/public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+    "apps/web/public/art/glowworm/shared-mechanisms-v1.png": "1af3338e579c18bc7f5e47571da34ca3453096ddd755092511d7ef2b269deb6c",
+    "apps/web/public/art/glowworm/manifest.json": "8401ae73887c9c3f74578d7ba260d6cee43569e1f10afe553558176022048b90",
+    "apps/web/public/art/alpine/shared-mechanisms-v1.png": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+    "apps/web/public/art/alpine/manifest.json": "aa15afacfffb87038253d393a4e09ec12378ad60664e7037f2e278ce00edfee0",
+    "apps/web/public/art/round-door/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+    "apps/web/public/art/round-door/manifest.json": "c011a1c3c3a83dec15ad83bb3688a1818bc15f96fe45bae717da8e6424048537",
+    "packages/contracts/fixtures/v2/theme-shared-mechanisms.json": "e47eb0c66702866fbe7724d68e6065dcb1cc6802083f0361d34f6eac5c01ce52",
+    "apps/web/src/art/alpine-modules.ts": "4eee627f0110bf222d5ecec3097d575f765ad51d2de9126be19fa7ad05ea1580",
+    "apps/web/src/art/cave-scene.ts": "44c2a4209b0bd507f673cbd5a228b1f0bdf7d2fa2e3e9fa579f3b7f6de2e310b",
+    "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9",
+    "packages/contracts/src/catalogue.ts": "c08776a1935f44ae43fdd6044df24d15bd48e75d71cdd0b39addde0cf4ce5619",
+    "packages/contracts/src/themes.ts": "b400f9da912408d0752b4cc57f19ae0e041352a879d27416b483c5d5476a7eea",
+    "packages/contracts/src/alpine-background.ts": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+    "packages/contracts/dist/level-v2.js": "ecc266b5a8123b15c1f42dc0f6606ddbbc227ea3ddca4e73dd2582a230385710",
+    "packages/contracts/dist/catalogue.js": "47d130eab6c7fa87b9916d60cee4e1b08ad520d417c24e166699f316501b63c5",
+    "packages/contracts/dist/themes.js": "5d2cfa3f2ccc10bb924ddc3ba7a084e1b163cbd2f8bc5cbc479f36feb9355c6a",
+    "packages/contracts/dist/alpine-background.js": "d372fa37f0b891b75ddf105368bba667f18d14bdcf1b6a77546352dcdbf8abed",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06"
+  },
+  "fixtures": {
+    "paper": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/legacy-mechanisms.v2.json",
+      "sha256": "74c279b4e98615fa374bfc57640b96d612267343011112c42b96c8f2880820b2",
+      "canonicalSha256": "749e9dd17ce3d0324758645fd54fa6c20239b0817b10c64907a3147fc33a43f1",
+      "dimensions": {
+        "height": 18,
+        "tileSize": 32,
+        "width": 32
+      }
+    },
+    "alpine": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/legacy-alpine.v2.json",
+      "sha256": "6ee97ad690919a7a99ed21b6064eb9518e48cef0e2afc7ad1f2d3d1025014508",
+      "canonicalSha256": "bcb0bc82ac833c51b5850c1f39f5a805f88471431b3f7b99922447f2b32ec747",
+      "dimensions": {
+        "width": 64,
+        "height": 18,
+        "tileSize": 32
+      }
+    },
+    "glowworm-outdoor": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/glowworm-outdoor.v2.json",
+      "sha256": "7593075ee25fec22beeb2bc7cc6222c68e8d38c1e3bac51d8c738945d56f84c5",
+      "canonicalSha256": "bbad299b5fa07187cc7a1689c0370ecd03e3cbf8843b6e916ebd889bccd3723e",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "glowworm-cave": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/glowworm-cave.v2.json",
+      "sha256": "d1c6009357358e570244f50fe38e70d3d51bc9631e6a9b2acdeec2e32648834d",
+      "canonicalSha256": "4030e360b86c1938ad1145fffe8321ae573002417517f4bb65f197c5fdecf4b5",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "round-door-pastoral": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/round-door-pastoral.v2.json",
+      "sha256": "abd6a646141893537b3bd613e5c235c393f194862428da9e23608d6da0d8eef3",
+      "canonicalSha256": "e5b66b58c3344384346d8802bb86fd43f569be42d1f185b2a0847e548784bb54",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "round-door-volcanic": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/round-door-volcanic.v2.json",
+      "sha256": "25b199a565760308ab4f119b54ff2b45ea98808a61dd74e3844c10a923912335",
+      "canonicalSha256": "3216db898b49ace187d8cdd80c6ca0c80c0ef31516f10e4e02bda27991914a41",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-rain": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/alpine-rain.v2.json",
+      "sha256": "da4088eb720939dec6d0206044fa4adf11f252e5b926f9f2b318ff75b59bc308",
+      "canonicalSha256": "4423a8834966dbe4a285373ce7ca1b0a1c096644bbf562f9d846848d4692f0d6",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-snow": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/alpine-snow.v2.json",
+      "sha256": "6e50b52c76b915788f69b3ded3bee01fbe6df0e4561973d3debfa4bb63311b27",
+      "canonicalSha256": "6f889ed3bc98d0d6df5e1aa2e9edf2d2308bf122a9c643ff2d07a9b862399923",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-storm": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/alpine-storm.v2.json",
+      "sha256": "6f2bf921eb379b1ecbe4104177e92aac0be018297f50c6a5d32c91fd79bc13cd",
+      "canonicalSha256": "2be2f6476c17ef4a993b70e304385ca70e1ec7d285f51f6657b284d8275f371f",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-cliff": {
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/previews/attempts/before-preview-layout-fix/fixtures/alpine-cliff.v2.json",
+      "sha256": "038dea28065c6135e52eb5b8bcf4b884f0394ae6c19361cfe934309b00bb5596",
+      "canonicalSha256": "e4ef1ddbf6abcbbffb92e0fb55a0c1a65a22ebc35e7e7a75c8aba4dcf224731f",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    }
+  },
+  "viteOrigin": "http://127.0.0.1:49200",
+  "updatedAt": "2026-10-04T01:35:42.604Z",
+  "sourceSha256After": {
+    "apps/web/scripts/theme-authoring-browser-check.mjs": "08317910aea07bf94253f76dd92440e5f7882b280b1795795b920ba2ce6f85a4",
+    "apps/web/scripts/account-browser-fixture.mjs": "c43b26e41e330df3348688c42703d9f9c8a7701eb50a1063b9c5df253ce6e7fa",
+    "apps/web/scripts/theme-preview-browser-checks.mjs": "4e9936b9353e27d5667528efc03601cdae6bbc38dec65ff7a032b50eebe61c62",
+    "apps/web/scripts/preview-browser-fixture.mjs": "ec05ac0ca681ceb38f8294354ef404c0ce4262ada7c4570829cfa9a1920e105a",
+    "apps/web/src/editor/Workshop.tsx": "f5cdb75c0f583d444d8f3793bab365c1cceab39478f3b8762bd0481042d22309",
+    "apps/web/src/editor/authoring-policy.ts": "8cc634357cca0355ba3afbbb104741dc1d6a5edfa86a0648931fea57a32c4b7a",
+    "apps/web/src/editor/core/editor-model.ts": "b24ca29610fa77ddf5e56a9e65a7237c2e2f95bc92ee44a7f46bfd60bf9dec7a",
+    "apps/web/src/editor/view/browser-draft.ts": "82b979774ace561c60c03c21b130fd4da70d874e164d5ed5a8b8c09b30fda957",
+    "apps/web/src/editor/view/ThemeChangeDialog.tsx": "516d68b96e16959f8e293b2432b5184a50c4887c5a4faf6955de27b374539305",
+    "apps/web/src/editor/view/ThemeFields.tsx": "41d0fa4fd46e4ab44d1a829fdedb3e4ffd3d06e120771613db7d0d0e178c7a47",
+    "apps/web/src/editor/view/MapThumbnail.tsx": "da5bbb79b2183fbf876d759672ecf8b70696a54b3607285984d362765af5b0db",
+    "apps/web/src/editor/view/static-map-preview.ts": "b7877ff6fc575f379e0ce4b3a9351357610ac6b5e030194091d8eef6f05d67c4",
+    "apps/web/src/editor/view/static-alpine-preview.ts": "b4d75589debf7d92c34ad8d0a080291bb24b95eb56a5c2d3c8d077e7a0196111",
+    "apps/web/src/editor/view/map-preview.css": "71819959fa8768fb4dc9584851b2441e7561cb56498cf66f1241ced80dc6f284",
+    "apps/web/src/editor/palette-usability.css": "2c07267b52bc5b46e24f1e0981c438b9d7ece09b1c2ef627789fda73fb8c5fa2",
+    "apps/web/src/projects/ProjectLibrary.tsx": "ecff8a3a391a46f05abadd134ee0a489007f7397c695f797b2d6574987bd2811",
+    "apps/web/src/projects/StageCard.tsx": "b31d1b394de966cac62b1fab44d6f929bab3db0987c5ba8a768743eb5d5d614e",
+    "apps/web/src/projects/saved-preview-cache.ts": "775fc09c82102b07d2477952b312c5a015efcb9d614f880d8c3635ad497e052a",
+    "apps/web/src/projects/library-previews.css": "bd4d5f850a1fe1166b3f4d66cd5257b2c146b42ee5d53f9aae55425c1098d62b",
+    "apps/web/src/editor/view/MapCanvas.tsx": "45da7a0310e1f9b95a8ad05c0188d88553f62b1ff9b29ab69f3a46c534a7cc65",
+    "apps/web/src/editor/view/paper-renderer.ts": "d81abd9ba07c758c36dc9b16dd330a2393094689f33b73b55eb20a84cf6e743f",
+    "apps/web/src/editor/view/material-icons.tsx": "d569a713d3a53d7337222dd558d7912ffa71f8439053020e3ace667bf35c9d74",
+    "apps/web/src/art/themed-mechanisms.ts": "7dadac8a578c3034442efb4e1dbfba5b38c1b4f374dad7e7a10524885e2c22f9",
+    "apps/web/src/art/themed-mechanism-assets.ts": "3581e7bd94d685d71c8c27ca9d197317af7840b9a8b66caf1a889cd01238c7c3",
+    "apps/web/src/art/gouache-pack.ts": "1806feb3cfa67a4e8e4b4b6d01a1c33d6ecd16186810d138d5e0c42c196af598",
+    "apps/web/src/art/alpine-pack.ts": "78892c1cc032d399c04cc746bc9c5a61cd653003b6892dd35eaf22b9d5f2476d",
+    "apps/web/src/art/round-door-pack.ts": "7f6b6ec99d83ee903bdd216d8e2b5eab311439ef61bbf989b339d922ffd6fd8c",
+    "apps/web/src/desktop-playtest/gouache-renderer.ts": "a8fbb44bea5d580106c5b09525636463d84a29272d1098e5b4011afb30c5372b",
+    "apps/web/src/desktop-playtest/alpine-renderer.ts": "df0ab9cb726310f506364817a4ea2f63c6ad91fb19bc69c49784cc7520eb5e85",
+    "apps/web/src/desktop-playtest/round-door-renderer.ts": "d19bf098b94b61234ba19754448836a83704a4407b0388967bdf94202aaf71e5",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "6468ace4066181fb8ba41d940d6200f3f3c82984b05df7f6e839d9c1aa1a6b1a",
+    "apps/web/public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+    "apps/web/public/art/glowworm/shared-mechanisms-v1.png": "1af3338e579c18bc7f5e47571da34ca3453096ddd755092511d7ef2b269deb6c",
+    "apps/web/public/art/glowworm/manifest.json": "8401ae73887c9c3f74578d7ba260d6cee43569e1f10afe553558176022048b90",
+    "apps/web/public/art/alpine/shared-mechanisms-v1.png": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+    "apps/web/public/art/alpine/manifest.json": "aa15afacfffb87038253d393a4e09ec12378ad60664e7037f2e278ce00edfee0",
+    "apps/web/public/art/round-door/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+    "apps/web/public/art/round-door/manifest.json": "c011a1c3c3a83dec15ad83bb3688a1818bc15f96fe45bae717da8e6424048537",
+    "packages/contracts/fixtures/v2/theme-shared-mechanisms.json": "e47eb0c66702866fbe7724d68e6065dcb1cc6802083f0361d34f6eac5c01ce52",
+    "apps/web/src/art/alpine-modules.ts": "4eee627f0110bf222d5ecec3097d575f765ad51d2de9126be19fa7ad05ea1580",
+    "apps/web/src/art/cave-scene.ts": "44c2a4209b0bd507f673cbd5a228b1f0bdf7d2fa2e3e9fa579f3b7f6de2e310b",
+    "packages/contracts/src/level-v2.ts": "5d7cdcc4e450fa9902cc659c3f3da15e250b9103a235bfbd020b1434314921b9",
+    "packages/contracts/src/catalogue.ts": "c08776a1935f44ae43fdd6044df24d15bd48e75d71cdd0b39addde0cf4ce5619",
+    "packages/contracts/src/themes.ts": "b400f9da912408d0752b4cc57f19ae0e041352a879d27416b483c5d5476a7eea",
+    "packages/contracts/src/alpine-background.ts": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+    "packages/contracts/dist/level-v2.js": "ecc266b5a8123b15c1f42dc0f6606ddbbc227ea3ddca4e73dd2582a230385710",
+    "packages/contracts/dist/catalogue.js": "47d130eab6c7fa87b9916d60cee4e1b08ad520d417c24e166699f316501b63c5",
+    "packages/contracts/dist/themes.js": "5d2cfa3f2ccc10bb924ddc3ba7a084e1b163cbd2f8bc5cbc479f36feb9355c6a",
+    "packages/contracts/dist/alpine-background.js": "d372fa37f0b891b75ddf105368bba667f18d14bdcf1b6a77546352dcdbf8abed",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06"
+  },
+  "finishedAt": "2026-10-04T01:35:42.604Z",
+  "failureCount": 0,
+  "followupFinding": "After this successful scripted run, manual screenshot review found the compact absolutely positioned Scene illustration inherited grid placement and covered the end of the Scene selector. The narrow artwork-failure placeholder also exceeded the reserved creation-form height. The next run adds rectangle overlap and fallback bounds assertions."
+}

@@ -1,9 +1,9 @@
 import './brand.css'
 
-/** One visual identity; the folded-book image is decorative beside its name. */
+/** The mobile traveller's folded hood, drawn as a quiet ink silhouette. */
 export function Brand({ compact = false }: { compact?: boolean }) {
   return <span className={`brand${compact ? ' brand--compact' : ''}`}>
-    <img className="brand-mark" src="/wanderfold.svg" width={32} height={32} alt="" aria-hidden="true" />
-    <span className="brand-copy"><span className="brand-name">Wanderfold</span><small className="brand-subtitle">Workshop</small></span>
+    <span className="brand-emblem" aria-hidden="true"><img className="brand-mark" src="/traveller-logo-v1.webp" width={40} height={40} alt="" /><i className="brand-light brand-light-one" /><i className="brand-light brand-light-two" /></span>
+    <span className="brand-copy"><span className="brand-name">Wanderfold</span><small className="brand-subtitle">Unfold your world</small></span>
   </span>
 }

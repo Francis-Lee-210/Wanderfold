@@ -4,6 +4,7 @@ import { lowArchSolidRects } from '../editor/core/spike-attachment'
 import { drawPaperSprite } from './paper-atlas'
 import { paperPack } from './paper-pack.generated'
 import type { PaperTerrainView } from './paper-terrain'
+import { drawReachTraces } from './reach-traces'
 
 const TILE = 32
 const C = paperPack.palette
@@ -175,25 +176,6 @@ function blizzard(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: Pape
   ctx.restore()
 }
 
-function fallReach(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView) {
-  const b = bounds(entity), w = b.right - b.left, h = b.bottom - b.top
-  ctx.save(); clip(ctx, b); regionGuide(ctx, b, C.coralShade, false)
-  // A warning wash and open chevrons: no floor and no invented death plane.
-  for (let band = 0; band < 4; band++) {
-    ctx.fillStyle = `${C.coral}${['03', '07', '0C', '14'][band]}`
-    ctx.fillRect(b.left, b.top + h * band / 4, w, h / 4)
-  }
-  const spacingX = Math.min(96, w), spacingY = Math.min(80, h)
-  const x0 = b.left + spacingX / 2 + Math.max(0, Math.floor((view.left - b.left) / spacingX)) * spacingX
-  const y0 = b.top + spacingY / 2 + Math.max(0, Math.floor((view.top - b.top) / spacingY)) * spacingY
-  for (let y = y0; y < Math.min(b.bottom, view.bottom + 12); y += spacingY) for (let x = x0; x < Math.min(b.right, view.right + 12); x += spacingX) {
-    path(ctx, [[x, y - 12], [x, y - 5]], `${C.coralShade}A0`, 1.2)
-    downMark(ctx, x, y, 7, `${C.coralShade}B0`)
-    downMark(ctx, x, y + 7, 5, `${C.coralShade}80`)
-  }
-  ctx.restore()
-}
-
 /** Native Paper/Pixel art. A runtime snapshot supplies motion; it is never advanced or changed here. */
 export function drawPaperHazard(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView, appearance: Appearance = {}): boolean {
   if (!isPaperHazardKind(entity.kind)) return false
@@ -210,7 +192,7 @@ export function drawPaperHazard(ctx: CanvasRenderingContext2D, entity: LevelEnti
       if (front && overlaps(front, view)) fallingFront(ctx, front, entity.kind === 'avalanche')
       break
     case 'blizzard': blizzard(ctx, entity, view, runtime); break
-    case 'fallZone': fallReach(ctx, entity, view); break
+    case 'fallZone': drawReachTraces(ctx, entity, view, { color: C.coralShade, outline, inPlay: !!runtime }); break
   }
   ctx.restore()
   return true

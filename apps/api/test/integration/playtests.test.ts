@@ -233,6 +233,7 @@ describe('real immutable snapshots, temporary capabilities and client reports', 
     const first = entries.find(value => value.status === 'fulfilled')!
     if (first.status !== 'fulfilled') throw new Error('No result grant fixture')
     const completed = await Promise.allSettled(Array.from({ length: PLAYTEST_LIMITS.resultsPerSession + 1 }, () => services.playtests.report(first.value.sessionId, first.value.resultGrant.token, reportFor(first.value))))
+    for (const value of completed) if (value.status === 'rejected') expect(value.reason).toMatchObject({ status: 409, code: 'PLAYTEST_RESULT_LIMIT' })
     expect(completed.filter(value => value.status === 'fulfilled')).toHaveLength(PLAYTEST_LIMITS.resultsPerSession)
     expect(completed.filter(value => value.status === 'rejected')).toHaveLength(1)
     expect((await services.playtests.get(alice.id, first.value.sessionId)).results).toHaveLength(PLAYTEST_LIMITS.resultsPerSession)

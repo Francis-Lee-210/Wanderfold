@@ -10,7 +10,7 @@ afterEach(cleanup)
 it('keeps public navigation available without exposing author or moderator links', () => {
   render(<SiteHeader active="learn" />)
   const primary = screen.getByRole('navigation', { name: 'Main navigation' })
-  expect(within(primary).getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/')
+  expect(within(primary).getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/projects')
   expect(within(primary).getByRole('link', { name: 'Community' })).toHaveAttribute('href', '/community')
   expect(within(primary).getByRole('link', { name: 'Learn' })).toHaveAttribute('aria-current', 'page')
   expect(screen.queryByRole('navigation', { name: 'Author navigation' })).not.toBeInTheDocument()
@@ -44,6 +44,17 @@ it('keeps content moderation restricted to administrators and marks its own sect
   render(<SiteHeader active="community" account={{ ...account, role: 'admin' }} secondaryActive="content-moderation" signingOut onSignOut={() => {}} />)
   expect(screen.getByRole('link', { name: 'Content reports' })).toHaveAttribute('href', '/community/moderation/content')
   expect(screen.getByRole('link', { name: 'Content reports' })).toHaveAttribute('aria-current', 'page')
-  expect(screen.getByRole('link', { name: 'Review table' })).not.toHaveAttribute('aria-current')
+  expect(screen.getByRole('link', { name: 'Review table' })).toHaveAttribute('aria-current', 'page')
   expect(screen.getByRole('button', { name: 'Signing out…' })).toBeDisabled()
+})
+
+
+it('shows the default circular portrait and follows updated account identity', () => {
+  const view = render(<SiteHeader active="account" account={account} />)
+  const portrait = screen.getByText('Paper author').closest('.avatar-name')!.querySelector('img')!
+  expect(portrait).toHaveAttribute('src', '/avatars/v1/app-icon.webp')
+  expect(portrait).toHaveClass('user-avatar')
+  expect(portrait).toHaveAttribute('alt', '')
+  view.rerender(<SiteHeader active="account" account={{ ...account, avatarId: '54-home' }} />)
+  expect(portrait).toHaveAttribute('src', '/avatars/v1/54-home.webp')
 })

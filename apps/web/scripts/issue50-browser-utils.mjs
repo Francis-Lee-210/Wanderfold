@@ -2,6 +2,21 @@ import { performance } from 'node:perf_hooks'
 
 export const MEASUREMENT_VERSION = 2
 
+/** Open the disclosure before timing; baseline and current runs time the launch itself. */
+export async function preparePlayAction(page, destination = 'computer') {
+  const menu = page.locator('.editor-action-play')
+  if (await menu.count()) {
+    const button = menu.getByRole('button', { name: destination === 'phone' ? 'On phone' : 'On this computer', exact: true })
+    if (!await button.isVisible()) await menu.locator(':scope > summary').click()
+    await button.waitFor({ state: 'visible' })
+    return button
+  }
+  // The fixed performance baseline predates the shared Play menu.
+  const button = page.getByRole('button', { name: destination === 'phone' ? 'Phone playtest & results' : 'Play here', exact: true })
+  await button.waitFor({ state: 'visible' })
+  return button
+}
+
 /** Each measurement owns its callbacks and samples; failed actions also stop it. */
 export async function measure(page, action) {
   const sampler = await page.evaluateHandle(() => {

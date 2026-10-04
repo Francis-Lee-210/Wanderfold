@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import cors from '@fastify/cors'
+import { avatarPath, isAvatarId } from '@journalocracy/contracts'
 import { fromNodeHeaders } from 'better-auth/node'
 import type { Services } from '../services.js'
 import { ApiError, exactBody, revision, uuid } from './errors.js'
@@ -82,6 +83,13 @@ export async function productRoutes(app: FastifyInstance, services: Services) {
 
   app.get('/api/v1/me', async (request) => {
     const current = await user(request)
+    return accountView(services.database, config, current.id)
+  })
+  app.patch('/api/v1/me/avatar', async request => {
+    const current = await user(request)
+    const body = exactBody(request.body, ['avatarId'])
+    if (!isAvatarId(body.avatarId)) throw new ApiError(400, 'INVALID_AVATAR', 'Choose an avatar from the collection')
+    await services.database.user.update({ where: { id: current.id }, data: { image: body.avatarId === 'app-icon' ? null : avatarPath(body.avatarId) } })
     return accountView(services.database, config, current.id)
   })
   app.get('/api/v1/drafts', async (request) => {

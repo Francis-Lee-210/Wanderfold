@@ -11,9 +11,11 @@ export * from './catalogue.js';
 export * from './level-v2.js';
 export * from './playtest.js';
 export * from './publication.js';
+export * from './community.js';
 export * from './public-play.js';
 
 export * from './themes.js';
 export * from './alpine-background.js';
 export * from './runtime-support.js';
 export * from './password-policy.js';
+export * from './avatars.js';

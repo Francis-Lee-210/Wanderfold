@@ -91,6 +91,7 @@ class GouacheAssets extends ChangeNotifier {
     AssetBundle? bundle,
     String root = 'assets/art/glowworm',
     Set<String>? assetIds,
+    Set<String> spriteIds = const {},
     int? maxDecodeWidth,
     bool chapterCues = false,
     String? extraRoot,
@@ -102,6 +103,15 @@ class GouacheAssets extends ChangeNotifier {
       await assets.loadString('$root/manifest.json'),
     ) as Map<String, dynamic>;
     final files = manifest['files'] as Map<String, dynamic>;
+    final sprites = manifest['sprites'] as Map<String, dynamic>;
+    if (!sprites.keys.toSet().containsAll(spriteIds)) {
+      throw StateError(
+        'Missing artwork sprites: ${spriteIds.difference(sprites.keys.toSet())}',
+      );
+    }
+    final requestedAssets = {
+      for (final id in spriteIds) sprites[id]['asset'] as String,
+    };
     if (assetIds != null && !files.keys.toSet().containsAll(assetIds)) {
       throw StateError(
         'Missing artwork masters: ${assetIds.difference(files.keys.toSet())}',
@@ -113,7 +123,8 @@ class GouacheAssets extends ChangeNotifier {
     };
     final selected = <String>{
       for (final entry in files.entries)
-        if (assetIds?.contains(entry.key) ?? entry.value['deferred'] != true)
+        if (requestedAssets.contains(entry.key) ||
+            (assetIds?.contains(entry.key) ?? entry.value['deferred'] != true))
           entry.key,
     };
     final decodeWidths = <String, int?>{};

@@ -1,8 +1,9 @@
-import type { ComponentKind, DecorationKind, TerrainKind } from '@journalocracy/contracts'
+import { isThemedMechanismKind } from '../../art/themed-mechanisms'
+import type { ComponentKind, DecorationKind, TerrainKind, LevelDocumentV2 } from '@journalocracy/contracts'
 import type { ReactNode } from 'react'
 
 export type MaterialIconId = `component:${ComponentKind}` | `terrain:${TerrainKind}` | `decoration:${DecorationKind}`
-export interface MaterialIconProps { id: MaterialIconId; className?: string }
+export interface MaterialIconProps { id: MaterialIconId; className?: string; theme?: Pick<LevelDocumentV2, 'assetPackId' | 'themeId'> }
 
 const C = { ink: '#223c42', paper: '#f0e6d2', teal: '#5c8b7a', mist: '#b9cdcb', coral: '#aa5250', amber: '#eab85f' }
 
@@ -10,6 +11,20 @@ const C = { ink: '#223c42', paper: '#f0e6d2', teal: '#5c8b7a', mist: '#b9cdcb', 
 // even without colour; small icons deliberately omit text and input badges.
 function Reach({ danger = false }: { danger?: boolean }) {
   return <path d="M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29" stroke={danger ? C.coral : C.teal} strokeWidth="1.8" />
+}
+
+function FlowReach({ color, danger = false }: { color: string; danger?: boolean }) {
+  return <>
+    <rect x="5" y="5" width="30" height="30" stroke={color} strokeWidth=".8" opacity=".4" />
+    <path d="M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29" stroke={color} strokeWidth="1.5" />
+    {danger ? <>
+      <path d="M14 10Q12 18 14 24M24 13Q26 21 24 29" stroke={color} strokeWidth=".9" />
+      <circle cx="20" cy="15" r=".8" fill={color} /><circle cx="19" cy="25" r="1.2" fill={color} /><circle cx="29" cy="22" r=".8" fill={color} /><circle cx="13" cy="30" r=".7" fill={color} />
+    </> : <>
+      <path d="M9 15Q19 8 31 15Q19 11 9 17Z" fill={color} stroke="none" />
+      <path d="M31 25Q21 18 9 25Q21 21 31 27Z" fill={color} stroke="none" />
+    </>}
+  </>
 }
 
 function Spikes({ turn }: { turn: number }) {
@@ -190,10 +205,7 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
     <path d="M5 33L34 7" stroke={C.teal} strokeWidth="3" />
     <path d="M17 33L26 21L34 33" fill={C.mist} />
   </>,
-  'component:slideZone': <>
-    <Reach /><path d="M9 9L16 6L19 15L12 18Z" fill={C.paper} />
-    <path d="M10 22L18 27L10 32L13 27ZM23 22L31 27L23 32L26 27Z" fill={C.teal} />
-  </>,
+  'component:slideZone': <FlowReach color={C.teal} />,
   'component:headlamp': <>
     <path d="M6 25V19A10 10 0 0 1 24 13L26 25Z" fill={C.paper} />
     <path d="M5 22H26M12 28V34H24" stroke={C.teal} strokeWidth="3" />
@@ -261,10 +273,7 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
     <path d="M5 33H35V37H5Z" fill={C.mist} />
     <path d="M12 33V36M20 33V36M28 33V36" />
   </>,
-  'component:fallZone': <>
-    <Reach danger /><path d="M20 8V29M12 23L20 31L28 23" stroke={C.coral} strokeWidth="2.4" />
-    <path d="M11 10V16M29 10V16" stroke={C.coral} strokeDasharray="2 4" />
-  </>,
+  'component:fallZone': <FlowReach color={C.coral} danger />,
   'component:quietCrystal': <>
     <path d="M7 21L13 16L17 34H9ZM24 34L28 19L34 24L30 34Z" fill={C.mist} />
     <path d="M20 4L27 17L23 35H15L12 18Z" fill={C.paper} />
@@ -317,11 +326,95 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
 // eslint-disable-next-line react-refresh/only-export-components -- The offline atlas enumerates the same complete icon source as the palette.
 export const MATERIAL_ICON_IDS: readonly MaterialIconId[] = Object.freeze(Object.keys(glyphs) as MaterialIconId[])
 
+function ThemedGlyph({ id, theme }: { id: MaterialIconId; theme: NonNullable<MaterialIconProps['theme']> }) {
+  const cave = theme.assetPackId === 'glowworm-gouache-v1'
+  const alpine = theme.assetPackId === 'alpine-gouache-v1'
+  const volcanic = theme.themeId === 'round-door-volcanic'
+  const snowy = alpine && theme.themeId !== 'alpine-rain'
+  const wood = volcanic ? '#665045' : alpine ? '#9a713d' : '#866c48'
+  const stone = volcanic ? '#51484a' : cave ? '#758c83' : '#85858b'
+  const metal = volcanic ? '#b37f57' : '#d5b573'
+  const light = cave ? '#8fd9c8' : '#f1d18d'
+  switch (id) {
+    case 'component:flameVent': return <>
+      <path d="M7 31L10 25H30L33 31V35H7Z" fill={stone} /><path d="M11 26H29" stroke={metal} strokeWidth="3" />
+      <path d="M14 24Q9 19 16 12Q15 18 19 17Q16 9 23 5Q21 12 27 17Q31 22 27 25Z" fill="#eb873e" stroke="#c76d37" />
+      <path d="M18 25Q15 22 21 17Q20 21 24 24" fill="#ffde91" stroke="#ffde91" />
+      {snowy && <path d="M8 31L12 29L16 31M27 31L30 29L33 31" stroke="#edf2ef" />}
+    </>
+    case 'component:slideZone': return <FlowReach color={metal} />
+    case 'component:fallZone': return <FlowReach color="#cb755d" danger />
+    case 'component:compassBridge': return <>
+      <circle cx="20" cy="20" r="15" fill={stone} /><circle cx="20" cy="20" r="11" fill="none" stroke={metal} />
+      <path d="M5 22H35V26H5Z" fill={wood} /><path d="M10 23V25M17 23V25M24 23V25M31 23V25" stroke={metal} strokeWidth="1" />
+      <path d="M20 21L20 10L16 15M20 10L24 15" stroke={light} /><circle cx="20" cy="21" r="2.5" fill={metal} />
+      <path d="M3 28V23H7M37 28V23H33" stroke={metal} />
+    </>
+    case 'component:ferryPlatform': return <>
+      <path d="M4 20H36L31 29H9Z" fill={wood} />
+      <path d="M5 20H35M10 21L12 26M19 21V27M28 21L26 26" stroke={metal} strokeWidth="1.4" />
+      <path d="M3 17V25H7M37 17V25H33" stroke={stone} strokeWidth="2.5" />
+      <path d="M8 33Q14 30 20 33Q26 30 32 33" stroke={metal} strokeWidth="1" opacity=".7" />
+      <circle cx="20" cy="24" r="2" fill={light} stroke="none" />
+      {snowy && <path d="M6 19L13 18L19 19L26 18L34 19" stroke="#edf2ef" strokeWidth="2" />}
+    </>
+    case 'component:tiltElevator': return <>
+      <path d="M7 5V35M33 5V35M5 10H9M31 10H35M5 30H9M31 30H35" stroke={metal} />
+      <path d="M11 13H29M12 13V24M28 13V24" stroke={stone} />
+      <path d="M8 24H32V29H8Z" fill={wood} /><path d="M14 24V28M21 24V28M28 24V28" stroke={metal} />
+      <path d="M17 8L20 5L23 8M17 33L20 36L23 33" stroke={light} />
+      {snowy && <path d="M9 23L15 22L20 23L26 22L31 23" stroke="#edf2ef" strokeWidth="2.5" />}
+    </>
+    case 'component:spikeUp': case 'component:spikeDown': case 'component:spikeLeft': case 'component:spikeRight': {
+      const turn = id === 'component:spikeDown' ? 180 : id === 'component:spikeLeft' ? -90 : id === 'component:spikeRight' ? 90 : 0
+      return <g transform={`rotate(${turn} 20 20)`}>
+        <path d="M9 32L20 5L31 32Z" fill={stone} /><path d="M20 5L18 29L11 32M20 5L25 27" stroke={metal} strokeWidth="1.2" />
+        <path d="M8 32H32V35H8Z" fill={volcanic ? stone : alpine ? stone : wood} />
+        {snowy && <path d="M8 32L13 30L17 32M25 32L29 30L32 32" stroke="#edf2ef" strokeWidth="1.8" />}
+      </g>
+    }
+    case 'component:gate': return <>
+      <path d="M6 35V16Q6 5 20 4Q34 5 34 16V35H28V16Q28 10 20 10Q12 10 12 16V35Z" fill={stone} />
+      <path d="M14 15H26V34H14Z" fill={wood} /><path d="M18 16V33M22 16V33M14 22H26M14 29H26" stroke={metal} />
+      {snowy && <path d="M7 13Q10 3 20 4Q30 3 33 13L29 11L25 8L20 9L15 8L11 12Z" fill="#edf2ef" stroke="#edf2ef" />}
+    </>
+    case 'component:railPlatform': return <>
+      <path d="M4 29H36M7 26V32M33 26V32" stroke={metal} />
+      <path d="M9 17H30V24H9Z" fill={wood} /><path d="M14 18V23M20 18V23M26 18V23" stroke={metal} />
+      <circle cx="13" cy="27" r="2" fill={stone} /><circle cx="26" cy="27" r="2" fill={stone} />
+      {snowy && <path d="M9 17L14 15L18 17L23 15L30 17" stroke="#edf2ef" strokeWidth="3" />}
+    </>
+    case 'component:windField': return <>
+      <path d="M10 5H5V10M30 5H35V10M5 30V35H10M35 30V35H30" stroke={stone} />
+      <path d="M9 13H25Q32 13 30 9Q28 5 25 9M8 20H29Q35 20 33 25Q31 29 28 25M11 28H21" stroke={light} strokeWidth="2.5" />
+      <path d="M14 10L17 13L14 16M17 25L20 28L17 31" stroke={metal} />
+    </>
+    case 'component:stabilityBridge': return <>
+      <path d="M4 27H36V31H4Z" fill={wood} /><path d="M10 27V31M17 27V31M24 27V31M31 27V31" stroke={metal} />
+      <path d="M5 25L9 16M15 25L20 9M26 25L31 16" stroke={light} strokeDasharray="2 3" />
+      <circle cx="20" cy="9" r="4" fill={light} /><path d="M17 9L19 11L23 7" stroke={stone} />
+    </>
+    case 'component:resonanceSwitch': return <>
+      <path d="M12 30L8 18L16 8L27 11L32 25L25 32Z" fill={stone} />
+      <path d="M13 20L20 15L27 20L21 27Z" stroke={metal} /><path d="M15 24L20 18L25 23" stroke={light} />
+      <path d="M5 16L3 20L5 25M35 16L37 20L35 25" stroke={light} />
+    </>
+    case 'component:rhythmLock': return <>
+      <path d="M7 12H33V33H7Z" fill={volcanic ? stone : wood} /><path d="M11 12V8Q20 3 29 8V12" stroke={metal} />
+      {[12, 20, 28].map(x => <circle key={x} cx={x} cy="21" r="2.6" fill={light} />)}
+      <path d="M12 29H28M7 16H33" stroke={metal} />
+    </>
+    default: return <>{glyphs[id]}</>
+  }
+}
+
 /** The palette and offline atlas serialize this same, self-contained SVG. */
-export function MaterialIcon({ id, className }: MaterialIconProps) {
+export function MaterialIcon({ id, className, theme }: MaterialIconProps) {
+  const themed = theme && ['glowworm-gouache-v1', 'alpine-gouache-v1', 'round-door-gouache-v1'].includes(theme.assetPackId) && id.startsWith('component:') && isThemedMechanismKind(id.slice('component:'.length))
   return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="32" height="32"
     className={className ? `material-icon ${className}` : 'material-icon'} data-material-icon={id}
+    data-theme-icon={themed ? theme.themeId ?? theme.assetPackId : undefined}
     aria-hidden="true" focusable="false" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    {glyphs[id]}
+    {themed ? <ThemedGlyph id={id} theme={theme} /> : glyphs[id]}
   </svg>
 }

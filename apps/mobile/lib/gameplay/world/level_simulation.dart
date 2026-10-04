@@ -230,7 +230,7 @@ class LevelSimulation {
         geometry.collision,
         transport: riddenTransport != null || nearbyStations.isNotEmpty,
         suppressSoundPulse:
-            alpine?.ownsSoundPulse(_player, climbIntent, tuning) ?? false,
+            alpine?.ownsSoundPulse(_player, climbIntent, playerTuning) ?? false,
       );
       movementInput = cavern!.movementInput(input);
     }
@@ -241,7 +241,7 @@ class LevelSimulation {
         climbIntent,
         worldInput ?? WorldInputFrame.empty,
         _ticks,
-        tuning,
+        playerTuning,
       );
       movementInput = alpine!.groundInput(movementInput);
     }
@@ -290,6 +290,7 @@ class LevelSimulation {
         climbIntent,
         tuning,
         geometry.collision,
+        stormBodyTuning: playerTuning,
       );
     }
     final openGates = _currentOpenGates();
@@ -304,7 +305,12 @@ class LevelSimulation {
     // Death wins over a goal/checkpoint reached on the same tick.
     if (encounterHazards.any(hitbox.overlaps) ||
         (flames?.hits(hitbox) ?? false) ||
-        (alpine?.fatal(previousPlayer, _player, tuning, geometry.collision) ??
+        (alpine?.fatal(
+              previousPlayer,
+              _player,
+              playerTuning,
+              geometry.collision,
+            ) ??
             false) ||
         (cavern?.hitsThread(previousPlayer, _player, tuning) ?? false) ||
         hitbox.right < 0 ||

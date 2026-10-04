@@ -1,13 +1,13 @@
 import type { LevelEntity } from '@journalocracy/contracts'
-import { roundSprite } from './round-door-pack'
 
 export interface FlameVentBounds { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
-/** Shared vent base: retain the existing runtime artwork and loading fallback. */
+/** Paper's folded hearth remains native to its pack. */
 export function drawFlameVentBase(ctx: CanvasRenderingContext2D, bounds: FlameVentBounds) {
-  const x = (bounds.left + bounds.right) / 2, y = bounds.bottom
-  if (!roundSprite(ctx, 'vent', x - 29, y - 10, 58, 23)) {
-    ctx.fillStyle = '#44343b'; ctx.fillRect(bounds.left - 4, y - 6, bounds.right - bounds.left + 8, 8)
-  }
+  const x = bounds.left - 4, y = bounds.bottom, width = bounds.right - bounds.left + 8
+  ctx.fillStyle = '#b9cdcb'; ctx.strokeStyle = '#223c42'; ctx.lineWidth = 1.3
+  ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x + 5, y - 6); ctx.lineTo(x + width - 5, y - 6); ctx.lineTo(x + width, y + 8); ctx.closePath(); ctx.fill(); ctx.stroke()
+  ctx.beginPath(); ctx.moveTo(x + 6, y - 2); ctx.lineTo(x + width - 6, y - 2); ctx.stroke()
+  ctx.fillStyle = '#44343b'; ctx.fillRect(x + 5, y - 7, width - 10, 4)
 }
 /** Authoring shows the full timed hazard reach; it does not invent a live phase. */
 export function drawFlameVentPreview(ctx: CanvasRenderingContext2D, entity: Pick<LevelEntity, 'x' | 'y' | 'width' | 'height'>) {
