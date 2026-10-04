@@ -1,0 +1,3888 @@
+{
+  "status": "captured-and-selected",
+  "selection": "All local PNGs referenced by evidence Markdown; other raw captures preserved locally. Machine report image paths may be local-only.",
+  "sourceCommit": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+  "totalCaptures": 494,
+  "rawBytes": 396369108,
+  "selectedCaptures": 33,
+  "selectedBytes": 39618320,
+  "captures": [
+    {
+      "path": "browser/chromium-alpine-cliff-editor.png",
+      "bytes": 739144,
+      "sha256": "49b1ce7d9b97ec6f2004db92a433a2cfa968bf71fb8aaa0c2bf740d86c700244",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-cliff-play.png",
+      "bytes": 1348143,
+      "sha256": "0c465ba32207e79c122b69dc2ca24e87a901daaf1dcf410680c521561f1a3aca",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-rain-editor.png",
+      "bytes": 717896,
+      "sha256": "e18bc0d83d0c8989ce8b5c31339ccb315cc8308b9c5220cf2246dca8b90a502c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-rain-play.png",
+      "bytes": 1385744,
+      "sha256": "2d84ef7e81e8d2a1cd06fc892eafde8cc25f2c28492259d6a27b1a98f12ea8f7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-snow-editor.png",
+      "bytes": 738719,
+      "sha256": "fae82771da2c2bbdce61bf59512bfa516500d0ef667c3a3661b55fec7c33a3dd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-snow-play.png",
+      "bytes": 1348738,
+      "sha256": "97e686b781df983b57209271d69c01caad8fb75341a887ab52dac6f80b000112",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-storm-editor.png",
+      "bytes": 738942,
+      "sha256": "56cfe70c3d3a25fea0d5cb7e8d04665717cab2f223f38ed251b7f6376e681488",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-alpine-storm-play.png",
+      "bytes": 1348865,
+      "sha256": "809e9d08b9e1ee704a311425201711ecef9b18e901687fec3a588d5bf16dca90",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-artwork-retried.png",
+      "bytes": 1012227,
+      "sha256": "6d9cd443bcedb68f95df423a3fbd395df1145f5f7bea755135df4d76c04d3c37",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-glowworm-cave-editor.png",
+      "bytes": 641099,
+      "sha256": "91dd49119a9f8791a79fe7edb423449eca76a55c84ba1a49ac3a8e5dc08baf06",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-glowworm-cave-play.png",
+      "bytes": 1046226,
+      "sha256": "673cf360e9d287b0698a883675b155c75b681dae3e03468b253a5850f2835a83",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-glowworm-outdoor-editor.png",
+      "bytes": 771698,
+      "sha256": "85d66caf8180d7739819fb0c0fb028bbc4858692e5a6bbfc4c9f257007271e97",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-glowworm-outdoor-play.png",
+      "bytes": 1359749,
+      "sha256": "dfd149b34c69b24af3fea43a8db4954347dd817f89443695397e20901108975d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-paper-admin.png",
+      "bytes": 53822,
+      "sha256": "a2682249ca5b7a40299cd8389e949ef9cb5118462c24b0996d578de39bbfcf56",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-paper-editor.png",
+      "bytes": 47909,
+      "sha256": "1f7ca6ed7ffe906f5b8e8438c07537436af120d67daa364b3b041d24b326afa2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-paper-import-rejected.png",
+      "bytes": 1012227,
+      "sha256": "6d9cd443bcedb68f95df423a3fbd395df1145f5f7bea755135df4d76c04d3c37",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-paper-public.png",
+      "bytes": 54360,
+      "sha256": "c2d851b4c78628223360a731b4eaa441582d703f5f93816067a508cdd64225a5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-round-door-pastoral-editor.png",
+      "bytes": 835622,
+      "sha256": "e8a7088a9b90180761c170cee2640299085693dc9e90bcb060e92f8ada07d3d7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-round-door-pastoral-play.png",
+      "bytes": 1602474,
+      "sha256": "31717a154fb15b15a6e5a4ca22f0c25596b52e6f4111adb3590d3df5b1ee8029",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-round-door-volcanic-editor.png",
+      "bytes": 709262,
+      "sha256": "bdac1b53e89bbfd620cca4c45e89910ed10a3620b8e09bc454aea094865b498b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/chromium-round-door-volcanic-play.png",
+      "bytes": 1372513,
+      "sha256": "40f24a1f739a3c7beea68d20810fc484b62681d9f429c74c9076ed9abbf9d9ea",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-alpine-cliff-failed.png",
+      "bytes": 747066,
+      "sha256": "e4fe9d93888b2de086837cb308f02d4d287ac00508e981566f9297130f0c140b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-alpine-rain-failed.png",
+      "bytes": 725061,
+      "sha256": "e5ecf0fc917685e7ed7be01028510e26b9786748744363cbc66d0975b5633373",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-alpine-snow-failed.png",
+      "bytes": 746731,
+      "sha256": "7b726c8fba530cf7950be974e5a13adc126edda958744562b9f6d4b3cf2d28bf",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-alpine-storm-failed.png",
+      "bytes": 747175,
+      "sha256": "2ed5552327c2b7d80f3857ac9d286e1ec5db95f98771c348b1ef2b244ec2730f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-glowworm-cave-failed.png",
+      "bytes": 648574,
+      "sha256": "c997e4bbc944f5352e6cb1d68690f3d25e467b751d8eec6b8695037bfb4de8bb",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-glowworm-outdoor-failed.png",
+      "bytes": 779099,
+      "sha256": "4358f1aa8b7de5371db13f04a6d6eeaa88b6b2e871bea15fb56c9dc6e3bac7dc",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-round-door-pastoral-failed.png",
+      "bytes": 842263,
+      "sha256": "2b0ba283762ca135142a0791fd54c2f084ee175291fa59533e27f59a35131727",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/chromium-round-door-volcanic-failed.png",
+      "bytes": 716006,
+      "sha256": "f923c285d349883801f1017008f39e7cd866d3d29f99c6ef30b156c13ac12980",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-alpine-cliff-failed.png",
+      "bytes": 883219,
+      "sha256": "0e51ffec55617dc756f8e9cc0af6e42ad876c3029a69ca9bb1c0761f3f600502",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-alpine-rain-failed.png",
+      "bytes": 847127,
+      "sha256": "98378420ac38f11b8a06ed6376d72f3f9b8019375fad18f410be705bc8e23e0e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-alpine-snow-failed.png",
+      "bytes": 882599,
+      "sha256": "6993a5fb4bf510deb2f624514f9bb316d3fe98d079d72b01e85ab2fd6bf362bd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-alpine-storm-failed.png",
+      "bytes": 882165,
+      "sha256": "e76cd9ef803683459ef7e5261a0581571ea45af38d532c3f1ece244a75a42ec2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-glowworm-cave-failed.png",
+      "bytes": 785766,
+      "sha256": "3a73a22cd08545c9d9bbbda3b2117e8a5125f3f86a217b7c0bcfa9a6c625cea5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-glowworm-outdoor-failed.png",
+      "bytes": 930765,
+      "sha256": "17b5801fb89944f1ab11b1d53b851416ed0a0db7a1460e3de6bd1b368055b365",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-round-door-pastoral-failed.png",
+      "bytes": 1004205,
+      "sha256": "6c1673019b6e7a159ccd3f37bc19ad4b0d5b384374ecce1b39b03228b67e8a58",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/first-attempt/webkit-round-door-volcanic-failed.png",
+      "bytes": 898709,
+      "sha256": "572364ca3899c3d124efa1e61e419c65712708d6bc2bb1cf75dfcff5883c3df4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-alpine-rain-failed.png",
+      "bytes": 722888,
+      "sha256": "a740800f4db100cbdf8eac250e2a2d5a9f41749faac8ca2302e761cdc2b43599",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-alpine-snow-failed.png",
+      "bytes": 743756,
+      "sha256": "4014a04d7d1a1c3ff23c4ca0f2caad42c91cd6f857b33153e4903535b3cf9395",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-alpine-storm-failed.png",
+      "bytes": 743783,
+      "sha256": "6bbae1df26efdcbd8bcc3f33598fcafee5ea25993c0c5cd21a5df798eff6bce2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-glowworm-cave-failed.png",
+      "bytes": 646919,
+      "sha256": "bdc46518d81f4de4b80dc18a907d6fb1f55d563b0fd293c828a2ffae89358192",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-glowworm-outdoor-failed.png",
+      "bytes": 776839,
+      "sha256": "dcebd1dc5a1556476c96229485550741300d985de954bc1d5574f254ef726f07",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-round-door-pastoral-failed.png",
+      "bytes": 840418,
+      "sha256": "8a1830b426fc0486838e722039ac5bc8a4aad6b684e23091b29d650ba2c97834",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/observer-fixed-attempt/chromium-round-door-volcanic-failed.png",
+      "bytes": 714482,
+      "sha256": "170c17fd9f61b7c0516622a143d242ec69b7d6f4646aeef577f7b3d37be05dd5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/project-navigation/authoring-checks-with-selection-chromium.png",
+      "bytes": 1029621,
+      "sha256": "0faf599fb79b1686418a5c095d85e4ec473d50c2815e23754d488811b770a875",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/project-navigation/guarded-navigation-chromium.png",
+      "bytes": 1025847,
+      "sha256": "53a26d13d861c52374fd6ae68eb2976ed7bddbdd7dc19ba0004230eba33853b3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/project-navigation/project-link-chromium.png",
+      "bytes": 1018710,
+      "sha256": "c20fd436abcfea31e56ab3af5cf3fd0f3da22881b508147fcfc1a58993686b72",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/project-navigation/title-check-chromium.png",
+      "bytes": 1033729,
+      "sha256": "52cdc2cab632b7acde53fb178bb51396cd3a8957dc5b8a0afed8a0d9740ae1c8",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/routing/chromium-community.png",
+      "bytes": 79324,
+      "sha256": "70cacad1867bb466db8cd239f0e9cbfa3574ec4c212948b6b7bb0572ee415271",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/routing/chromium-late-sign-out.png",
+      "bytes": 260025,
+      "sha256": "3f071cb5f1256da2dfed1216a843d59a0bf64e0ffb78a04b9a02d1951a5d44ce",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/routing/chromium-public-profile.png",
+      "bytes": 79312,
+      "sha256": "837f4005cd591e885fff802736aab60c8d6ae931fb85fd5d48a2dc5cd44984fd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/routing/webkit-community.png",
+      "bytes": 104256,
+      "sha256": "2b18b808c0effa8194687f134ad6fd7eb7b2bd78b52e38072839f4baa8436cac",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/routing/webkit-late-sign-out.png",
+      "bytes": 300547,
+      "sha256": "a67880ff300aed1ebd5c800886eef4d3c20f58068726e2930e017635aefeee7c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/routing/webkit-public-profile.png",
+      "bytes": 104789,
+      "sha256": "c5a33378de2e3755f2164fe0f8ed0e6e2790a2105d2cf283e52927232e34b0fe",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-alpine-low-zoom.png",
+      "bytes": 465189,
+      "sha256": "4eb36fb9d76415c58abc629840aafa0b6dbf2caaeadaaf56617331bef97e3d17",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-alpine-normal-zoom.png",
+      "bytes": 599028,
+      "sha256": "cf607e77ec18b867c25006de9dccb6e4ea4614da18ceca0cd64b5220778cb0e2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-artwork-preview-failure-and-retry-failure.png",
+      "bytes": 99224,
+      "sha256": "56c2c6b752f6be4cfe2d39adf3080c508fd176c3be963b09b4797e93030e9c58",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-artwork-preview-failure.png",
+      "bytes": 22905,
+      "sha256": "59b01139a0ce08d9f8714c6d8f6014f7005094e0d38517101aeff07efc496e6b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-artwork-preview-recovered.png",
+      "bytes": 37995,
+      "sha256": "22438a6d2fc9002d3979a731fe801564691453fca66db3d2dcb05102f10504fa",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-cave-no-headlamp.png",
+      "bytes": 803730,
+      "sha256": "2374ca3021a9320bec573f3d08867847852507db85da59fb431f794d70ee49e6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-alpine-cliff.png",
+      "bytes": 37022,
+      "sha256": "4cd1cd749cf4efa5de140c2797a8993f5567300a73b8568ba248e7b81c6d1a09",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-alpine-rain.png",
+      "bytes": 37156,
+      "sha256": "ea1e50fc01b8bf1221c3de86d237ffafdc3a5b5acb28cfd748f3be8e5f8feb47",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-alpine-snow.png",
+      "bytes": 36989,
+      "sha256": "fade18f8e6e67e455a33ea26ea2c79acb3ee809e2804d1188b4ff9216633bec5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-alpine-storm.png",
+      "bytes": 37703,
+      "sha256": "a76cce00094c7ecce6228e5d3ddf4a1c8f15b3853fbfa2bb1a1ec4f620cdba73",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-glowworm-cave.png",
+      "bytes": 34662,
+      "sha256": "3c5725add332cf820df8ab79aa884a465f305ba92612e8192b211a29d29b25d2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-glowworm-outdoor.png",
+      "bytes": 38073,
+      "sha256": "b7499666a184b59b464b49a7d3ee88d2240afb2bc3f12dac842389dbf3e68157",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-round-door-pastoral.png",
+      "bytes": 38221,
+      "sha256": "e1710e9355f62bb909365ae9330d336d913177b7da3f7c8723c8f878b3a7bd44",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-create-preview-round-door-volcanic.png",
+      "bytes": 37532,
+      "sha256": "7daf50b888712ad2f34aeebf84d7eac52b305837d6a7b286eb0252b4fd3249e1",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-legacy-alpine-adoption-preview.png",
+      "bytes": 554322,
+      "sha256": "2075906fd29b99f3d2c10088d8734b166c90d6ce62bb4e38f75bbccc6518689f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-outdoor-with-headlamp.png",
+      "bytes": 1023328,
+      "sha256": "7df1f75eeafb82db4d51f552d0ca72a7c73ce2801b5b9a7f482daa50e6765e60",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-round-door-pastoral.png",
+      "bytes": 1124870,
+      "sha256": "c64e15a280cae8a3172b7858fc8bb7dd5cf38b5af13c2d34c9f959ccf2f15383",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-alpine-snapshots-idle.png",
+      "bytes": 894055,
+      "sha256": "29eb6e2b8196f15bb21f44895d1f8dfbf360b0371998f546f4f80d48c6e890bc",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-alpine-cliff-5.png",
+      "bytes": 108903,
+      "sha256": "ef079ddfe44bb6e2e5c1dcb599970f99ad8b2e79ac7a3e7d9d35812d3589ee32",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-alpine-rain-2.png",
+      "bytes": 108115,
+      "sha256": "982fb763ccbb4db775ba1740d2e98ef7a60ed7a6feca5f7f2b21f93f8e052e30",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-alpine-snow-3.png",
+      "bytes": 110810,
+      "sha256": "021c86a46464fa8aa1f02496bc25028a4b43f0591e5abfbcd9643da5d1be094e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-alpine-storm-4.png",
+      "bytes": 109942,
+      "sha256": "63dd62e6963c0d596cca6197d0ce1fb083852299ef72347fb2dedd48584868b6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-failure-11.png",
+      "bytes": 19726,
+      "sha256": "c902dff8c4794c58b3bf8c7aa343e1085b888dddaf74023e50062e7cba2544db",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-failure-12.png",
+      "bytes": 18222,
+      "sha256": "0fb62aa958aedee799a1fd1b50aec545c9c2374ca65cf7c33c80ff5370b47311",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-glowworm-cave-0.png",
+      "bytes": 96875,
+      "sha256": "04e078f938a8c783914cb93ce8d4247bf93df35fd0f1110694db0042e9f6a2dd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-glowworm-cave-11.png",
+      "bytes": 95101,
+      "sha256": "44662577bef6c7de330aa4c8ffb91cbaac3b7183bcfb6fdec34c68821511bb15",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-glowworm-cave-8.png",
+      "bytes": 18530,
+      "sha256": "b016d5ec8750a615fbacd746de55b60e561cd532f8ddf2dcfe0f1ccee589858f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-glowworm-outdoor-1.png",
+      "bytes": 125134,
+      "sha256": "b2e5796621f729e7805fd68a32d508ed4aa6730fc88090fc425956cfdd610a8f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-round-door-pastoral-6.png",
+      "bytes": 130661,
+      "sha256": "ac2ccc94791be50877742ef08fcbcde51bedb9478997f8d78933fc8bc0cd561a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-round-door-pastoral-9.png",
+      "bytes": 18595,
+      "sha256": "7e59c88c3576ddf9275207691024fc26452fa64678a1b2746d418ea8fe4affc7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-round-door-volcanic-10.png",
+      "bytes": 117492,
+      "sha256": "cdfa04deb2f3345572f63ba9d04fa031b5556919d7d6bb79c0fe90e722a94899",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-round-door-volcanic-12.png",
+      "bytes": 116108,
+      "sha256": "76c8031a2e6f8818a14c2e749f88798bd087215b304766ff0297351f1a472c6c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-saved-preview-round-door-volcanic-7.png",
+      "bytes": 119308,
+      "sha256": "8dfa647fc01a6f583088cc779f598ed25aa6a510ea1ebe6c8182005d921b5d9d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-cliff-desktop.png",
+      "bytes": 1389232,
+      "sha256": "fd7d08e582b99ee5ea78809e4d7fe34a24c66d0d0216c822556b1bba5bd536b7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-cliff-editor.png",
+      "bytes": 688245,
+      "sha256": "23442858cad06498dd701dfb06f6142c846e15b98b723c9260a187cf9b8d5762",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-cliff-playable-editor.png",
+      "bytes": 642316,
+      "sha256": "08fedc197a17ee05d98b4937347db949757eeb5a0d6530586ce42382511cb489",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-rain-desktop.png",
+      "bytes": 1358923,
+      "sha256": "95acc8075e57e2a97fcee741208ec5c0f9df00a5b870f1d7dcbec528ccdd82a6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-rain-editor.png",
+      "bytes": 703601,
+      "sha256": "cce8654a499183aa434ca04e8ef44a0461cb3396d0605a54482d16f671af3f23",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-rain-failure.png",
+      "bytes": 665791,
+      "sha256": "40c8da073e752c0470fa8abec43f45b46c3609bc7e4b7ecf6fc71f4b2bb91e8e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-rain-playable-editor.png",
+      "bytes": 657388,
+      "sha256": "31886485ff8d324ce540caeeb61866cec569a1284daba3845af5133ac9af27b5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-snow-desktop.png",
+      "bytes": 1374521,
+      "sha256": "26c6cb853ccdf239d87e635ea1855ed4b4ed3f49b1ae363608abb9dfdbaed223",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-snow-editor.png",
+      "bytes": 689955,
+      "sha256": "29f6f4564a550db7a60faa0205b08c3be539a1a965ca096f9f60c368111eefea",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-snow-failure.png",
+      "bytes": 651173,
+      "sha256": "33f151077aa96a2149acd6870c64aa27880666ba6faf770c0f5e907e0c9c77e2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-snow-playable-editor.png",
+      "bytes": 642831,
+      "sha256": "4eaf39f03376ec5062b84f3cd508a3b112d79c3416f8452c0ef80c47501a59c8",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-storm-desktop.png",
+      "bytes": 1384192,
+      "sha256": "ade8b6b76d3d351de7a9c35144d3191716174e86d797b4a69151a4376f80e065",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-storm-editor.png",
+      "bytes": 686516,
+      "sha256": "b5f3822d4e5c2f81548de62e5a3b8206fdfc047141b9fba5a9c96025b04c1b32",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-storm-failure.png",
+      "bytes": 650090,
+      "sha256": "fb566582de1aaa14501b0d11e2e3f6b8120a87654999b2f720bf4a3e9461b108",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-alpine-storm-playable-editor.png",
+      "bytes": 641710,
+      "sha256": "514c39dabedbb8350537bcc02f02810e1a99c92d63faaca4eb273e8d627b9f03",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-cave-desktop.png",
+      "bytes": 1313576,
+      "sha256": "6a2f340083f68f0f12bdb5964ec71a056ee9126ba0a67052dad4de77192b33aa",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-cave-editor.png",
+      "bytes": 833952,
+      "sha256": "e7ceaf139d07872849fe0cad854eb1708f225b9cf4117b4baffd09d2e468167d",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-cave-failure.png",
+      "bytes": 540602,
+      "sha256": "29b2a5bd4e77c2e5441c0bdb0dea3ea53bd4698f24e914fcb0887dad15985516",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-cave-playable-editor.png",
+      "bytes": 531826,
+      "sha256": "0c312b5540b407ea898f4787534a2e998164dc9182cf02b79ab0f13f3169ea57",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-outdoor-desktop.png",
+      "bytes": 1632517,
+      "sha256": "7f6eaa27234e97618f60be450c8e116ea7408ffd1b1e6ec4cd78a80095fe269b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-outdoor-editor.png",
+      "bytes": 1011182,
+      "sha256": "6ea33b815ca9e528060cb00999ffa27b02078118429c38e5c9705b60bc39bcf2",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-outdoor-failure.png",
+      "bytes": 660024,
+      "sha256": "53c9fefcd0b2f16dc8ea21c2d4f700cfc71df1b6efd01e33f8c30a55d53a1ec8",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-glowworm-outdoor-playable-editor.png",
+      "bytes": 651571,
+      "sha256": "69bbf3bb021ef65de41af33a81bc25fa2bdf71f28ed0814a3f291a28cdce8254",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-round-door-pastoral-desktop.png",
+      "bytes": 1840090,
+      "sha256": "d2462b59e26572aa467282c79d4ed39640dd7c3197aed0cb74db02c1b71cbc5d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-round-door-pastoral-editor.png",
+      "bytes": 1120371,
+      "sha256": "8f45433d0c701541afc14d6f3e6ba238e7dfa463827a1560707288d57e67e239",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-round-door-pastoral-playable-editor.png",
+      "bytes": 719458,
+      "sha256": "2d884d225fb9bc6f56af99bd64a27327741c7fc75e12df5bff6efbacf4c68d88",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-round-door-volcanic-desktop.png",
+      "bytes": 1609113,
+      "sha256": "b016fc2fd63715a055294b86c32bb5637e7238051cce715f39882c946289ca84",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-round-door-volcanic-editor.png",
+      "bytes": 986221,
+      "sha256": "28daf7529d63a495deff0def441a940f0838b95990d3560e200f0ded1a68c550",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-shared-round-door-volcanic-playable-editor.png",
+      "bytes": 627223,
+      "sha256": "bdfca80f1d091138c6c7f3bf0bb9faedb71e63f22e7046a7fa8ef1a138b736f9",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/chromium-theme-conversion-preview.png",
+      "bytes": 606640,
+      "sha256": "07ba4102e6510f310dabb9ba112077f6499e1ae746868394dca259b192d725e7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-alpine-low-zoom.png",
+      "bytes": 465189,
+      "sha256": "4eb36fb9d76415c58abc629840aafa0b6dbf2caaeadaaf56617331bef97e3d17",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-alpine-normal-zoom.png",
+      "bytes": 599028,
+      "sha256": "cf607e77ec18b867c25006de9dccb6e4ea4614da18ceca0cd64b5220778cb0e2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-artwork-preview-failure-and-retry-failure.png",
+      "bytes": 99224,
+      "sha256": "56c2c6b752f6be4cfe2d39adf3080c508fd176c3be963b09b4797e93030e9c58",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-cave-no-headlamp.png",
+      "bytes": 803730,
+      "sha256": "2374ca3021a9320bec573f3d08867847852507db85da59fb431f794d70ee49e6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-alpine-cliff.png",
+      "bytes": 37022,
+      "sha256": "4cd1cd749cf4efa5de140c2797a8993f5567300a73b8568ba248e7b81c6d1a09",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-alpine-rain.png",
+      "bytes": 37156,
+      "sha256": "ea1e50fc01b8bf1221c3de86d237ffafdc3a5b5acb28cfd748f3be8e5f8feb47",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-alpine-snow.png",
+      "bytes": 36989,
+      "sha256": "fade18f8e6e67e455a33ea26ea2c79acb3ee809e2804d1188b4ff9216633bec5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-alpine-storm.png",
+      "bytes": 37703,
+      "sha256": "a76cce00094c7ecce6228e5d3ddf4a1c8f15b3853fbfa2bb1a1ec4f620cdba73",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-glowworm-cave.png",
+      "bytes": 34662,
+      "sha256": "3c5725add332cf820df8ab79aa884a465f305ba92612e8192b211a29d29b25d2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-glowworm-outdoor.png",
+      "bytes": 38073,
+      "sha256": "b7499666a184b59b464b49a7d3ee88d2240afb2bc3f12dac842389dbf3e68157",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-round-door-pastoral.png",
+      "bytes": 38221,
+      "sha256": "e1710e9355f62bb909365ae9330d336d913177b7da3f7c8723c8f878b3a7bd44",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-create-preview-round-door-volcanic.png",
+      "bytes": 37532,
+      "sha256": "7daf50b888712ad2f34aeebf84d7eac52b305837d6a7b286eb0252b4fd3249e1",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-legacy-alpine-adoption-preview.png",
+      "bytes": 554322,
+      "sha256": "2075906fd29b99f3d2c10088d8734b166c90d6ce62bb4e38f75bbccc6518689f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-outdoor-with-headlamp.png",
+      "bytes": 1023328,
+      "sha256": "7df1f75eeafb82db4d51f552d0ca72a7c73ce2801b5b9a7f482daa50e6765e60",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-round-door-pastoral.png",
+      "bytes": 1124870,
+      "sha256": "c64e15a280cae8a3172b7858fc8bb7dd5cf38b5af13c2d34c9f959ccf2f15383",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-alpine-snapshots-idle.png",
+      "bytes": 894055,
+      "sha256": "29eb6e2b8196f15bb21f44895d1f8dfbf360b0371998f546f4f80d48c6e890bc",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-alpine-cliff-5.png",
+      "bytes": 108903,
+      "sha256": "ef079ddfe44bb6e2e5c1dcb599970f99ad8b2e79ac7a3e7d9d35812d3589ee32",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-alpine-rain-2.png",
+      "bytes": 108115,
+      "sha256": "982fb763ccbb4db775ba1740d2e98ef7a60ed7a6feca5f7f2b21f93f8e052e30",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-alpine-snow-3.png",
+      "bytes": 110810,
+      "sha256": "021c86a46464fa8aa1f02496bc25028a4b43f0591e5abfbcd9643da5d1be094e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-alpine-storm-4.png",
+      "bytes": 109942,
+      "sha256": "63dd62e6963c0d596cca6197d0ce1fb083852299ef72347fb2dedd48584868b6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-failure-11.png",
+      "bytes": 19726,
+      "sha256": "c902dff8c4794c58b3bf8c7aa343e1085b888dddaf74023e50062e7cba2544db",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-failure-12.png",
+      "bytes": 18222,
+      "sha256": "0fb62aa958aedee799a1fd1b50aec545c9c2374ca65cf7c33c80ff5370b47311",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-glowworm-cave-0.png",
+      "bytes": 96875,
+      "sha256": "04e078f938a8c783914cb93ce8d4247bf93df35fd0f1110694db0042e9f6a2dd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-glowworm-cave-11.png",
+      "bytes": 95101,
+      "sha256": "44662577bef6c7de330aa4c8ffb91cbaac3b7183bcfb6fdec34c68821511bb15",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-glowworm-cave-8.png",
+      "bytes": 18530,
+      "sha256": "b016d5ec8750a615fbacd746de55b60e561cd532f8ddf2dcfe0f1ccee589858f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-glowworm-outdoor-1.png",
+      "bytes": 125134,
+      "sha256": "b2e5796621f729e7805fd68a32d508ed4aa6730fc88090fc425956cfdd610a8f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-round-door-pastoral-6.png",
+      "bytes": 130661,
+      "sha256": "ac2ccc94791be50877742ef08fcbcde51bedb9478997f8d78933fc8bc0cd561a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-round-door-pastoral-9.png",
+      "bytes": 18595,
+      "sha256": "7e59c88c3576ddf9275207691024fc26452fa64678a1b2746d418ea8fe4affc7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-round-door-volcanic-10.png",
+      "bytes": 117492,
+      "sha256": "cdfa04deb2f3345572f63ba9d04fa031b5556919d7d6bb79c0fe90e722a94899",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-round-door-volcanic-12.png",
+      "bytes": 116108,
+      "sha256": "76c8031a2e6f8818a14c2e749f88798bd087215b304766ff0297351f1a472c6c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-saved-preview-round-door-volcanic-7.png",
+      "bytes": 119308,
+      "sha256": "8dfa647fc01a6f583088cc779f598ed25aa6a510ea1ebe6c8182005d921b5d9d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-cliff-editor.png",
+      "bytes": 696407,
+      "sha256": "550a724e26076a8bec7297f732a45bee04b1716361002cbcca3de73e7900ea72",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-cliff-playable-editor.png",
+      "bytes": 648664,
+      "sha256": "c76e47f5ffdd3f9f1c4fe9cf15da20e0d80e1f0b35eafe51185b751086ec5772",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-rain-editor.png",
+      "bytes": 712001,
+      "sha256": "800d3839f0f79175e56027bc21db8227c967bee7f4abeb405d1fd64c7d3a0b35",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-rain-failure.png",
+      "bytes": 665791,
+      "sha256": "40c8da073e752c0470fa8abec43f45b46c3609bc7e4b7ecf6fc71f4b2bb91e8e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-rain-playable-editor.png",
+      "bytes": 663738,
+      "sha256": "bcb0755ef9d3a163bf78a77233feb68674592d3f44f10397ed5d64859479815e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-snow-editor.png",
+      "bytes": 697760,
+      "sha256": "82a6c2635cfaab630e8b2b5490240b49d641240bfe148cdb934ed102d269071a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-snow-failure.png",
+      "bytes": 651173,
+      "sha256": "33f151077aa96a2149acd6870c64aa27880666ba6faf770c0f5e907e0c9c77e2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-snow-playable-editor.png",
+      "bytes": 649304,
+      "sha256": "db4773a4935b389a0a5b3f508eee23a2c8b5b260a1a14ee04d1f00e9751d25ac",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-storm-editor.png",
+      "bytes": 695369,
+      "sha256": "8bfad5523710fd26e7c6acf74c19d232d3d3c586b07748666c20f90e04d7012e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-storm-failure.png",
+      "bytes": 650090,
+      "sha256": "fb566582de1aaa14501b0d11e2e3f6b8120a87654999b2f720bf4a3e9461b108",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-alpine-storm-playable-editor.png",
+      "bytes": 648310,
+      "sha256": "5613bd55d81b8b782582371f7765d8c7b0ebebc818d128c704c64c51be8277b3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-glowworm-cave-editor.png",
+      "bytes": 842405,
+      "sha256": "66f3c1adf4015745dda41e34cb4f8093ca1c5fe93d6d8810e2515898c415bbc5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-glowworm-cave-failure.png",
+      "bytes": 540602,
+      "sha256": "29b2a5bd4e77c2e5441c0bdb0dea3ea53bd4698f24e914fcb0887dad15985516",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-glowworm-cave-playable-editor.png",
+      "bytes": 538637,
+      "sha256": "8875de21285dac98032616365eaf4d72b8fdc06f3e03e638a6631fa080e0c925",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-glowworm-outdoor-editor.png",
+      "bytes": 1018735,
+      "sha256": "4e6b7cb572adf6c75d6793df56adab1524546456a92ea058cbaea61b4fe0a9e2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-glowworm-outdoor-failure.png",
+      "bytes": 660024,
+      "sha256": "53c9fefcd0b2f16dc8ea21c2d4f700cfc71df1b6efd01e33f8c30a55d53a1ec8",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-shared-glowworm-outdoor-playable-editor.png",
+      "bytes": 658268,
+      "sha256": "5a50e25531fd2f4a27b902fc34355a69b6ee459bab5f962767d7fe5f539676e2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/first-attempt/chromium-theme-conversion-preview.png",
+      "bytes": 606640,
+      "sha256": "07ba4102e6510f310dabb9ba112077f6499e1ae746868394dca259b192d725e7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-alpine-low-zoom.png",
+      "bytes": 547633,
+      "sha256": "b412a73d63623bff358e62d90274af647714cde72ed2251ee6578e9e58bc5e83",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-alpine-normal-zoom.png",
+      "bytes": 698361,
+      "sha256": "d6c106c84389a1dad134fb68bda3516bf23762b850638be9b48479da4e74ad3c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-artwork-preview-failure.png",
+      "bytes": 26486,
+      "sha256": "087b69ec2ae65739f1f4327e214211e96f62f65329d207460470b8f3a013a6d4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-artwork-preview-recovered.png",
+      "bytes": 46977,
+      "sha256": "a4a212de3200e9d14fbd7dccc8488ee0991145df9b2e3c4999048ea75bb40eaf",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-cave-no-headlamp.png",
+      "bytes": 978148,
+      "sha256": "047358092efaf8424b5a1a68abe10e1c9dd25182bb70c7588eb4df78c9bfb86b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-alpine-cliff.png",
+      "bytes": 43958,
+      "sha256": "c04e3eccc0f357e67d7d2062a797c3bbe03b1d2e9864caca90015bbc0da900b6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-alpine-rain.png",
+      "bytes": 44076,
+      "sha256": "3c8577c3f24a00e0e4a71caa392d83938f34ab9c4912056ffbfd4888b6540752",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-alpine-snow.png",
+      "bytes": 43694,
+      "sha256": "c05561356c30046f7b09ef0849dccf60f0a68324758eee2e525d74fa81959af9",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-alpine-storm.png",
+      "bytes": 44306,
+      "sha256": "be0ca0b70ffe18af830ad7e002b5d1026de9fa87464f6ef1904c6459014dec62",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-glowworm-cave.png",
+      "bytes": 42346,
+      "sha256": "837d4790f4f8b5dbea304422ad9aa69e00bd9604af47b8836a13cfc17b737520",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-glowworm-outdoor.png",
+      "bytes": 46977,
+      "sha256": "a4a212de3200e9d14fbd7dccc8488ee0991145df9b2e3c4999048ea75bb40eaf",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-round-door-pastoral.png",
+      "bytes": 47519,
+      "sha256": "090b0838d0359e17dc3abde37aa4e547146c3ac0c57b4bacde857ea0d79cc102",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-create-preview-round-door-volcanic.png",
+      "bytes": 46225,
+      "sha256": "86357c51b7c4dbb92de9ab2eabed88fea75235d7a71bbcbfa0a61662880b27df",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-legacy-alpine-adoption-preview.png",
+      "bytes": 653159,
+      "sha256": "f1d765133e37b79c8a4f4fabea33396881be8bddb659a104f2ba51d68e6abcbb",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-outdoor-with-headlamp.png",
+      "bytes": 1208458,
+      "sha256": "f90628c495f6f1b4a23d1ed09f0ca0671b56d91b4fa75bd6d15aafe985aaf433",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-round-door-pastoral.png",
+      "bytes": 1334434,
+      "sha256": "de991c73946fa307aff463c213036f8f1b925162c972587237003648056e6381",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-alpine-snapshots-idle.png",
+      "bytes": 1075176,
+      "sha256": "66484ab517c4cedf55dcf9bb2ac59577297cbb392c1a956070130543a9a8618d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-alpine-cliff-5.png",
+      "bytes": 124667,
+      "sha256": "22d277ef8c367882b572be3f915b79b44e3645ea00b6519e826ae54b5f480445",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-alpine-rain-2.png",
+      "bytes": 123792,
+      "sha256": "96f4c60fe9aaffa24df6785feb47003bdbc50850bd09d2a5001bac66f3f93caf",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-alpine-snow-3.png",
+      "bytes": 125991,
+      "sha256": "fff143d95ded2bf5863e1abaf05fe3bbcbe4329567511c92cd03a6242f69245f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-alpine-storm-4.png",
+      "bytes": 125314,
+      "sha256": "8044d61206cd2455d5e27618127f4172037503fd83123af91e6ac2120ea985de",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-failure-11.png",
+      "bytes": 23117,
+      "sha256": "22e175f596df5149785c8d4378459ae6ec93d7556366a6692d8b03e0a4205c1e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-failure-12.png",
+      "bytes": 21731,
+      "sha256": "3eacc5f912f7d40d2ff4eb7bb569ac9e4a441e32c3afb734fad76fe2d528c2bc",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-glowworm-cave-0.png",
+      "bytes": 124528,
+      "sha256": "62b27126b7da8cb6ea83045221139a294bbddb68e3cd5dc21fd62d663ea54dd0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-glowworm-cave-11.png",
+      "bytes": 123192,
+      "sha256": "4a8a7655a9c798811fb22879ebdfb71b6b7d8762844384197dc8069454d29aeb",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-glowworm-cave-8.png",
+      "bytes": 22266,
+      "sha256": "09b6416da3d59d04788648437cc1975fae360fc35fd3888c7cc51294986886fb",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-glowworm-outdoor-1.png",
+      "bytes": 154156,
+      "sha256": "0c2a2633cdc7254b1b6e104753813d6cb0c5466d987dc683aebece00500271f0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-round-door-pastoral-6.png",
+      "bytes": 163249,
+      "sha256": "fedcbce9d30ed83a1dcf878b9485f8e9a429abd4b43436eb8524b9242ae81145",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-round-door-pastoral-9.png",
+      "bytes": 22396,
+      "sha256": "c72a1ab447865da8f5028ce9686bdb3e75fa9948cacc284eba93e781a3242592",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-round-door-volcanic-10.png",
+      "bytes": 148289,
+      "sha256": "471b156a0b94012d64e833497d993b9564c6de4eaa26d317105c1f010b058937",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-round-door-volcanic-12.png",
+      "bytes": 146511,
+      "sha256": "9916d83a1ffc4c1b43b172f146486aa97a73daa00683bc5db68fdc204cd1cbe5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-saved-preview-round-door-volcanic-7.png",
+      "bytes": 147855,
+      "sha256": "b0b0fff24050d4bc030822ac7b47d0f7d53fe2d740e1d143fd753edbc73a7614",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-cliff-desktop.png",
+      "bytes": 1712196,
+      "sha256": "5845ec4927b3d9045370ee61ad3651a3f05ae3edd6a2b14b8f1e0d06285614c1",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-cliff-editor.png",
+      "bytes": 805349,
+      "sha256": "f274b0554f7cf39bc7467ba46f2f49b2e8e9362a0322c2a8735c2be272351bad",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-cliff-playable-editor.png",
+      "bytes": 758955,
+      "sha256": "43195591fe7da00531d713b5577b96f423127e3e38ed11bda7c83839315e7d5e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-rain-desktop.png",
+      "bytes": 1675442,
+      "sha256": "d5d0e103a44808e63956cb2f805be16e049d370ee6451e14cbe53e32189d8037",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-rain-editor.png",
+      "bytes": 817540,
+      "sha256": "b00899cd7ce89ff6d152b2e5aaa37d64b69a3311756bee2be893bc678c76f733",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-rain-playable-editor.png",
+      "bytes": 771804,
+      "sha256": "31154b1889e5a9aadfd66f189572a769230460c18e9a436dfb46ce7fbc4dae50",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-snow-desktop.png",
+      "bytes": 1698472,
+      "sha256": "ef99234b3e2f77bfe9327118d598ffa430a1085f92c4cc1a11bb2f5ad53062b0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-snow-editor.png",
+      "bytes": 807889,
+      "sha256": "8c6019d560fd132ae57e764a72b5f2c60ec2e058a3ead104831fa15012a80b38",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-snow-playable-editor.png",
+      "bytes": 761737,
+      "sha256": "db5df17074f63d7e97c228c82ccaa963673ed6f9cff9bed8088ed57f2f7f430e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-storm-desktop.png",
+      "bytes": 1704411,
+      "sha256": "f7cdc64067dae90c708910907d6f2c5d817e5626357d5ec12d7fd5de76c2161b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-storm-editor.png",
+      "bytes": 797669,
+      "sha256": "f89c5ed80496587f9e4f877da8b26943c97a95e50646f4f8080fed4f10749912",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-alpine-storm-playable-editor.png",
+      "bytes": 751746,
+      "sha256": "bdc79ea6cc1a609702f432ee215f46ec196ae19a699401e8805e8275604157ba",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-glowworm-cave-desktop.png",
+      "bytes": 1637783,
+      "sha256": "20d7127467b6381ce785a09b2532778b9de71d71d76793c131c30fedea7eab16",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-glowworm-cave-editor.png",
+      "bytes": 1020100,
+      "sha256": "315e92f3bde8297768e6348a2e11b4c22dd3465028e748c4bebcdf3b949e1519",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-glowworm-cave-playable-editor.png",
+      "bytes": 653727,
+      "sha256": "bcd5ad37bbc3f9d9ad3cff385daff7e20ec9809ea1d069bb71c668f239abd4e4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-glowworm-outdoor-desktop.png",
+      "bytes": 1981952,
+      "sha256": "6533acf1920d434c7bed232425f8eceaed465a71173934259e4f5da58452dfb4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-glowworm-outdoor-editor.png",
+      "bytes": 1205982,
+      "sha256": "23531b6d0a3f1b8e3b27634cb36453718d8af80d0a2306ecb7f3f4b5fef92e75",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-glowworm-outdoor-playable-editor.png",
+      "bytes": 780380,
+      "sha256": "1acb928b2b75c88394622e933613a0fdc0ea257c31c99874cefbc5b4131791ff",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-round-door-pastoral-desktop.png",
+      "bytes": 2190201,
+      "sha256": "ff34b8dd8925b1bfd483eea88117712b4988d36351d73fd563f7f03043344094",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-round-door-pastoral-editor.png",
+      "bytes": 1331637,
+      "sha256": "dca4711503a7f344ce06db2c7bf81cd49d498ad69a9e1005667fed8e38ee7483",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-round-door-pastoral-playable-editor.png",
+      "bytes": 862604,
+      "sha256": "070cf58ff57c7b94a97c0a593f8cc1d350e03ee6bd50cd7599f0226f8a15a278",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-round-door-volcanic-desktop.png",
+      "bytes": 1936550,
+      "sha256": "b17d8085a5e44d2295225074898738e2bc49ccf9a93598e03ec7929878fe1043",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-round-door-volcanic-editor.png",
+      "bytes": 1166133,
+      "sha256": "32e861b39c857823b4d6473c2006ec4567f555a9310e6faa01a475632026883c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-shared-round-door-volcanic-playable-editor.png",
+      "bytes": 748759,
+      "sha256": "480eff122be6e6d51d92f56f611e4fe2ea7b6d8942ef4af14e1262afc6367047",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/theme-authoring/webkit-theme-conversion-preview.png",
+      "bytes": 765382,
+      "sha256": "d0c87c68cf99a5b3d6cd8de34714e40f1b8f86bd9403cab5b0b6fb67c0407a86",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-account-chromium.png",
+      "bytes": 88057,
+      "sha256": "8e4a7a5b3508043c54278a7244f0fb4748775021af774c9322fb519bd6ec027c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-account-webkit.png",
+      "bytes": 103936,
+      "sha256": "8cd1c461d6ce98903373982dca642b3286ce685fddba247641af8e9b51a19e0e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-community-chromium.png",
+      "bytes": 71146,
+      "sha256": "8c8487dfa83f79c534b0552a9a779e5241edb354bd0b9f51eda516daf23d69d0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-community-webkit.png",
+      "bytes": 90128,
+      "sha256": "3fa20e8aebf50cce75e6e6a2ec50e590d3819f0621ffb380d7bd93f2dafdf11e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-desktop-playtest-chromium.png",
+      "bytes": 878703,
+      "sha256": "94affb62b9caece63a16c62cf52ee5b9db7b2b5ef0c3488258a04ef3bc2d321b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-desktop-playtest-webkit.png",
+      "bytes": 1111432,
+      "sha256": "9ad18c913250663f2093dc22a2c57468a4925c5e47d4140408058a5f3b2f9750",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-1024x768.png",
+      "bytes": 550432,
+      "sha256": "1f1de83d50f5d8bd5280a7a0ff35b3af819bdf49006e4c6e91fae78cf9796504",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-1099x768.png",
+      "bytes": 553415,
+      "sha256": "aebc6bcdcfe282118b6b140d3e4099bde036aa5ab324c1535eb1194b0fd02f54",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-1100x768.png",
+      "bytes": 463914,
+      "sha256": "c1094c84436637ead9ca3e751653254be434c7bd1e99c344d173905605d22faa",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-1280x720.png",
+      "bytes": 574908,
+      "sha256": "082d6301c3878ce4eb0960f78203858f22be0570dd031b20511f8334d6e3cda5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-1440x900.png",
+      "bytes": 1004533,
+      "sha256": "d327b154fc3e83ac243df370c3e53ea087ee7fe53e431fce55e4e58bc667d342",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-899x600.png",
+      "bytes": 71882,
+      "sha256": "bbb8bfbb452eb2374fd897b5b4afc03e1767579449e2fa8c3f8298b8ec52098a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-900x600.png",
+      "bytes": 203007,
+      "sha256": "fffc0aabe9b483873db1287aa04c51e676229e1d8401aaec2aca7b5fd540192d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-chromium.png",
+      "bytes": 129441,
+      "sha256": "df8c9245beda033ff7c836fdd1786b9c7f927b3ba3461fc09448c376e6729593",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-editor-webkit.png",
+      "bytes": 154698,
+      "sha256": "e242db4a6bf314dbd1eb10ae128c287b3d5b01c4f4958a966bd482eeacad92db",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-learn-mobile-chromium.png",
+      "bytes": 66859,
+      "sha256": "78975abb54c84945646a8105823c2885ed36aaaa84555ed4d2b52542f6492945",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-learn-mobile-webkit.png",
+      "bytes": 79305,
+      "sha256": "935959947c6bad1ada162b4592e38734ab3e4bea53c8c979e95951fd6f0adc6e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-library-chromium.png",
+      "bytes": 215936,
+      "sha256": "0a0541ba27741fea253820e85f085d9a9026ff87d560b8189be38caa3227f551",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-library-webkit.png",
+      "bytes": 262530,
+      "sha256": "424fb2327ca6f36b08bd7e503a46df84dd8e0eac5adddc95ce9ad25824ee4136",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-moderation-chromium.png",
+      "bytes": 73364,
+      "sha256": "f2b49ccadd879f52473defbb3954c4c27348866333bffd08c21d76f7b85c21a3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-moderation-webkit.png",
+      "bytes": 91939,
+      "sha256": "3dad8f0e975e2f939aa987cc8f923bfbbb4fc1c36e71351d91424ae6bd620558",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-phone-chromium.png",
+      "bytes": 246102,
+      "sha256": "1a01680601b2186f2c796f3246999068a6808524b45e0c76c0bbf906422d63a1",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-phone-result-chromium.png",
+      "bytes": 133600,
+      "sha256": "a4ac1c6b9987304c69d0c2a962cb967d7141e3fadc3eed89887d6498258afdc1",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-phone-result-webkit.png",
+      "bytes": 163600,
+      "sha256": "14da803dfeabfb437665304bb1fdfde12e9b6fbbb2b5fad1b1dcdb471ab76b8d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-phone-save-and-continue-chromium.png",
+      "bytes": 79341,
+      "sha256": "16c9fa4b81bedf561c4a0dc55d78f9f41f2cb523ca310564a5c447f616a72dad",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-phone-save-and-continue-webkit.png",
+      "bytes": 95873,
+      "sha256": "4b6c94740636465e6bf427fdeeb0dfbc6478a48911002267d3baf656cde52c71",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-phone-webkit.png",
+      "bytes": 312372,
+      "sha256": "e0e15b39e3c9123d775a775e9d86926fca97e50bb22a7627aee148f3a687cd6e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-publish-chromium.png",
+      "bytes": 110490,
+      "sha256": "8a0b7a75c10defabf2a3e4e677688ce968061955f6f0d7bc04465d5a53643ca5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-publish-prerequisite-chromium.png",
+      "bytes": 59250,
+      "sha256": "25951d0cdf95d866402069643670fb0f0d6f0161321f118f57776bf51b3b7073",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-publish-prerequisite-webkit.png",
+      "bytes": 75374,
+      "sha256": "db3a54c59855493172a5a7d3afdc5f6772db18f32991f4594fd05cfe97605dec",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-publish-webkit.png",
+      "bytes": 141811,
+      "sha256": "01ddf0cf4856563eba0656a45fd411b15e508d77a50454884b82d6181d5b5e07",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-review-chromium.png",
+      "bytes": 54715,
+      "sha256": "466e349dc1638b1a6f96b8a9e769453161b3810cc10415d327d391742ed65cdc",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-review-webkit.png",
+      "bytes": 73292,
+      "sha256": "a396f071a204068c85b751bb49a45f4692d5605b1a5f24e4482818dbdd26fd24",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-signin-desktop-chromium.png",
+      "bytes": 69355,
+      "sha256": "e7751c6a2f7635083a5997b882cb33aee6ecd02f27d54ef3e1c508c79609693a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-signin-desktop-webkit.png",
+      "bytes": 85846,
+      "sha256": "0c8b294f67a6eb4010edeed8197429f44bcb98f08053669508f83075c5902bd9",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-signin-mobile-chromium.png",
+      "bytes": 52933,
+      "sha256": "45415e7069ec23adc710741f510335d841822d6552c9f8c12d5a6700be3c4a0a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-signin-mobile-webkit.png",
+      "bytes": 60487,
+      "sha256": "e9502147f43551845fe0475628b3813a60c168c9eb10b3f635bf22cf1a75adb2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-stage-detail-chromium.png",
+      "bytes": 50155,
+      "sha256": "d84ca1a8f4694a1b44a17ca6577ed876a5c5b530d0576fbcdc2a85fd0941b826",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-stage-detail-webkit.png",
+      "bytes": 68136,
+      "sha256": "86f50ad39bc3664a8b57c3400f18a04d015e044308dbe0d16fe5a835f0c1ec23",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-versions-chromium.png",
+      "bytes": 224392,
+      "sha256": "fa8de2e458a2f16128d254514e2bce34a22233ea70966825a5b36b2d2390d144",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-versions-webkit.png",
+      "bytes": 286980,
+      "sha256": "d3360dcea1ff6b301dfd5b84a304149376d607d9fe01c8c6dda02d116abb672a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-zoom-125-chromium.png",
+      "bytes": 144473,
+      "sha256": "3d7fb3c0fd935b9d7b9b8fa572e5e684bd17ee005f363515966dd39223698df3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/ui-polish/after-zoom-125-webkit.png",
+      "bytes": 176417,
+      "sha256": "84125c6298c55a79d8d57ea8c8587ae25cf3dc64f34b98eb325b12bb02fce4ee",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-desktop.png",
+      "bytes": 1565343,
+      "sha256": "205d250f54296480ca3d3d8c97254170cef79cd82d66eafa84ff8662cd88b535",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-editor.png",
+      "bytes": 989805,
+      "sha256": "51d0ff0abee9fca916884fd4b91716287681906aae6968f75772fbec62d605f6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-flame-active.png",
+      "bytes": 1331688,
+      "sha256": "b03617f8f6755fc05592562f420d83278ffe81977eb5d3cb410c4ff8bfe6537d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-flame-cooling.png",
+      "bytes": 1327800,
+      "sha256": "bb924ad12b9d16d34e59447f8026f3b98b48f494fb16777abf9f415a338f7491",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-flame-dormant.png",
+      "bytes": 1327453,
+      "sha256": "7f114ac1f6960745d5a43367cea3fd70f4160dd22667df76a883fce35f669350",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-flame-warning.png",
+      "bytes": 1327641,
+      "sha256": "d8af8abd4f6325d1623110ada7b3221366d714d7328784552b7dcb8ab39a6b0c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-slide-left.png",
+      "bytes": 1329877,
+      "sha256": "d3b85898ebb7ea3b1a8462e3a1c4e36edb7d7ef197419c1721a4c45442d2fe17",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-cliff-slide-right.png",
+      "bytes": 1328396,
+      "sha256": "1978ac05a1cc63e1db0edd7020eccf77563b0930a412d2d4918b146075ac9eb4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-compass.png",
+      "bytes": 1616731,
+      "sha256": "a56393928eb0730b5454a4eb0dc2bed1dc9b79985683ee8feea6481eeed2e582",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-desktop.png",
+      "bytes": 1605932,
+      "sha256": "6338f9f85e9f90c30a8dd4690376aa987ed152c55b8d1e46f6c297702826747a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-editor.png",
+      "bytes": 962219,
+      "sha256": "ad828d967439c538d172fbdada32b342ed3ce8140622cf857f8a76146a61acdf",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-elevator.png",
+      "bytes": 1627852,
+      "sha256": "6a108b8420b183079d531e0096de7d614fe43381d7b0bd13da189f8e8bfeea54",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-flame-active.png",
+      "bytes": 1395873,
+      "sha256": "a6287c727c3a4d1b5b2648834fd581e5da1d71afdbbd4e59ebddd0b121212238",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-flame-cooling.png",
+      "bytes": 1394097,
+      "sha256": "888149a497f40eaeba9dbcdb594e9e94533539244d92f060f20eb82b6e0c1386",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-flame-dormant.png",
+      "bytes": 1393694,
+      "sha256": "b535f86590596ba7837462fd84ba29315d39e9eedaa7290386daefa275802872",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-flame-warning.png",
+      "bytes": 1394026,
+      "sha256": "3780cc633889e78f0fd75c12a43b45bd1781f709d87d1cec61e882ee061c6146",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-slide-left.png",
+      "bytes": 1394455,
+      "sha256": "d5818a3fd5b393de125da3b8fca1f22bedd7bedc59b739383984b7723e305931",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-rain-slide-right.png",
+      "bytes": 1394375,
+      "sha256": "00f35cc520c4679972102cb163eedb0b69d8bbb4b4d36899ea52ad647372c9b3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-desktop.png",
+      "bytes": 1565289,
+      "sha256": "7cfea6ed13ca7fcc63afb393cf4749c99aa82c24759a84e099a3633211ff0ad7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-editor.png",
+      "bytes": 990158,
+      "sha256": "88a165ae74193af3817c8bd03c77a63cd284f4338a75d588c415949f2d315fb4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-flame-active.png",
+      "bytes": 1331142,
+      "sha256": "138bd22d252219b3569eafc55dafae7f8183cac9a34d707e4b2bd85f8680b9cd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-flame-cooling.png",
+      "bytes": 1326462,
+      "sha256": "9428246b1191c0a0e5fe1f2fc89aff53f5640e5515be9b638f4d9d31e59478d0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-flame-dormant.png",
+      "bytes": 1326281,
+      "sha256": "1287aa96bbe25db648a1bf6aaadb96f2e79912c352749c13f2f0714c19249f46",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-flame-warning.png",
+      "bytes": 1326194,
+      "sha256": "a9bf3aefff0562040afe945c0724b0e20bc73beca1efab7e756ffc7f02f52a4c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-slide-left.png",
+      "bytes": 1328437,
+      "sha256": "79156c60c704378fc2752b9012d1848c8af51b2d4ac5182ff051ddd5e8c16f30",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-snow-slide-right.png",
+      "bytes": 1327778,
+      "sha256": "9bfa3aa93143e18bc2ca40d1b65bb3157cae64b0c7453261d0e812dccf13d0be",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-desktop.png",
+      "bytes": 1565833,
+      "sha256": "744213b2db018799a66efb876f3229189f9fdbc666980fe5d3475307fda44d62",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-editor.png",
+      "bytes": 990194,
+      "sha256": "1eaaae51a73a46967dc53ad142ac214a05a39bd32f30c68f7198edeb4371e623",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-flame-active.png",
+      "bytes": 1332207,
+      "sha256": "2e4630bf79df3f476f8eb7c010a9b52a7c8b8c1412c74705ad901ef4f40ce8d6",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-flame-cooling.png",
+      "bytes": 1328498,
+      "sha256": "d3e54be54e323998a39ea325b7d5845830954dd15e27905039f181f51ee88060",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-flame-dormant.png",
+      "bytes": 1328309,
+      "sha256": "d2561abae6355feb494d6e69fddd0bc01ff78a6d87c7724706aa612315d31030",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-flame-warning.png",
+      "bytes": 1328107,
+      "sha256": "fbcc2a10a1457fea6057f224edc086912c2560c369b59160ab22903ed44c126e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-slide-left.png",
+      "bytes": 1328729,
+      "sha256": "8ced51b95fc46b06d9bf3b6ab9e23d549aa810b703c6ae0291023f113b947b6a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-alpine-storm-slide-right.png",
+      "bytes": 1327510,
+      "sha256": "773c7642e88608dc9530fb3521157272eee23d98e1f262bd0d59d00324e824d3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-compass.png",
+      "bytes": 1363749,
+      "sha256": "0b80ee7f26186e241eb80a2d467229bb034f0ade5f031f4e24958e8d46ab451f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-desktop.png",
+      "bytes": 1266551,
+      "sha256": "3793d570f5eab8a55e25fca464937c9ed04a6db887d08b9ef3767b9532dd9c67",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-editor.png",
+      "bytes": 859612,
+      "sha256": "2352886f4ae5d440c65bf652ea4fa27c6b7878e6a334dae3bd9bbec03d4f534f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-elevator.png",
+      "bytes": 1310415,
+      "sha256": "970569f50aecd3e39a5abbec9037308d82f6320856a332260b9157e6c9204cc0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-flame-active.png",
+      "bytes": 1062116,
+      "sha256": "c57ae90a2105ec96a5f1cc7c002ad5e8f9d609937edacf968858d369f057bbb0",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-flame-cooling.png",
+      "bytes": 1057864,
+      "sha256": "e6a259738c285cf00247532bc3b1f299bd4968dbdff2964a6ee4bf8c121c4c32",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-flame-dormant.png",
+      "bytes": 1057815,
+      "sha256": "3c23ac9564b53695fc1c7896cee1e8b826776330d176b668ec864d85294af22f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-flame-warning.png",
+      "bytes": 1057457,
+      "sha256": "ebbe588e41c8de97560844d2f7d0f00c496456650f2d628001ae10101a9dee7a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-slide-left.png",
+      "bytes": 1056667,
+      "sha256": "fe787559ea0755b6f014f7ce6be12b81620c0271f454625621dd22a5741dc9a9",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-cave-slide-right.png",
+      "bytes": 1057053,
+      "sha256": "66006b13d1e294cf4726bf3d67ec91be1f376e92f3d572d7f7e499337eea0c2f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-desktop.png",
+      "bytes": 1612984,
+      "sha256": "7a8ad332f6ed5efb4b71cf27b5eda2ccac65b3409049d3d6230f27978de80f36",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-editor.png",
+      "bytes": 1034740,
+      "sha256": "03441c95872b430d176768bae239537edfb055a1100788c66817593b5f393e14",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-flame-active.png",
+      "bytes": 1401376,
+      "sha256": "d6aed2a93138613fdbf9f7327fdceca58458f5efd408708cf547c758c97acc00",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-flame-cooling.png",
+      "bytes": 1398663,
+      "sha256": "8108a5cba93cc90da986545709b0aadc1f0c5121bcb502d9300c92300111964b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-flame-dormant.png",
+      "bytes": 1398645,
+      "sha256": "a5eb13000558f0a4f4a369b12565f2181af2d8d14cc125fd3ea7858308587984",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-flame-warning.png",
+      "bytes": 1398332,
+      "sha256": "2b75567a59d33320157624b0008052f15018b39e274ed14ca35881bae43ac62d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-slide-left.png",
+      "bytes": 1397673,
+      "sha256": "dc7640cf5ea4892e4317b395fca3057b9dfc670d7dac21efb56f4c5729ac404e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-glowworm-outdoor-slide-right.png",
+      "bytes": 1397817,
+      "sha256": "75bb980a3f033ada4d58f01c94db91c52cc0976d638af46d82ae1f12e9932070",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-compass.png",
+      "bytes": 1867497,
+      "sha256": "6bd1b5d038366201c77801390022fd636cf8b5d5cb342c88c275ca6d930467d2",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-desktop.png",
+      "bytes": 1844506,
+      "sha256": "208bb8c613d228abc251303e4199e93c70687d9ff5201a4f93c75734ab788525",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-editor.png",
+      "bytes": 1132299,
+      "sha256": "ed699c51274d8059b8bba6a85930b8612bb64c5ba808e4845663ad17943913c5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-elevator.png",
+      "bytes": 1854008,
+      "sha256": "a7438aaf147407720f983f776d039c94552f98b5fdfeb059c0ea3aabc429028f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-flame-active.png",
+      "bytes": 1634382,
+      "sha256": "6ff80e324688e14432d150f5087fc46d767282aebadcf23b0004f67f21209848",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-flame-cooling.png",
+      "bytes": 1632083,
+      "sha256": "5ef111ad60f117b7eb3d6d1536e78798513904beac6efee664d074ea63daca2a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-flame-dormant.png",
+      "bytes": 1631939,
+      "sha256": "6bd040ae25b8c9fc10da64bd4796a0b476c1aa60c285876f86829f89edd4a727",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-flame-warning.png",
+      "bytes": 1631790,
+      "sha256": "0000908f2af6820e1852a72e050649b7c72ec976abe1d987bd0d3a859c8103cf",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-slide-left.png",
+      "bytes": 1631749,
+      "sha256": "7bd721c1c97522f1263847506864cfeb157f04edffc1d6eb017dddcfff0ec32b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-pastoral-slide-right.png",
+      "bytes": 1631647,
+      "sha256": "5f5b12a3104f1cd72e0465db4bc0810664a361c90eee83a9e6ff4cdf1e0c3c96",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-desktop.png",
+      "bytes": 1605255,
+      "sha256": "61b65b190d11f16a68896ede614f4ba5972a9a5d76fa2a0d69dad793f31f3a37",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-editor.png",
+      "bytes": 1009448,
+      "sha256": "33b5b2bff2af17439ff12f0ce91dc18a56ec4afbd945cbb4dd4e610fbe9e5305",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-flame-active.png",
+      "bytes": 1380842,
+      "sha256": "6a83520e5059cd329bccbde17b1d8c5961bcc53ed30e34aa791d75b0a6cacd7f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-flame-cooling.png",
+      "bytes": 1377223,
+      "sha256": "f804e5c7d763898f177fb52040f0a2e41cf5f70f75d7ca7126d7ffed8980ad79",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-flame-dormant.png",
+      "bytes": 1376814,
+      "sha256": "b90b268e9d7a25533069bdf56bc7965ca6ff1dd412c1df35dce9e82e327f0597",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-flame-warning.png",
+      "bytes": 1376814,
+      "sha256": "b90b268e9d7a25533069bdf56bc7965ca6ff1dd412c1df35dce9e82e327f0597",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-slide-left.png",
+      "bytes": 1376730,
+      "sha256": "1382f3e0caa64884b721cd64605a8969afc8a3ffa7fc10d24a3e73c384063f30",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/chromium-round-door-volcanic-slide-right.png",
+      "bytes": 1376764,
+      "sha256": "2b25af78c34d1e627256d3593f8d66736729ed4242a69cf6446843e6326e2396",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-desktop.png",
+      "bytes": 1882867,
+      "sha256": "b83a2b7aed220bc61a98e9032796c501bcbbb5e58e4195efabc83b394c8247e2",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-editor.png",
+      "bytes": 1170182,
+      "sha256": "6b3258185f745e6a62c987f58de3c3f069f2304fcc5aac798e4db7a382c7b7da",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-flame-active.png",
+      "bytes": 1592008,
+      "sha256": "466584e4e1bccfa14a9d084d28320a62743e32e016effc471a922fc09c20da79",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-flame-cooling.png",
+      "bytes": 1586389,
+      "sha256": "09984d6f8de0144e6e237020218d607a2d66a9e049de6fbe6760038d9cae7939",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-flame-dormant.png",
+      "bytes": 1585681,
+      "sha256": "876bf9c5d1e94c53a382ad67fcf4cc304cf21ccf1ff388e430b3b7e0e5a92b6d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-flame-warning.png",
+      "bytes": 1586971,
+      "sha256": "f5c4cb8c929ef4f1866d301c0cde8a10b97358942cc269340f05deb7840c0759",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-slide-left.png",
+      "bytes": 1587312,
+      "sha256": "c10a10d9cbbab41d2cef85ec28e6d41f9809aeeaf4da11560237d093e4342354",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-cliff-slide-right.png",
+      "bytes": 1587472,
+      "sha256": "52f5594907aade226054b65e3fce856fa12ce2f08352040d03535b80e8b39d04",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-compass.png",
+      "bytes": 1925077,
+      "sha256": "c531e5411d6661eca17581db1f35f868121bee3b46282514744dc284770463b9",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-desktop.png",
+      "bytes": 1913178,
+      "sha256": "c2035cd6993fe34c039308548d278a9bfe90d3086c001bf54c7e7ee676168872",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-editor.png",
+      "bytes": 1125093,
+      "sha256": "ca76ed0da632a64a8a815d8bb4ebbe5feb25aa28b49136515b48ec40f4f607a4",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-elevator.png",
+      "bytes": 1942394,
+      "sha256": "0bb8d64fdfda236094abb65a870d3d1828f9b5ab5b367a3b8bf57f5edc95ef1a",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-flame-active.png",
+      "bytes": 1655426,
+      "sha256": "86bc0058c18cfe1f79171482dd936362a6cd305f351207ea3c17be734466c977",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-flame-cooling.png",
+      "bytes": 1651916,
+      "sha256": "8d3673d23449cbcd33fd7ad32c2ecc9a894c1ea88ddda0779ecaf0b271f0143d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-flame-dormant.png",
+      "bytes": 1652323,
+      "sha256": "a017619d005fa66383bfb096e945b5ccf6c591af48e6c9c98027ce4da39a99b5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-flame-warning.png",
+      "bytes": 1651889,
+      "sha256": "08a8ebc60f47db2eb2892eb7764d67e0fd17d92a5d78775b7b65b3bc7f6c99bd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-slide-left.png",
+      "bytes": 1652132,
+      "sha256": "6d1e882a8bc7701e1c4ff15cfe2e58a82de529a39a316d873b29578abc5a6e2c",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-rain-slide-right.png",
+      "bytes": 1652441,
+      "sha256": "4a1a4fec5246b061e29f43eb32f58934149e9b0339c49514aa5b5abf600723be",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-desktop.png",
+      "bytes": 1884168,
+      "sha256": "68e63fb75ae5b1cc32f77e6cce717a8dcbec8db0c4900a4283354f7e20e21104",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-editor.png",
+      "bytes": 1170465,
+      "sha256": "79122fc226e00e50141108944c7238346c56fe8379e00f7e5a27968be87d2042",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-flame-active.png",
+      "bytes": 1593133,
+      "sha256": "fd4c3b3b8327eab71c0c7fa5d62e00cb3fef995a4388499a2aa775f740c03189",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-flame-cooling.png",
+      "bytes": 1587532,
+      "sha256": "822c69fa2c65bde4ea83d4503175385d99866ec13f71fc2d1f8eebead6f9ac3a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-flame-dormant.png",
+      "bytes": 1587196,
+      "sha256": "a67f28c12c58a3f3e5d1e0c5027d9d443b311e39f6d7d69669198ed88725f3bc",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-flame-warning.png",
+      "bytes": 1587443,
+      "sha256": "e645d15403009bda722f9e71adfcaa7c0cdbfacbaae1d79ae28be7668ebfd326",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-slide-left.png",
+      "bytes": 1587725,
+      "sha256": "0e4fcd21f5b461a2d07a310d547ad2c8660ad0c564c292106902ab2e3d5e8e49",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-snow-slide-right.png",
+      "bytes": 1587504,
+      "sha256": "5420553b364593a86089aea2359d586811385206bdbcb22d7a26b93cfaef442e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-desktop.png",
+      "bytes": 1872055,
+      "sha256": "59a3b5b95e748528770a99c0cd200d8a848deb4aae3ff9b3af0d86995d423c03",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-editor.png",
+      "bytes": 1170422,
+      "sha256": "59c17c9ea472ca7cecae50f6179cd302ed06fe286d58cfe04915450d867eaef8",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-flame-active.png",
+      "bytes": 1581921,
+      "sha256": "6a18f83dc837baee4fc1a628101b8a0d512dcf50f2dcd87cefeffafa73d53eea",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-flame-cooling.png",
+      "bytes": 1574729,
+      "sha256": "d8dabb1d5cd2464d01043c62c06854e8e9b73aa4b58af9be82960df195add24a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-flame-dormant.png",
+      "bytes": 1574533,
+      "sha256": "fc0dd3c6b754374e0deb1ea0a28b1435a6d3e2cca70dd4af18ab10073fcfde0f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-flame-warning.png",
+      "bytes": 1574709,
+      "sha256": "474a725ad725d5f13217f3d2a9a5ac188086e483796178fcd798e9aa7eab4a4e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-slide-left.png",
+      "bytes": 1579079,
+      "sha256": "c6d5839342ae9b998709d704519799c8519367ffa32d0e9f345dbbc53cf23ec1",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-alpine-storm-slide-right.png",
+      "bytes": 1589727,
+      "sha256": "ba6ca1cab128f44526d387b5c6913aaa5c93896f7c42a18d2b514ec290d4b25b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-compass.png",
+      "bytes": 1684874,
+      "sha256": "99390f9000fd5848fa9960a21df8a4009da9f4f1aa071d75152b6d0c6f26aad3",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-desktop.png",
+      "bytes": 1602068,
+      "sha256": "2f3ddec4fa1a3fa7d4a64a1d0a0a0440d7fb565a595939c631ac2694798f43ed",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-editor.png",
+      "bytes": 1044893,
+      "sha256": "c80825f6a65d9818553f90ce7eee5db5deff80ed9f9c1e2c53385a7e06176843",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-elevator.png",
+      "bytes": 1644974,
+      "sha256": "57652e119c36b63ef456735d55652e4ee55545084551943e58708ad0000d3526",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-flame-active.png",
+      "bytes": 1357567,
+      "sha256": "2c8f12ab2acd75db17bc1279ca39c50d71afb6506a60d26e893b29c8f2b2632d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-flame-cooling.png",
+      "bytes": 1352683,
+      "sha256": "94752c7a81829dd63d9efa2c3bb7d3f2eca2921d8d5c8ed76f9c528f96bd0fb4",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-flame-dormant.png",
+      "bytes": 1352549,
+      "sha256": "c8a3fd05ad52088157469abb19014f9870c683f04eb67ca4d80489d6c9c782f3",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-flame-warning.png",
+      "bytes": 1352050,
+      "sha256": "db2eee0d96ffe96e627d4fb90d0f116f96c25e345d233f6bccd803413c563a0b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-slide-left.png",
+      "bytes": 1351829,
+      "sha256": "1cfb8246174e5673d1b6dd8e2ed566990c9fd59256bd82afc473e2c923366773",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-cave-slide-right.png",
+      "bytes": 1351874,
+      "sha256": "92fa38eb45a7bc141c6b69a7f4c15ba3ee0df1d02ea7fdb9ebe3eb467e96ed9f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-desktop.png",
+      "bytes": 1967490,
+      "sha256": "f9b4ebc1939fbe8547ce4f978185bad6a7d04f4bc33bac14124718bc87e1294b",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-editor.png",
+      "bytes": 1237080,
+      "sha256": "20a11f1735e9c790fa092d9574df3057595869be03d08eaba2012c406f8d8bce",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-flame-active.png",
+      "bytes": 1701500,
+      "sha256": "f2d5d10651b2e164928b9e2528d5d8523e379031bca4bdf762137b8c8ed9670a",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-flame-cooling.png",
+      "bytes": 1697650,
+      "sha256": "9abcabef0f73208d90be4eb9d71cd1535f15e531f0e77123410100628dcdad33",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-flame-dormant.png",
+      "bytes": 1697643,
+      "sha256": "b7e47bd8093f379ebddc9c9b4254845067dc9de1ca4c86c4df0414c0db87de7b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-flame-warning.png",
+      "bytes": 1697197,
+      "sha256": "8f6b9da6946954e942cf967e75c0dbaffef90d9c5875bde996a88811d22ef5ff",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-slide-left.png",
+      "bytes": 1696081,
+      "sha256": "67099cff063538ea3aede85fd706024c5a14a8b887ddb830fc3a996f767b481d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-glowworm-outdoor-slide-right.png",
+      "bytes": 1696060,
+      "sha256": "99b1ca59b8734d0b2a7d963f8b51d90bc138a04fafa9055736a10ba1b1b35fee",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-compass.png",
+      "bytes": 2198674,
+      "sha256": "387710e407173fbfdb2f7b307c8fca2f0d537026e1e18dd09e2f900d4d7d7aff",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-desktop.png",
+      "bytes": 2199942,
+      "sha256": "c9fbd169911eefd9c6da018ebf219905dbbe73d26ff56ba504d1b2e022b97c62",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-editor.png",
+      "bytes": 1348106,
+      "sha256": "b214c59aad834ed5e7908fa4633f55da5e539e7af672451b9cf2ef45f8cd1e24",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-elevator.png",
+      "bytes": 2207175,
+      "sha256": "e20a9cb20b58c31cda9e4d97c4a5ba2e21dd91af45fb38330567374db32b11e7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-flame-active.png",
+      "bytes": 1920071,
+      "sha256": "a178351d34dadc5b3900133489723c983ca85cda39783f1f9e998eae8b25c437",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-flame-cooling.png",
+      "bytes": 1916440,
+      "sha256": "553bb2d54434b69e64d2e54e5e7c10b951b12a41bfad0fdf6a6b01f60c3e6b63",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-flame-dormant.png",
+      "bytes": 1916293,
+      "sha256": "8e7042905b0ebbd61cc3978d1e0a99969a10210f01d494ce9e2ab9256d4fc05d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-flame-warning.png",
+      "bytes": 1915841,
+      "sha256": "ed0099ec1447953d38caef361fabafb44fa3c22d8945a6b8e754c940c63de4d8",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-slide-left.png",
+      "bytes": 1915248,
+      "sha256": "127a3fb9ae2d04105439349b39f9be2188063013c299b30a08a46db4c9246c1b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-pastoral-slide-right.png",
+      "bytes": 1915611,
+      "sha256": "35062c6cdaea620d645be85c3ea0ad7ff4ca076667303a36443254b5638d81fd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-desktop.png",
+      "bytes": 1929267,
+      "sha256": "b6971524fbc5597b592e9b56c367f6019358c2c2d69fb3f4d268220c94c4fb24",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-editor.png",
+      "bytes": 1199887,
+      "sha256": "13b3aa6faa7ba11d43cbe1886910475f39b35819ece08d052ad197274647cd7f",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-flame-active.png",
+      "bytes": 1657445,
+      "sha256": "6af19689e1148c4145ff28cbd2d53bc44f6e8d002cda2237371cad1138b5b10e",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-flame-cooling.png",
+      "bytes": 1651780,
+      "sha256": "d2e4b768f3854955bede6fe4e222c554d9b8f889f166c740bd7f18afc970fe14",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-flame-dormant.png",
+      "bytes": 1652100,
+      "sha256": "0bd901d9d43e1b103b2f8fa5f6938c63be2b5786e58437b3100426dae04ea0a9",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-flame-warning.png",
+      "bytes": 1651404,
+      "sha256": "69d335cb7e4bd556f272edead832727c2f2b6d31373a5ab14af10458811b1b16",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-slide-left.png",
+      "bytes": 1651598,
+      "sha256": "78727faebb8aec8d389565ee336971aa2ca4df8dbe7e2561e141670343eaf280",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/universal-components/webkit-round-door-volcanic-slide-right.png",
+      "bytes": 1651578,
+      "sha256": "24a0bf2339db141fd39b5e970db97e4e1b869ea361c8da56bb8f5046c7ce3210",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-cliff-editor.png",
+      "bytes": 872888,
+      "sha256": "5a5c529a947ba50295b2389ef3623f69016026f6b8d24c49d82f52bc44892508",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-cliff-play.png",
+      "bytes": 1644739,
+      "sha256": "8fd86394cef30b5c063feb849427f9da9a9d0d251b32292085235579130da7a8",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-rain-editor.png",
+      "bytes": 839715,
+      "sha256": "fa59230f909b66ddf3ac522f1c755e14e534ae33e124a75cccd8f0a720150384",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-rain-play.png",
+      "bytes": 1670217,
+      "sha256": "ef261ae6080c279c247111b28f76d276b138db6d18aac2ce5d5999d0b687fa93",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-snow-editor.png",
+      "bytes": 873760,
+      "sha256": "e7df339ae578b7a9b608e5a017d08571a516fa6421f5081662feaab00d76ddeb",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-snow-play.png",
+      "bytes": 1645302,
+      "sha256": "7ed95fdf33e4fa29617668774359534484c736a7b6e33b6772d9365584206631",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-storm-editor.png",
+      "bytes": 871827,
+      "sha256": "64542362feaecd5fcb3e73905e307fc04412349771e693bbc5bf49c970376ba5",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-alpine-storm-play.png",
+      "bytes": 1645310,
+      "sha256": "5e953ae17613311860e96f999f315ccfa56dd914b62a8c99f5ca10ffdae4c14d",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-artwork-retried.png",
+      "bytes": 1207589,
+      "sha256": "281931ee59dcd2da1495f442d0cf1e48b6c903d61eaa5e9ab63664dbb3f99c96",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-glowworm-cave-editor.png",
+      "bytes": 778705,
+      "sha256": "e28ce23ee8aed304890a366c10a130b332ba8aa9b9e4f7a98ec268827edabf1b",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-glowworm-cave-play.png",
+      "bytes": 1358967,
+      "sha256": "b34e4bc0ca1bb799ae955b734446f15d94f4fb25fee4829e30337a16199fc463",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-glowworm-outdoor-editor.png",
+      "bytes": 921336,
+      "sha256": "5d4e4c97f9e17e790391bf959b7bbcd3a1cb26aa979598824910cc9d05e5addd",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-glowworm-outdoor-play.png",
+      "bytes": 1673584,
+      "sha256": "6fa5f153c99db115e6576312fa34a74f3fe1342630dc0e35f130105f215c6a85",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-paper-admin.png",
+      "bytes": 77548,
+      "sha256": "9cfc9561015aea76e76a0b6680e60ab2402eb83e8d9269fa30c8e372514d9523",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-paper-editor.png",
+      "bytes": 68168,
+      "sha256": "f1e960a3a9eec5394cea66e74e807a4ca578bf42534f0525e175a5c85bfa4772",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-paper-import-rejected.png",
+      "bytes": 1207589,
+      "sha256": "281931ee59dcd2da1495f442d0cf1e48b6c903d61eaa5e9ab63664dbb3f99c96",
+      "includedInPr": true,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-paper-public.png",
+      "bytes": 77811,
+      "sha256": "6dfe7bd62b68d6d7bd52e4b7d1f2566608557869c2da25df8302425bab7a70b0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-round-door-pastoral-editor.png",
+      "bytes": 996215,
+      "sha256": "176de1cc4d6e0fefda997134e07b526a67643b20f73ab3780feac9dfd0f77ce0",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-round-door-pastoral-play.png",
+      "bytes": 1927742,
+      "sha256": "f12acfbe9bc8cc3b58045dbfa48c0518d02ea6e1a78fb1e9dbbfe8db2164ef12",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-round-door-volcanic-editor.png",
+      "bytes": 887581,
+      "sha256": "be68b01187b43657a21ce835240db4d45de495da88589da88a9002c2c55093f7",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "browser/webkit-round-door-volcanic-play.png",
+      "bytes": 1681040,
+      "sha256": "1d1a1602508517b2a347f7f7f8c8be110671023eb7d67347b2b593729073f24f",
+      "includedInPr": false,
+      "sourceQualification": "initial integrated pre-publication source; see browser capture identity"
+    },
+    {
+      "path": "post-main-browser/project-navigation/authoring-checks-with-selection-chromium.png",
+      "bytes": 779405,
+      "sha256": "f86be187935968ae56e4b1a0e300f22df1e6efd439e01a51a658fe0f9eae34a4",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/project-navigation/guarded-navigation-chromium.png",
+      "bytes": 774659,
+      "sha256": "2921224ab95140612c887191128d458357ab0ccc562f5b448dd7dd2bea180d19",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/project-navigation/project-link-chromium.png",
+      "bytes": 782618,
+      "sha256": "31467cd512d8ae9aa9fef9e786dcb99bedf28f9ff4892419976ff28b1b5ea775",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/project-navigation/title-check-chromium.png",
+      "bytes": 781048,
+      "sha256": "14fdaf06c084828c550306bc09a887d8a8e5efa9ef764a359195f2accac2cbd5",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-alpine-rain-failed.png",
+      "bytes": 678402,
+      "sha256": "83c88316eadc9728bff8366b74395f1076493715f2ae993ba481efc1aa33a295",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-alpine-snow-failed.png",
+      "bytes": 700123,
+      "sha256": "8bc9e2fcae534944b095adbf053abe363e46a47c802aaf696a3f3925764990ea",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-glowworm-cave-failed.png",
+      "bytes": 598193,
+      "sha256": "b72d6a2f7844fe4a1bd8e9c54340534aac9e085b6df4a206d756e33c6bc35b51",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-glowworm-outdoor-failed.png",
+      "bytes": 729565,
+      "sha256": "ddbaea30cffffcba2c7004a6b6b49029e10d5fd09619739066eee159121cb0d7",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-missing-art-retry-failed.png",
+      "bytes": 123972,
+      "sha256": "064af3f1cebf8bd4199fa4db8133ceb7d7f02400e716af840851a0c1121f23e2",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-paper-admin.png",
+      "bytes": 58183,
+      "sha256": "95afbed421342ba4f6e2ef08d9ece0ee37651391ab07741922af6654d61f91b1",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-paper-editor.png",
+      "bytes": 47909,
+      "sha256": "55e7ed306fef8bcae88615d03cd3c9bfda39a886fb7916145ee98944042b247c",
+      "includedInPr": true,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-paper-import-and-recovery-failed.png",
+      "bytes": 986086,
+      "sha256": "5bcd5d3d7a5b72be3752796347c4cf45478865852a4a89390ea4b155e262960c",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-paper-public.png",
+      "bytes": 58183,
+      "sha256": "98cc1f3d5f4812c1a4ba890fb15cdcd8f7701e12033aec9c22d14139b2e208bb",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-round-door-pastoral-failed.png",
+      "bytes": 789091,
+      "sha256": "8468d207b2f1b150b15b167a9ef5992d18c8ed86ef1b5ce48c021d0715972f4a",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-round-door-volcanic-failed.png",
+      "bytes": 664999,
+      "sha256": "c1644776748995971fbfc757b081b0ff8dacc2c9b5a221d8aadfc44e6b6eed5a",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/retirement/chromium-saved-paper-preview-restore-block-failed.png",
+      "bytes": 986095,
+      "sha256": "968321576e23f194f629c08ee03282d161cec9eaa1b038a9d6864cc97ad94abb",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/routing/chromium-community.png",
+      "bytes": 85600,
+      "sha256": "b0fce3156c86192685756fe54bfcce6bab14757862fbe5fbf5c29ca471640406",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/routing/chromium-late-sign-out.png",
+      "bytes": 310539,
+      "sha256": "cd1c7164606084e81ce43e1fa9e072b79c6c86d748a6c6fecfd0c3fd06db77ea",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/routing/chromium-public-profile.png",
+      "bytes": 84638,
+      "sha256": "27bdf413a0ebb9a1a7f14fcd93b4f742ee8d9bdca162a2fbc7efa79be31cd2ad",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/routing/webkit-community.png",
+      "bytes": 117922,
+      "sha256": "e77d15d6b472a73afc401bd7c287ee684ddde9372faf507db2ab8cd8df71d52f",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/routing/webkit-late-sign-out.png",
+      "bytes": 380112,
+      "sha256": "e67e2df1d1b06342f94bdab492cc2f1745ca6fba5bae853b618cf1e98efe947a",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/routing/webkit-public-profile.png",
+      "bytes": 114820,
+      "sha256": "874a1726db06eacb7d9837205a708fcb39d81bf91bcb70a36fc32a2fb69d67a7",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-account-chromium.png",
+      "bytes": 79520,
+      "sha256": "62b5930068d172746690ce098564541a47af655c0966f488ba799f74615635de",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-account-webkit.png",
+      "bytes": 97282,
+      "sha256": "4af85dc84ec684ae494a80007f1bae3e7fa1456e763d5578e333cdd2def0c39f",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-community-chromium.png",
+      "bytes": 65788,
+      "sha256": "225d0e3148732829a6c13e9bf961cca986ffe9510f9b349ab42110705645df6a",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-community-webkit.png",
+      "bytes": 85028,
+      "sha256": "8bbc84eb9c2445d3d79b20508fae1819630ce874d232a26b2e626f53dbfc2a4b",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-desktop-playtest-chromium.png",
+      "bytes": 882927,
+      "sha256": "54433ca4a542d5bdcd8f9c85fa73311f5ca076e075f744e0d9a0a00b862d03ea",
+      "includedInPr": true,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-desktop-playtest-webkit.png",
+      "bytes": 1122103,
+      "sha256": "ea0effafc934c7d0ed9213acbe72101d63a107092f30e9cf39cc3a0a67aba1de",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-1024x768.png",
+      "bytes": 414487,
+      "sha256": "076a1d6f4b079c2c70ea2586c47af6e72ef810a3d7f9052765e44edb33de896f",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-1099x768.png",
+      "bytes": 416930,
+      "sha256": "6a08a61e0ed9081d0f8f31612febbda52ebd216ff706b1473cf9dc4bd1d2bedf",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-1100x768.png",
+      "bytes": 417022,
+      "sha256": "5210529af8b8641ce1c4e92c356ddc27da5bee813be308ac9dbac8c7f8c5af7f",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-1280x720.png",
+      "bytes": 362809,
+      "sha256": "efe9f20b28f8b879e3471a519c215a5933a709d1c17236f90bfb11bcae78a323",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-1440x900.png",
+      "bytes": 766549,
+      "sha256": "d154b35f6fa6539357deb5e623f3c7802ec43321befdf0ee33e3820b9b7c5792",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-360x780.png",
+      "bytes": 54450,
+      "sha256": "a2f78324c02e4e85a639f070caae34b3763ce13b8832f74cbe16a7d226b2a113",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-390x844.png",
+      "bytes": 53489,
+      "sha256": "e58aec99d2a0cf7e134558dd02c98b050411b13d6ca1e1a6c18b391649938cea",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-899x600.png",
+      "bytes": 61628,
+      "sha256": "fc16078066a9745a6d493a0bb8fc0198ae9397c5dc4397ad65f4ce47864ea862",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-900x600.png",
+      "bytes": 146177,
+      "sha256": "59e4cd6c09852071397cf65e27267da260001a9f6f00245fc2444bd2c19e79d2",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-chromium.png",
+      "bytes": 112446,
+      "sha256": "2e1aea73154a3d46365d3358ea5f1e1fbd4dd9165bf88961f9ff811de320c13d",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-editor-webkit.png",
+      "bytes": 139301,
+      "sha256": "b3ce7e8ed7aca4ded648ec559ad6c7e8e9861f04dee199ede2810aeae0c4deb2",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-learn-mobile-chromium.png",
+      "bytes": 56286,
+      "sha256": "f2cf2cf16b10f438d753377f7f167d6e2b2fdd1165c927cc939cda36e6c6b253",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-learn-mobile-webkit.png",
+      "bytes": 66953,
+      "sha256": "08d6b86d12d6c51bcb8b87a4a9e9e2076785d6c082c2770d8c898ea03ab0c37e",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-library-chromium.png",
+      "bytes": 73609,
+      "sha256": "cca3a75cb9196eb753c92dfd80856d6a6999fecfa4899db8f1cc49149871efce",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-library-webkit.png",
+      "bytes": 90384,
+      "sha256": "1484e23ed904c44a4198fe9e0735830357105e2651c672688af06b8db126959d",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-moderation-chromium.png",
+      "bytes": 68705,
+      "sha256": "b0c61221d6125b3cd99338600139bd19f2dd616559e6f4670697b8edde55e30c",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-moderation-webkit.png",
+      "bytes": 85727,
+      "sha256": "4bbf145390c2c0daaae631d6c525790e5198ad47c5c80a7f1edec5dc1c2e8729",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-phone-chromium.png",
+      "bytes": 201972,
+      "sha256": "0f0270632fe3498503f0fe6de18effeca50a0ec63752f178ab12190e4652e756",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-phone-result-chromium.png",
+      "bytes": 124747,
+      "sha256": "6f2cc7c3b9b64e8d65583a4a09f92e472a646b8bdd96c3f82d1e04412f60942b",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-phone-result-webkit.png",
+      "bytes": 156628,
+      "sha256": "6637921d0da4e666c684d348c2e061f9c82e3c94ee1d3804b0e193efa53e27ef",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-phone-save-and-continue-chromium.png",
+      "bytes": 74727,
+      "sha256": "ac59059827f906ede32b6d2fb19f4fe8f571be6dfb440da4af8f9970b86ed158",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-phone-save-and-continue-webkit.png",
+      "bytes": 92131,
+      "sha256": "f7da81c1a80340f64d1b164adf3704003ad8e6eec3a8aa013a928a2da9fadd9c",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-phone-webkit.png",
+      "bytes": 250220,
+      "sha256": "af09fdea3fd253ff90ad303afd359dbddd1953c51f581a53441775557f79ce49",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-publish-chromium.png",
+      "bytes": 100547,
+      "sha256": "24206be1e96df14c76fa265fac61957951b5e7f2410f12182c55df25ccfd864f",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-publish-prerequisite-chromium.png",
+      "bytes": 55354,
+      "sha256": "1b09e6704cef56022b103e8ce7f2381cf04b8bf37b981763f6d398da31e36342",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-publish-prerequisite-webkit.png",
+      "bytes": 71173,
+      "sha256": "7b55421d867b95b304435f55abf6dc9e1e2e6fa5142805b1a470d1d1b32b5cf8",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-publish-webkit.png",
+      "bytes": 129252,
+      "sha256": "36c5f9a90babd0e65c71e1e8b12adce27df50b3cd10df596d013af6ec0a456db",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-review-chromium.png",
+      "bytes": 56523,
+      "sha256": "d1d0e2ce53fc7b9b569e546778f4e6036396e6acba8fabbeb5ff9293b6676aaf",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-review-webkit.png",
+      "bytes": 74069,
+      "sha256": "4e68055e82d31e7ccbf14a59032e9c59bd7d6db5370c2b8ff3b82af8fd591b51",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-signin-desktop-chromium.png",
+      "bytes": 150267,
+      "sha256": "d12123e53d5a84fe9f199c5df20d0090c0763aaf28acce7103378fb5e89354fb",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-signin-desktop-webkit.png",
+      "bytes": 188334,
+      "sha256": "f3db2f99aa3cc1ac36596096b9cba8ddd7de841995d8ee4fa4c880226788cd98",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-signin-mobile-chromium.png",
+      "bytes": 56292,
+      "sha256": "1576015b06d76bc7fbea17e4410c3e34a6d1dcbcc9ab2e5d85de457dc6049785",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-signin-mobile-webkit.png",
+      "bytes": 65369,
+      "sha256": "62759df7c0c2936865fa865819c0a04ec5cedf217de36e7c4c8fae029832548d",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-stage-detail-chromium.png",
+      "bytes": 53333,
+      "sha256": "c066058dcdfa19989bd228c677aa109e39d03c550a9e815fd38e35000e0fd744",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-stage-detail-webkit.png",
+      "bytes": 72241,
+      "sha256": "c9309df0a74f4e8e898452e7dcc8c6be09026b9036b8a5f7e577d6b8f6f37211",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-versions-chromium.png",
+      "bytes": 455212,
+      "sha256": "bbd3a98feb42310ea1f29f7f3c74c1b708ee5f397a4aef49f4ddcdf1c063272d",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-versions-webkit.png",
+      "bytes": 575494,
+      "sha256": "981a67b3f82951df830dd420e1a821248b96686b4fb103b2299bb64b42e4ba3f",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-zoom-125-chromium.png",
+      "bytes": 86031,
+      "sha256": "462e09c2e28abcf893c7e51ba7559d65689d2676d57fa5bdd605d7a9d33b5b71",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    },
+    {
+      "path": "post-main-browser/ui-polish/after-zoom-125-webkit.png",
+      "bytes": 376459,
+      "sha256": "f9421d4f93af7707ae2745c1bb2edbd60ab7300f26536dbde50d26a083a7a1fc",
+      "includedInPr": false,
+      "sourceQualification": "fca6c22 first core"
+    }
+  ],
+  "losslessCompressedJson": [
+    {
+      "path": "browser/theme-authoring/browser-results.json",
+      "gzipPath": "browser/theme-authoring/browser-results.json.gz",
+      "bytes": 798395,
+      "sha256": "9c84764388d1467b0fb40d3e09fdf1ee063fa23dffbc0f673833614c63fd7e00",
+      "gzipBytes": 49568,
+      "gzipSha256": "c98e54fd11d5e99611e681082f529e53c194f182a507ed5900876f4d0509c9b6"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-cliff/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-cliff/authored-and-wired.v2.json.gz",
+      "bytes": 88063,
+      "sha256": "b56d9d26b4482f87869f0bda5456495816bc6ef4076bc0baaa843706d15fba5d",
+      "gzipBytes": 1462,
+      "gzipSha256": "da79b31152b0564897a9cf7efa912b08a0c9d72eba118abd7bc0cd5d89bc7003"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-cliff/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-cliff/imported-playable.v2.json.gz",
+      "bytes": 88458,
+      "sha256": "038dea28065c6135e52eb5b8bcf4b884f0394ae6c19361cfe934309b00bb5596",
+      "gzipBytes": 1215,
+      "gzipSha256": "506c0f6bc3aa2a05ee7e73378c1c5a109cb4ebcf5cb28071cf948b356e1a85d4"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-rain/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-rain/authored-and-wired.v2.json.gz",
+      "bytes": 88061,
+      "sha256": "bbddf875f2891f4f9895d8011f88651a69247c44c4ffb8c8e0d8bc964425d0e1",
+      "gzipBytes": 1462,
+      "gzipSha256": "d754522b79a14e558caa1ba32405ee3e54ef3c7591ef995a18e4549901a2475a"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-rain/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-rain/imported-playable.v2.json.gz",
+      "bytes": 88456,
+      "sha256": "da4088eb720939dec6d0206044fa4adf11f252e5b926f9f2b318ff75b59bc308",
+      "gzipBytes": 1212,
+      "gzipSha256": "22bdfd06221244443c92a1eba628ebf0d4ba8e86d2004b37cf51afbbff37022c"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-snow/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-snow/authored-and-wired.v2.json.gz",
+      "bytes": 88061,
+      "sha256": "2acd00d128e311f520afcf668f275b8e226869d8a3bfafdb4b2efc074e5ce9b0",
+      "gzipBytes": 1459,
+      "gzipSha256": "0bd75d11818a1f17b58e598ebac6e898fcf67c13cba359c189f239489cc31ced"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-snow/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-snow/imported-playable.v2.json.gz",
+      "bytes": 88456,
+      "sha256": "6e50b52c76b915788f69b3ded3bee01fbe6df0e4561973d3debfa4bb63311b27",
+      "gzipBytes": 1212,
+      "gzipSha256": "daf08b45b21af907258c5233327b45544a56d23cd8f056b6e0832f1edea0dc3d"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-storm/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-storm/authored-and-wired.v2.json.gz",
+      "bytes": 88063,
+      "sha256": "0e96cbfc950f0265665f32c5276f7931ef54919f8e70937416a796ef4b6aa0d3",
+      "gzipBytes": 1458,
+      "gzipSha256": "42955db8fb7aa17e14bf6272ba34d8b5c8aae547da1e4742256e0f4576275ac1"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-storm/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-storm/imported-playable.v2.json.gz",
+      "bytes": 88458,
+      "sha256": "6f2bf921eb379b1ecbe4104177e92aac0be018297f50c6a5d32c91fd79bc13cd",
+      "gzipBytes": 1212,
+      "gzipSha256": "0af5a2b5a5a0737b87b7172647091c54cbabf1d48d3a7a3b7f743851dba8b375"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-cave/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-cave/imported-playable.v2.json.gz",
+      "bytes": 88417,
+      "sha256": "d1c6009357358e570244f50fe38e70d3d51bc9631e6a9b2acdeec2e32648834d",
+      "gzipBytes": 1191,
+      "gzipSha256": "033689e2dae03bb7946ca8086a290196e9afac28466762bee869589602fe5ac7"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-outdoor/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-outdoor/imported-playable.v2.json.gz",
+      "bytes": 88423,
+      "sha256": "7593075ee25fec22beeb2bc7cc6222c68e8d38c1e3bac51d8c738945d56f84c5",
+      "gzipBytes": 1196,
+      "gzipSha256": "1e8e1f8ab3abde40176b210950619d8de365d20323262627a600ac34b7b3daa6"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-round-door-pastoral/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-round-door-pastoral/imported-playable.v2.json.gz",
+      "bytes": 88431,
+      "sha256": "abd6a646141893537b3bd613e5c235c393f194862428da9e23608d6da0d8eef3",
+      "gzipBytes": 1196,
+      "gzipSha256": "cd4c7fcf5e1a21be2722c699e520001e4e5ce5b99b501024c2acfbc866975307"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-round-door-volcanic/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/chromium/shared-mechanisms-round-door-volcanic/imported-playable.v2.json.gz",
+      "bytes": 88431,
+      "sha256": "25b199a565760308ab4f119b54ff2b45ea98808a61dd74e3844c10a923912335",
+      "gzipBytes": 1196,
+      "gzipSha256": "1bc3b49c90b0f7ed6c44a391bd05f28013eac59aa5919a4cc4326fbc742b0f0e"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-cliff/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-cliff/authored-and-wired.v2.json.gz",
+      "bytes": 88063,
+      "sha256": "d78c27887f116ecc44cba07b7f46e244fcbff88c44aad07b807e4b7b8bbd32cf",
+      "gzipBytes": 1463,
+      "gzipSha256": "cb087ddb0c48cedd1103f0f7b20c01f6e2caeea55ef9fc92f5b6861162cc1114"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-cliff/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-cliff/imported-playable.v2.json.gz",
+      "bytes": 88458,
+      "sha256": "038dea28065c6135e52eb5b8bcf4b884f0394ae6c19361cfe934309b00bb5596",
+      "gzipBytes": 1215,
+      "gzipSha256": "506c0f6bc3aa2a05ee7e73378c1c5a109cb4ebcf5cb28071cf948b356e1a85d4"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-rain/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-rain/authored-and-wired.v2.json.gz",
+      "bytes": 88061,
+      "sha256": "7b83b09af56320559f73820e36f60042dd0a26053a2713ff85dcdc212b10a777",
+      "gzipBytes": 1461,
+      "gzipSha256": "349508d14e9f1bcc552f20964830d91560f92535755de26641adc08c0e0cd473"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-rain/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-rain/imported-playable.v2.json.gz",
+      "bytes": 88456,
+      "sha256": "da4088eb720939dec6d0206044fa4adf11f252e5b926f9f2b318ff75b59bc308",
+      "gzipBytes": 1212,
+      "gzipSha256": "22bdfd06221244443c92a1eba628ebf0d4ba8e86d2004b37cf51afbbff37022c"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-snow/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-snow/authored-and-wired.v2.json.gz",
+      "bytes": 88061,
+      "sha256": "cabe911c64f0f56d9827c690dfa0fb6e10554bb5fcc5330df421aea5d648d6ac",
+      "gzipBytes": 1464,
+      "gzipSha256": "8de7d0ea8561cd5205c8fed19d87727bc14abfbb00d80ab5af98f3bbbe547f3f"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-snow/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-snow/imported-playable.v2.json.gz",
+      "bytes": 88456,
+      "sha256": "6e50b52c76b915788f69b3ded3bee01fbe6df0e4561973d3debfa4bb63311b27",
+      "gzipBytes": 1212,
+      "gzipSha256": "daf08b45b21af907258c5233327b45544a56d23cd8f056b6e0832f1edea0dc3d"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-storm/authored-and-wired.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-storm/authored-and-wired.v2.json.gz",
+      "bytes": 88063,
+      "sha256": "b0e8fe0b6c47b2f9fd08365cd3bfefca9e12b130e0e92970ddebeacc04038cde",
+      "gzipBytes": 1460,
+      "gzipSha256": "f834159d011c5d9f7fddff49c6101ee2b0bf6bd51fd75ac7d32bb1ed8888cf06"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-storm/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-alpine-storm/imported-playable.v2.json.gz",
+      "bytes": 88458,
+      "sha256": "6f2bf921eb379b1ecbe4104177e92aac0be018297f50c6a5d32c91fd79bc13cd",
+      "gzipBytes": 1212,
+      "gzipSha256": "0af5a2b5a5a0737b87b7172647091c54cbabf1d48d3a7a3b7f743851dba8b375"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-glowworm-cave/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-glowworm-cave/imported-playable.v2.json.gz",
+      "bytes": 88417,
+      "sha256": "d1c6009357358e570244f50fe38e70d3d51bc9631e6a9b2acdeec2e32648834d",
+      "gzipBytes": 1191,
+      "gzipSha256": "033689e2dae03bb7946ca8086a290196e9afac28466762bee869589602fe5ac7"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-glowworm-outdoor/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-glowworm-outdoor/imported-playable.v2.json.gz",
+      "bytes": 88423,
+      "sha256": "7593075ee25fec22beeb2bc7cc6222c68e8d38c1e3bac51d8c738945d56f84c5",
+      "gzipBytes": 1196,
+      "gzipSha256": "1e8e1f8ab3abde40176b210950619d8de365d20323262627a600ac34b7b3daa6"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-round-door-pastoral/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-round-door-pastoral/imported-playable.v2.json.gz",
+      "bytes": 88431,
+      "sha256": "abd6a646141893537b3bd613e5c235c393f194862428da9e23608d6da0d8eef3",
+      "gzipBytes": 1196,
+      "gzipSha256": "cd4c7fcf5e1a21be2722c699e520001e4e5ce5b99b501024c2acfbc866975307"
+    },
+    {
+      "path": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-round-door-volcanic/imported-playable.v2.json",
+      "gzipPath": "browser/theme-authoring/compatibility/webkit/shared-mechanisms-round-door-volcanic/imported-playable.v2.json.gz",
+      "bytes": 88431,
+      "sha256": "25b199a565760308ab4f119b54ff2b45ea98808a61dd74e3844c10a923912335",
+      "gzipBytes": 1196,
+      "gzipSha256": "1bc3b49c90b0f7ed6c44a391bd05f28013eac59aa5919a4cc4326fbc742b0f0e"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/alpine-cliff.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/alpine-cliff.v2.json.gz",
+      "bytes": 88458,
+      "sha256": "038dea28065c6135e52eb5b8bcf4b884f0394ae6c19361cfe934309b00bb5596",
+      "gzipBytes": 1215,
+      "gzipSha256": "506c0f6bc3aa2a05ee7e73378c1c5a109cb4ebcf5cb28071cf948b356e1a85d4"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/alpine-rain.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/alpine-rain.v2.json.gz",
+      "bytes": 88456,
+      "sha256": "da4088eb720939dec6d0206044fa4adf11f252e5b926f9f2b318ff75b59bc308",
+      "gzipBytes": 1212,
+      "gzipSha256": "22bdfd06221244443c92a1eba628ebf0d4ba8e86d2004b37cf51afbbff37022c"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/alpine-snow.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/alpine-snow.v2.json.gz",
+      "bytes": 88456,
+      "sha256": "6e50b52c76b915788f69b3ded3bee01fbe6df0e4561973d3debfa4bb63311b27",
+      "gzipBytes": 1212,
+      "gzipSha256": "daf08b45b21af907258c5233327b45544a56d23cd8f056b6e0832f1edea0dc3d"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/alpine-storm.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/alpine-storm.v2.json.gz",
+      "bytes": 88458,
+      "sha256": "6f2bf921eb379b1ecbe4104177e92aac0be018297f50c6a5d32c91fd79bc13cd",
+      "gzipBytes": 1212,
+      "gzipSha256": "0af5a2b5a5a0737b87b7172647091c54cbabf1d48d3a7a3b7f743851dba8b375"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/chromium-saved-preview-gallery.json",
+      "gzipPath": "browser/theme-authoring/fixtures/chromium-saved-preview-gallery.json.gz",
+      "bytes": 2413630,
+      "sha256": "bb829a2c24395b7696ecade607c38d0ce2b372f41fb875a32f792ab175b982b7",
+      "gzipBytes": 12505,
+      "gzipSha256": "657065d9a1f3a6b93d2e90ca2e4f5fdc621615ebc3ad06f09ff0f125619e51e1"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/glowworm-cave.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/glowworm-cave.v2.json.gz",
+      "bytes": 88417,
+      "sha256": "d1c6009357358e570244f50fe38e70d3d51bc9631e6a9b2acdeec2e32648834d",
+      "gzipBytes": 1191,
+      "gzipSha256": "033689e2dae03bb7946ca8086a290196e9afac28466762bee869589602fe5ac7"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/glowworm-outdoor.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/glowworm-outdoor.v2.json.gz",
+      "bytes": 88423,
+      "sha256": "7593075ee25fec22beeb2bc7cc6222c68e8d38c1e3bac51d8c738945d56f84c5",
+      "gzipBytes": 1196,
+      "gzipSha256": "1e8e1f8ab3abde40176b210950619d8de365d20323262627a600ac34b7b3daa6"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/round-door-pastoral.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/round-door-pastoral.v2.json.gz",
+      "bytes": 88431,
+      "sha256": "abd6a646141893537b3bd613e5c235c393f194862428da9e23608d6da0d8eef3",
+      "gzipBytes": 1196,
+      "gzipSha256": "cd4c7fcf5e1a21be2722c699e520001e4e5ce5b99b501024c2acfbc866975307"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/round-door-volcanic.v2.json",
+      "gzipPath": "browser/theme-authoring/fixtures/round-door-volcanic.v2.json.gz",
+      "bytes": 88431,
+      "sha256": "25b199a565760308ab4f119b54ff2b45ea98808a61dd74e3844c10a923912335",
+      "gzipBytes": 1196,
+      "gzipSha256": "1bc3b49c90b0f7ed6c44a391bd05f28013eac59aa5919a4cc4326fbc742b0f0e"
+    },
+    {
+      "path": "browser/theme-authoring/fixtures/webkit-saved-preview-gallery.json",
+      "gzipPath": "browser/theme-authoring/fixtures/webkit-saved-preview-gallery.json.gz",
+      "bytes": 2413630,
+      "sha256": "40251109a82c7f56fa28d62755e4d67170465f6335138f025dc8b2b4c80af74f",
+      "gzipBytes": 12516,
+      "gzipSha256": "e1dcdb65261a15d4f9551f88e7158caf1d0e5af71aecb6b89138cf1ff229b210"
+    },
+    {
+      "path": "browser/universal-components/browser-results.json",
+      "gzipPath": "browser/universal-components/browser-results.json.gz",
+      "bytes": 5010841,
+      "sha256": "f4fe754058de3ebba9da028dd74a3bbd0d68889d1f3bd5559a8cdf0243003bb9",
+      "gzipBytes": 113986,
+      "gzipSha256": "ad7562c9f08b3dc27ab333cd744643102db65b4919770541a22b340edf5dcdb1"
+    },
+    {
+      "path": "browser/universal-components/fixtures/alpine-cliff.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/alpine-cliff.v2.json.gz",
+      "bytes": 67992,
+      "sha256": "a45b518a9efdebb6b147f11c992b387ee88c10616e05297eb179c5de2c293e44",
+      "gzipBytes": 1152,
+      "gzipSha256": "cba666d5e6c81e96f5c686bda6ccb924eceac2dbb30441aa1894ed4cabe7aede"
+    },
+    {
+      "path": "browser/universal-components/fixtures/alpine-rain-compass.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/alpine-rain-compass.v2.json.gz",
+      "bytes": 68008,
+      "sha256": "3c7220736660b528992ee583b5a7a4783b9a6ac2012fb7bf6374cb79545ca77f",
+      "gzipBytes": 1172,
+      "gzipSha256": "0a37da6620626300a518dca9144c418e4c0fd5370a8e3befdddbba1d0b8bbd2f"
+    },
+    {
+      "path": "browser/universal-components/fixtures/alpine-rain-elevator.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/alpine-rain-elevator.v2.json.gz",
+      "bytes": 67834,
+      "sha256": "f44dbdb75695a46ca7253c0e90234a1c95e404c1621bde0681dd53dd5ab65d48",
+      "gzipBytes": 1131,
+      "gzipSha256": "3981f098edfcbaccb70c5681a208a4b0ebe437d69d635f1c91e4e94534e62a97"
+    },
+    {
+      "path": "browser/universal-components/fixtures/alpine-rain.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/alpine-rain.v2.json.gz",
+      "bytes": 67990,
+      "sha256": "c0baae5d3001f6c88d3b1f5d49c341ea5510d22553ddcd7cb86ab12dc3b29eb1",
+      "gzipBytes": 1151,
+      "gzipSha256": "ae4101a84a5976b03a38acf0b4d98a4331c358279d5740d4217a9a5b631a43d6"
+    },
+    {
+      "path": "browser/universal-components/fixtures/alpine-snow.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/alpine-snow.v2.json.gz",
+      "bytes": 67990,
+      "sha256": "f508bf5a14fae4d29ce6798a96eae89428221298fd81ec5ce756e53a15e93f74",
+      "gzipBytes": 1151,
+      "gzipSha256": "367bbdc3d2b3bcefefd49cc032200d6984f3a582e58fe15c449d13e25281c217"
+    },
+    {
+      "path": "browser/universal-components/fixtures/alpine-storm.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/alpine-storm.v2.json.gz",
+      "bytes": 67992,
+      "sha256": "4002ceefd5465997a23d49535a52fd0d4bcadd7b3585434ec8d9d21a5fad14e6",
+      "gzipBytes": 1152,
+      "gzipSha256": "30f4ea876f1be0293186c6d231292c8ce37dd359040c7da0a2acec66c99d0538"
+    },
+    {
+      "path": "browser/universal-components/fixtures/glowworm-cave-compass.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/glowworm-cave-compass.v2.json.gz",
+      "bytes": 68014,
+      "sha256": "9a2f75bde21655d75196a5c995527cbcbcd41e1d480a567ffd143edb0d629288",
+      "gzipBytes": 1175,
+      "gzipSha256": "f7524c4fc169ae20e0317b9b08ce9747e3d54a98baaee04cc879918823814e5d"
+    },
+    {
+      "path": "browser/universal-components/fixtures/glowworm-cave-elevator.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/glowworm-cave-elevator.v2.json.gz",
+      "bytes": 67840,
+      "sha256": "8542d49a182e6a528823517101988a6f7e98dbccd27b67f5c88f6793fa9173ef",
+      "gzipBytes": 1135,
+      "gzipSha256": "92b52bd7515028b646502bd200d3183da794b15d872f77f0e37623bead7d319e"
+    },
+    {
+      "path": "browser/universal-components/fixtures/glowworm-cave.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/glowworm-cave.v2.json.gz",
+      "bytes": 67996,
+      "sha256": "72d5850dec08fb3358942d41642409b08121eba798d81e27e372b56cb2f2d5ff",
+      "gzipBytes": 1154,
+      "gzipSha256": "28792623096e8d83e8f229f90e0b6172673db3ac91d1a209e96b0d87f2bade63"
+    },
+    {
+      "path": "browser/universal-components/fixtures/glowworm-outdoor.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/glowworm-outdoor.v2.json.gz",
+      "bytes": 68002,
+      "sha256": "a03d36fe084a4b37cfe7c7220bffe524611baf6b56c8a5f6a8a4a53d79042fc5",
+      "gzipBytes": 1156,
+      "gzipSha256": "faf69ea418dccb1fababfb2b2969b75acdaad3a5d295df9d3a4b58f6dc59a34c"
+    },
+    {
+      "path": "browser/universal-components/fixtures/round-door-pastoral-compass.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/round-door-pastoral-compass.v2.json.gz",
+      "bytes": 68028,
+      "sha256": "44d03112dadd0744e1443b8bd4eb6b5ff000460c4acd6e203968a823de9e4088",
+      "gzipBytes": 1176,
+      "gzipSha256": "97084db76b416511dd6dd1cec62693a1d78c6db8ce1b2251740db672d4452ce7"
+    },
+    {
+      "path": "browser/universal-components/fixtures/round-door-pastoral-elevator.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/round-door-pastoral-elevator.v2.json.gz",
+      "bytes": 67854,
+      "sha256": "daa4e463d4b8abd0956c2bdecf3f0770f3644eda1d378b05ab84ce5bf32db042",
+      "gzipBytes": 1136,
+      "gzipSha256": "f84e2e99a554fcd54200dae681f37294af7b5b0701786836948b55947d659302"
+    },
+    {
+      "path": "browser/universal-components/fixtures/round-door-pastoral.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/round-door-pastoral.v2.json.gz",
+      "bytes": 68010,
+      "sha256": "c07a8c84837d771031d103ded45562e004bddd97c92aef4f15f66c71ff8d4410",
+      "gzipBytes": 1156,
+      "gzipSha256": "a0f3e264b48066e3758c4fb0203863f15338df6a3dd1e50b623ca60c6875ce60"
+    },
+    {
+      "path": "browser/universal-components/fixtures/round-door-volcanic.v2.json",
+      "gzipPath": "browser/universal-components/fixtures/round-door-volcanic.v2.json.gz",
+      "bytes": 68010,
+      "sha256": "41002257c11fd98293fc9e26c73d3a15f10b3450aee0d55255cdb91e4c4f676f",
+      "gzipBytes": 1156,
+      "gzipSha256": "3280b03bf3647b83c21f8c91e7795cc81fb0631ecb0b55e08c75c3830e96f8aa"
+    },
+    {
+      "path": "checks/mobile-art-bytes.json",
+      "gzipPath": "checks/mobile-art-bytes.json.gz",
+      "bytes": 445481,
+      "sha256": "c91884efd406f02b4bdaf4699a424db0487b1f292429873ee23f854768b2039b",
+      "gzipBytes": 113025,
+      "gzipSha256": "fc0d71cfb003aba190393ffdcffeec18d4e17f8d1625af7c79a7610a9063738f"
+    },
+    {
+      "path": "post-main-browser/ui-polish/acceptance-report.json",
+      "gzipPath": "post-main-browser/ui-polish/acceptance-report.json.gz",
+      "bytes": 548885,
+      "sha256": "60d394d7fb9e93c5ba579b5cd3fe0491ef7108a0eb1bf3a6c3a68f5163a0239a",
+      "gzipBytes": 15287,
+      "gzipSha256": "6104d16a4ba8f953d3aab2fd9652085069d71285461aeaa277b27f935f73d3f0"
+    }
+  ],
+  "rawJsonBoundary": "Raw originals preserved locally; gzip decompresses to the exact recorded bytes. Machine result paths may name these raw files."
+}

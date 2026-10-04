@@ -1,0 +1,33 @@
+{
+  "temporaryRoot": "/private/tmp/pr137-clean-clone-ppyayae9",
+  "clone": "/private/tmp/pr137-clean-clone-ppyayae9/project-implementation-journalocracy",
+  "commit": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+  "base": "9e450a3",
+  "trackedFileCount": 7160,
+  "tree": "b26ea696b9d28a5f526545a97789b6d7b50db842",
+  "trackedTreeManifestSha256": "675fefa683e3827ee5c40a288c0115e384252bb356e7175c12051d3908376a43",
+  "runtimeDartSourceCount": 223,
+  "runtimeDartSourceSha256": "2c81f2bd5f47998d6e1032d25ef337c4050bb46c9bee7b1a946fe6bbe6aa5f31",
+  "lockfilesBefore": {
+    "package-lock.json": "e2e85b6e3d4ede4661563cfff6a85876de2896a1dc563f067d601767b93edd2c",
+    "apps/mobile/pubspec.lock": "7758bd0dd500422c4b642af15a09c11a0f5aacdad67bebed957c820f487155fb"
+  },
+  "gitStatusBefore": "",
+  "generatedOutputsBefore": {
+    "node_modules": false,
+    "apps/mobile/.dart_tool": false,
+    "apps/web/dist": false,
+    "apps/api/dist": false,
+    "packages/contracts/dist": false,
+    "apps/web/public/desktop-playtest/runtime.js": false
+  },
+  "localEnvironmentFilesBefore": {
+    ".env.local": false,
+    ".env": false,
+    "apps/api/.env": false
+  },
+  "toolchains": {
+    "nodeBin": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
+    "flutterSdk": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
+  }
+}

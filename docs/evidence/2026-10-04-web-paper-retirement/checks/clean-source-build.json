@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "boundary": "Fresh pre-commit source export; tracked files plus non-ignored new implementation files, without dependencies, caches, build output, private environment files or evidence. This is not a clone of a feature commit.",
+  "directory": "/private/tmp/web-paper-retirement-clean-ue2thfr3",
+  "fileCount": 3397,
+  "sourceHashMapSha256": "c39e7e94ef13e2625bc02d171fb2ff598430e20ad9b44904d588939b460038ce",
+  "commands": [
+    {
+      "command": "bash scripts/node-tool.sh npm ci --offline",
+      "exitCode": 0,
+      "log": "clean-source-npm-ci.txt"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh pub get --offline",
+      "exitCode": 0,
+      "log": "clean-source-pub-get.txt"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run build",
+      "exitCode": 0,
+      "log": "clean-source-build.txt"
+    }
+  ],
+  "suppliedToolchains": {
+    "node": "24.20.0",
+    "npm": "11.19.0",
+    "flutter": "3.47.2",
+    "dart": "3.13.2"
+  },
+  "lockfilesUnchanged": {
+    "package-lock.json": true,
+    "apps/mobile/pubspec.lock": true
+  },
+  "runtimeSha256": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e",
+  "runtimeMatchesVerifiedWorkspace": true,
+  "paperWebAssetFiles": [],
+  "temporaryDirectoryRemoved": true
+}

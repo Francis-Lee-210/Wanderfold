@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+  "status": "interrupted-at-owner-direction",
+  "command": "VITEST_MAX_WORKERS=2 guarded db-runner npm run check",
+  "completedPhases": [
+    "7 local service tests",
+    "Paper/Mobile/shared/brand/themed/avatar art checks",
+    "Alpine/Round Door generation and audio checks",
+    "Chapter audio checks",
+    "Web and API ESLint"
+  ],
+  "lastStartedPhase": "Web typecheck",
+  "fullTestOrBuildPhaseReached": false,
+  "separateTypecheckPassed": true,
+  "log": "post-avatar-full-check.txt",
+  "reason": "Owner asked to avoid repeatedly testing untouched functionality. Earlier passing complete check remains separately identified by its tested source."
+}

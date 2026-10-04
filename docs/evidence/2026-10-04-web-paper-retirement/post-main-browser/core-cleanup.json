@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-10-04T09:01:37.602507+00:00",
+  "phase": "core",
+  "ownedRunnerAndHarnessPids": [
+    11119,
+    11149,
+    12155,
+    12427,
+    12473
+  ],
+  "remaining": [],
+  "sourceHeadBefore": "fca6c2253d2d9971c0b738940776495e60c29998",
+  "sourceHeadAfter": "fca6c2253d2d9971c0b738940776495e60c29998",
+  "recordedMainBefore": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+  "recordedMainAfter": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+  "comparedSourcePaths": 474,
+  "changedSourcePaths": [],
+  "suiteExitCodes": {
+    "retirement": 1,
+    "routing": 0,
+    "project-navigation": 0,
+    "ui-polish": 0
+  },
+  "note": "Retirement was interrupted for stale selector diagnostics; routing, project navigation and UI polish completed normally and closed their browser/Vite resources in finally."
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "task": "Web Paper retirement Mobile compatibility evidence",
+  "recorded_at": "2026-10-04",
+  "implementation_changes": false,
+  "revisions": {
+    "original_retirement_test_head": "fca6c2253d2d9971c0b738940776495e60c29998",
+    "original_task_base": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+    "final_publication_source": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+    "final_publication_base": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48"
+  },
+  "protected_source_comparison": {
+    "final_source": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+    "final_base": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+    "tree_object_ids": {
+      "apps/mobile": {
+        "source": "071771facaf97824cb679e49cb6d5d80deda77cc",
+        "base": "071771facaf97824cb679e49cb6d5d80deda77cc",
+        "equal": true
+      },
+      "packages/contracts": {
+        "source": "bb5ae4ad58c7ee6acc1dc275f5ccc8f00d68c167",
+        "base": "bb5ae4ad58c7ee6acc1dc275f5ccc8f00d68c167",
+        "equal": true
+      },
+      "art/wanderfold-mobile-ui": {
+        "source": "ec4c24b47ae0329b0c03d78e910e90b8537cb0ec",
+        "base": "ec4c24b47ae0329b0c03d78e910e90b8537cb0ec",
+        "equal": true
+      }
+    },
+    "diff_command": "git diff --name-status 9e450a3b9f9f095913c1b291a4d2d18e25ae2a48 3ee278ff27c40c6432f08a46e26f0e1f6245d36b -- apps/mobile packages/contracts art/wanderfold-mobile-ui",
+    "diff_name_status": [],
+    "diff_exit_code": 0,
+    "original_test_head_against_original_base": {
+      "head": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "base": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+      "apps_mobile_tree_equal": true,
+      "apps_mobile_tree_id": "071771facaf97824cb679e49cb6d5d80deda77cc",
+      "contracts_tree_equal": true,
+      "contracts_tree_id": "0ac3bc8ea1f815ce97c148aa76b920aac95e35ec",
+      "mobile_art_tree_equal": true,
+      "mobile_art_tree_id": "ec4c24b47ae0329b0c03d78e910e90b8537cb0ec"
+    },
+    "contracts_changes_between_original_test_head_and_final_base_are_inherited_from_main": [
+      "A packages/contracts/src/avatars.ts",
+      "M packages/contracts/src/index.ts",
+      "M packages/contracts/src/publication.ts",
+      "A packages/contracts/test/avatars.test.mjs"
+    ]
+  },
+  "flutter": {
+    "sdk": {
+      "command": "bash scripts/flutter-tool.sh --version",
+      "flutter": "3.47.2",
+      "dart": "3.13.2",
+      "exit_code": 0,
+      "log": "checks/post-main-flutter-sdk-version.log"
+    },
+    "analyze": {
+      "command": "bash scripts/flutter-tool.sh analyze --no-pub",
+      "head": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "comparison_main": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+      "origin_main_at_run": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+      "summary": "No issues found! (ran in 4.0s)",
+      "exit_code": 0,
+      "log": "checks/post-main-flutter-analyze.log"
+    },
+    "full_test": {
+      "command": "bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m",
+      "head_at_start": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "comparison_main": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+      "origin_main_at_run": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+      "reporter_elapsed": "14:18",
+      "passed": 1295,
+      "skipped": 4,
+      "failed": 2,
+      "exit_code": 1,
+      "failures": [
+        {
+          "file": "apps/mobile/test/gameplay/folding_bridge_native_gameplay_test.dart",
+          "line": 167,
+          "test": "1-4 native tilt lowers and locks the bridge during gameplay in landscape 1",
+          "expected": 0,
+          "actual": null
+        },
+        {
+          "file": "apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart",
+          "line": 348,
+          "test": "balance capture stops on pause and recalibrates after resume",
+          "expected": true,
+          "actual": false
+        }
+      ],
+      "log": "checks/post-main-flutter-test.log"
+    },
+    "isolated_runs_on_final_source": [
+      {
+        "command": "bash scripts/flutter-tool.sh test --no-pub --concurrency=1 --timeout=2m test/gameplay/folding_bridge_native_gameplay_test.dart",
+        "head": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+        "base": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+        "passed": 1,
+        "failed": 1,
+        "exit_code": 1,
+        "failure": {
+          "line": 167,
+          "test": "1-4 native tilt lowers and locks the bridge during gameplay in landscape 3",
+          "expected": 0,
+          "actual": null
+        },
+        "log": "checks/post-avatar-flutter-folding-bridge-isolated.txt"
+      },
+      {
+        "command": "bash scripts/flutter-tool.sh test --no-pub --concurrency=1 --timeout=2m test/gameplay/motion_mechanisms_native_gameplay_test.dart",
+        "head": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+        "base": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+        "passed": 5,
+        "failed": 0,
+        "exit_code": 0,
+        "log": "checks/post-avatar-flutter-motion-mechanisms-isolated.txt"
+      }
+    ]
+  },
+  "limits": [
+    "No physical Android or iOS device run was performed."
+  ]
+}

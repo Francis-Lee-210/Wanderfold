@@ -1,0 +1,17 @@
+{
+  "status": "interrupted",
+  "completeMatrix": false,
+  "expectedScenarios": 34,
+  "recordedScenarios": 15,
+  "recordedPassedScenarios": 6,
+  "recordedFailedScenarios": 9,
+  "rawReport": "browser-results.json",
+  "interruption": "interruption.json",
+  "reason": "The removed File summary caused repeated selector timeouts after successful Export JSON. This incomplete diagnostic matrix is not browser acceptance.",
+  "ownedProcessCleanupConfirmed": true,
+  "sourceHashComparison": {
+    "comparedPaths": 474,
+    "changedPaths": [],
+    "capturedAt": "2026-10-04T08:59:26.014411+00:00"
+  }
+}

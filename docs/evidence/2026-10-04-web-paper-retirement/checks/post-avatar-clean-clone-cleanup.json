@@ -1,0 +1,8 @@
+{
+  "action": "Python shutil.rmtree",
+  "exactPath": "/private/tmp/pr137-clean-clone-ppyayae9",
+  "durationSeconds": 15.57,
+  "directoryExistsAfter": false,
+  "freeBytesBefore": 12835999744,
+  "freeBytesAfter": 20236369920
+}

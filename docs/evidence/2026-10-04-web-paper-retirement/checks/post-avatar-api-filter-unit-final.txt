@@ -1,0 +1,13 @@
+Command: bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- vitest run test/web-paper-list-filter.test.ts test/community-input.test.ts --maxWorkers=1
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/api
+
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  22:07:22
+   Duration  3.90s (transform 2.09s, setup 0ms, import 2.57s, tests 126ms, environment 0ms)
+
+
+Exit code: 0

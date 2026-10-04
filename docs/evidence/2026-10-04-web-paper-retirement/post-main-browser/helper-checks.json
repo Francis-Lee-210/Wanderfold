@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-10-04T09:04:14.848769+00:00",
+  "commands": [
+    {
+      "command": "bash scripts/node-tool.sh node --check apps/web/scripts/web-paper-retirement-browser-check.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "bash scripts/node-tool.sh node --check apps/web/scripts/theme-authoring-browser-check.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "bash scripts/node-tool.sh node --check apps/web/scripts/universal-components-browser-check.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm exec --workspace @journalocracy/web -- eslint scripts/web-paper-retirement-browser-check.mjs scripts/theme-authoring-browser-check.mjs scripts/universal-components-browser-check.mjs",
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "scope": "Only assigned browser selector helper changes; no browser acceptance implied.",
+  "sourceSha256": {
+    "apps/web/scripts/web-paper-retirement-browser-check.mjs": "9559e5180f5cb5c90a675b6c8bde4d1c04b89115fed4e0c15b72b00380ad9e83",
+    "apps/web/scripts/theme-authoring-browser-check.mjs": "523334dc8311e71404d76adc405703da4204b33c5aa79ab71f131154e25550a5",
+    "apps/web/scripts/universal-components-browser-check.mjs": "164751e285b20666a33aa4c86048efda4adabe9a3ffe847f500bb46783699066"
+  }
+}

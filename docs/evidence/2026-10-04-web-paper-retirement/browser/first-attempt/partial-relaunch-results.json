@@ -1,0 +1,246 @@
+{
+  "suite": "web-paper-retirement",
+  "status": "running",
+  "startedAt": "2026-10-04T05:55:40.857Z",
+  "boundary": "Real Vite Web editor, Canvas and compiled shared Dart desktop runtime. Fictional intercepted account/draft/public/admin/version APIs only. No real database, account, publication, phone, deployment or device claim. Local storage seeds are explicitly fictional recovery inputs; Canvas observations forward original calls unchanged.",
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "paper-direct-editor",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-editor.png",
+      "noWrites": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-direct-public",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-public.png",
+      "noWrites": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-direct-admin",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-admin.png",
+      "noWrites": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "implicit-v1-editor",
+      "status": "passed",
+      "noCanvas": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-hidden-lists",
+      "status": "passed",
+      "filteredRequests": [
+        "http://127.0.0.1:39995/api/v1/drafts?state=active&excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/drafts?state=active&excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/community/publications?excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/community/publications?excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/moderation/submissions?excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/moderation/submissions?excludeAssetPack=paper-theatre-v1"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-import-and-recovery",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-import-rejected.png",
+      "exactRecoveryExport": true,
+      "documentUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "paper-preview-cache",
+      "status": "passed",
+      "staleListDefended": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "saved-paper-preview-restore-block",
+      "status": "passed",
+      "restoreRequestAbsent": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "missing-art-retry",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-artwork-retried.png",
+      "attempts": 2,
+      "documentUnchanged": true
+    },
+    {
+      "browser": "chromium",
+      "scenario": "glowworm-outdoor",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Glowworm · outdoors\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nGlowworm gouache · outdoors\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nGlowworm gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Recovery copy saved in this browser.\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-glowworm-outdoor-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "glowworm-cave",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Glowworm · cavern\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nGlowworm gouache · cavern\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nGlowworm gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Recovery copy saved in this browser.\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-glowworm-cave-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "round-door-pastoral",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Round door · pastoral\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nRound door gouache · pastoral\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nRound door gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Recovery copy saved in this browser.\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-round-door-pastoral-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "round-door-volcanic",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Round door · volcanic\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nRound door gouache · volcanic\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nRound door gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Recovery copy saved in this browser.\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-round-door-volcanic-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "alpine-rain",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Alpine · rainy foothills\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nAlpine gouache · rainy foothills\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nAlpine gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Writing local recovery…\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-rain-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "alpine-snow",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Alpine · snowline\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nAlpine gouache · snowline\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nAlpine gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Writing local recovery…\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-snow-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "alpine-storm",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Alpine · upper mountain\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nAlpine gouache · upper mountain\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nAlpine gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Writing local recovery…\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-storm-failed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "alpine-cliff",
+      "status": "failed",
+      "error": "Actual palette placement creates a retained checkpoint",
+      "body": "← My stages\nRowan\nWanderfold\nWorkshop\nLevel title\nWorking Draft / Alpine · climbing wall\nSave draft\nUnsaved edits · revision 3 saved\nSaved Versions\nPlay\nFile\nShare\nHelp\nCreate your first level · 3 of 5 steps\n↖Select\n✎Brush\n╱Line\n▧Rectangle\n▨Fill\n◇Erase\n✥Pan\n↶ Undo\n↷ Redo\nCopy\nPaste\nPalette\n?\n32 px\nTheme and scene\nAlpine gouache · climbing wall\nSearch palette\nClear search\nBuilding blocks / decor\nJourney\nHazards\nMoving mechanisms\nSensor stations\nJourney\n1\nRest lantern\nJourney · 1 × 1\n?\nRest lantern\n\nChoose its size before placing. Click the top-left cell of its footprint.\n\nNext width\nNext height\n\n1 × 1 cells fit within this 64 × 24 map's dimensions. The placement preview checks position, terrain, activation area and track.\n\nFit size to map\nDefault size\n\nAlpine gouache · authoring preview\nOne grid. Many ways to play.\n\nMap\nAdjust map size\nGrid\nBehind\nIn front\nSignals\nMarked shores\nTHE STAGE\n64 × 24 tiles · 32 px\n—, —\n−\n43%\n+\nFit map\nRest lantern\nClick an empty position to place this component. Select it to edit its behaviour.\nDetails\n1 selected\nRest lantern\n?\n\njourney · 1 × 1\n\nWalk through the Rest lantern before a difficult section. After death, return here.\n\nRecords a return point and checkpointed mechanism state for this run.\n\nAdvanced\nDelete component\nAuthoring checks Ready\nMap size 64 × 24\nScene contents (13)\n●\nBrowser recovery · Writing local recovery…\nWorking Draft · unsaved edits · saved revision 3\nJSON export requested. Keep the downloaded file as a portable copy.\n×",
+      "pageErrors": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-cliff-failed.png"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-direct-editor",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-editor.png",
+      "noWrites": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-direct-public",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-public.png",
+      "noWrites": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-direct-admin",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-admin.png",
+      "noWrites": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "implicit-v1-editor",
+      "status": "passed",
+      "noCanvas": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-hidden-lists",
+      "status": "passed",
+      "filteredRequests": [
+        "http://127.0.0.1:39995/api/v1/drafts?state=active&excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/drafts?state=active&excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/community/publications?excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/community/publications?excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/moderation/submissions?excludeAssetPack=paper-theatre-v1",
+        "http://127.0.0.1:39995/api/v1/moderation/submissions?excludeAssetPack=paper-theatre-v1"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-import-and-recovery",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-import-rejected.png",
+      "exactRecoveryExport": true,
+      "documentUnchanged": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "paper-preview-cache",
+      "status": "passed",
+      "staleListDefended": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "saved-paper-preview-restore-block",
+      "status": "passed",
+      "restoreRequestAbsent": true
+    },
+    {
+      "browser": "webkit",
+      "scenario": "missing-art-retry",
+      "status": "passed",
+      "screenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-artwork-retried.png",
+      "attempts": 2,
+      "documentUnchanged": true
+    }
+  ],
+  "origin": "http://127.0.0.1:55190",
+  "sourceSha256Before": {
+    "apps/web/scripts/web-paper-retirement-browser-check.mjs": "3bc329da7a3fe82b83619ac959ba9bd0721f1505194633abc46fd8edea73c858",
+    "apps/web/scripts/ui-browser-fixture.mjs": "d25b75ec20d6a950f2c256f55cc638ccce5d2820ee5cd955a97f555151db49bf",
+    "apps/web/scripts/retained-browser-fixture.mjs": "7fddae0dfc42344ac00deb398a8cf55d65e1d27416f49e67749232ff17b3dd3f",
+    "apps/web/src/editor/web-availability.ts": "6764abb8c8f28ae00638016caeda241d02fd84d3f381388b9be794412d1a9f3e",
+    "apps/web/src/editor/Workshop.tsx": "663b6273825f90de166916ee3fd923b8757bc037390ec858c344ac7aec7e7c83",
+    "apps/web/src/editor/view/MapCanvas.tsx": "0e50429ee7fc6359f849d6da1865225b6c729d7fee76e3da6b024626a9ac3fe5",
+    "apps/web/src/editor/view/map-renderer.ts": "85aab65f0770c5efd189aef0b163d15321f234a763f5d7ab81f3b4a2089a7f1d",
+    "apps/web/src/editor/view/material-icons.tsx": "5562a2699ef764d7ff2a7257f2068f046e98e64c8e90fc73a10c5541c97d89a8",
+    "apps/web/src/projects/ProjectEditor.tsx": "e414154948bce8dd9d978f6cda8e6178726079e6de6bd2fff2167f4d0d435b5c",
+    "apps/web/src/projects/ProjectLibrary.tsx": "a1231c6030774a3c895d4c7e74b41a8e8127d17116ff878fda396f72d5639054",
+    "apps/web/src/projects/StageCard.tsx": "6c722f5b1fe3afc55b67ca1062bc20e7cb8efc3bc0b5287006f81f62e6ed1b26",
+    "apps/web/src/projects/remote-draft.ts": "7f2342541182bd28e690a89721d1ac6130b45dafb93fce0ffe86c8522f790c22",
+    "apps/web/src/projects/LegacyDraftRecovery.tsx": "5d0b63832f03487b9c15f873cf31ffed404f1788089a47fcb7c24db056b84fec",
+    "apps/web/src/projects/legacy-draft.ts": "2a1c0862da6ec48a65d41067290bbad9e4294d8993b3e6a30280b9748f004526",
+    "apps/web/src/editor/view/browser-draft.ts": "4123c86a4d5870e0f7f662f5d857ff2bc092d4368f8527ccbd8ffa611361f2ed",
+    "apps/web/src/community/ui.tsx": "07c6ce66868a64dc99a0521d170166c6dcbb7fd27d3f97166a0b9ac9ffb7974e",
+    "apps/web/src/community/PublicPages.tsx": "d7477605af146a8a807b715f45674d04bc36c00841aabd77fcf243899a652a5a",
+    "apps/web/src/community/ModerationPages.tsx": "8e9960f82df466a36481c2b5fa920869ec5b2672cc262bb85ee41cab3054e918",
+    "apps/web/src/versions/SavedVersionsPanel.tsx": "ba6b00512b6fb2731de73ff3ca90c7193d0cb0099a2eaa2a6f406a1450feade7",
+    "apps/web/src/desktop-playtest/renderer.ts": "bb2612d7eb9651dc7ebca5ec36f6aeb65fb1e0d9e8604ebecaae884ba4824370",
+    "apps/web/src/desktop-playtest/alpine-renderer.ts": "b91504321f4adb97e617b5db9e0229fb51a3ec6b90d5e6c63338b34dc32de198",
+    "apps/web/src/desktop-playtest/gouache-renderer.ts": "ceae1494dc96b450aa7fce365999084b66d210421c8f139873b666436c1236d8",
+    "apps/web/src/desktop-playtest/round-door-renderer.ts": "199d6ab8c7baaa025d8b803055aac7244365e993f10432f38faa0ec2ba1c15f7",
+    "apps/web/src/art/alpine-pack.ts": "2deaa3c8219b748b9adfe9cb7f95e9455e3ab9335fad67e3635b90e120c74746",
+    "apps/web/src/art/gouache-pack.ts": "b72bef578e9d17ef9a1b694099084a69bf8d7997438cd0cdb87e9dbaeb09045d",
+    "apps/web/src/art/round-door-pack.ts": "6f2777c4ef8c417f455ebb4c891e93ce3479f1b6272abd03f027f9d3cadb3216",
+    "apps/web/public/desktop-playtest/runtime.js": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e"
+  }
+}

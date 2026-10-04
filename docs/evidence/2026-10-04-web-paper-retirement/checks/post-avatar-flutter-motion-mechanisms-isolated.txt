@@ -1,0 +1,12 @@
+command: bash scripts/flutter-tool.sh test --no-pub --concurrency=1 --timeout=2m test/gameplay/motion_mechanisms_native_gameplay_test.dart
+head: 3ee278ff27c40c6432f08a46e26f0e1f6245d36b
+comparison_main: 9e450a3b9f9f095913c1b291a4d2d18e25ae2a48
+00:00 +0: loading /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/mobile/test/gameplay/motion_mechanisms_native_gameplay_test.dart
+00:00 +0: raw magnetic heading turns and locks compass v1 in the game
+00:07 +1: raw attitude rotates and unfolds prism v1 in the game
+00:11 +2: raw magnetic heading turns and locks compass v2 in the game
+00:14 +3: raw attitude rotates and unfolds prism v2 in the game
+00:18 +4: balance capture stops on pause and recalibrates after resume
+00:23 +5: All tests passed!
+
+exit_code: 0

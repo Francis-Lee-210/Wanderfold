@@ -1,0 +1,96 @@
+
+> @journalocracy/root@0.0.0 check
+> npm run test:local-services && npm run check:art && npm run check:alpine && npm run check:round-door && npm run check:chapter-audio && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 test:local-services
+> node --test scripts/local-services.test.mjs
+
+✔ starter lock accepts matching process identity without service environment markers (7.540375ms)
+✔ a second acquire rejects a live startup lock without deleting or replacing it (5.112042ms)
+✔ a stale lock fails closed without unlinking or replacing the observed file (3.916791ms)
+✔ stale, foreign-checkout, and lookalike starter identities are rejected (1.856834ms)
+✔ ordinary service identity still requires matching run and kind markers (2.774917ms)
+✔ stopped prior state remains recoverable under the current starter lock; running state is reusable (1.915792ms)
+✔ start rechecks state after acquiring the lock and releases the lock on the reuse path (6.504334ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 192.771625
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check && python3 scripts/generate-wanderfold-mobile-art.py --check && node scripts/check-chapter-cue-art.mjs && node scripts/glowworm/build-art.mjs --check && node scripts/build-account-avatars.mjs --check
+
+Verified 78 Mobile/shared sprites, 80 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 21 brand files; legacy light-cradle, Web wanderfold-open-book.
+Verified 22 Wanderfold Mobile exports and three source masters.
+Verified 3 original gouache masters and 32 bounded sprite frames.
+Checked 23 gouache images and 103 sprite rectangles to both clients.
+Verified 32 account avatars (556 KiB total).
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-mountain-modules.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 100 masters / 131 frames
+apps/web/public/art/alpine/: 21 masters / 105 frames
+Checked 110 alpine masters and 131 source frames; only current assets and composition inputs are retained.
+Checked 20 frozen mountain modules; opaque seams and decoded budgets verified.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+> @journalocracy/root@0.0.0 check:round-door
+> npm run build --workspace @journalocracy/contracts && node scripts/round-door/build-art.mjs --check && node scripts/round-door/build-level.mjs --check && python3 scripts/round-door/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/round-door/: 32 masters / 151 sprites
+apps/web/public/art/round-door/: 17 masters / 96 sprites
+Checked seven bounded round-door regions, two workshop examples and Chapter 5-4.
+Verified two original 12-second mono PCM loops.
+Verified original two-second echo answer.
+
+> @journalocracy/root@0.0.0 check:chapter-audio
+> python3 scripts/chapter5-feedback/build-audio.py --check && python3 scripts/scenic/build-audio.py --check && node art/glowworm-cavern/p2-audio/generate.mjs --check && python3 scripts/chapter5-feedback/balance-backgrounds.py --check
+
+Verified 41 original PCM assets, 28 scene routes, 17 checkpoint melodies and 12 distinct interaction melodies.
+Verified 9 regional loops, 3 effects and the unchanged original accordion/guitar duet.
+PASS: peaceful cave music/droplets, manifest, loop boundary and transient budget
+Verified 29 background assets across 30 routes; target -46.0 LUFS, First Snow trim -2 dB.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/root@0.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretypecheck
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 typecheck
+> tsc -b --pretty false
+

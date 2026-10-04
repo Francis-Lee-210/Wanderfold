@@ -1,0 +1,5 @@
+# Preserve captured CLI output bytes, including terminal whitespace.
+*.txt whitespace=-blank-at-eof,-blank-at-eol
+*.log whitespace=-blank-at-eof,-blank-at-eol
+**/*.txt whitespace=-blank-at-eof,-blank-at-eol
+**/*.log whitespace=-blank-at-eof,-blank-at-eol

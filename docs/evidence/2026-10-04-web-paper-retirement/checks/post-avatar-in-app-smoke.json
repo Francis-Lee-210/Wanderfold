@@ -1,0 +1,24 @@
+{
+  "status": "completed-focused-review",
+  "sourceCommit": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+  "baseCommit": "9e450a3b9f9f095913c1b291a4d2d18e25ae2a48",
+  "url": "http://127.0.0.1:5218/projects/36be5fda-02eb-4d76-a8c3-77c938bb10cd",
+  "transport": "isolated fictional preview",
+  "tool": "in-app browser CUA",
+  "observed": [
+    "Workshop editor loads Glowworm cavern, saved revision3",
+    "Browser recovery labelled separately from server save",
+    "64x24 map canvas displays cavern artwork and traversal components",
+    "Expanded Theme list contains only Glowworm gouache, Alpine gouache, Round door gouache",
+    "Paper Theatre absent from actual Theme list"
+  ],
+  "draftMutationPerformed": false,
+  "serverSavePerformed": false,
+  "phonePlaytestCreated": false,
+  "nativeDeviceAcceptance": false,
+  "notes": [
+    "Old preview process had expired; restored only free dedicated ports5218/5219. Original real services and data untouched.",
+    "Initial tab encountered connection refusal; subsequent fresh tab8 loaded and was inspected successfully.",
+    "Only current changed-path smoke performed; comprehensive matrix not repeated after owner narrowed scope."
+  ]
+}

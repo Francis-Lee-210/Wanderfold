@@ -1,0 +1,56 @@
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+
+ ❯ src/editor/WorkshopNovice.test.tsx (8 tests | 1 failed) 17417ms
+     × shows each reviewed theme palette and excludes components outside that theme 6214ms
+ ❯ src/editor/Workshop.test.tsx (64 tests | 2 failed) 120715ms
+     × invalidates a confirmed crop after another edit and avoids a no-op resize transaction 10058ms
+     × protects focused text, modal, and runtime controls while preserving Control clipboard and history keys 5955ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/editor/Workshop.test.tsx > Workshop input and persistence integration > invalidates a confirmed crop after another edit and avoids a no-op resize transaction
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/Workshop.test.tsx:570:3
+    568|
+    569|
+    570|   it('invalidates a confirmed crop after another edit and avoids a no-…
+       |   ^
+    571|     const { model } = open(blankSheet())
+    572|     act(() => model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/editor/Workshop.test.tsx > Workshop input and persistence integration > protects focused text, modal, and runtime controls while preserving Control clipboard and history keys
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/Workshop.test.tsx:698:40
+    696|   })
+    697|
+    698|   it.each(['Control', 'Meta'] as const)('protects focused text, modal,…
+       |                                        ^
+    699|     const command = { ctrlKey: modifier === 'Control', metaKey: modifi…
+    700|     const { model } = open()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/editor/WorkshopNovice.test.tsx > novice authoring integration > shows each reviewed theme palette and excludes components outside that theme
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/WorkshopNovice.test.tsx:120:3
+    118|   })
+    119|
+    120|   it('shows each reviewed theme palette and excludes components outsid…
+       |   ^
+    121|     const model = open()
+    122|     const cases = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 168 passed (171)
+   Start at  18:53:23
+   Duration  128.06s (transform 12.47s, setup 2.61s, import 15.52s, tests 169.91s, environment 15.49s)
+

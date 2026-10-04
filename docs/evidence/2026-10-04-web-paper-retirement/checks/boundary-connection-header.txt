@@ -1,0 +1,21 @@
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run --maxWorkers=1 src/editor/WorkshopBoundary.test.tsx src/editor/WorkshopConnection.test.tsx src/ui/SiteHeader.test.tsx
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+
+
+ Test Files  3 passed (3)
+      Tests  14 passed (14)
+   Start at  19:35:29
+   Duration  18.67s (transform 934ms, setup 344ms, import 1.50s, tests 13.63s, environment 2.64s)
+

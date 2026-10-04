@@ -1,0 +1,3 @@
+# Interrupted accepted-source attempt
+
+The durable raw report has exactly 28 passed scenarios: Chromium 17 and WebKit 11, through Glowworm cavern. Its process was interrupted before the six remaining WebKit scenes and before the source-after snapshot. The final top-level report reuses those 28 proofs only after comparing all 94 production, runtime, artwork and fixture paths with the original before snapshot; all matched. The sole allowed difference is the browser harness resume support. The six remaining scenes then passed in the continuation, with all 95 current before/after paths equal. The original raw report is preserved here.

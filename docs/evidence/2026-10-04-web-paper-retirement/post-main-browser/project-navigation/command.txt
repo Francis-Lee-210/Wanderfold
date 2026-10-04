@@ -1,0 +1,6 @@
+$ env PROJECT_NAVIGATION_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/project-navigation' bash scripts/node-tool.sh node apps/web/scripts/project-navigation-browser-check.mjs
+
+Chromium: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed
+WebKit: direct links, clipboard, history/async recovery, session retry, signed-out/wrong-account denial, explicit leave and retained recovery guard, selected-component authoring checks, title-field focus and untargeted document issues passed
+
+Exit code: 0

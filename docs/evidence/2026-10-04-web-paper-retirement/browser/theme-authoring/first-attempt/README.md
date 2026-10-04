@@ -1,0 +1,3 @@
+# Retained-theme harness timing/menu attempt
+
+The raw interrupted report records 12 passed and 6 failed Chromium scenarios. The stale artwork failure route was installed after the new default Glowworm preview had already loaded. Five shared-mechanism cases completed all six actual editor authoring loops, then their desktop launch was covered by an open File menu. The harness now injects failure before navigation and closes File after exporting. Only browser harness files changed. The continuation reused the 12 passing cases after validating the other 104 source/art/runtime/fixture paths, reran the failed cases, and completed WebKit. Final result: 42/42 passed.
