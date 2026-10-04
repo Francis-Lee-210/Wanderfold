@@ -1,0 +1,33 @@
+
+> @journalocracy/web@0.0.0 prebuild
+> npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 build:desktop-playtest
+> bash ../../scripts/build-desktop-playtest.sh
+
+Compiled 11,051,835 input bytes (5,610,697 characters source) to 221,144 characters JavaScript in 5.79 seconds
+
+> @journalocracy/web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 297 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      0.84 kB │ gzip:   0.44 kB
+dist/assets/desktop-runtime-d386563412398ddf.js    221.14 kB
+dist/assets/index-Bem3BxO0.css                     116.71 kB │ gzip:  23.17 kB
+dist/assets/index-BB7oIqtK.js                    1,051.77 kB │ gzip: 300.17 kB
+
+✓ built in 1.37s
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

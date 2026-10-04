@@ -8,6 +8,7 @@ import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { buildSensorFixtures } from './sensor-fixtures.mjs'
+import { selectPaperOption } from './paper-select-helper.mjs'
 
 const relativeRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const root = resolve(process.env.SWAYBOUND_PROJECT_ROOT ??
@@ -34,8 +35,20 @@ const server = await createServer({ root: join(root, 'apps/web'), logLevel: 'err
 const results = []
 const startedAt = new Date().toISOString()
 const sourceSha256 = Object.fromEntries(await Promise.all([
+  'apps/web/scripts/sensor-controls-browser-check.mjs',
+  'apps/web/scripts/sensor-fixtures.mjs',
+  'apps/web/scripts/paper-select-helper.mjs',
+  'apps/web/src/ui/PaperSelect.tsx',
+  'apps/web/src/ui/paper-select.css',
+  'apps/web/src/ui/dialog-layout.css',
+  'apps/web/src/ui/paper-integration.css',
+  'apps/web/src/App.css',
+  'apps/web/src/editor/editor-layout.css',
+  'apps/web/src/editor/Workshop.tsx',
+  'apps/web/src/editor/palette-usability.css',
   'apps/web/src/desktop-playtest/PlaytestDialog.tsx',
   'apps/web/src/desktop-playtest/SensorControls.tsx',
+  'apps/web/src/desktop-playtest/desktop-playtest.css',
   'apps/web/src/desktop-playtest/sensor-feedback.ts',
   'apps/web/src/desktop-playtest/sensor-controls.css',
   'apps/web/src/desktop-playtest/TransportControls.tsx',
@@ -95,18 +108,24 @@ async function waitInput(page, source, expected) {
 }
 async function pointerHold(page, button) {
   await button.scrollIntoViewIfNeeded()
+  // The aside's sticky heading can cover an otherwise intersecting button.
+  await button.evaluate(node => node.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
   await button.evaluate(node => node.addEventListener('pointerdown', event => {
     node.dataset.testPointerId = String(event.pointerId)
   }, { capture: true, once: true }))
   const box = await button.boundingBox()
   assert.ok(box)
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  assert.equal(await button.evaluate(node => {
+    const box = node.getBoundingClientRect()
+    return node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+  }), true, 'The real pointer targets the held button below the sticky heading')
   await page.mouse.down()
 }
 async function journey(browserType, name, fixtureName) {
   const browser = await browserType.launch({ headless: true })
-  let context, page
-  const apiRequests = [], pageErrors = []
+  let context, page, layoutRegression = null
+  const apiRequests = [], pageErrors = [], fixtureSetupActions = []
   const document = fixtures[fixtureName]
   try {
     context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true })
@@ -130,23 +149,320 @@ async function journey(browserType, name, fixtureName) {
     await page.getByRole('textbox', { name: 'Level title', exact: true }).waitFor()
     assert.equal(await page.getByRole('textbox', { name: 'Level title', exact: true }).inputValue(), document.title)
     await page.getByRole('button', { name: 'Save draft', exact: true }).waitFor()
-    await page.getByRole('button', { name: 'Duplicate level', exact: true }).waitFor()
     await installRuntimeObserver(page)
     const dialog = () => page.locator('dialog.desktop-playtest-dialog[open]')
     const canvas = () => dialog().locator('canvas[aria-label^="Playable level."]')
     const controls = () => dialog().getByRole('complementary', { name: 'Sensor controls', exact: true })
-    const channel = source => controls().locator('.sensor-channel').filter({
-      has: page.getByRole('group', { name: contracts.CHANNELS[source].label, exact: true }),
-    })
+    const channel = source => controls().locator(`[data-sensor-source="${source}"] .sensor-channel`)
     const responder = id => {
       const entity = document.entities.find(item => item.id === id)
       assert.ok(entity)
       return controls().locator('.sensor-responder').filter({ has: page.getByText(
         `${contracts.COMPONENTS[entity.kind].label} (${entity.x}, ${entity.y})`, { exact: true }) })
     }
+    async function expandChannel(source) {
+      const heading = channel(source).locator('.sensor-channel-heading > button').first()
+      if (await heading.getAttribute('aria-expanded') === 'false') await heading.click()
+      assert.equal(await heading.getAttribute('aria-expanded'), 'true', `${source}: channel opens through its rendered control`)
+    }
+    async function expandResponder(id) {
+      const details = responder(id).locator(':scope > details')
+      if (await details.getAttribute('open') == null) await details.locator(':scope > summary').click()
+      assert.notEqual(await details.getAttribute('open'), null, `${id}: responder opens through its rendered summary`)
+    }
     const screenshot = label => page.screenshot({ path: join(evidence, `${name}-${fixtureName}-${label}.png`), fullPage: true })
+    async function checkPanelScrollAcrossViewports() {
+      const originalViewport = page.viewportSize()
+      assert.ok(originalViewport)
+      const showAll = controls().getByRole('checkbox', { name: 'Show all controls', exact: true })
+      const originallyShowAll = await showAll.isChecked()
+      await showAll.check()
+      const layoutFrame = () => page.evaluate(() => new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      const getScrollPositions = () => dialog().evaluate(node => {
+        const content = node.querySelector('.desktop-playtest-content')
+        const body = node.querySelector('.desktop-playtest-body')
+        const stage = node.querySelector('.desktop-playtest-stage')
+        const panel = node.querySelector('.desktop-playtest-controls')
+        return {
+          windowX: window.scrollX, windowY: window.scrollY,
+          documentX: document.scrollingElement?.scrollLeft ?? 0,
+          documentY: document.scrollingElement?.scrollTop ?? 0,
+          bodyX: document.body.scrollLeft, bodyY: document.body.scrollTop,
+          dialogX: node.scrollLeft, dialogY: node.scrollTop,
+          contentX: content?.scrollLeft ?? 0, contentY: content?.scrollTop ?? 0,
+          bodyLayoutX: body?.scrollLeft ?? 0, bodyLayoutY: body?.scrollTop ?? 0,
+          stageX: stage?.scrollLeft ?? 0, stageY: stage?.scrollTop ?? 0,
+          panelX: panel?.scrollLeft ?? 0, panelY: panel?.scrollTop ?? 0,
+        }
+      })
+      const getGeometry = () => dialog().evaluate(node => {
+        const elements = {
+          dialog: node,
+          header: node.querySelector('.desktop-playtest-header'),
+          content: node.querySelector('.desktop-playtest-content'),
+          body: node.querySelector('.desktop-playtest-body'),
+          stage: node.querySelector('.desktop-playtest-stage'),
+          runbar: node.querySelector('.desktop-playtest-runbar'),
+          scene: node.querySelector('.desktop-playtest-scene'),
+          canvas: node.querySelector('canvas[aria-label^="Playable level."]'),
+          controls: node.querySelector('.desktop-playtest-controls'),
+          controlsHeading: node.querySelector('.desktop-playtest-controls > .guide-heading'),
+          footer: node.querySelector('.desktop-playtest-footer'),
+        }
+        return Object.fromEntries(Object.entries(elements).map(([name, element]) => {
+          if (!element) return [name, null]
+          const rect = element.getBoundingClientRect()
+          return [name, { x: rect.x, y: rect.y, width: rect.width, height: rect.height }]
+        }))
+      })
+      const assertGeometryStable = (before, after, label) => {
+        for (const [name, prior] of Object.entries(before)) {
+          assert.ok(after[name], `${label}: ${name} is still present`)
+          for (const property of ['x', 'y', 'width', 'height']) {
+            assert.ok(Math.abs(prior[property] - after[name][property]) <= 0.75,
+              `${label}: ${name} ${property} moved from ${prior[property]} to ${after[name][property]}`)
+          }
+        }
+      }
+      const getPanelMetrics = () => controls().evaluate(node => {
+        const css = getComputedStyle(node)
+        return {
+          scrollTop: node.scrollTop, scrollLeft: node.scrollLeft,
+          scrollHeight: node.scrollHeight, clientHeight: node.clientHeight,
+          scrollWidth: node.scrollWidth, clientWidth: node.clientWidth,
+          overflowY: css.overflowY, overflowX: css.overflowX,
+          overscrollBehaviorY: css.overscrollBehaviorY,
+        }
+      })
+      const getHorizontalOverflow = () => dialog().evaluate(node => {
+        const items = [
+          ['documentElement', document.documentElement], ['body', document.body], ['dialog', node],
+          ...[
+            ['header', '.desktop-playtest-header'], ['content', '.desktop-playtest-content'],
+            ['bodyLayout', '.desktop-playtest-body'], ['stage', '.desktop-playtest-stage'],
+            ['runbar', '.desktop-playtest-runbar'], ['scene', '.desktop-playtest-scene'],
+            ['canvas', 'canvas[aria-label^="Playable level."]'],
+            ['controls', '.desktop-playtest-controls'], ['footer', '.desktop-playtest-footer'],
+          ].map(([label, selector]) => [label, node.querySelector(selector)]).filter(([, element]) => element),
+        ]
+        return items.map(([label, element]) => ({
+          label, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth,
+          viewportWidth: window.innerWidth,
+        }))
+      })
+      const assertNoHorizontalOverflow = async label => {
+        const measurements = await getHorizontalOverflow()
+        const overflow = measurements.filter(item => item.scrollWidth > item.clientWidth + 1
+          || item.label === 'documentElement' && item.scrollWidth > item.viewportWidth + 1)
+        assert.deepEqual(overflow, [], `${label}: unexpected horizontal overflow: ${JSON.stringify(overflow)}`)
+        return measurements
+      }
+      const assertOuterScrollStable = (before, after, label) => {
+        for (const [key, value] of Object.entries(before)) {
+          if (key === 'panelY') continue
+          assert.equal(after[key], value, `${label}: ${key} changed from ${value} to ${after[key]}`)
+        }
+      }
+      const toggleDisclosureWithKey = async key => {
+        await page.keyboard.down(key)
+        await layoutFrame()
+        await page.keyboard.up(key)
+        await layoutFrame()
+      }
+      const originalScroll = await getScrollPositions()
+      const viewports = [
+        { width: 1280, height: 720, label: '1280x720' },
+        { width: 1024, height: 768, label: '1024x768' },
+        { width: 900, height: 600, label: '900x600' },
+        { width: 1024, height: 576, label: '1024x576-layout-125-percent', layoutEmulation: '125%' },
+        { width: 390, height: 844, label: '390x844-stacked' },
+      ]
+      const checks = []
+
+      for (const viewport of viewports) {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height })
+        await layoutFrame()
+        await controls().evaluate(node => { node.scrollTop = 0 })
+
+        const firstResponder = controls().locator('.sensor-responder').first()
+        const details = firstResponder.locator('.sensor-responder-action-details')
+        const summary = details.locator('summary')
+        assert.equal((await summary.innerText()).trim(), 'Action & reach',
+          `${viewport.label}: responder disclosure keeps its label`)
+        const summaryFontSize = await summary.evaluate(node => Number.parseFloat(getComputedStyle(node).fontSize))
+        assert.ok(summaryFontSize >= 14, `${viewport.label}: the interactive disclosure label is at least 14px`)
+        assert.equal(await details.getAttribute('open'), null,
+          `${viewport.label}: Action & reach starts collapsed`)
+        await firstResponder.locator('.sensor-responder-heading').waitFor({ state: 'visible' })
+        await firstResponder.locator('.sensor-responder-status').waitFor({ state: 'visible' })
+
+        const beforeDisclosure = await getGeometry()
+        const disclosureMark = await milestone(page, `layout-${viewport.label}-action-reach-keyboard`)
+        await summary.focus()
+        assert.equal(await summary.evaluate(node => node === document.activeElement), true,
+          `${viewport.label}: Action & reach summary receives keyboard focus`)
+        await toggleDisclosureWithKey('Enter')
+        assert.notEqual(await details.getAttribute('open'), null,
+          `${viewport.label}: Enter opens Action & reach`)
+        assertGeometryStable({ canvas: beforeDisclosure.canvas }, await getGeometry(),
+          `${viewport.label}: Enter disclosure`)
+        await toggleDisclosureWithKey('Space')
+        assert.equal(await details.getAttribute('open'), null,
+          `${viewport.label}: Space closes Action & reach`)
+        assertGeometryStable({ canvas: beforeDisclosure.canvas }, await getGeometry(),
+          `${viewport.label}: Space disclosure`)
+        await toggleDisclosureWithKey('Space')
+        assert.notEqual(await details.getAttribute('open'), null,
+          `${viewport.label}: Space opens Action & reach`)
+        assertGeometryStable({ canvas: beforeDisclosure.canvas }, await getGeometry(),
+          `${viewport.label}: Space disclosure reopen`)
+        await toggleDisclosureWithKey('Enter')
+        assert.equal(await details.getAttribute('open'), null,
+          `${viewport.label}: Enter closes Action & reach`)
+        assertGeometryStable({ canvas: beforeDisclosure.canvas }, await getGeometry(),
+          `${viewport.label}: Enter disclosure close`)
+        const disclosureCommands = await since(page, disclosureMark)
+        const jumpCommands = disclosureCommands.filter(({ command }) => command.type === 'advance'
+          && (command.movement?.jumpPressed || command.movement?.jumpHeld))
+        assert.deepEqual(jumpCommands, [],
+          `${viewport.label}: disclosure keyboard toggles do not send jump input to the compiled player`)
+        assert.equal((await state(page)).paused, false,
+          `${viewport.label}: disclosure keyboard toggles keep the real player running`)
+
+        // Focusing a disclosure may scroll its own container; start the wheel
+        // regression at a known top position after the native keyboard toggles.
+        await controls().evaluate(node => { node.scrollTop = 0 })
+        await layoutFrame()
+        const panelBefore = await getPanelMetrics()
+        assert.equal(panelBefore.overflowY, 'auto', `${viewport.label}: Sensor controls owns vertical scrolling`)
+        assert.equal(panelBefore.overflowX, 'hidden', `${viewport.label}: Sensor controls clips horizontal overflow`)
+        assert.ok(panelBefore.scrollHeight > panelBefore.clientHeight,
+          `${viewport.label}: Sensor controls has content taller than its fixed viewport`)
+        assert.equal(panelBefore.scrollTop, 0, `${viewport.label}: Sensor controls starts at the top`)
+        assert.equal(panelBefore.scrollLeft, 0, `${viewport.label}: Sensor controls has no horizontal scroll`)
+        const beforeGeometry = await getGeometry()
+        const beforeScroll = await getScrollPositions()
+        const horizontalBefore = await assertNoHorizontalOverflow(`${viewport.label} before scrolling`)
+        const panelBox = await controls().boundingBox()
+        assert.ok(panelBox, `${viewport.label}: Sensor controls remains in the fixed dialog`)
+
+        // Wheel over the sticky heading so the event bubbles to the aside and
+        // cannot adjust a range, select, or held sensor button.
+        await page.mouse.move(panelBox.x + Math.min(32, panelBox.width / 2), panelBox.y + 12)
+        await page.mouse.wheel(0, Math.max(160, Math.round(panelBox.height / 2)))
+        await layoutFrame()
+        const afterWheel = await getPanelMetrics()
+        assert.ok(afterWheel.scrollTop > panelBefore.scrollTop,
+          `${viewport.label}: a real wheel event increases Sensor controls scrollTop`)
+        const afterWheelGeometry = await getGeometry()
+        const afterWheelScroll = await getScrollPositions()
+        assertGeometryStable(beforeGeometry, afterWheelGeometry,
+          `${viewport.label}: Sensor controls wheel scroll keeps the playtest window fixed`)
+        assertOuterScrollStable(beforeScroll, afterWheelScroll,
+          `${viewport.label}: only Sensor controls scrolls on wheel`)
+        const horizontalAfter = await assertNoHorizontalOverflow(`${viewport.label} after scrolling`)
+
+        const screenshotPath = join(evidence, `${name}-${fixtureName}-layout-scroll-${viewport.label}.png`)
+        await page.screenshot({ path: screenshotPath })
+
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          const metrics = await getPanelMetrics()
+          if (metrics.scrollTop + metrics.clientHeight >= metrics.scrollHeight - 1) break
+          await page.mouse.wheel(0, 1200)
+          await layoutFrame()
+        }
+        const atBottom = await getPanelMetrics()
+        assert.ok(atBottom.scrollTop + atBottom.clientHeight >= atBottom.scrollHeight - 1,
+          `${viewport.label}: real wheel events scroll Sensor controls to its bottom`)
+        const bottomScroll = await getScrollPositions()
+        assertOuterScrollStable(beforeScroll, bottomScroll,
+          `${viewport.label}: scrolling to the bottom does not move the dialog or document`)
+        await page.mouse.wheel(0, 1200)
+        await layoutFrame()
+        const afterOverscroll = await getPanelMetrics()
+        const overscrollPositions = await getScrollPositions()
+        assert.equal(afterOverscroll.overscrollBehaviorY, 'contain',
+          `${viewport.label}: Sensor controls contains vertical overscroll`)
+        assert.ok(Math.abs(afterOverscroll.scrollTop - atBottom.scrollTop) <= 1,
+          `${viewport.label}: bottom overscroll keeps Sensor controls at its limit`)
+        assertOuterScrollStable(bottomScroll, overscrollPositions,
+          `${viewport.label}: bottom overscroll does not move the dialog or document`)
+        assertGeometryStable(beforeGeometry, await getGeometry(),
+          `${viewport.label}: bottom overscroll keeps the playtest window fixed`)
+        const horizontalAtBottom = await assertNoHorizontalOverflow(`${viewport.label} at bottom`)
+
+        // A wheel at the bottom can keep Chromium's native overscroll gesture
+        // active after scrollTop stops changing. Drive a real upward scroll and
+        // wait for its scrollend before assigning the exact restored position.
+        await canvas().evaluate(node => node.focus({ preventScroll: true }))
+        await controls().evaluate(node => {
+          const restore = { wheelDelivered: false, finished: false, abort: new AbortController() }
+          node.__sensorScrollRestore = restore
+          node.addEventListener('wheel', () => { restore.wheelDelivered = true },
+            { once: true, signal: restore.abort.signal })
+          node.addEventListener('scrollend', () => {
+            if (restore.wheelDelivered) restore.finished = true
+          }, { signal: restore.abort.signal })
+        })
+        try {
+          await page.mouse.wheel(0, -atBottom.scrollHeight)
+          await page.waitForFunction(() =>
+            document.querySelector('.desktop-playtest-controls')?.__sensorScrollRestore?.finished,
+          undefined, { timeout: 3000 })
+        } finally {
+          await controls().evaluate(node => {
+            node.__sensorScrollRestore?.abort.abort()
+            delete node.__sensorScrollRestore
+          })
+        }
+        await controls().evaluate(node => { node.scrollTop = 0 })
+        await frames(page)
+        await page.waitForFunction(() => document.querySelector('.desktop-playtest-controls')?.scrollTop === 0,
+          undefined, { timeout: 3000 })
+        assert.equal((await getPanelMetrics()).scrollTop, 0,
+          `${viewport.label}: Sensor controls resets to the top`)
+        const restoredPanelScroll = await getScrollPositions()
+        assertOuterScrollStable(beforeScroll, restoredPanelScroll,
+          `${viewport.label}: restoring Sensor controls does not move the dialog or document`)
+        assertGeometryStable(beforeGeometry, await getGeometry(),
+          `${viewport.label}: restoring Sensor controls keeps the playtest window fixed`)
+        checks.push({
+          viewport: { width: viewport.width, height: viewport.height,
+            ...(viewport.layoutEmulation ? { layoutEmulation: viewport.layoutEmulation } : {}) },
+          disclosure: { summary: 'Action & reach', initiallyCollapsed: true,
+            summaryFontSize,
+            openedBy: 'Enter and Space', closedBy: 'Space and Enter', canvasStable: true,
+            jumpCommands: jumpCommands.length },
+          panel: { before: panelBefore, afterWheel, atBottom, afterOverscroll,
+            horizontalBefore, horizontalAfter, horizontalAtBottom },
+          fixedGeometry: { before: beforeGeometry, afterWheel: afterWheelGeometry },
+          outerScroll: { before: beforeScroll, afterWheel: afterWheelScroll,
+            atBottom: bottomScroll, afterOverscroll: overscrollPositions, restored: restoredPanelScroll },
+          screenshot: screenshotPath,
+          passed: true,
+        })
+      }
+
+      await page.setViewportSize(originalViewport)
+      await layoutFrame()
+      await controls().evaluate((node, scrollTop) => { node.scrollTop = scrollTop }, originalScroll.panelY)
+      await page.evaluate(({ x, y }) => window.scrollTo(x, y),
+        { x: originalScroll.windowX, y: originalScroll.windowY })
+      await layoutFrame()
+      const restoredScroll = await getScrollPositions()
+      assert.equal(page.viewportSize().width, originalViewport.width)
+      assert.equal(page.viewportSize().height, originalViewport.height)
+      for (const [key, value] of Object.entries(originalScroll)) {
+        assert.equal(restoredScroll[key], value, `Restoring the original viewport restores ${key}`)
+      }
+      await showAll.setChecked(originallyShowAll)
+      return checks
+    }
     async function openPlayer() {
-      await page.getByRole('button', { name: 'Play here', exact: true }).click()
+      const playActions = page.locator('details.editor-action-play')
+      if (await playActions.getAttribute('open') == null) await playActions.locator(':scope > summary').click()
+      await playActions.getByRole('button', { name: 'On this computer', exact: true }).click()
       await waitForPlayableRuntime(page)
       const resume = dialog().getByRole('button', { name: 'Resume', exact: true })
       if (await resume.count()) await resume.click()
@@ -155,7 +471,31 @@ async function journey(browserType, name, fixtureName) {
         return state?.phase === 'playing' && !state.paused
       })
       assert.deepEqual(await page.evaluate(() => window.__sensorProbe.rooms.at(-1).document), document)
-      assert.equal(await controls().getByRole('checkbox').count(), 0, 'Ordinary controls have no enable checkbox')
+      assert.equal(await controls().getByRole('checkbox', { name: /^Enable / }).count(), 0,
+        'Ordinary controls have no legacy enable checkbox')
+      assert.equal(await controls().getByRole('checkbox', { name: 'Show all controls', exact: true }).count(), 1,
+        'Contextual controls retain the explicit Show all controls option')
+      assert.equal(await controls().getByRole('checkbox', { name: 'Show all controls', exact: true }).isChecked(), false,
+        'Each session defaults to nearby contextual controls')
+      // Keep the intentional boarding hold's focus until its readiness check.
+      if (fixtureName !== 'transport') {
+        const focus = controls().getByRole('combobox', { name: 'Focus mechanism', exact: true })
+        const focusedValue = await focus.getAttribute('value')
+        assert.notEqual(focusedValue, null)
+        const focusMark = await milestone(page, 'before-paper-focus-option')
+        await selectPaperOption(focus, focusedValue)
+        assert.equal(await focus.getAttribute('value'), focusedValue)
+        assert.equal(await focus.getAttribute('aria-expanded'), 'false')
+        await focus.press('Enter')
+        const choices = dialog().getByRole('listbox', { name: 'Focus mechanism', exact: true })
+        await choices.waitFor({ state: 'visible' })
+        await focus.press('Escape')
+        await choices.waitFor({ state: 'hidden' })
+        assert.equal((await state(page)).paused, false, 'PaperSelect Escape closes the choices while play continues')
+        assert.equal((await since(page, focusMark)).some(({ command }) =>
+          ['input', 'station', 'pause', 'selectWind'].includes(command.type)), false,
+        'Choosing the existing focus does not change runtime input ownership')
+      }
       await milestone(page, 'player-open')
     }
     async function closePlayer() {
@@ -173,16 +513,21 @@ async function journey(browserType, name, fixtureName) {
       }
     }
     async function assertResponders(source) {
+      await expandChannel(source)
       const ids = new Set(document.channels.filter(item => item.source === source).map(item => item.id))
       const targets = document.entities.filter(item => ids.has(item.binding))
       assert.equal(await channel(source).locator('.sensor-responder').count(), targets.length)
       for (const entity of targets) {
         await responder(entity.id).waitFor()
+        await expandResponder(entity.id)
+        const details = responder(entity.id).locator('.sensor-responder-action-details')
+        await details.locator('summary').click()
         if (entity.activation) await responder(entity.id).getByText(
           `Marked shore: (${entity.activation.x}, ${entity.activation.y}) · ${entity.activation.width} × ${entity.activation.height} tiles`, { exact: true }).waitFor()
         const shares = targets.filter(other => other.binding === entity.binding).length - 1
         if (shares) await responder(entity.id).getByText(
           `Shares this channel with ${shares} other object${shares === 1 ? '' : 's'}.`, { exact: true }).waitFor()
+        await details.locator('summary').click()
       }
     }
 
@@ -207,8 +552,23 @@ async function journey(browserType, name, fixtureName) {
         observer.observe(document.body, { childList: true, subtree: true, attributes: true })
       })
     }
+    const legacyMovingMechanisms = document.entities.some(entity => entity.definitionVersion === 1
+      && ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'].includes(entity.kind))
+    const undoButton = page.locator('.history-tools').getByRole('button', { name: /Undo$/ })
+    const undoTitle = await undoButton.getAttribute('title')
+    if (legacyMovingMechanisms) {
+      assert.equal(undoTitle, 'Update moving mechanisms', 'Legacy fixture has one separate editor upgrade transaction')
+      await undoButton.click()
+      await frames(page)
+      fixtureSetupActions.push('Rendered editor Undo button: Update moving mechanisms')
+    } else {
+      assert.notEqual(undoTitle, 'Update moving mechanisms', 'Current fixtures retain their normal editor entry')
+    }
     await openPlayer()
-    for (const source of [...new Set(document.channels.map(item => item.source))]) await assertResponders(source)
+    if (fixtureName === 'tilt') layoutRegression = await checkPanelScrollAcrossViewports()
+    if (fixtureName !== 'transport') {
+      for (const source of [...new Set(document.channels.map(item => item.source))]) await assertResponders(source)
+    }
 
     if (fixtureName === 'compass') {
       const beforeE = await milestone(page, 'before-E')
@@ -484,6 +844,9 @@ async function journey(browserType, name, fixtureName) {
       await page.waitForFunction(() => window.__sensorProbe.rooms.at(-1)?.last?.riddenTransport?.departureReady)
       await responder('boarding-ferry').getByText('Ready to depart · hold a direction', { exact: true }).waitFor()
       assert.equal(await controls().getByText(/Waiting for neutral/).count(), 0)
+      // Disclosure clicks transfer focus. Inspect them after releasing the
+      // intentional boarding hold, so a real blur cannot end it prematurely.
+      for (const source of [...new Set(document.channels.map(item => item.source))]) await assertResponders(source)
       await pointerHold(page, right)
       await page.waitForFunction(() => {
         const state = window.__sensorProbe.rooms.at(-1)?.last
@@ -546,20 +909,23 @@ async function journey(browserType, name, fixtureName) {
     assert.ok(apiRequests.some(request => request.path.endsWith(accountFixture.record.id)))
     await writeFile(join(evidence, `${name}-${fixtureName}-raw.json`), `${JSON.stringify({
       browser: name, fixtureName, runtimeSha256, boundary: 'Verified-owner API fixture; actual compiled Dart desktop runtime; no physical sensor claim',
-      accountTransportRequests: apiRequests, authoredDocument: document, runtime: probe,
+      accountTransportRequests: apiRequests, authoredDocument: document, runtime: probe, fixtureSetupActions, layoutRegression,
       syntheticLifecycleEvents: ['Return to editor DOM click', ...(fixtureName === 'tilt'
         ? ['pointercancel', 'window blur', 'Pause DOM click preserving hold focus']
         : fixtureName === 'transport' ? ['boarding Enter keydown/keyup via DOM'] : [])],
+      layoutInteractions: layoutRegression
+        ? ['Playwright wheel scrolling at five viewports', 'Enter/Space Action & reach keyboard toggles'] : [],
     })}\n`)
     results.push({ browser: name, fixture: fixtureName, rooms: probe.rooms.length,
       runtimeCommands: probe.rooms.reduce((count, room) => count + room.commands.length, 0),
-      milestones: probe.milestones.map(mark => mark.label), passed: true })
+      milestones: probe.milestones.map(mark => mark.label), fixtureSetupActions,
+      ...(layoutRegression ? { layoutRegression } : {}), passed: true })
     console.log(`${name}/${fixtureName}: UI controls and real compiled runtime assertions passed`)
   } catch (error) {
     if (page && !page.isClosed()) {
       await page.screenshot({ path: join(evidence, `${name}-${fixtureName}-failure.png`), fullPage: true }).catch(() => {})
       await writeFile(join(evidence, `${name}-${fixtureName}-failure.json`), JSON.stringify({
-        message: error.message, pageErrors, runtime: await page.evaluate(() => window.__sensorProbe),
+        message: error.message, pageErrors, runtime: await page.evaluate(() => window.__sensorProbe), layoutRegression,
       })).catch(() => {})
     }
     throw error

@@ -1,0 +1,3267 @@
+{
+  "suite": "theme-panel-browser-check",
+  "status": "passed",
+  "startedAt": "2026-10-04T08:52:56.413Z",
+  "sourceCommit": "f11320d597d9e547374b7c0873ad7641c93ce29a",
+  "sourcePaths": [
+    "apps/web/src/editor/Workshop.tsx",
+    "apps/web/src/editor/palette-usability.css",
+    "apps/web/src/editor/view/ThemeFields.tsx",
+    "apps/web/src/ui/PaperSelect.tsx",
+    "apps/web/src/ui/paper-select.css",
+    "apps/web/src/index.css",
+    "apps/web/src/App.tsx",
+    "apps/web/src/app-navigation.ts",
+    "apps/web/scripts/paper-select-helper.mjs",
+    "apps/web/scripts/theme-panel-browser-check.mjs"
+  ],
+  "sourceState": "Actual Vite development server served the current working tree. No npm lifecycle, generated build, API, account, or database service was started.",
+  "boundary": "Chromium and WebKit used a fictional verified author and in-memory draft transport fixture. Requests outside loopback Vite, the fixture API, blob, and data URLs were blocked.",
+  "requestedViewports": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "width": 900,
+      "height": 600
+    },
+    {
+      "width": 899,
+      "height": 600
+    }
+  ],
+  "acceptance": {
+    "disclosure": "Visible border and surface, hover, keyboard focus, disclosure indicator, native Enter/Space and pointer toggle.",
+    "adjacency": "Expanded Theme and scene panel starts no more than 8px below its button.",
+    "layout": "Expanded settings preserve a visible material area; search and categories are reachable inside palette controls at every desktop size.",
+    "scrolling": "Theme settings and materials scroll independently; short palettes use native outer wheel scrolling to reach search and categories, then native horizontal wheel and category keyboard navigation cover every category.",
+    "narrow": "Below 900px, preserve wider-screen guidance and keep the editor inert; do not interact with hidden palette controls."
+  },
+  "editorContext": "The fictional blank map exposes the first-level checklist by default. Before measuring available editor height, the checker dismisses it using its visible button and confirms the collapsed first-level toggle; no saved state or onboarding behavior changes.",
+  "browsers": [
+    {
+      "browser": "chromium",
+      "browserVersion": "153.0.8010.12",
+      "status": "passed",
+      "editorContext": {
+        "firstLevelChecklistDismissed": true
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "affordance": {
+            "disclosure": {
+              "rect": {
+                "top": 323.78125,
+                "bottom": 386.375,
+                "left": 12,
+                "right": 223,
+                "width": 211,
+                "height": 62.59375
+              },
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(34, 60, 66, 0.2)",
+              "backgroundColor": "rgb(255, 249, 237)",
+              "cursor": "pointer",
+              "arrow": "\"⌄\""
+            },
+            "hover": {
+              "active": true,
+              "backgroundColor": "rgb(240, 230, 210)",
+              "borderColor": "rgb(92, 139, 122)"
+            },
+            "pointerToggles": [
+              "true",
+              "false"
+            ],
+            "focus": {
+              "active": true,
+              "focusVisible": true,
+              "outlineWidth": "2px",
+              "outlineStyle": "solid",
+              "outlineColor": "rgb(170, 82, 80)"
+            },
+            "keyboardToggles": [
+              "true",
+              "false",
+              "true"
+            ]
+          },
+          "geometry": {
+            "button": {
+              "top": 323.78125,
+              "bottom": 386.375,
+              "height": 62.59375
+            },
+            "panel": {
+              "top": 394.375,
+              "bottom": 540,
+              "height": 145.625,
+              "gap": 8,
+              "maxHeight": "244.8px",
+              "overflowY": "auto",
+              "scrollHeight": 415,
+              "clientHeight": 144
+            },
+            "controls": {
+              "top": 317.78125,
+              "bottom": 640,
+              "height": 322.21875,
+              "scrollTop": 0,
+              "clientHeight": 321,
+              "scrollHeight": 321,
+              "overflowY": "auto"
+            },
+            "search": {
+              "top": 540,
+              "bottom": 579,
+              "height": 39,
+              "visible": true,
+              "visibleHeight": 39
+            },
+            "categories": {
+              "top": 579,
+              "bottom": 629,
+              "height": 50,
+              "visible": true,
+              "visibleHeight": 50,
+              "count": 5,
+              "scrollWidth": 501,
+              "clientWidth": 235,
+              "scrollLeft": 0
+            },
+            "materials": {
+              "top": 640,
+              "bottom": 688,
+              "height": 48,
+              "scrollHeight": 224,
+              "clientHeight": 48,
+              "scrollTop": 0,
+              "visibleHeight": 48
+            },
+            "palette": {
+              "top": 274.78125,
+              "bottom": 688,
+              "height": 413.21875
+            }
+          },
+          "scrolling": {
+            "paletteControls": {
+              "before": {
+                "top": 0,
+                "height": 321,
+                "content": 321
+              },
+              "after": {
+                "top": 0,
+                "height": 321,
+                "content": 321
+              },
+              "wheelSteps": [],
+              "visibility": {
+                "controlsBox": {
+                  "x": 0,
+                  "y": 317.78125,
+                  "width": 235,
+                  "height": 322.21875
+                },
+                "searchBox": {
+                  "x": 14,
+                  "y": 548,
+                  "width": 207,
+                  "height": 31
+                },
+                "categoriesBox": {
+                  "x": 0,
+                  "y": 579,
+                  "width": 235,
+                  "height": 50
+                },
+                "searchVisible": true,
+                "categoriesVisible": true
+              }
+            },
+            "settings": {
+              "before": {
+                "top": 0,
+                "height": 152,
+                "content": 484
+              },
+              "afterWheel": {
+                "top": 60,
+                "height": 152,
+                "content": 484
+              },
+              "outerScrollStayed": true
+            },
+            "materialList": {
+              "before": {
+                "top": 0,
+                "height": 48,
+                "content": 224
+              },
+              "afterWheel": {
+                "top": 176,
+                "height": 48,
+                "content": 224
+              },
+              "outerScrollStayed": true
+            },
+            "categories": {
+              "labels": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "pointerVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardFocus": [
+                {
+                  "label": "Building blocks / decor",
+                  "x": 64.9765625,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 0,
+                    "right": 129.953125,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 317.78125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 322.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-building",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Building blocks / decor"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Journey",
+                  "x": 162.3203125,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 132.953125,
+                    "right": 191.6875,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 317.78125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 322.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-journey",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Journey"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Hazards",
+                  "x": 205.546875,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 175.6875,
+                    "right": 235.40625,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 59.71875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 317.78125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 322.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 59.3125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 33,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Moving mechanisms",
+                  "x": 176.390625,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 117.40625,
+                    "right": 235.375,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 117.96875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 317.78125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 322.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 117.59375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 154,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Sensor stations",
+                  "x": 187.8046875,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 140.375,
+                    "right": 235.234375,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 94.859375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 317.78125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 322.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 94.625,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-station",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Sensor stations"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 252,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                }
+              ],
+              "horizontalWheel": [
+                {
+                  "before": 0,
+                  "after": 80,
+                  "deltaX": 80
+                },
+                {
+                  "before": 80,
+                  "after": 160,
+                  "deltaX": 80
+                },
+                {
+                  "before": 160,
+                  "after": 240,
+                  "deltaX": 80
+                }
+              ]
+            },
+            "searchAndCategoriesReachable": true,
+            "searchResult": "Traveller start",
+            "selectedCategory": "Building blocks / decor"
+          },
+          "selection": {
+            "theme": "alpine-gouache-v1",
+            "scene": "alpine-snow"
+          },
+          "screenshots": [
+            "chromium-1280x720.png",
+            "chromium-1280x720-scrolled.png"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "affordance": {
+            "disclosure": {
+              "rect": {
+                "top": 340.78125,
+                "bottom": 403.375,
+                "left": 12,
+                "right": 194,
+                "width": 182,
+                "height": 62.59375
+              },
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(34, 60, 66, 0.2)",
+              "backgroundColor": "rgb(255, 249, 237)",
+              "cursor": "pointer",
+              "arrow": "\"⌄\""
+            },
+            "hover": {
+              "active": true,
+              "backgroundColor": "rgb(240, 230, 210)",
+              "borderColor": "rgb(92, 139, 122)"
+            },
+            "pointerToggles": [],
+            "focus": {
+              "active": true,
+              "focusVisible": true,
+              "outlineWidth": "2px",
+              "outlineStyle": "solid",
+              "outlineColor": "rgb(170, 82, 80)"
+            },
+            "keyboardToggles": []
+          },
+          "geometry": {
+            "button": {
+              "top": 340.78125,
+              "bottom": 403.375,
+              "height": 62.59375
+            },
+            "panel": {
+              "top": 411.375,
+              "bottom": 507.375,
+              "height": 96,
+              "gap": 8,
+              "maxHeight": "195.84px",
+              "overflowY": "auto",
+              "scrollHeight": 482,
+              "clientHeight": 94
+            },
+            "controls": {
+              "top": 334.78125,
+              "bottom": 496,
+              "height": 161.21875,
+              "scrollTop": 0,
+              "clientHeight": 160,
+              "scrollHeight": 272,
+              "overflowY": "auto"
+            },
+            "search": {
+              "top": 507.375,
+              "bottom": 546.375,
+              "height": 39,
+              "visible": true,
+              "visibleHeight": 0
+            },
+            "categories": {
+              "top": 546.375,
+              "bottom": 596.375,
+              "height": 50,
+              "visible": true,
+              "visibleHeight": 0,
+              "count": 5,
+              "scrollWidth": 501,
+              "clientWidth": 206,
+              "scrollLeft": 14
+            },
+            "materials": {
+              "top": 496,
+              "bottom": 544,
+              "height": 48,
+              "scrollHeight": 224,
+              "clientHeight": 48,
+              "scrollTop": 176,
+              "visibleHeight": 48
+            },
+            "palette": {
+              "top": 291.78125,
+              "bottom": 544,
+              "height": 252.21875
+            }
+          },
+          "scrolling": {
+            "paletteControls": {
+              "before": {
+                "top": 0,
+                "height": 160,
+                "content": 272
+              },
+              "after": {
+                "top": 111,
+                "height": 160,
+                "content": 272
+              },
+              "wheelSteps": [
+                32,
+                32,
+                32,
+                32
+              ],
+              "visibility": {
+                "controlsBox": {
+                  "x": 0,
+                  "y": 334.78125,
+                  "width": 206,
+                  "height": 161.21875
+                },
+                "searchBox": {
+                  "x": 14,
+                  "y": 404.375,
+                  "width": 178,
+                  "height": 31
+                },
+                "categoriesBox": {
+                  "x": 0,
+                  "y": 435.375,
+                  "width": 206,
+                  "height": 50
+                },
+                "searchVisible": true,
+                "categoriesVisible": true
+              }
+            },
+            "settings": {
+              "before": {
+                "top": 0,
+                "height": 94,
+                "content": 482
+              },
+              "afterWheel": {
+                "top": 60,
+                "height": 94,
+                "content": 482
+              },
+              "outerScrollStayed": true
+            },
+            "materialList": {
+              "before": {
+                "top": 0,
+                "height": 48,
+                "content": 224
+              },
+              "afterWheel": {
+                "top": 176,
+                "height": 48,
+                "content": 224
+              },
+              "outerScrollStayed": true
+            },
+            "categories": {
+              "labels": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "pointerVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardFocus": [
+                {
+                  "label": "Building blocks / decor",
+                  "x": 64.9765625,
+                  "y": 459.375,
+                  "tabRect": {
+                    "left": 0,
+                    "right": 129.953125,
+                    "top": 441.375,
+                    "bottom": 477.375,
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 334.78125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 161.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-building",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Building blocks / decor"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 111,
+                    "height": 160,
+                    "content": 272
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Journey",
+                  "x": 162.3203125,
+                  "y": 459.375,
+                  "tabRect": {
+                    "left": 132.953125,
+                    "right": 191.6875,
+                    "top": 441.375,
+                    "bottom": 477.375,
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 334.78125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 161.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-journey",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Journey"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 111,
+                    "height": 160,
+                    "content": 272
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Hazards",
+                  "x": 176.546875,
+                  "y": 459.375,
+                  "tabRect": {
+                    "left": 146.6875,
+                    "right": 206.40625,
+                    "top": 441.375,
+                    "bottom": 477.375,
+                    "width": 59.71875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 334.78125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 161.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 59.3125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 111,
+                    "height": 160,
+                    "content": 272
+                  },
+                  "categoriesScroll": {
+                    "left": 62,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Moving mechanisms",
+                  "x": 147.390625,
+                  "y": 459.375,
+                  "tabRect": {
+                    "left": 88.40625,
+                    "right": 206.375,
+                    "top": 441.375,
+                    "bottom": 477.375,
+                    "width": 117.96875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 334.78125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 161.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 117.59375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 111,
+                    "height": 160,
+                    "content": 272
+                  },
+                  "categoriesScroll": {
+                    "left": 183,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Sensor stations",
+                  "x": 158.8046875,
+                  "y": 459.375,
+                  "tabRect": {
+                    "left": 111.375,
+                    "right": 206.234375,
+                    "top": 441.375,
+                    "bottom": 477.375,
+                    "width": 94.859375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 334.78125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 161.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 435.375,
+                    "bottom": 485.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 94.625,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-station",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Sensor stations"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 111,
+                    "height": 160,
+                    "content": 272
+                  },
+                  "categoriesScroll": {
+                    "left": 281,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                }
+              ],
+              "horizontalWheel": [
+                {
+                  "before": 14,
+                  "after": 94,
+                  "deltaX": 80
+                },
+                {
+                  "before": 94,
+                  "after": 174,
+                  "deltaX": 80
+                },
+                {
+                  "before": 174,
+                  "after": 254,
+                  "deltaX": 80
+                }
+              ]
+            },
+            "searchAndCategoriesReachable": true,
+            "searchResult": "Traveller start",
+            "selectedCategory": "Building blocks / decor"
+          },
+          "selection": {
+            "theme": "alpine-gouache-v1",
+            "scene": "alpine-snow"
+          },
+          "screenshots": [
+            "chromium-1024x576.png",
+            "chromium-1024x576-scrolled.png"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "affordance": {
+            "disclosure": {
+              "rect": {
+                "top": 332.78125,
+                "bottom": 412.375,
+                "left": 12,
+                "right": 165,
+                "width": 153,
+                "height": 79.59375
+              },
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(34, 60, 66, 0.2)",
+              "backgroundColor": "rgb(255, 249, 237)",
+              "cursor": "pointer",
+              "arrow": "\"⌄\""
+            },
+            "hover": {
+              "active": true,
+              "backgroundColor": "rgb(240, 230, 210)",
+              "borderColor": "rgb(92, 139, 122)"
+            },
+            "pointerToggles": [],
+            "focus": {
+              "active": true,
+              "focusVisible": true,
+              "outlineWidth": "2px",
+              "outlineStyle": "solid",
+              "outlineColor": "rgb(170, 82, 80)"
+            },
+            "keyboardToggles": []
+          },
+          "geometry": {
+            "button": {
+              "top": 332.78125,
+              "bottom": 412.375,
+              "height": 79.59375
+            },
+            "panel": {
+              "top": 420.375,
+              "bottom": 516.375,
+              "height": 96,
+              "gap": 8,
+              "maxHeight": "204px",
+              "overflowY": "auto",
+              "scrollHeight": 539,
+              "clientHeight": 94
+            },
+            "controls": {
+              "top": 326.78125,
+              "bottom": 520,
+              "height": 193.21875,
+              "scrollTop": 0,
+              "clientHeight": 192,
+              "scrollHeight": 289,
+              "overflowY": "auto"
+            },
+            "search": {
+              "top": 516.375,
+              "bottom": 555.375,
+              "height": 39,
+              "visible": true,
+              "visibleHeight": 3.625
+            },
+            "categories": {
+              "top": 555.375,
+              "bottom": 605.375,
+              "height": 50,
+              "visible": true,
+              "visibleHeight": 0,
+              "count": 5,
+              "scrollWidth": 501,
+              "clientWidth": 177,
+              "scrollLeft": 14
+            },
+            "materials": {
+              "top": 520,
+              "bottom": 568,
+              "height": 48,
+              "scrollHeight": 236,
+              "clientHeight": 48,
+              "scrollTop": 173,
+              "visibleHeight": 48
+            },
+            "palette": {
+              "top": 283.78125,
+              "bottom": 568,
+              "height": 284.21875
+            }
+          },
+          "scrolling": {
+            "paletteControls": {
+              "before": {
+                "top": 0,
+                "height": 192,
+                "content": 289
+              },
+              "after": {
+                "top": 96,
+                "height": 192,
+                "content": 289
+              },
+              "wheelSteps": [
+                32,
+                32,
+                32
+              ],
+              "visibility": {
+                "controlsBox": {
+                  "x": 0,
+                  "y": 326.78125,
+                  "width": 177,
+                  "height": 193.21875
+                },
+                "searchBox": {
+                  "x": 10,
+                  "y": 428.375,
+                  "width": 157,
+                  "height": 31
+                },
+                "categoriesBox": {
+                  "x": 0,
+                  "y": 459.375,
+                  "width": 177,
+                  "height": 50
+                },
+                "searchVisible": true,
+                "categoriesVisible": true
+              }
+            },
+            "settings": {
+              "before": {
+                "top": 0,
+                "height": 94,
+                "content": 539
+              },
+              "afterWheel": {
+                "top": 60,
+                "height": 94,
+                "content": 539
+              },
+              "outerScrollStayed": true
+            },
+            "materialList": {
+              "before": {
+                "top": 0,
+                "height": 48,
+                "content": 236
+              },
+              "afterWheel": {
+                "top": 188,
+                "height": 48,
+                "content": 236
+              },
+              "outerScrollStayed": true
+            },
+            "categories": {
+              "labels": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "pointerVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardFocus": [
+                {
+                  "label": "Building blocks / decor",
+                  "x": 64.9765625,
+                  "y": 483.375,
+                  "tabRect": {
+                    "left": 0,
+                    "right": 129.953125,
+                    "top": 465.375,
+                    "bottom": 501.375,
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 326.78125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 193.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-building",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Building blocks / decor"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 289
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Journey",
+                  "x": 147.3203125,
+                  "y": 483.375,
+                  "tabRect": {
+                    "left": 117.953125,
+                    "right": 176.6875,
+                    "top": 465.375,
+                    "bottom": 501.375,
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 326.78125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 193.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-journey",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Journey"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 289
+                  },
+                  "categoriesScroll": {
+                    "left": 29,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Hazards",
+                  "x": 147.546875,
+                  "y": 483.375,
+                  "tabRect": {
+                    "left": 117.6875,
+                    "right": 177.40625,
+                    "top": 465.375,
+                    "bottom": 501.375,
+                    "width": 59.71875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 326.78125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 193.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 59.3125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 289
+                  },
+                  "categoriesScroll": {
+                    "left": 91,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Moving mechanisms",
+                  "x": 118.390625,
+                  "y": 483.375,
+                  "tabRect": {
+                    "left": 59.40625,
+                    "right": 177.375,
+                    "top": 465.375,
+                    "bottom": 501.375,
+                    "width": 117.96875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 326.78125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 193.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 117.59375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 289
+                  },
+                  "categoriesScroll": {
+                    "left": 212,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Sensor stations",
+                  "x": 129.8046875,
+                  "y": 483.375,
+                  "tabRect": {
+                    "left": 82.375,
+                    "right": 177.234375,
+                    "top": 465.375,
+                    "bottom": 501.375,
+                    "width": 94.859375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 326.78125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 193.21875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 459.375,
+                    "bottom": 509.375
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 94.625,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-station",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Sensor stations"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 289
+                  },
+                  "categoriesScroll": {
+                    "left": 310,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                }
+              ],
+              "horizontalWheel": [
+                {
+                  "before": 14,
+                  "after": 94,
+                  "deltaX": 80
+                },
+                {
+                  "before": 94,
+                  "after": 174,
+                  "deltaX": 80
+                },
+                {
+                  "before": 174,
+                  "after": 254,
+                  "deltaX": 80
+                },
+                {
+                  "before": 254,
+                  "after": 324,
+                  "deltaX": 80
+                }
+              ]
+            },
+            "searchAndCategoriesReachable": true,
+            "searchResult": "Traveller start",
+            "selectedCategory": "Building blocks / decor"
+          },
+          "selection": {
+            "theme": "alpine-gouache-v1",
+            "scene": "alpine-snow"
+          },
+          "screenshots": [
+            "chromium-900x600.png",
+            "chromium-900x600-scrolled.png"
+          ]
+        }
+      ],
+      "narrow": {
+        "viewport": {
+          "width": 899,
+          "height": 600
+        },
+        "guidanceVisible": true,
+        "guidanceText": "YOUR WORKING DRAFT IS STILL OPEN · Theme panel browser checkContinue editing on a wider screen.The Workshop needs at least 900px of viewport width for its palette, map and inspector. Widen this window or use a desktop browser to continue. Your current draft, selection and edit history stay here.Use the navigation above to return to your stages or account. Unsaved work is checked before leaving.",
+        "editorInert": true,
+        "editorDisplay": "none",
+        "paletteVisible": false,
+        "screenshot": "chromium-899x600-guidance.png"
+      },
+      "pageErrors": [],
+      "blockedRequests": []
+    },
+    {
+      "browser": "webkit",
+      "browserVersion": "26.6",
+      "status": "passed",
+      "editorContext": {
+        "firstLevelChecklistDismissed": true
+      },
+      "viewports": [
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "affordance": {
+            "disclosure": {
+              "rect": {
+                "top": 324.3125,
+                "bottom": 386.90625,
+                "left": 12,
+                "right": 223,
+                "width": 211,
+                "height": 62.59375
+              },
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(34, 60, 66, 0.2)",
+              "backgroundColor": "rgb(255, 249, 237)",
+              "cursor": "pointer",
+              "arrow": "\"⌄\""
+            },
+            "hover": {
+              "active": true,
+              "backgroundColor": "rgb(240, 230, 210)",
+              "borderColor": "rgb(92, 139, 122)"
+            },
+            "pointerToggles": [
+              "true",
+              "false"
+            ],
+            "focus": {
+              "active": true,
+              "focusVisible": true,
+              "outlineWidth": "2px",
+              "outlineStyle": "solid",
+              "outlineColor": "rgb(170, 82, 80)"
+            },
+            "keyboardToggles": [
+              "true",
+              "false",
+              "true"
+            ]
+          },
+          "geometry": {
+            "button": {
+              "top": 324.3125,
+              "bottom": 386.90625,
+              "height": 62.59375
+            },
+            "panel": {
+              "top": 394.90625,
+              "bottom": 534,
+              "height": 139.09375,
+              "gap": 8,
+              "maxHeight": "244.800003px",
+              "overflowY": "auto",
+              "scrollHeight": 415,
+              "clientHeight": 137
+            },
+            "controls": {
+              "top": 318.3125,
+              "bottom": 640,
+              "height": 321.6875,
+              "scrollTop": 0,
+              "clientHeight": 321,
+              "scrollHeight": 321,
+              "overflowY": "auto"
+            },
+            "search": {
+              "top": 534,
+              "bottom": 579,
+              "height": 45,
+              "visible": true,
+              "visibleHeight": 45
+            },
+            "categories": {
+              "top": 579,
+              "bottom": 629,
+              "height": 50,
+              "visible": true,
+              "visibleHeight": 50,
+              "count": 5,
+              "scrollWidth": 501,
+              "clientWidth": 235,
+              "scrollLeft": 0
+            },
+            "materials": {
+              "top": 640,
+              "bottom": 688,
+              "height": 48,
+              "scrollHeight": 224,
+              "clientHeight": 48,
+              "scrollTop": 0,
+              "visibleHeight": 48
+            },
+            "palette": {
+              "top": 275.3125,
+              "bottom": 688,
+              "height": 412.6875
+            }
+          },
+          "scrolling": {
+            "paletteControls": {
+              "before": {
+                "top": 0,
+                "height": 321,
+                "content": 321
+              },
+              "after": {
+                "top": 0,
+                "height": 321,
+                "content": 321
+              },
+              "wheelSteps": [],
+              "visibility": {
+                "controlsBox": {
+                  "x": 0,
+                  "y": 318.3125,
+                  "width": 235,
+                  "height": 321.6875
+                },
+                "searchBox": {
+                  "x": 14,
+                  "y": 542,
+                  "width": 207,
+                  "height": 37
+                },
+                "categoriesBox": {
+                  "x": 0,
+                  "y": 579,
+                  "width": 235,
+                  "height": 50
+                },
+                "searchVisible": true,
+                "categoriesVisible": true
+              }
+            },
+            "settings": {
+              "before": {
+                "top": 0,
+                "height": 146,
+                "content": 484
+              },
+              "afterWheel": {
+                "top": 60,
+                "height": 146,
+                "content": 484
+              },
+              "outerScrollStayed": true
+            },
+            "materialList": {
+              "before": {
+                "top": 0,
+                "height": 48,
+                "content": 224
+              },
+              "afterWheel": {
+                "top": 176,
+                "height": 48,
+                "content": 224
+              },
+              "outerScrollStayed": true
+            },
+            "categories": {
+              "labels": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "pointerVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardFocus": [
+                {
+                  "label": "Building blocks / decor",
+                  "x": 64.9765625,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 0,
+                    "right": 129.953125,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 318.3125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 321.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-building",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Building blocks / decor"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Journey",
+                  "x": 162.3203125,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 132.953125,
+                    "right": 191.6875,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 318.3125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 321.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-journey",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Journey"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Hazards",
+                  "x": 205.546875,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 175.6875,
+                    "right": 235.40625,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 59.71875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 318.3125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 321.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 59.3125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 33,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Moving mechanisms",
+                  "x": 176.390625,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 117.40625,
+                    "right": 235.375,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 117.96875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 318.3125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 321.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 117.59375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 154,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Sensor stations",
+                  "x": 187.8046875,
+                  "y": 603,
+                  "tabRect": {
+                    "left": 140.375,
+                    "right": 235.234375,
+                    "top": 585,
+                    "bottom": 621,
+                    "width": 94.859375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629,
+                    "width": 235,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 318.3125,
+                    "bottom": 640,
+                    "width": 235,
+                    "height": 321.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 235,
+                    "top": 579,
+                    "bottom": 629
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 94.625,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-station",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Sensor stations"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 0,
+                    "height": 321,
+                    "content": 321
+                  },
+                  "categoriesScroll": {
+                    "left": 252,
+                    "clientWidth": 235,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                }
+              ],
+              "horizontalWheel": [
+                {
+                  "before": 0,
+                  "after": 80,
+                  "deltaX": 80
+                },
+                {
+                  "before": 80,
+                  "after": 160,
+                  "deltaX": 80
+                },
+                {
+                  "before": 160,
+                  "after": 240,
+                  "deltaX": 80
+                }
+              ]
+            },
+            "searchAndCategoriesReachable": true,
+            "searchResult": "Traveller start",
+            "selectedCategory": "Building blocks / decor"
+          },
+          "selection": {
+            "theme": "alpine-gouache-v1",
+            "scene": "alpine-snow"
+          },
+          "screenshots": [
+            "webkit-1280x720.png",
+            "webkit-1280x720-scrolled.png"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1024,
+            "height": 576
+          },
+          "affordance": {
+            "disclosure": {
+              "rect": {
+                "top": 341.3125,
+                "bottom": 403.90625,
+                "left": 12,
+                "right": 194,
+                "width": 182,
+                "height": 62.59375
+              },
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(34, 60, 66, 0.2)",
+              "backgroundColor": "rgb(255, 249, 237)",
+              "cursor": "pointer",
+              "arrow": "\"⌄\""
+            },
+            "hover": {
+              "active": true,
+              "backgroundColor": "rgb(240, 230, 210)",
+              "borderColor": "rgb(92, 139, 122)"
+            },
+            "pointerToggles": [],
+            "focus": {
+              "active": true,
+              "focusVisible": true,
+              "outlineWidth": "2px",
+              "outlineStyle": "solid",
+              "outlineColor": "rgb(170, 82, 80)"
+            },
+            "keyboardToggles": []
+          },
+          "geometry": {
+            "button": {
+              "top": 341.3125,
+              "bottom": 403.90625,
+              "height": 62.59375
+            },
+            "panel": {
+              "top": 411.90625,
+              "bottom": 507.90625,
+              "height": 96,
+              "gap": 8,
+              "maxHeight": "195.839996px",
+              "overflowY": "auto",
+              "scrollHeight": 482,
+              "clientHeight": 94
+            },
+            "controls": {
+              "top": 335.3125,
+              "bottom": 496,
+              "height": 160.6875,
+              "scrollTop": 0,
+              "clientHeight": 160,
+              "scrollHeight": 278,
+              "overflowY": "auto"
+            },
+            "search": {
+              "top": 507.90625,
+              "bottom": 552.90625,
+              "height": 45,
+              "visible": true,
+              "visibleHeight": 0
+            },
+            "categories": {
+              "top": 552.90625,
+              "bottom": 602.90625,
+              "height": 50,
+              "visible": true,
+              "visibleHeight": 0,
+              "count": 5,
+              "scrollWidth": 501,
+              "clientWidth": 206,
+              "scrollLeft": 14
+            },
+            "materials": {
+              "top": 496,
+              "bottom": 544,
+              "height": 48,
+              "scrollHeight": 224,
+              "clientHeight": 48,
+              "scrollTop": 175,
+              "visibleHeight": 48
+            },
+            "palette": {
+              "top": 292.3125,
+              "bottom": 544,
+              "height": 251.6875
+            }
+          },
+          "scrolling": {
+            "paletteControls": {
+              "before": {
+                "top": 0,
+                "height": 160,
+                "content": 278
+              },
+              "after": {
+                "top": 118,
+                "height": 160,
+                "content": 278
+              },
+              "wheelSteps": [
+                32,
+                32,
+                32,
+                32
+              ],
+              "visibility": {
+                "controlsBox": {
+                  "x": 0,
+                  "y": 335.3125,
+                  "width": 206,
+                  "height": 160.6875
+                },
+                "searchBox": {
+                  "x": 14,
+                  "y": 397.90625,
+                  "width": 178,
+                  "height": 37
+                },
+                "categoriesBox": {
+                  "x": 0,
+                  "y": 434.90625,
+                  "width": 206,
+                  "height": 50
+                },
+                "searchVisible": true,
+                "categoriesVisible": true
+              }
+            },
+            "settings": {
+              "before": {
+                "top": 0,
+                "height": 94,
+                "content": 482
+              },
+              "afterWheel": {
+                "top": 60,
+                "height": 94,
+                "content": 482
+              },
+              "outerScrollStayed": true
+            },
+            "materialList": {
+              "before": {
+                "top": 0,
+                "height": 48,
+                "content": 224
+              },
+              "afterWheel": {
+                "top": 176,
+                "height": 48,
+                "content": 224
+              },
+              "outerScrollStayed": true
+            },
+            "categories": {
+              "labels": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "pointerVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardFocus": [
+                {
+                  "label": "Building blocks / decor",
+                  "x": 64.9765625,
+                  "y": 458.90625,
+                  "tabRect": {
+                    "left": 0,
+                    "right": 129.953125,
+                    "top": 440.90625,
+                    "bottom": 476.90625,
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 335.3125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 160.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-building",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Building blocks / decor"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 118,
+                    "height": 160,
+                    "content": 278
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Journey",
+                  "x": 162.3203125,
+                  "y": 458.90625,
+                  "tabRect": {
+                    "left": 132.953125,
+                    "right": 191.6875,
+                    "top": 440.90625,
+                    "bottom": 476.90625,
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 335.3125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 160.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-journey",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Journey"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 118,
+                    "height": 160,
+                    "content": 278
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Hazards",
+                  "x": 176.546875,
+                  "y": 458.90625,
+                  "tabRect": {
+                    "left": 146.6875,
+                    "right": 206.40625,
+                    "top": 440.90625,
+                    "bottom": 476.90625,
+                    "width": 59.71875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 335.3125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 160.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 59.3125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 118,
+                    "height": 160,
+                    "content": 278
+                  },
+                  "categoriesScroll": {
+                    "left": 62,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Moving mechanisms",
+                  "x": 147.390625,
+                  "y": 458.90625,
+                  "tabRect": {
+                    "left": 88.40625,
+                    "right": 206.375,
+                    "top": 440.90625,
+                    "bottom": 476.90625,
+                    "width": 117.96875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 335.3125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 160.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 117.59375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 118,
+                    "height": 160,
+                    "content": 278
+                  },
+                  "categoriesScroll": {
+                    "left": 183,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Sensor stations",
+                  "x": 158.8046875,
+                  "y": 458.90625,
+                  "tabRect": {
+                    "left": 111.375,
+                    "right": 206.234375,
+                    "top": 440.90625,
+                    "bottom": 476.90625,
+                    "width": 94.859375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625,
+                    "width": 206,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 335.3125,
+                    "bottom": 496,
+                    "width": 206,
+                    "height": 160.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 206,
+                    "top": 434.90625,
+                    "bottom": 484.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 94.625,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-station",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Sensor stations"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 118,
+                    "height": 160,
+                    "content": 278
+                  },
+                  "categoriesScroll": {
+                    "left": 281,
+                    "clientWidth": 206,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                }
+              ],
+              "horizontalWheel": [
+                {
+                  "before": 14,
+                  "after": 94,
+                  "deltaX": 80
+                },
+                {
+                  "before": 94,
+                  "after": 174,
+                  "deltaX": 80
+                },
+                {
+                  "before": 174,
+                  "after": 254,
+                  "deltaX": 80
+                }
+              ]
+            },
+            "searchAndCategoriesReachable": true,
+            "searchResult": "Traveller start",
+            "selectedCategory": "Building blocks / decor"
+          },
+          "selection": {
+            "theme": "alpine-gouache-v1",
+            "scene": "alpine-snow"
+          },
+          "screenshots": [
+            "webkit-1024x576.png",
+            "webkit-1024x576-scrolled.png"
+          ]
+        },
+        {
+          "viewport": {
+            "width": 900,
+            "height": 600
+          },
+          "affordance": {
+            "disclosure": {
+              "rect": {
+                "top": 333.3125,
+                "bottom": 412.90625,
+                "left": 12,
+                "right": 165,
+                "width": 153,
+                "height": 79.59375
+              },
+              "borderWidth": "1px",
+              "borderStyle": "solid",
+              "borderColor": "rgba(34, 60, 66, 0.2)",
+              "backgroundColor": "rgb(255, 249, 237)",
+              "cursor": "pointer",
+              "arrow": "\"⌄\""
+            },
+            "hover": {
+              "active": true,
+              "backgroundColor": "rgb(240, 230, 210)",
+              "borderColor": "rgb(92, 139, 122)"
+            },
+            "pointerToggles": [],
+            "focus": {
+              "active": true,
+              "focusVisible": true,
+              "outlineWidth": "2px",
+              "outlineStyle": "solid",
+              "outlineColor": "rgb(170, 82, 80)"
+            },
+            "keyboardToggles": []
+          },
+          "geometry": {
+            "button": {
+              "top": 333.3125,
+              "bottom": 412.90625,
+              "height": 79.59375
+            },
+            "panel": {
+              "top": 420.90625,
+              "bottom": 516.90625,
+              "height": 96,
+              "gap": 8,
+              "maxHeight": "204px",
+              "overflowY": "auto",
+              "scrollHeight": 539,
+              "clientHeight": 94
+            },
+            "controls": {
+              "top": 327.3125,
+              "bottom": 520,
+              "height": 192.6875,
+              "scrollTop": 0,
+              "clientHeight": 192,
+              "scrollHeight": 295,
+              "overflowY": "auto"
+            },
+            "search": {
+              "top": 516.90625,
+              "bottom": 561.90625,
+              "height": 45,
+              "visible": true,
+              "visibleHeight": 3.09375
+            },
+            "categories": {
+              "top": 561.90625,
+              "bottom": 611.90625,
+              "height": 50,
+              "visible": true,
+              "visibleHeight": 0,
+              "count": 5,
+              "scrollWidth": 501,
+              "clientWidth": 177,
+              "scrollLeft": 14
+            },
+            "materials": {
+              "top": 520,
+              "bottom": 568,
+              "height": 48,
+              "scrollHeight": 236,
+              "clientHeight": 48,
+              "scrollTop": 172,
+              "visibleHeight": 48
+            },
+            "palette": {
+              "top": 284.3125,
+              "bottom": 568,
+              "height": 283.6875
+            }
+          },
+          "scrolling": {
+            "paletteControls": {
+              "before": {
+                "top": 0,
+                "height": 192,
+                "content": 295
+              },
+              "after": {
+                "top": 96,
+                "height": 192,
+                "content": 295
+              },
+              "wheelSteps": [
+                32,
+                32,
+                32
+              ],
+              "visibility": {
+                "controlsBox": {
+                  "x": 0,
+                  "y": 327.3125,
+                  "width": 177,
+                  "height": 192.6875
+                },
+                "searchBox": {
+                  "x": 10,
+                  "y": 428.90625,
+                  "width": 157,
+                  "height": 37
+                },
+                "categoriesBox": {
+                  "x": 0,
+                  "y": 465.90625,
+                  "width": 177,
+                  "height": 50
+                },
+                "searchVisible": true,
+                "categoriesVisible": true
+              }
+            },
+            "settings": {
+              "before": {
+                "top": 0,
+                "height": 94,
+                "content": 539
+              },
+              "afterWheel": {
+                "top": 60,
+                "height": 94,
+                "content": 539
+              },
+              "outerScrollStayed": true
+            },
+            "materialList": {
+              "before": {
+                "top": 0,
+                "height": 48,
+                "content": 236
+              },
+              "afterWheel": {
+                "top": 188,
+                "height": 48,
+                "content": 236
+              },
+              "outerScrollStayed": true
+            },
+            "categories": {
+              "labels": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "pointerVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardVisited": [
+                "Building blocks / decor",
+                "Journey",
+                "Hazards",
+                "Moving mechanisms",
+                "Sensor stations"
+              ],
+              "keyboardFocus": [
+                {
+                  "label": "Building blocks / decor",
+                  "x": 64.9765625,
+                  "y": 489.90625,
+                  "tabRect": {
+                    "left": 0,
+                    "right": 129.953125,
+                    "top": 471.90625,
+                    "bottom": 507.90625,
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 327.3125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 192.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 129.953125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-building",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Building blocks / decor"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 295
+                  },
+                  "categoriesScroll": {
+                    "left": 14,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Journey",
+                  "x": 147.3203125,
+                  "y": 489.90625,
+                  "tabRect": {
+                    "left": 117.953125,
+                    "right": 176.6875,
+                    "top": 471.90625,
+                    "bottom": 507.90625,
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 327.3125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 192.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 58.734375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-journey",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Journey"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 295
+                  },
+                  "categoriesScroll": {
+                    "left": 29,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Hazards",
+                  "x": 147.546875,
+                  "y": 489.90625,
+                  "tabRect": {
+                    "left": 117.6875,
+                    "right": 177.40625,
+                    "top": 471.90625,
+                    "bottom": 507.90625,
+                    "width": 59.71875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 327.3125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 192.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 59.3125,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 295
+                  },
+                  "categoriesScroll": {
+                    "left": 91,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Moving mechanisms",
+                  "x": 118.390625,
+                  "y": 489.90625,
+                  "tabRect": {
+                    "left": 59.40625,
+                    "right": 177.375,
+                    "top": 471.90625,
+                    "bottom": 507.90625,
+                    "width": 117.96875,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 327.3125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 192.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 117.59375,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 295
+                  },
+                  "categoriesScroll": {
+                    "left": 212,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                },
+                {
+                  "label": "Sensor stations",
+                  "x": 129.8046875,
+                  "y": 489.90625,
+                  "tabRect": {
+                    "left": 82.375,
+                    "right": 177.234375,
+                    "top": 471.90625,
+                    "bottom": 507.90625,
+                    "width": 94.859375,
+                    "height": 36
+                  },
+                  "rowRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625,
+                    "width": 177,
+                    "height": 50
+                  },
+                  "controlsRect": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 327.3125,
+                    "bottom": 520,
+                    "width": 177,
+                    "height": 192.6875
+                  },
+                  "clip": {
+                    "left": 0,
+                    "right": 177,
+                    "top": 465.90625,
+                    "bottom": 515.90625
+                  },
+                  "centerVisible": true,
+                  "fullyVisible": true,
+                  "visibleIntersection": {
+                    "width": 94.625,
+                    "height": 36
+                  },
+                  "hitAtCenter": {
+                    "tag": "BUTTON",
+                    "id": "palette-tab-station",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Sensor stations"
+                  },
+                  "hitIsTab": true,
+                  "focusVisible": true,
+                  "controlsScroll": {
+                    "top": 96,
+                    "height": 192,
+                    "content": 295
+                  },
+                  "categoriesScroll": {
+                    "left": 310,
+                    "clientWidth": 177,
+                    "scrollWidth": 501,
+                    "overflowX": "auto"
+                  }
+                }
+              ],
+              "horizontalWheel": [
+                {
+                  "before": 14,
+                  "after": 94,
+                  "deltaX": 80
+                },
+                {
+                  "before": 94,
+                  "after": 174,
+                  "deltaX": 80
+                },
+                {
+                  "before": 174,
+                  "after": 254,
+                  "deltaX": 80
+                },
+                {
+                  "before": 254,
+                  "after": 324,
+                  "deltaX": 80
+                }
+              ]
+            },
+            "searchAndCategoriesReachable": true,
+            "searchResult": "Traveller start",
+            "selectedCategory": "Building blocks / decor"
+          },
+          "selection": {
+            "theme": "alpine-gouache-v1",
+            "scene": "alpine-snow"
+          },
+          "screenshots": [
+            "webkit-900x600.png",
+            "webkit-900x600-scrolled.png"
+          ]
+        }
+      ],
+      "narrow": {
+        "viewport": {
+          "width": 899,
+          "height": 600
+        },
+        "guidanceVisible": true,
+        "guidanceText": "YOUR WORKING DRAFT IS STILL OPEN · Theme panel browser checkContinue editing on a wider screen.The Workshop needs at least 900px of viewport width for its palette, map and inspector. Widen this window or use a desktop browser to continue. Your current draft, selection and edit history stay here.Use the navigation above to return to your stages or account. Unsaved work is checked before leaving.",
+        "editorInert": true,
+        "editorDisplay": "none",
+        "paletteVisible": false,
+        "screenshot": "webkit-899x600-guidance.png"
+      },
+      "pageErrors": [],
+      "blockedRequests": []
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
+    "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
+    "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
+    "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
+    "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53",
+    "apps/web/src/index.css": "947aa4ce6f562f334d3c4a85b906cd12ffa2c5820b8a4e17c3b76a7650f34c3b",
+    "apps/web/src/App.tsx": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
+    "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
+    "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
+    "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079"
+  },
+  "viteOrigin": "http://127.0.0.1:5304",
+  "sourceSha256After": {
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
+    "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
+    "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
+    "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
+    "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53",
+    "apps/web/src/index.css": "947aa4ce6f562f334d3c4a85b906cd12ffa2c5820b8a4e17c3b76a7650f34c3b",
+    "apps/web/src/App.tsx": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
+    "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
+    "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
+    "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079"
+  },
+  "completedAt": "2026-10-04T08:53:20.156Z",
+  "updatedAt": "2026-10-04T08:53:20.156Z"
+}

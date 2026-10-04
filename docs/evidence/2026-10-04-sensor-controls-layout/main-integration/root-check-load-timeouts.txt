@@ -1,0 +1,383 @@
+
+> @journalocracy/root@0.0.0 check
+> npm run test:local-services && npm run check:art && npm run check:alpine && npm run check:round-door && npm run check:chapter-audio && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 test:local-services
+> node --test scripts/local-services.test.mjs
+
+✔ starter lock accepts matching process identity without service environment markers (2.2885ms)
+✔ a second acquire rejects a live startup lock without deleting or replacing it (1.001709ms)
+✔ a stale lock fails closed without unlinking or replacing the observed file (0.531125ms)
+✔ stale, foreign-checkout, and lookalike starter identities are rejected (0.513416ms)
+✔ ordinary service identity still requires matching run and kind markers (0.662042ms)
+✔ stopped prior state remains recoverable under the current starter lock; running state is reusable (0.689ms)
+✔ start rechecks state after acquiring the lock and releases the lock on the reuse path (1.187917ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.045166
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check && python3 scripts/generate-wanderfold-mobile-art.py --check && node scripts/check-chapter-cue-art.mjs && node scripts/glowworm/build-art.mjs --check
+
+Verified 78 shared sprites, 82 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 21 brand files; legacy light-cradle, Web wanderfold-open-book.
+Verified 22 Wanderfold Mobile exports and three source masters.
+Verified 3 original gouache masters and 32 bounded sprite frames.
+Checked 23 gouache images and 99 sprite rectangles to both clients.
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-mountain-modules.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 99 masters / 123 frames
+apps/web/public/art/alpine/: 20 masters / 97 frames
+Checked 109 alpine masters and 123 source frames; only current assets and composition inputs are retained.
+Checked 20 frozen mountain modules; opaque seams and decoded budgets verified.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+> @journalocracy/root@0.0.0 check:round-door
+> npm run build --workspace @journalocracy/contracts && node scripts/round-door/build-art.mjs --check && node scripts/round-door/build-level.mjs --check && python3 scripts/round-door/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/round-door/: 31 masters / 143 sprites
+apps/web/public/art/round-door/: 16 masters / 88 sprites
+Checked seven bounded round-door regions, two workshop examples and Chapter 5-4.
+Verified two original 12-second mono PCM loops.
+Verified original two-second echo answer.
+
+> @journalocracy/root@0.0.0 check:chapter-audio
+> python3 scripts/chapter5-feedback/build-audio.py --check && python3 scripts/scenic/build-audio.py --check && node art/glowworm-cavern/p2-audio/generate.mjs --check && python3 scripts/chapter5-feedback/balance-backgrounds.py --check
+
+Verified 41 original PCM assets, 28 scene routes, 17 checkpoint melodies and 12 distinct interaction melodies.
+Verified 9 regional loops, 3 effects and the unchanged original accordion/guitar duet.
+PASS: peaceful cave music/droplets, manifest, loop boundary and transient budget
+Verified 29 background assets across 30 routes; target -46.0 LUFS, First Snow trim -2 dB.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+
+
+> @journalocracy/root@0.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretypecheck
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 typecheck
+> tsc -b --pretty false
+
+
+> @journalocracy/api@0.0.0 pretypecheck
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 183ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/contracts@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/root@0.0.0 test
+> npm run test --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/947e/project-implementation-journalocracy/apps/web
+
+ ❯ src/learn/WorkshopGuide.test.tsx (2 tests | 2 failed) 31787ms
+     × retains canvas DOM, map, selection, history, palette search and pending dimensions after navigation and Escape 6505ms
+     × routes palette, selected mechanism, sensor and save help to the matching topic 25279ms
+ ❯ src/editor/Workshop.test.tsx (62 tests | 3 failed) 90146ms
+     × keeps the pack palette consistent across scenes and offers only clearing for old Paper decoration 17829ms
+     × previews blockers and paint removal and commits a conversion with one undo 8179ms
+     × preserves a legacy Alpine scene and dimensions until adoption or New sheet 23147ms
+ ❯ src/editor/WorkshopConnection.test.tsx (3 tests | 1 failed) 9770ms
+   × connects from the real source inspector after canvas picking and requires explicit confirmation 5529ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/learn/WorkshopGuide.test.tsx > contextual guide retains Workshop state > retains canvas DOM, map, selection, history, palette search and pending dimensions after navigation and Escape
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/learn/WorkshopGuide.test.tsx:19:3
+     17| }
+     18| describe('contextual guide retains Workshop state', () => {
+     19|   it('retains canvas DOM, map, selection, history, palette search and …
+       |   ^
+     20|     const model = open(); let id = ''
+     21|     act(() => { id = model.place('foldingBridge', { x: 10, y: 10 }); m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/learn/WorkshopGuide.test.tsx > contextual guide retains Workshop state > routes palette, selected mechanism, sensor and save help to the matching topic
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/learn/WorkshopGuide.test.tsx:36:3
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/editor/Workshop.test.tsx > theme and scene authoring > keeps the pack palette consistent across scenes and offers only clearing for old Paper decoration
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/Workshop.test.tsx:1021:3
+    1019|
+    1020| describe('theme and scene authoring', () => {
+    1021|   it('keeps the pack palette consistent across scenes and offers only …
+       |   ^
+    1022|     const source = new EditorModel(blankSheet())
+    1023|     source.paint([{ x: 1, y: 1 }], { layer: 'back', value: 'star' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/editor/Workshop.test.tsx > theme and scene authoring > previews blockers and paint removal and commits a conversion with one undo
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/Workshop.test.tsx:1046:3
+    1044|   })
+    1045|
+    1046|   it('previews blockers and paint removal and commits a conversion wit…
+       |   ^
+    1047|     const source = new EditorModel(blankSheet())
+    1048|     source.resize(64, 18)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/editor/Workshop.test.tsx > theme and scene authoring > preserves a legacy Alpine scene and dimensions until adoption or New sheet
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/Workshop.test.tsx:1074:3
+    1072|   })
+    1073|
+    1074|   it('preserves a legacy Alpine scene and dimensions until adoption or…
+       |   ^
+    1075|     const legacy = blankThemeSheet('Legacy wide map', { assetPackId: '…
+    1076|     const { model } = open(legacy)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/editor/WorkshopConnection.test.tsx > connects from the real source inspector after canvas picking and requires explicit confirmation
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/editor/WorkshopConnection.test.tsx:40:1
+     38| }
+     39|
+     40| it('connects from the real source inspector after canvas picking and r…
+       | ^
+     41|   const model = open()
+     42|   chooseComponent('Resonance stone'); clickCell(4, 8)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 97 passed (100)
+      Tests  6 failed | 1266 passed (1272)
+   Start at  21:19:30
+   Duration  233.14s (transform 5.78s, setup 17.77s, import 25.65s, tests 243.48s, environment 150.51s)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/LITC/.codex/worktrees/947e/project-implementation-journalocracy/apps/web
+npm error workspace @journalocracy/web@0.0.0
+npm error location /Users/LITC/.codex/worktrees/947e/project-implementation-journalocracy/apps/web
+npm error command failed
+npm error command sh -c vitest run
+
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 354ms
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/947e/project-implementation-journalocracy/apps/api
+
+
+ Test Files  14 passed (14)
+      Tests  62 passed (62)
+   Start at  21:23:30
+   Duration  4.42s (transform 917ms, setup 0ms, import 2.96s, tests 2.07s, environment 2ms)
+
+
+> @journalocracy/contracts@0.0.0 test
+> npm run build && node --test test/*.test.mjs && node scripts/generate-v2-fixtures.mjs --check && node scripts/generate-public-play-fixtures.mjs --check && node scripts/generate-universal-component-fixtures.mjs --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+✔ alpine fixture roundtrips, every theme is explicit and legacy hashes stay unchanged (439.771209ms)
+✔ all alpine controls reject out-of-range authored parameters (1319.426542ms)
+✔ compass bridge is additive, canonical, and requires explicit runtime support (625.937083ms)
+✔ compass authors choose cardinals and bounded forgiving holds, reserving the whole disc (946.327292ms)
+✔ folding bridge additive fixture has canonical identity and an explicit runtime gate (388.217167ms)
+✔ both hinge directions reserve the full sweep against terrain, occupants and map edges (1390.856542ms)
+✔ folding length, direction, alignment and source reject unsupported values (152.420667ms)
+✔ official regions have explicit bounded parsing independent of the public cell budget (1898.7955ms)
+✔ all four bundled official regions retain their unchanged document bytes (218.912ms)
+✔ compiled contracts package can be imported (153.828833ms)
+✔ accepts a 512 × 32 ordinary map without changing its dense wire format (577.580125ms)
+✔ accepts a 1024 × 16 ordinary map without changing its dense wire format (215.314167ms)
+✔ accepts a 16 × 1024 ordinary map without changing its dense wire format (631.143375ms)
+✔ accepts a 1365 × 12 ordinary map without changing its dense wire format (183.9125ms)
+✔ checks safe dimensions and area before allocating terrain validation tables (210.581375ms)
+✔ retains the canonical UTF-8 limit separately from the area budget (72.864125ms)
+✔ checks all long rail segments with bounded diagnostics (264.671208ms)
+✔ rejects an invalid folding footprint before constructing its sweep (59.185958ms)
+✔ one swept rectangle detects an interior tile and the far footprint edge (94.473333ms)
+✔ swept terrain checks cover vertical motion and leave adjacent clear columns valid (180.464083ms)
+✔ published cross-client fixtures keep their canonical bytes, hashes and rejection reasons (91.789875ms)
+✔ V1 keeps the historical room dimensions, terrain and playable spawn/goal contract (1.960917ms)
+✔ V1 rejects extensions, unknown fields, missing goals, bounds and ambiguous occupancy (134.780083ms)
+✔ canonical serialization sorts UTF-16 keys recursively and preserves array order (1.687083ms)
+✔ V1 bounds serialized input and rejects non-JSON values before traversing structure (8.242375ms)
+✔ canonical serialization refuses lossy, malformed or non-JSON input (1.251042ms)
+✔ SHA256 is independent of property insertion order and changes with level content (45.510792ms)
+✔ the full catalogue fixture keeps its shared canonical identity (374.126541ms)
+✔ every component has a valid example and a rejected parameter or footprint example (1757.762542ms)
+✔ V1 migration preserves the source, tile semantics and directional objects (32.608417ms)
+✔ incomplete drafts remain saveable while playable and runtime gates fail closed (118.679542ms)
+✔ tall spikes have a distinct hash and require explicit version support without changing legacy maps (2082.612333ms)
+✔ full-circle bridges add version 2 without changing historical snapshot identity (163.721458ms)
+✔ multi-cell occupancy, terrain overlap and blocked rail tracks are validated (32.189083ms)
+✔ quiet crystal is additive and a previous runtime rejects it despite matching rules (49.610875ms)
+✔ links reject cycles, incompatible ports, ambiguous inputs and excessive fan-out (77.539125ms)
+✔ signal evaluation respects dependencies and survives authoring-array reordering (2.984458ms)
+✔ dimension, entity, channel, link, track and byte limits are enforced at boundaries (123.417334ms)
+✔ malformed JSON and references yield issues rather than throwing incidental errors (206.777792ms)
+✔ glowworm additive fixture preserves canonical bytes and rejects invalid parameters (210.927833ms)
+✔ moving platform v2 grants follow the reviewed pack and preserve legacy document identities (2119.125458ms)
+✔ automatic moving shores share a canonical fixture and retain version-one support (271.715916ms)
+✔ only version-two moving platforms accept null activation (417.076625ms)
+✔ legacy translation and fixed authored areas remain unchanged (14.758625ms)
+✔ automatic shores may extend above the map while board tracks remain bounded (27.297417ms)
+✔ run replay retains its distinct movement and derived-world provenance (33.61425ms)
+✔ shared mobile envelopes and reports keep the same V1/V2 protocol meaning (191.742792ms)
+✔ QR links accept only the Swaybound capability format and cannot redirect API traffic (2.955625ms)
+✔ legacy snapshot envelopes remain valid while tall spikes cannot reuse their content hash (431.202667ms)
+✔ playtest results retain actual input origins while rejecting media, unknown fields and invalid bounds (13.401666ms)
+✔ download verifies exact document hash, metadata, support and expiry before exposing a playable snapshot (513.75675ms)
+✔ public V1/V2 grants retain a distinct publication identity and canonical completion (293.609083ms)
+✔ public metadata rejects private account information and unapproved/impossible fields (5.774041ms)
+✔ download checks content, channel declarations and runtime support before public play (382.808459ms)
+✔ a start acknowledgement cannot replace the chosen version or extend a result lifetime (442.254166ms)
+✔ public completions retain provenance and reject media, mutable ownership and non-claimed receipts (46.943375ms)
+✔ round-door regions within the public budget also support ordinary parsing (233.570667ms)
+✔ only the matching trusted caller grants the larger official cell budget (843.688625ms)
+✔ flame fixture keeps canonical identity and explicit theme compatibility (256.308917ms)
+✔ every flame timing bound rejects malformed or unsafe authoring (579.494917ms)
+✔ editable fire remains rejected by a runtime without explicit support (93.167334ms)
+✔ published schemas compile in strict 2020-12 mode and accept their fixtures (3270.946ms)
+✔ published catalogue matches immutable runtime-neutral definitions and stable visual IDs (4.5785ms)
+✔ slide parameter defaults resolve by version and historical bytes and hash remain fixed (370.600833ms)
+✔ TS and JSON schema enforce exact slide parameters for both versions (120.83275ms)
+✔ every reviewed pack explicitly grants the nine traversal kinds and both slide versions (433.8605ms)
+✔ explicit scenes and background serialize with matching shared identities; legacy fields stay absent (464.032208ms)
+✔ versioned mountain modules require an explicit Alpine theme and 32×12–512 dimensions in schema and runtime (2065.634875ms)
+✔ module layout covers every row exactly once with bottom-anchored alternation and no stretching (7.875375ms)
+✔ reviewed profiles have exact theme component unions, preserve Paper support and fail closed for backgrounds (21.223792ms)
+✔ six shared mechanisms retain their authored identity across all scenes and reject unreviewed clients (130.282084ms)
+✔ all scene snapshots pass QR/public gates with immutable identity and reject changed background content (525.827917ms)
+✔ travelling fixture mutations retain explicit cross-client rejection codes (544.496208ms)
+✔ travelling vehicles and prism bridge are additive and require compiled support (347.835042ms)
+✔ new vehicles enforce their channel, size and speed contracts (344.635584ms)
+✔ new tracks are monotonic in either direction and do not change legacy track acceptance (172.909583ms)
+✔ prism bridge reserves three rows and has a fixed permanent-success contract (102.530417ms)
+✔ all nine ordinary scenes preserve universal traversal identity and independently support both slide versions (575.233833ms)
+✔ wind version 2 derives exactly its field bounds and keeps historical wind identity (597.593666ms)
+✔ wind source follows its version and axis while activation version rules remain strict (482.067833ms)
+✔ wind version support must be explicitly registered at the snapshot gate (66.708916ms)
+ℹ tests 81
+ℹ suites 0
+ℹ pass 81
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7367.743042
+V2 generated artifacts match.
+Public play V1/V2 fixtures match their canonical envelopes.
+Checked nine ordinary Workshop scenes with nine traversal components, supported spikes and a typed compass/elevator link.

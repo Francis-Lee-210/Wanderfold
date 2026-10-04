@@ -68,3 +68,12 @@ background envelopes. Test audio/clock substitutes are not phone acceptance.
 The owner subsequently requested complete removal of bidirectional Slide,
 superseding the isolation-only scope above. That withdrawal and its final
 verification will be a separate commit; this record retains the chronology.
+
+
+## Final scope and evidence
+
+The owner superseded the intermediate isolation plan with complete removal.
+Commit `6d1be45` withdraws Slide V2 from Workshop, contracts and both runtimes;
+the tested V1 core is restored exactly to `90862d8`. See the
+[final integrated verification](../2026-10-04-slide-withdrawal/README.md).
+The subsequent main `4f992d4` contains Web layout changes only and merges cleanly.

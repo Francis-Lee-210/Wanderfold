@@ -1,9 +1,9 @@
 {
   "suite": "universal-components-browser-check",
   "scope": "full",
-  "startedAt": "2026-10-04T09:51:48.669Z",
-  "finishedAt": "2026-10-04T09:52:30.348Z",
-  "sourceCommit": "32a59aaa23d75ea7775d8148c47f80a20deaa33a",
+  "startedAt": "2026-10-04T09:56:50.909Z",
+  "finishedAt": "2026-10-04T09:57:35.779Z",
+  "sourceCommit": "6d1be454afa79db6e080e62d21d7986887ce6334",
   "boundary": "Real editor, Canvas art and compiled shared Dart runtime. Fictional intercepted account/draft APIs only; no database, mail, publication, deployment or phone acceptance. Observers forward all original Canvas and runtime arguments and results unchanged.",
   "requestedBrowsers": [
     "chromium",
@@ -201,6 +201,7 @@
     "apps/web/public/art/round-door/universal-flames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
     "apps/web/public/art/round-door/ordinary-ferries-v1.png": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df"
   },
+  "integratedMain": "4f992d4aeb5e965189367c7315a85ec48cbfa644",
   "results": [
     {
       "browser": "chromium",

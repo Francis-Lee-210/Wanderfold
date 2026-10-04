@@ -54,8 +54,8 @@ Real editor and compiled shared runtime, using fictional intercepted account
 APIs. No production account, publication or database was changed. Browser
 binaries match the existing Playwright dependency and were downloaded into
 `/tmp`; no dependency or lockfile changed. The compact [browser report](browser-results.json)
-records identical before/after source hashes; its HEAD field precedes the
-uncommitted withdrawal shown in those source hashes.
+records identical before/after source hashes. Its HEAD is `6d1be45`, with
+main `4f992d4` merged but not yet committed during the final browser run.
 
 ![Chromium: rightward slide speed, no direction or upgrade](chromium-slide-details.png)
 
@@ -64,3 +64,28 @@ uncommitted withdrawal shown in those source hashes.
 Physical acoustic behavior, post-ferry haptics and repeated native stage handoff
 remain owner acceptance. This work does not install a package or alter device
 saves. The separate Android 2-3 unsolicited pause report remains unresolved.
+
+
+## Final integrated delivery checks
+
+Main advanced to `4f992d4aeb5e965189367c7315a85ec48cbfa644` (Web layout only)
+during verification. It merged without conflicts. All checks below ran on the
+combined source after the lifecycle fixture correction; later changes are this
+evidence text and captures only.
+
+| Command | Result |
+| --- | --- |
+| `bash scripts/flutter-tool.sh analyze --no-pub` | No issues; exit 0. |
+| `bash scripts/flutter-tool.sh test --no-pub --concurrency=1 --timeout=2m --reporter expanded` | **1,402 passed, four existing conditional skips; exit 0.** Includes native-input tests of all six official Slides on iOS/Android in both landscape orientations and all six prototype lifecycle cases. |
+| `VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run check` | **Exit 0**: assets/audio, lint, typechecks, builds; 1,313 Web, 75 API, 86 Contracts and seven local-service tests. |
+| `PLAYWRIGHT_BROWSERS_PATH=/tmp/wanderfold-playwright UNIVERSAL_COMPONENTS_SCENE=alpine-snow UNIVERSAL_COMPONENTS_EVIDENCE_DIRECTORY=/tmp/wanderfold-delivery-browser bash scripts/node-tool.sh node apps/web/scripts/universal-components-browser-check.mjs` | **Chromium and WebKit passed, exit 0.** Final captures/report above replace the earlier pre-refresh captures. |
+| `bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart` | Signed Profile app built; exit 0. |
+| `bash scripts/flutter-tool.sh build apk --profile --target-platform android-arm64 --no-pub` | Profile APK built; exit 0. SHA-256 `cbd5cd385e93c85778643f801ba4f01656c5c2065392d060d784c4e1d6880d74`. |
+| `git diff --check origin/main` and preservation manifest comparison | Passed; no unresolved files; 53 core/map files remain byte-identical to the pre-merge revision. |
+
+The source changes are independently recoverable: `65bd3b3` integrates the first
+main revision, `32a59aa` adds music-aware calibration, `e6e3ddc` adjusts lifecycle
+test clocks, and `6d1be45` completely withdraws Slide V2. The final merge retains
+the newer Web layout and this verification record. Recovery branch
+`codex/backup-pr142-before-main-20261004` still points to `90862d8`. No remote
+history was rewritten, PR merged, native package installed, or device save edited.
