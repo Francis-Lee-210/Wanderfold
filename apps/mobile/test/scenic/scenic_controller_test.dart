@@ -4,13 +4,27 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_controller.dart';
 import 'package:journalocracy_mobile/gameplay/scenic/scenic_transition.dart';
+import 'package:journalocracy_mobile/gameplay/scenic/scenic_run.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_checkpoint.dart';
 import 'package:journalocracy_mobile/levels/scenic_stage.dart';
+import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
+import 'package:journalocracy_mobile/gameplay/game_haptics.dart';
+import 'package:journalocracy_mobile/gameplay/audio/chapter_soundscapes.dart';
 
 import '../campaign/campaign_test.dart' show CampaignFileBundle;
 import '../support/game_audio.dart';
+
+class ScenicAudioProbe extends AudioProbe implements RegionalGameAudio {
+  final regionalCues = <String>[];
+  @override
+  Future<void> setAmbience(String asset) async {}
+  @override
+  Future<void> playAmbientCue(String asset) async {
+    regionalCues.add(asset);
+  }
+}
 
 Future<GouacheAssets> emptyArt() => GouacheAssets.load(
   bundle: CampaignFileBundle(
@@ -39,6 +53,184 @@ void main() {
   setUpAll(() async {
     stage = await ScenicStage.load((p) => File(p).readAsString());
   });
+  test('walking and Te Paki sandboarding never emit movement sounds', () async {
+    final audio = ScenicAudioProbe();
+    final c = ScenicController(
+      stage: stage,
+      audio: audio,
+      loadArt: (_) => emptyArt(),
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    );
+    addTearDown(c.close);
+    await c.initialize();
+    for (var section = 0; section < stage.sections.length; section++) {
+      await c.inspect(section);
+      await c.resume();
+      for (var i = 0; i < 120; i++) {
+        c.step(const PlayerInputFrame(horizontal: 1));
+      }
+    }
+    await c.inspect(1);
+    await c.resume();
+    c.run.ride = ScenicRide.riding;
+    for (var i = 0; i < 240; i++) {
+      c.step(const PlayerInputFrame(horizontal: 1));
+    }
+    await Future<void>.delayed(Duration.zero);
+    expect(audio.regionalCues, isEmpty);
+  });
+  for (final pauseDuringStory in [false, true]) {
+    test(
+      'tower story handoff keeps pause intent separate: $pauseDuringStory',
+      () async {
+        final story = Completer<bool>();
+        final c = ScenicController(
+          stage: stage,
+          audio: AudioProbe(),
+          loadArt: (_) => emptyArt(),
+          saveCheckpoint: (_) async => true,
+          beforeTowerDeparture: () => story.future,
+          onCompleted: (_) {},
+        );
+        addTearDown(c.close);
+        await c.inspect(9);
+        await c.resume();
+        c.run.restoreStoryDeparture();
+        c.step(PlayerInputFrame.idle);
+        await Future<void>.delayed(Duration.zero);
+        expect(c.storyPending, true);
+        expect(c.run.paused, false);
+        final before = c.run.ticks;
+        ticks(c, 120);
+        expect(c.run.ticks, before);
+        if (pauseDuringStory) await c.pause();
+        story.complete(true);
+        await Future<void>.delayed(Duration.zero);
+        expect(c.storyPending, false);
+        expect(c.run.paused, pauseDuringStory);
+        if (!pauseDuringStory) {
+          ticks(c, 1);
+          expect(c.transitioning, true);
+        }
+      },
+    );
+  }
+  test('scenic autosaves are silent; one accepted Interact emits one cue and haptic', () async {
+    final audio = ScenicAudioProbe(), pulses = <HapticStrength>[];
+    var saves = 0;
+    final c = ScenicController(
+      stage: stage,
+      audio: audio,
+      haptics: GameHaptics(
+        emit: (value) async {
+          pulses.add(value);
+        },
+      ),
+      loadArt: (_) => emptyArt(),
+      saveCheckpoint: (_) async {
+        saves++;
+        return true;
+      },
+      onCompleted: (_) {},
+    );
+    addTearDown(c.close);
+    await c.initialize();
+    await c.resume();
+    final marker = c.run.world.geometry.checkpoints.first;
+    c.run.world.placeAtSafeSupport(
+      x: (marker.left + marker.right) / 2,
+      feet: marker.bottom,
+    );
+    ticks(c, 12);
+    await Future<void>.delayed(Duration.zero);
+    expect(saves, greaterThan(0));
+    expect(pulses, isEmpty);
+    expect(audio.regionalCues, isEmpty);
+    c.run.world.placeAtSafeSupport(x: c.run.momentX(0), feet: 480);
+    expect(c.run.canInteract, true);
+    c.interact();
+    c.interact();
+    c.interact();
+    await Future<void>.delayed(Duration.zero);
+    expect(audio.regionalCues, ['audio/scenic-interact-forest-moment-0.wav']);
+    expect(pulses, [HapticStrength.light]);
+    await c.pause();
+    c.interact();
+    expect(audio.regionalCues, hasLength(1));
+    expect(pulses, hasLength(1));
+  });
+  test(
+    'all twelve scenic interaction points have distinct, single accepted cues',
+    () async {
+      final audio = ScenicAudioProbe(), pulses = <HapticStrength>[];
+      final c = ScenicController(
+        stage: stage,
+        audio: audio,
+        loadArt: (_) => emptyArt(),
+        haptics: GameHaptics(
+          emit: (value) async {
+            pulses.add(value);
+          },
+        ),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      final visited = <String>{};
+      for (final zone
+          in scenicInteractionSounds.keys
+              .map((k) => k.split('/').first)
+              .toSet()) {
+        await c.inspect(stage.sections.indexWhere((s) => s.zone == zone));
+        await c.resume();
+        final expected = scenicInteractionSounds.entries
+            .where((e) => e.key.startsWith('$zone/'))
+            .toList();
+        final r = c.run;
+        var accepted = 0;
+        for (var tick = 0; tick < 8000 && accepted < expected.length; tick++) {
+          if (r.canInteract &&
+              (r.canBoard ||
+                  r.canLand ||
+                  r.sequence == ScenicSequence.boardReady ||
+                  (r.nearbyMoment != null &&
+                      (r.momentBits & (1 << r.nearbyMoment!)) == 0))) {
+            final entry = expected[accepted++];
+            audio.regionalCues.clear();
+            pulses.clear();
+            c.interact();
+            c.interact();
+            c.interact();
+            await Future<void>.delayed(Duration.zero);
+            expect(audio.regionalCues, [entry.value], reason: entry.key);
+            expect(pulses, [HapticStrength.light], reason: entry.key);
+            visited.add(entry.key);
+          }
+          if (accepted < expected.length) {
+            c.step(const PlayerInputFrame(horizontal: 1));
+          }
+        }
+        expect(accepted, expected.length, reason: zone);
+        await c.pause();
+        audio.regionalCues.clear();
+        pulses.clear();
+        c.interact();
+        expect(audio.regionalCues, isEmpty);
+        expect(pulses, isEmpty);
+      }
+      expect(visited, unorderedEquals(scenicInteractionSounds.keys));
+      // A visible button away from any interaction anchor remains silent.
+      await c.inspect(0);
+      await c.resume();
+      c.run.world.placeAtSafeSupport(x: 112, feet: 480);
+      audio.regionalCues.clear();
+      pulses.clear();
+      c.interact();
+      expect(audio.regionalCues, isEmpty);
+      expect(pulses, isEmpty);
+    },
+  );
   test('checkpoint menu recovery cancels an uncommitted page and preserves progress', () async {
     final pending = Completer<GouacheAssets>();
     final saved = <LevelCheckpoint>[];
@@ -202,6 +394,8 @@ void main() {
       addTearDown(c.close);
       await c.initialize();
       await c.resume();
+      final pauseStates = <bool>[];
+      c.addListener(() => pauseStates.add(c.run.paused));
       reachExit(c);
       await Future<void>.delayed(Duration.zero);
       expect(c.busy, false);
@@ -219,6 +413,8 @@ void main() {
       ticks(c, 16);
       expect(c.cover, ScenicCover.none);
       expect(c.run.sectionIndex, 1);
+      expect(c.run.paused, false);
+      expect(pauseStates, isNot(contains(true)));
       expect(c.run.world.player.velocityX, 0);
     },
   );

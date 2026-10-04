@@ -112,13 +112,13 @@ void main() {
             builder: (context) => Scaffold(
               body: FilledButton(
                 onPressed: () => openOfficialJourney(context, c),
-                child: const Text('Play official levels'),
+                child: const Text('Play Official Levels'),
               ),
             ),
           ),
         ),
       );
-      await tester.tap(find.text('Play official levels'));
+      await tester.tap(find.text('Play Official Levels'));
       await settleStoryRoute(tester, find.byType(StoryPlayerPage));
       expect(c.progress.lastStage, isNull);
       expect(c.progress.cleared, isEmpty);
@@ -151,7 +151,7 @@ void main() {
       );
       Navigator.of(tester.element(find.byType(CampaignPage))).pop();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Play official levels'));
+      await tester.tap(find.text('Play Official Levels'));
       await settleStoryRoute(tester, find.byType(CampaignPage));
       expect(find.byType(StoryPlayerPage), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());

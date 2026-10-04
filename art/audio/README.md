@@ -5,8 +5,9 @@
 pitch glides and smooth envelopes suggest small paper folds and warm light.
 The loop uses a D-major-sixth pad with a sparse four-note figure and no percussion.
 Codex authored the score and exporter under the user's Swaybound brief for this
-project. There are no third-party samples, recordings, downloaded music, generated
-media-model outputs or external synthesis dependencies.
+project. These base exports have no third-party samples or external synthesis
+dependencies. Chapter 5 additionally uses a credited CC0 crowd recording for
+Auckland; see [its source and licence](chapter5/sources/README.md).
 
 | Semantic ID | Duration | Channels | Peak dBFS | Intended trigger |
 | --- | ---: | ---: | ---: | --- |

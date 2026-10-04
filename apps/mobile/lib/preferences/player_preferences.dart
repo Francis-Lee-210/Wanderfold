@@ -19,10 +19,21 @@ class PlayerPreferences {
     this.volume = 70,
     this.music = true,
     this.soundEffects = true,
+    this.joystickDiameter = 96,
+    this.actionDiameter = 76,
+    this.joystickOpacity = .55,
+    this.actionOpacity = .65,
+    this.actionX = .8,
+    this.actionY = .86,
   });
   final bool tapToHold, mirrorControls, reducedMotion, haptics;
   final bool music, soundEffects;
   final int volume;
+  final double joystickDiameter, actionDiameter, joystickOpacity, actionOpacity;
+
+  /// Normalized position inside the action's assigned half, independent of
+  /// handedness. Effective bounds include the complete circular hit target.
+  final double actionX, actionY;
   final ControlSize controlSize;
   final int controlInset, controlLift, motionSensitivity;
   final DefaultStationInput defaultStationInput;
@@ -45,6 +56,12 @@ class PlayerPreferences {
     int? volume,
     bool? music,
     bool? soundEffects,
+    double? joystickDiameter,
+    double? actionDiameter,
+    double? joystickOpacity,
+    double? actionOpacity,
+    double? actionX,
+    double? actionY,
   }) => PlayerPreferences(
     tapToHold: tapToHold ?? this.tapToHold,
     controlSize: controlSize ?? this.controlSize,
@@ -58,10 +75,16 @@ class PlayerPreferences {
     volume: volume ?? this.volume,
     music: music ?? this.music,
     soundEffects: soundEffects ?? this.soundEffects,
+    joystickDiameter: joystickDiameter ?? this.joystickDiameter,
+    actionDiameter: actionDiameter ?? this.actionDiameter,
+    joystickOpacity: joystickOpacity ?? this.joystickOpacity,
+    actionOpacity: actionOpacity ?? this.actionOpacity,
+    actionX: actionX ?? this.actionX,
+    actionY: actionY ?? this.actionY,
   );
 
   Map<String, Object> toJson() => {
-    'schemaVersion': 2,
+    'schemaVersion': 3,
     'tapToHold': tapToHold,
     'controlSize': controlSize.name,
     'controlInset': controlInset,
@@ -74,6 +97,12 @@ class PlayerPreferences {
     'volume': volume,
     'music': music,
     'soundEffects': soundEffects,
+    'joystickDiameter': joystickDiameter,
+    'actionDiameter': actionDiameter,
+    'joystickOpacity': joystickOpacity,
+    'actionOpacity': actionOpacity,
+    'actionX': actionX,
+    'actionY': actionY,
   };
 
   static const maxBytes = 2048;
@@ -87,14 +116,25 @@ class PlayerPreferences {
     const invalid = FormatException('Unsupported player preferences.');
     if (utf8.encode(text).length > maxBytes) throw invalid;
     final row = jsonDecode(text);
-    final legacy = row is Map && row['schemaVersion'] == 1;
+    final version = row is Map ? row['schemaVersion'] : null;
+    final legacy = version == 1;
+    const added = [
+      'joystickDiameter',
+      'actionDiameter',
+      'joystickOpacity',
+      'actionOpacity',
+      'actionX',
+      'actionY',
+    ];
     final keys = const PlayerPreferences().toJson().keys.where(
-      (key) => !legacy || !['volume', 'music', 'soundEffects'].contains(key),
+      (key) =>
+          (!legacy || !['volume', 'music', 'soundEffects'].contains(key)) &&
+          (version == 3 || !added.contains(key)),
     );
     if (row is! Map ||
         row.length != keys.length ||
         keys.any((key) => !row.containsKey(key)) ||
-        ![1, 2].contains(row['schemaVersion'])) {
+        ![1, 2, 3].contains(version)) {
       throw invalid;
     }
     bool flag(String key) {
@@ -117,9 +157,24 @@ class PlayerPreferences {
       (value) => value.name == row[key],
       orElse: () => throw invalid,
     );
+    double scalar(String key, double min, double max, double fallback) {
+      if (version != 3) return fallback;
+      final value = row[key];
+      if (value is! num || !value.isFinite || value < min || value > max) {
+        throw invalid;
+      }
+      return value.toDouble();
+    }
+
+    final size = choice('controlSize', ControlSize.values);
+    final oldDiameter = switch (size) {
+      ControlSize.compact => 64.0,
+      ControlSize.standard => 76.0,
+      ControlSize.large => 88.0,
+    };
     return PlayerPreferences(
       tapToHold: flag('tapToHold'),
-      controlSize: choice('controlSize', ControlSize.values),
+      controlSize: size,
       controlInset: number('controlInset', 0, 32, 8),
       controlLift: number('controlLift', 0, 24, 8),
       mirrorControls: flag('mirrorControls'),
@@ -133,6 +188,22 @@ class PlayerPreferences {
       volume: legacy ? 70 : number('volume', 0, 100, 1),
       music: legacy ? true : flag('music'),
       soundEffects: legacy ? true : flag('soundEffects'),
+      joystickDiameter: scalar('joystickDiameter', 56, 144, oldDiameter),
+      actionDiameter: scalar('actionDiameter', 56, 128, oldDiameter),
+      joystickOpacity: scalar('joystickOpacity', .25, 1, .55),
+      actionOpacity: scalar('actionOpacity', .25, 1, .65),
+      actionX: scalar(
+        'actionX',
+        0,
+        1,
+        .8 - number('controlInset', 0, 32, 8) / 320,
+      ),
+      actionY: scalar(
+        'actionY',
+        0,
+        1,
+        .86 - number('controlLift', 0, 24, 8) / 200,
+      ),
     );
   }
 }

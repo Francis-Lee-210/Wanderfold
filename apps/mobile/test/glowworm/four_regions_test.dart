@@ -54,6 +54,19 @@ void main() {
         ),
         [1, 2, 2, 1],
       );
+      expect(
+        stage.sections.first.document.entities.where(
+          (e) => e.kind == ComponentKind.spikeUp,
+        ),
+        isEmpty,
+      );
+      expect(
+        stage.sections
+            .skip(1)
+            .expand((s) => s.document.entities)
+            .where((e) => e.kind == ComponentKind.spikeUp),
+        isNotEmpty,
+      );
       for (final section in stage.sections) {
         expect(section.document.officialRegion, true);
         expect(() => LevelSimulation.fromV2(section.document), returnsNormally);

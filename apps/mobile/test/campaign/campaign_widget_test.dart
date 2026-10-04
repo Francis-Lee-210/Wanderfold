@@ -1,3 +1,4 @@
+import '../support/touch_controls.dart';
 import '../support/story_storage.dart';
 
 import 'dart:async';
@@ -200,7 +201,7 @@ void main() {
       );
       await routeFrames(tester);
       await captureSensorGame(tester, 'normal-home');
-      await tapText(tester, 'Play official levels');
+      await tapText(tester, 'Play Official Levels');
       await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
       await routeFrames(tester);
       expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
@@ -315,13 +316,13 @@ void main() {
       await captureSensorGame(tester, 'scenic-campaign-guide');
       await tapText(tester, 'Back to pause');
       await tapText(tester, 'Restart options');
-      expect(find.text('Return to checkpoint'), findsOneWidget);
+      expect(find.text('Resume saved scene'), findsOneWidget);
       expect(find.text('Restart entire level'), findsOneWidget);
       await captureSensorGame(tester, 'scenic-campaign-restart');
       await tapText(tester, 'Back to pause');
       await tapText(tester, 'Continue');
-      expect(find.text('INTERACT'), findsOneWidget);
-      expect(find.text('JUMP'), findsNothing);
+      expect(controlSemantics('INTERACT'), findsOneWidget);
+      expect(controlSemantics('JUMP'), findsNothing);
       await captureSensorGame(tester, 'scenic-campaign-playing');
       await tester.tap(find.byTooltip('Exit level'));
       await routeFrames(tester);
@@ -449,7 +450,7 @@ void main() {
         SwayboundApp(campaign: controller, preferences: prefs),
       );
       await routeFrames(tester);
-      await tapText(tester, 'Play official levels');
+      await tapText(tester, 'Play Official Levels');
       expect(
         find.text('Locked'),
         findsNWidgets(

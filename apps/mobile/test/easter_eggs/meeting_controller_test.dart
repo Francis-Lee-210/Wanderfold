@@ -10,6 +10,7 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 class _Capture extends CavernCapture {
   _Capture() : super(author: true, device: FakeDevice());
   final configurations = <(bool, bool)>[];
+  final ambience = <String?>[];
   @override
   Future<void> start({
     required bool microphone,
@@ -19,8 +20,10 @@ class _Capture extends CavernCapture {
     bool heading = false,
     bool rotation = false,
     String? ambienceAssetOverride,
+    String? checkpointSound,
   }) {
     configurations.add((microphone, tilt));
+    ambience.add(ambienceAssetOverride);
     return super.start(
       microphone: microphone,
       tilt: tilt,
@@ -58,6 +61,10 @@ void main() {
     }
     expect(c.run.inMeeting, true);
     expect(capture.configurations, [(true, true), (false, false)]);
+    expect(capture.ambience, [
+      'audio/glowworm-cave-water.wav',
+      'audio/glowworm-cave-water.wav',
+    ]);
     expect(c.run.paused, false);
     await c.pause();
     final ticks = c.run.meeting!.ticks;
@@ -73,6 +80,7 @@ void main() {
     }
     expect(c.run.inMeeting, false);
     expect(capture.configurations.last, (true, true));
+    expect(capture.ambience.last, 'audio/glowworm-cave-water.wav');
     expect(c.error, isNull);
     expect(c.run.paused, false);
   });

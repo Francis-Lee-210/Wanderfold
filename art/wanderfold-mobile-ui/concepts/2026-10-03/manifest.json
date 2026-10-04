@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "issue": 117,
+  "date": "2026-10-03",
+  "generator": "OpenAI built-in image_gen",
+  "mode": "generation with references",
+  "assetId": "HOME-C01",
+  "version": "v1",
+  "status": "selected by owner on 3 October 2026",
+  "image": "images/home-scene-v1.png",
+  "prompt": "prompts/home-scene-v1.txt",
+  "sourceOutput": "/Users/rione1/.codex/generated_images/01a1010b-f59e-7062-b18f-30677c943e49/exec-a3839377-92f2-487a-a7a7-274558d6cae4.png",
+  "width": 1672,
+  "height": 941,
+  "format": "PNG",
+  "sha256": "0cf079ae8ee8b84f857d1f241eeda28af0a40af790dc402b6f191f6151dad86a",
+  "references": [
+    {
+      "path": "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
+      "role": "Selected C01-A character identity and gouache style",
+      "sha256": "1813ac3b19088a8d07df7a461627fbf7c96c0ebc0ec4a6beb4a121e705e476d4"
+    },
+    {
+      "path": "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
+      "role": "Selected K01 exterior palette, materials, brushwork and distant landscape; mechanisms excluded",
+      "sha256": "5f2c57c02e5966a1acc61415b21447f8032f710cf9203f8223babd017fa82ced"
+    },
+    {
+      "path": "art/glowworm-cavern/production/masters/hero-atlas-v1.png",
+      "role": "Current 5-1 traveller costume and silhouette continuity; not an atlas request",
+      "sha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671"
+    }
+  ],
+  "uiSpace": {
+    "title": {
+      "x": [
+        0.57,
+        0.89
+      ],
+      "y": [
+        0.12,
+        0.3
+      ]
+    },
+    "menu": {
+      "x": [
+        0.6,
+        0.88
+      ],
+      "y": [
+        0.36,
+        0.8
+      ]
+    },
+    "coordinates": "Proposed normalized rectangles from the prompt; not pixel-measured validated UI bounds",
+    "bakedInText": false
+  },
+  "qa": {
+    "visualInspection": "Passed concept checks: one established traveller, painted outdoor palette, no baked-in text, quiet right-side title/menu space",
+    "runtimeIntegration": false,
+    "layeredProduction": false,
+    "userApproval": true,
+    "physicalDeviceAcceptance": false
+  },
+  "pixelModifications": "None; generated PNG copied byte-for-byte, original retained."
+}

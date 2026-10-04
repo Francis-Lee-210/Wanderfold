@@ -126,3 +126,32 @@ scope adjustment on 3 October 2026. The migration is applied to the dedicated
 test database and all 98 API integration tests pass, including the three theme
 chains. The same migration is then applied to the local app database. Production
 application and real-phone acceptance remain pending.
+
+## Owner audio amendment — 4 October 2026
+
+Issue #117's second physical-device feedback requires audible region-specific
+weather/music throughout 5-2, including microphone-enabled regions. Alpine now
+uses the established cavern `playAndRecord`/echo-cancellation path with ambience
+running before sound-floor calibration. The Music setting controls this bed;
+Sound effects separately controls checkpoint phrases. Rain, snowy wind, a warm
+camp melody and a broad summit score have separate authored routes. No capture
+restart is introduced when emitting feedback. Physical speaker/microphone
+coexistence remains a device acceptance requirement.
+
+## 2026-10-04 presentation handover clarification
+
+Issue #117's third device pass separates automatic region resource preparation
+from user pause. The controller's existing busy gate freezes simulation while
+art/capture changes; it does not show Take a breath. Explicit pause/background
+still invalidates pending activation and requires Continue. Generated gouache
+signs, latches and tether fibres are presentation only; Confirmed Piton and
+Safety Rope protection retain their existing simulation/save semantics.
+
+## 2026-10-04 fourth owner audio amendment
+
+The latest owner request supersedes the earlier rain/wind presentation. The
+four exposed ascent regions now use distinct restrained minor-key adventure
+scores without any rain or wind layer. Camp's warm melody and the summit score
+remain unchanged. Existing asset paths and region hashes remain stable. The
+recording-compatible playback route, Music/Sound effects separation and
+physical microphone acceptance requirements above remain in force.

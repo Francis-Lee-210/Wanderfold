@@ -45,3 +45,11 @@ its own saves and full-light review control.
 
 Authority: the user's nine-point follow-up and scoped permission to increase
 5-1 map size. No remote publication, push, pull request or merge is authorized.
+
+## 2026-10-04 outdoor hazard revision
+
+The owner's Sheep Trail request removes four outdoor spike entities only, with
+surviving IDs and all region/rest bounds unchanged. Their artwork remains in
+the asset pack, and cave hazards remain. The exact old-to-new checkpoint
+exception is specified in [ADR 0002](0002-compose-the-official-glowworm-stage-from-v2-sections.md#2026-10-04-sheep-trail-checkpoint-compatibility-amendment).
+All other content-identity validation continues to apply.

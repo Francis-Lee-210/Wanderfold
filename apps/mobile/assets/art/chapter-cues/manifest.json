@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "files": {
+    "cue-signs-v2": {
+      "file": "cue-signs-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "bc846dcb05ae188b4c39c921d2cb55ce35b49ebcaff232ccff675ed16357ada1"
+    },
+    "cue-hardware-v2": {
+      "file": "cue-hardware-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "770532d084cb4be10020400af616d244d74c3df7b0804ca22c734751dc82a272"
+    },
+    "cue-glyphs-rope-v2": {
+      "file": "cue-glyphs-rope-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "cc6e0938319f5b3c678b1b252ac864f3525ec49a2a4835d2d9039fa2abea9e5b"
+    }
+  },
+  "sprites": {
+    "cue-timber-waiting": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        23,
+        14,
+        331,
+        325
+      ]
+    },
+    "cue-limestone-waiting": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        420,
+        42,
+        317,
+        297
+      ]
+    },
+    "cue-snow-waiting": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        803,
+        13,
+        312,
+        326
+      ]
+    },
+    "cue-obsidian-waiting": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        1185,
+        34,
+        335,
+        305
+      ]
+    },
+    "cue-timber-ready": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        22,
+        349,
+        333,
+        331
+      ]
+    },
+    "cue-limestone-ready": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        420,
+        375,
+        318,
+        298
+      ]
+    },
+    "cue-snow-ready": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        800,
+        347,
+        318,
+        327
+      ]
+    },
+    "cue-obsidian-ready": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        1185,
+        370,
+        336,
+        304
+      ]
+    },
+    "cue-timber-slide": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        22,
+        680,
+        333,
+        326
+      ]
+    },
+    "cue-limestone-slide": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        418,
+        709,
+        319,
+        297
+      ]
+    },
+    "cue-snow-slide": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        798,
+        682,
+        321,
+        324
+      ]
+    },
+    "cue-obsidian-slide": {
+      "asset": "cue-signs-v2",
+      "rect": [
+        1185,
+        705,
+        336,
+        301
+      ]
+    },
+    "cue-timber-housing": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        42,
+        23,
+        316,
+        550
+      ]
+    },
+    "cue-limestone-housing": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        430,
+        49,
+        308,
+        524
+      ]
+    },
+    "cue-snow-housing": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        801,
+        23,
+        317,
+        550
+      ]
+    },
+    "cue-obsidian-housing": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        1190,
+        41,
+        316,
+        532
+      ]
+    },
+    "cue-timber-pin": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        114,
+        586,
+        169,
+        385
+      ]
+    },
+    "cue-limestone-pin": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        497,
+        587,
+        168,
+        384
+      ]
+    },
+    "cue-snow-pin": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        874,
+        585,
+        171,
+        386
+      ]
+    },
+    "cue-obsidian-pin": {
+      "asset": "cue-hardware-v2",
+      "rect": [
+        1264,
+        585,
+        169,
+        387
+      ]
+    },
+    "cue-tilt": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        33,
+        35,
+        321,
+        309
+      ]
+    },
+    "cue-compass": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        419,
+        15,
+        270,
+        341
+      ]
+    },
+    "cue-rotate": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        801,
+        34,
+        316,
+        321
+      ]
+    },
+    "cue-water": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        1211,
+        42,
+        281,
+        315
+      ]
+    },
+    "cue-friends": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        20,
+        409,
+        365,
+        245
+      ]
+    },
+    "cue-echo": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        418,
+        402,
+        355,
+        266
+      ]
+    },
+    "cue-piton": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        839,
+        389,
+        252,
+        283
+      ]
+    },
+    "cue-rope": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        1190,
+        503,
+        285,
+        70
+      ]
+    },
+    "cue-tilt-light": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        34,
+        685,
+        317,
+        305
+      ]
+    },
+    "cue-compass-light": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        426,
+        674,
+        256,
+        315
+      ]
+    },
+    "cue-rotate-light": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        796,
+        682,
+        356,
+        308
+      ]
+    },
+    "cue-echo-light": {
+      "asset": "cue-glyphs-rope-v2",
+      "rect": [
+        1152,
+        708,
+        360,
+        281
+      ]
+    }
+  },
+  "anchors": {}
+}

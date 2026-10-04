@@ -6,7 +6,7 @@ import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 import 'package:swaybound_sensors/swaybound_sensors.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
-import '../support/game_audio.dart' show AudioProbe;
+import '../support/game_audio.dart' show AudioProbe, CaptureCueProbe;
 import '../support/echo_chime.dart' show EchoChimeProbe;
 import 'route_test.dart' show loadStage, drive, zoneIndex;
 
@@ -19,7 +19,10 @@ void main() {
       final c =
           RoundDoorController(
               stage: await loadStage(),
-              capture: CavernCapture(device: device),
+              capture: CavernCapture(
+                feedbackFactory: CaptureCueProbe.new,
+                device: device,
+              ),
               audio: audio,
               saveCheckpoint: (_) async => true,
               onCompleted: (_) {},
@@ -51,6 +54,7 @@ void main() {
           device = FakeDevice(),
           audio = AudioProbe();
       final capture = CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
         device: device,
         clockUs: () => device.time,
         playbackWhenListening: false,
@@ -119,7 +123,11 @@ void main() {
           device = FakeDevice()..denied.add(SensorFamily.microphone);
       final c = RoundDoorController(
         stage: stage,
-        capture: CavernCapture(device: device, playbackWhenListening: false),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          device: device,
+          playbackWhenListening: false,
+        ),
         audio: AudioProbe(),
         echoChime: EchoChimeProbe(),
         saveCheckpoint: (_) async => true,

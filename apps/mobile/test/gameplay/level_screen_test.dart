@@ -1,3 +1,4 @@
+import '../support/touch_controls.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -61,9 +62,7 @@ void main() {
     'pause stops time, releases touch, and background requires deliberate resume',
     (tester) async {
       final game = await open(tester);
-      final touch = await tester.startGesture(
-        tester.getCenter(find.widgetWithText(GestureDetector, 'RIGHT')),
-      );
+      final touch = await startJoystick(tester);
       game.update(1 / 60);
       expect(game.simulation.player.velocityX, greaterThan(0));
       await tester.tap(find.byTooltip('Pause level'));

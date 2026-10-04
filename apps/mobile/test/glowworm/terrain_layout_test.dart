@@ -36,51 +36,54 @@ void main() {
     }
   });
 
-  test(
-    'added spikes have ground, safe checkpoint distance and clear overhead',
-    () async {
-      final stage = await fixture.load();
-      const positions = [
-        [94, 168, 241],
-        [66, 158, 224],
-        [38, 82, 201, 322],
-      ];
-      for (var i = 0; i < 3; i++) {
-        final level = stage.sections[i].document;
-        for (final x in positions[i]) {
-          final spike = level.entities.singleWhere(
-            (e) => e.kind == ComponentKind.spikeUp && e.x == x,
-          );
+  test('Sheep Trail has no spikes; retained cave spikes have safe authored placement', () async {
+    final stage = await fixture.load();
+    const positions = [
+      <int>[],
+      [66, 158, 224],
+      [38, 82, 201, 322],
+    ];
+    expect(
+      stage.sections.first.document.entities.where(
+        (e) => e.kind == ComponentKind.spikeUp,
+      ),
+      isEmpty,
+    );
+    for (var i = 0; i < 3; i++) {
+      final level = stage.sections[i].document;
+      for (final x in positions[i]) {
+        final spike = level.entities.singleWhere(
+          (e) => e.kind == ComponentKind.spikeUp && e.x == x,
+        );
+        expect(
+          level.terrain[(spike.y + 1) * level.width + x],
+          TerrainKind.solid,
+        );
+        for (var offset = 1; offset <= 3; offset++) {
           expect(
-            level.terrain[(spike.y + 1) * level.width + x],
-            TerrainKind.solid,
-          );
-          for (var offset = 1; offset <= 3; offset++) {
-            expect(
-              level.terrain[(spike.y - offset) * level.width + x],
-              TerrainKind.empty,
-            );
-          }
-          expect(
-            level.entities
-                .where(
-                  (e) =>
-                      e.kind == ComponentKind.checkpoint ||
-                      e.kind == ComponentKind.playerSpawn,
-                )
-                .every((e) => (e.x - x).abs() >= 5),
-            true,
-          );
-          expect(
-            level.entities
-                .where((e) => e.kind == ComponentKind.lowArch)
-                .every((e) => x < e.x - 3 || x >= e.x + e.width + 3),
-            true,
+            level.terrain[(spike.y - offset) * level.width + x],
+            TerrainKind.empty,
           );
         }
+        expect(
+          level.entities
+              .where(
+                (e) =>
+                    e.kind == ComponentKind.checkpoint ||
+                    e.kind == ComponentKind.playerSpawn,
+              )
+              .every((e) => (e.x - x).abs() >= 5),
+          true,
+        );
+        expect(
+          level.entities
+              .where((e) => e.kind == ComponentKind.lowArch)
+              .every((e) => x < e.x - 3 || x >= e.x + e.width + 3),
+          true,
+        );
       }
-    },
-  );
+    }
+  });
 
   test('all six outdoor slope joins render at the phone viewport with the independent terrain art', () async {
     final assets = await GouacheAssets.load();

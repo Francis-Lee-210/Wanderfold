@@ -14,7 +14,7 @@ import 'sectioned_run_test.dart' as fixture;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('standing phone view shows roof colonies without a lamp or a jump', () async {
-    final assets = await GouacheAssets.load();
+    final assets = await GouacheAssets.load(chapterCues: true);
     addTearDown(assets.dispose);
     final stage = await fixture.load();
     final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
@@ -66,7 +66,7 @@ void main() {
     }
   });
   test('ordinary jump lands directly in idle without a landing pose', () async {
-    final assets = await GouacheAssets.load();
+    final assets = await GouacheAssets.load(chapterCues: true);
     addTearDown(assets.dispose);
     final run = SectionedRun(await fixture.load())..inspectSection(1);
     run.world.placeAtSafeSupport(x: 600, feet: 768);
@@ -88,7 +88,7 @@ void main() {
     expect(scene.heroPose, 'hero-0');
   });
   test('slide jump uses rise, fall and the atlas landing pose without locking movement', () async {
-    final assets = await GouacheAssets.load();
+    final assets = await GouacheAssets.load(chapterCues: true);
     addTearDown(assets.dispose);
     final run = SectionedRun(await fixture.legacyStage())..inspectSection(13);
     final arch = run.world.cavern!.of(ComponentKind.lowArch).first;
@@ -135,7 +135,7 @@ void main() {
   test(
     'walking renders eight anchored poses and reduced motion steadies the lamp',
     () async {
-      final assets = await GouacheAssets.load();
+      final assets = await GouacheAssets.load(chapterCues: true);
       addTearDown(assets.dispose);
       final run = SectionedRun(await fixture.load())..inspectSection(1);
       run.world.placeAtSafeSupport(x: 600, feet: 768);
@@ -264,7 +264,7 @@ void main() {
     },
   );
   test('headlamp reveals terrain below the floor and inspection removes the dark mask', () async {
-    final assets = await GouacheAssets.load();
+    final assets = await GouacheAssets.load(chapterCues: true);
     addTearDown(assets.dispose);
     final run = SectionedRun(await fixture.load())..inspectSection(1);
     run.world.placeAtSafeSupport(x: 600, feet: 768);
@@ -332,7 +332,7 @@ void main() {
     );
   });
   test('voyage renders distinct corridor, reveal, hall, waterfall, exit and dock frames', () async {
-    final assets = await GouacheAssets.load();
+    final assets = await GouacheAssets.load(chapterCues: true);
     addTearDown(assets.dispose);
     final stage = await fixture.load();
     final run = SectionedRun(stage)
@@ -382,7 +382,7 @@ void main() {
     expect(run.completed, false);
   });
   test('terrain texture remains at the same world position across a camera tile boundary', () async {
-    final assets = await GouacheAssets.load();
+    final assets = await GouacheAssets.load(chapterCues: true);
     addTearDown(assets.dispose);
     final stage = await fixture.load();
     for (final section in [0, 1]) {
@@ -426,9 +426,13 @@ void main() {
   test(
     'production atlases decode and render pasture, darkness, light and ferry',
     () async {
-      final assets = await GouacheAssets.load();
+      final assets = await GouacheAssets.load(chapterCues: true);
       addTearDown(assets.dispose);
-      expect(assets.images.length, 20);
+      expect(
+        assets.images.length,
+        23,
+        reason: '20 scene masters plus 3 gouache cue sheets',
+      );
       final stage = await fixture.load();
       final evidence = Platform.environment['GLOWWORM_CAPTURE_DIR'];
       for (final spec in [

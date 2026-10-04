@@ -1,0 +1,74 @@
+{
+  "stageHash": "1a28ea49efc5d4e7745fd666ab109a351e543813973cf20e044c509f692108e7",
+  "pastureHash": "d10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30",
+  "removedEntities": [
+    {
+      "index": 2,
+      "entity": {
+        "id": "spikeUp-2",
+        "kind": "spikeUp",
+        "definitionVersion": 2,
+        "x": 50,
+        "y": 23,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    },
+    {
+      "index": 12,
+      "entity": {
+        "id": "spikeUp-12",
+        "kind": "spikeUp",
+        "definitionVersion": 2,
+        "x": 94,
+        "y": 26,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    },
+    {
+      "index": 13,
+      "entity": {
+        "id": "spikeUp-13",
+        "kind": "spikeUp",
+        "definitionVersion": 2,
+        "x": 168,
+        "y": 18,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    },
+    {
+      "index": 14,
+      "entity": {
+        "id": "spikeUp-14",
+        "kind": "spikeUp",
+        "definitionVersion": 2,
+        "x": 241,
+        "y": 23,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    }
+  ]
+}

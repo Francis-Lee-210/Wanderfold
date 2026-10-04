@@ -1,3 +1,4 @@
+import '../support/touch_controls.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -52,7 +53,7 @@ void main() {
         await drawFrame();
       }
       final jump = await tester.startGesture(
-        tester.getCenter(find.widgetWithText(GestureDetector, 'JUMP')),
+        tester.getCenter(actionCircle),
       );
       await tester.pump();
       for (var frame = 0; frame < 12; frame++) {

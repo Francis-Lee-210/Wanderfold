@@ -20,7 +20,7 @@ import 'package:journalocracy_mobile/levels/scenic_stage.dart';
 import '../glowworm/sectioned_run_test.dart' show load;
 import '../round_door/route_test.dart' show loadStage;
 import '../sensors/sensor_session_test.dart' show FakeDevice;
-import '../support/game_audio.dart' show AudioProbe;
+import '../support/game_audio.dart' show AudioProbe, CaptureCueProbe;
 import '../support/sensor_capture.dart' show loadSensorCaptureFonts;
 import 'meeting_test.dart' show walk;
 
@@ -150,7 +150,11 @@ void main() {
     final stage = await loadStage();
     final round = RoundDoorController(
       stage: stage,
-      capture: CavernCapture(author: true, device: FakeDevice()),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
       audio: AudioProbe(),
       saveCheckpoint: (_) async => true,
       onCompleted: (_) {},

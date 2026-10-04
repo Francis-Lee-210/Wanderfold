@@ -1,0 +1,175 @@
+{
+  "baseline": "90837a8",
+  "changed": [
+    {
+      "asset": "apps/mobile/assets/audio/alpine-rain.wav",
+      "before": {
+        "seconds": 12.0,
+        "channels": 1,
+        "peakDbFS": -26.892,
+        "rmsDbFS": -46.908,
+        "sha256": "432cdb9c9e6b56f228204fc6def34de941c56c167b959de8dbf17eedaffdc386"
+      },
+      "after": {
+        "seconds": 12.0,
+        "channels": 1,
+        "peakDbFS": -24.219,
+        "rmsDbFS": -36.241,
+        "sha256": "1959ace10e6d33598ac4b3ef535a6e2fecda4fc5d627fbe67b29ab07b73aadfd"
+      }
+    },
+    {
+      "asset": "apps/mobile/assets/audio/alpine-wind.wav",
+      "before": {
+        "seconds": 12.0,
+        "channels": 1,
+        "peakDbFS": -22.966,
+        "rmsDbFS": -36.065,
+        "sha256": "60e3c42fbb1bbfc35acb66933d33014b2e666d57a34d854aea26b0cf323aa9b0"
+      },
+      "after": {
+        "seconds": 12.0,
+        "channels": 1,
+        "peakDbFS": -24.62,
+        "rmsDbFS": -36.59,
+        "sha256": "f1b5c32c9fa78e10262b9e73e25645049a00186a95443d83951be4acb40eed85"
+      }
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-storm.wav",
+      "before": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -32.96,
+        "rmsDbFS": -49.678,
+        "sha256": "979b73d5f20d41aac4c308357ca7307a56431d26896ed4d2b02ef2bd20587084"
+      },
+      "after": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -24.725,
+        "rmsDbFS": -36.611,
+        "sha256": "71dd8f0f38bea9cac698729ac8342aa4c74dfcc9fe9870112f52677a69a9063f"
+      }
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-cliffs.wav",
+      "before": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -41.335,
+        "rmsDbFS": -57.619,
+        "sha256": "5ee08b284310763dd9d09fe4f6e8a0595a10dfe45fc757c8867e6fb1cb578892"
+      },
+      "after": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -25.151,
+        "rmsDbFS": -36.628,
+        "sha256": "4113217a30de0fd0396467a10bf8b77c25a82fa11e9ed1a627479710ee0af803"
+      }
+    },
+    {
+      "asset": "apps/mobile/assets/audio/glowworm-cave-water.wav",
+      "before": {
+        "seconds": 32.0,
+        "channels": 2,
+        "peakDbFS": -31.062,
+        "rmsDbFS": -44.301,
+        "sha256": "811e38a96872a223ceffbe382d9cb730007ee318e88f59620d6c88531d1adc3b"
+      },
+      "after": {
+        "seconds": 32.0,
+        "channels": 2,
+        "peakDbFS": -26.933,
+        "rmsDbFS": -40.393,
+        "sha256": "9f3fa7e0f889bfa73b7081c2798ac60e692cdf8c8a3002310218f7c1b98f7225"
+      }
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-depths.wav",
+      "before": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -29.778,
+        "rmsDbFS": -42.832,
+        "sha256": "58c1167608bca41b6a8d89928d8a556a3fc5b5906fe5795ad05a6cfe0512f377"
+      },
+      "after": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -30.069,
+        "rmsDbFS": -42.899,
+        "sha256": "6775ca537140a854516ab1e3810ab40e8f19dda58ce819bf4a7897cfbb84dc3f"
+      }
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-river.wav",
+      "before": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -29.977,
+        "rmsDbFS": -45.216,
+        "sha256": "7ade3549b622697417da0196a05cb96036ac75d10503dece0068fe81574ab277"
+      },
+      "after": {
+        "seconds": 24.0,
+        "channels": 1,
+        "peakDbFS": -30.782,
+        "rmsDbFS": -45.783,
+        "sha256": "638e84029da138f94e4451871f5de6d70f86fd20f5c4d1cf2ce17a7cea864f52"
+      }
+    }
+  ],
+  "retainedByteIdentical": [
+    "alpine-refuge",
+    "chapter5-dawn",
+    "scenic-duet",
+    "scenic-city",
+    "scenic-dunes-sea",
+    "scenic-town",
+    "scenic-stars",
+    "scenic-tower",
+    "scenic-steam",
+    "scenic-fjord"
+  ],
+  "restoredOriginalPhrases": [
+    {
+      "action": "forest/moment-0",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "dunes/board",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "beach/board",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "geothermal/moment-0",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "napier/moment-0",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "milford/board",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "tekapo/moment-0",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "street/moment-0",
+      "exactOriginalPcm": true
+    },
+    {
+      "action": "tower/moment-0",
+      "exactOriginalPcm": true
+    }
+  ],
+  "boundary": "PCM comparisons; perceived loudness, musical quality and microphone coexistence require physical audition."
+}
