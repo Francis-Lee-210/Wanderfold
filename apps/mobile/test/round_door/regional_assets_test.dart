@@ -66,6 +66,11 @@ void main() {
         }
       }
       expect(samples, greaterThan(0), reason: run.section.zone);
+      expect(
+        controller.assets!.missingImageIds,
+        isEmpty,
+        reason: run.section.zone,
+      );
     }
   });
 }

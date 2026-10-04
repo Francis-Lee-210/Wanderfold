@@ -34,7 +34,7 @@ class AlpineScene extends CustomPainter {
     this.devicePixelRatio = 1,
     this.cameraTopForInspection,
     Listenable? repaint,
-  }) : super(repaint: Listenable.merge([repaint, landscape, modules]));
+  }) : super(repaint: Listenable.merge([repaint, assets, landscape, modules]));
   final GouacheAssets assets;
   final LevelSimulation world;
   final AlpineRun? run;

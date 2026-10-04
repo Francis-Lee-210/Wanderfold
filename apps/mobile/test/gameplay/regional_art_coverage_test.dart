@@ -78,6 +78,7 @@ void main() {
           );
           scene.update(1 / 60);
           await paint(stage.id, scene.render);
+          expect(assets.missingImageIds, isEmpty, reason: stage.id);
         } finally {
           assets.dispose();
         }
@@ -119,6 +120,7 @@ void main() {
         }
       }
       expect(samples, greaterThan(0));
+      expect(controller.assets!.missingImageIds, isEmpty);
     }
   });
 
@@ -152,6 +154,7 @@ void main() {
             ).paint(canvas, const ui.Size(844, 390));
           });
         }
+        expect(controller.assets!.missingImageIds, isEmpty);
       }
     },
   );
@@ -180,6 +183,7 @@ void main() {
             });
           }
         }
+        expect(controller.assets!.missingImageIds, isEmpty);
       }
     },
   );

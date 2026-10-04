@@ -1,19 +1,92 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../../presentation/paper_atlas.dart';
 
 /// A production atlas keeps original generated pixels and named logical frames.
 /// Collision never uses these source rectangles or their alpha bounds.
-class GouacheAssets {
-  GouacheAssets._(this.manifest, this.images, this._bundle, this._paths);
+class GouacheAssets extends ChangeNotifier {
+  GouacheAssets._(
+    this.manifest,
+    this.images,
+    this._bundle,
+    this._paths,
+    this._decodeWidths,
+  );
   final Map<String, dynamic> manifest;
   final Map<String, ui.Image> images;
   final AssetBundle _bundle;
   final Map<String, String> _paths;
+  final Map<String, int?> _decodeWidths;
   final fallbackAtlas = PaperAtlas();
+  final _missingImages = <String>{};
+  final _recoveries = <Future<void>>[];
+  bool _disposed = false;
+
+  /// Historical omissions remain observable even after successful recovery.
+  /// Production-atlas regression tests require this set to remain empty.
+  Set<String> get missingImageIds => Set.unmodifiable(_missingImages);
+
+  @visibleForTesting
+  Future<void> get pendingRecovery => Future.wait(_recoveries);
+
+  void _recover(String id, String sprite) {
+    if (_disposed || !_missingImages.add(id)) return;
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: StateError(
+          'Artwork image "$id" was not loaded for "$sprite".',
+        ),
+        library: 'Wanderfold artwork',
+        context: ErrorDescription(
+          'while drawing a sprite; recovering its image',
+        ),
+        silent: true,
+      ),
+    );
+    // Start one bounded repair per sheet, not one request per sprite/frame.
+    final recovery = () async {
+      try {
+        final image = await _decodeImage(id, targetWidth: _decodeWidths[id]);
+        if (_disposed) {
+          image.dispose();
+          return;
+        }
+        images[id] = image;
+        notifyListeners();
+      } catch (error, stack) {
+        if (_disposed) return;
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: error,
+            stack: stack,
+            library: 'Wanderfold artwork',
+            context: ErrorDescription('while recovering artwork image "$id"'),
+            silent: true,
+          ),
+        );
+      }
+    }();
+    _recoveries.add(recovery);
+    unawaited(recovery);
+  }
+
+  // A missing surface/actor stays visible at its authored bounds while the
+  // original sheet loads. No collision or world state is changed by recovery.
+  void _placeholder(ui.Canvas canvas, ui.Rect target, double opacity) {
+    final fill = ui.Paint()..color = ui.Color.fromRGBO(221, 202, 161, opacity);
+    final edge = ui.Paint()
+      ..color = ui.Color.fromRGBO(57, 67, 70, opacity)
+      ..style = ui.PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    canvas.drawRect(target, fill);
+    canvas.drawRect(target, edge);
+  }
+
   static Future<GouacheAssets> load({
     AssetBundle? bundle,
     String root = 'assets/art/glowworm',
@@ -103,7 +176,10 @@ class GouacheAssets {
         images[entry.key] = (await codec.getNextFrame()).image;
         codec.dispose();
       }
-      return GouacheAssets._(manifest, images, assets, paths);
+      return GouacheAssets._(manifest, images, assets, paths, {
+        for (final id in paths.keys)
+          id: decodeWidths.containsKey(id) ? decodeWidths[id] : maxDecodeWidth,
+      });
     } catch (_) {
       for (final image in images.values) {
         image.dispose();
@@ -113,10 +189,14 @@ class GouacheAssets {
   }
 
   /// Decodes one deferred image. The caller owns and disposes the result.
-  Future<ui.Image> decodeImage(String id) async {
+  Future<ui.Image> decodeImage(String id) => _decodeImage(id);
+
+  Future<ui.Image> _decodeImage(String id, {int? targetWidth}) async {
     final bytes = await _bundle.load(_paths[id]!);
     final codec = await ui.instantiateImageCodec(
       bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+      targetWidth: targetWidth,
+      allowUpscaling: false,
     );
     try {
       return (await codec.getNextFrame()).image;
@@ -146,7 +226,13 @@ class GouacheAssets {
   }) {
     final row = manifest['sprites'][name];
     if (row == null) return;
-    final image = images[row['asset']]!;
+    final id = row['asset'] as String;
+    final image = images[id];
+    if (_disposed || image == null) {
+      _placeholder(canvas, target, opacity);
+      _recover(id, name);
+      return;
+    }
     final original = manifest['files'][row['asset']];
     final width =
         (original['width'] as num?)?.toDouble() ?? image.width.toDouble();
@@ -170,10 +256,14 @@ class GouacheAssets {
     );
   }
 
+  @override
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
     fallbackAtlas.dispose();
     for (final image in images.values) {
       image.dispose();
     }
+    super.dispose();
   }
 }

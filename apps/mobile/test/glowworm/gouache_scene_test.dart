@@ -524,6 +524,7 @@ void main() {
             'mirror-crossing',
           ].contains(spec.$1),
         ).paint(ui.Canvas(recorder), const ui.Size(1200, 650));
+        expect(assets.missingImageIds, isEmpty);
         final picture = recorder.endRecording(),
             image = await picture.toImage(1200, 650);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);

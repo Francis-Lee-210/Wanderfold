@@ -28,8 +28,8 @@ class RoundDoorScene extends CustomPainter {
     required this.assets,
     required this.run,
     this.reducedMotion = false,
-    super.repaint,
-  });
+    Listenable? repaint,
+  }) : super(repaint: Listenable.merge([repaint, assets]));
   final GouacheAssets assets;
   final RoundDoorRun run;
   final bool reducedMotion;

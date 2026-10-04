@@ -165,7 +165,7 @@ class _WanderfoldHomeSceneState extends State<WanderfoldHomeScene> {
 }
 
 class HomeTravellerPainter extends CustomPainter {
-  HomeTravellerPainter(this.assets);
+  HomeTravellerPainter(this.assets) : super(repaint: assets);
   final GouacheAssets assets;
   @override
   void paint(Canvas canvas, Size size) {
