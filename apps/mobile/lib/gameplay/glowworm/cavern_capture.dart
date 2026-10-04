@@ -29,8 +29,12 @@ class CavernCapture extends ChangeNotifier {
       device: device ?? MediaSensorDevice(experimentalEchoCancellation: true),
       origin: WorldInputOrigin.native,
       clockUs: clockUs,
-      featuresFactory: (sources) =>
-          CavernSoundFeatures(sources, motionSensitivity: motionSensitivity),
+      featuresFactory: (sources) => CavernSoundFeatures(
+        sources,
+        motionSensitivity: motionSensitivity,
+        asynchronousDependencies:
+            !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
+      ),
     )..addListener(_changed);
   }
   final bool author;

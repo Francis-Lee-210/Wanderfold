@@ -12,6 +12,7 @@ class CavernSoundFeatures extends SensorFeatures {
     super.sources, {
     super.motionSensitivity,
     super.rotationRangeDegrees = 180,
+    super.asynchronousDependencies,
   });
   final tilt = CavernTiltDetector();
   final sound = CavernSoundDetector();
