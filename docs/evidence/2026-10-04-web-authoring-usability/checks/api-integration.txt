@@ -40,4 +40,3 @@ Prisma schema loaded from prisma/schema.prisma.
       Tests  105 passed (105)
    Start at  13:52:10
    Duration  116.90s (transform 1.46s, setup 0ms, import 22.31s, tests 88.36s, environment 1ms)
-

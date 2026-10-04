@@ -135,6 +135,9 @@ results retain their recorded boundary rather than being presented as new runs.
 The [submission comparison](checks/pr-main-refresh.json) records the combined
 source identity, successful exit codes and matching input hashes. Hosted CI and
 independent teammate review remain separate from these local checks.
+The inherited authoring `api-integration.txt` and `full-check.txt` logs also had
+trailing whitespace/terminal blank lines normalized for the full PR diff check;
+their messages and earlier run identities are unchanged.
 
 The additive fixture
 [`theme-universal-components.json`](../../../packages/contracts/fixtures/v2/theme-universal-components.json)

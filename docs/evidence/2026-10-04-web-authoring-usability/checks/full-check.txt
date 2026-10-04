@@ -303,7 +303,7 @@ dist/assets/index-BGjZB-e6.css                   109.61 kB │ gzip:  19.74 kB
 dist/assets/index-C6J1dluB.js                    986.15 kB │ gzip: 281.75 kB
 
 ✓ built in 511ms
-[plugin builtin:vite-reporter] 
+[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
@@ -337,4 +337,3 @@ Prisma schema loaded from prisma/schema.prisma.
 
 > @journalocracy/contracts@0.0.0 build
 > tsc -p tsconfig.json
-
