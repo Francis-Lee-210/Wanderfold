@@ -4,6 +4,7 @@ import { MailCapture } from './capture.js'
 
 loadLocalEnvironment()
 const config = readConfig()
+if (config.production) throw new Error('The local inbox is disabled in production')
 const mailbox = new MailCapture(config.mailDirectory, [config.authUrl, config.webOrigin])
 const app = Fastify({ logger: false })
 const port = Number(process.env.LOCAL_MAIL_VIEWER_PORT ?? 8025)

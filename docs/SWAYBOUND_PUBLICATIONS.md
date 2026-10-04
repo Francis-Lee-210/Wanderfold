@@ -162,9 +162,11 @@ The detail verifies the requested version, locally supported components/rules/ar
 pack and complete map hash before **Play this public version** can open the
 ordinary game. Both this entry and **Enter workshop playtest** are available in
 normal builds; public links and temporary PIN/QR credentials remain separate.
-The current transport is loopback HTTP only: links cannot select a remote host,
-redirect requests or forward credentials to another destination. Internet
-deployment is not configured.
+The transport defaults to the public `https://wanderfold.app` API. Explicit
+loopback development and other canonical HTTPS build origins remain available;
+see [mobile deployment configuration](DEPLOYED_MOBILE_TESTING.md). Links cannot
+change the configured host, redirect requests or forward credentials to another
+destination.
 
 A public version has its own result capability, independent of an author's
 temporary PIN/QR session. The client first downloads and verifies a fixed public

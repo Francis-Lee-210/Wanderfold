@@ -1,0 +1,21 @@
+{
+  "source": "6bd719c",
+  "syntheticReportsOnly": true,
+  "results": [
+    {
+      "suite": "publication",
+      "exitCode": 0,
+      "seconds": 4.0
+    },
+    {
+      "suite": "public-play",
+      "exitCode": 0,
+      "seconds": 2.6
+    },
+    {
+      "suite": "theme-chain",
+      "exitCode": 0,
+      "seconds": 1.1
+    }
+  ]
+}

@@ -40,3 +40,13 @@ Presentation/input amendment (R37–R41): extract Alpine's existing fine wind-pa
 
 
 Readability amendment (R42–R45): the orchard grows from 108 to 124 cells by adding an eight-cell clear checkpoint approach before each delivery lane. Keep delivery lengths, periods, refuge sizes and shared terrain/one-way mechanics. Delete only the single small ledge above the rescue fire mouth; preserve the upper four-cell crossing. M04 and both M07 counterweights now use the same two-state pressure-plate atlas and painter. Increase the four authored 5-3 rockfall speeds from 260 to 300 while retaining 1400 ms warnings and AlpineMechanics' safe-cycle bound. No shared-engine behavior, 5-1/5-2 map, or publication capability change. Regenerated map/stage/campaign hashes use the existing mismatch/restart behavior for older 5-3 checkpoints.
+# Owner audio amendment — 4 October 2026
+
+Issue #117's second physical-device feedback supersedes the earlier approach-bell
+presentation rule. Echo stones now answer only after a successfully consumed
+player pulse, with a two-second original melodic phrase. Mere proximity stays
+silent. The player is preloaded before capture, uses the existing `playAndRecord`
+route, and never restarts the microphone. A 2.4-second output/tail guard rejects
+self-generated pulse sequences while preserving motion. Pause/death cancels the
+phrase. Continuous rescue background music remains suppressed; mechanism locks
+and jumps are silent. Lantern Feast uses the existing 5-3 orchard soundtrack.

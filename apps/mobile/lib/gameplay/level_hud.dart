@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../presentation/paper_palette.dart';
+import 'scene_readability.dart';
 
 /// Shared top controls for ordinary maps and every official campaign chapter.
 class LevelHud extends StatelessWidget {
@@ -13,12 +14,14 @@ class LevelHud extends StatelessWidget {
     this.onRestart,
     this.onTogglePause,
     this.textColor = PaperPalette.ink,
+    this.attemptTextColor,
   });
   final String title;
   final int attempts;
   final bool paused;
   final VoidCallback? onExit, onRestart, onTogglePause;
   final Color textColor;
+  final Color? attemptTextColor;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -30,18 +33,19 @@ class LevelHud extends StatelessWidget {
       ),
       const SizedBox(width: 12),
       Expanded(
-        child: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: textColor,
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SceneText(title, color: textColor),
           ),
         ),
       ),
-      Text('Attempt $attempts', style: TextStyle(color: textColor)),
+      SceneText(
+        'Attempt $attempts',
+        color: attemptTextColor ?? textColor,
+        size: 13,
+      ),
       const SizedBox(width: 8),
       IconButton.filledTonal(
         tooltip: 'Restart options',

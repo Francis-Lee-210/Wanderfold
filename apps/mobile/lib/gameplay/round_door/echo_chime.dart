@@ -1,6 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 
-/// Optional spatial hint; capture continues while its onset is ignored.
+/// Optional melodic answer to a successful echo; capture remains running.
 abstract interface class EchoChime {
   Future<void> prepare(double volume);
   Future<void> ring();
@@ -47,7 +47,7 @@ class NativeEchoChime implements EchoChime {
       );
       await player.setReleaseMode(ReleaseMode.stop);
       await player.setVolume(volume.clamp(0, 1));
-      await player.setSource(AssetSource('audio/round-door-echo-ready.wav'));
+      await player.setSource(AssetSource('audio/round-door-echo-song.wav'));
       if (!_enabled || generation != _generation) await player.stop();
     });
   }

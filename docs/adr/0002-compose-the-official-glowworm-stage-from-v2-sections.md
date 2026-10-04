@@ -48,3 +48,22 @@ feature extractor is now scoped to this stage; ordinary sensor defaults remain.
 Scope authority: user-approved `docs/SWAYBOUND_CHAPTER_5_LEVEL_1_GUIDE.md` and
 2026-09-28 authorization to implement locally, with milestone commits and no
 push, PR or merge.
+
+## 2026-10-04 Sheep Trail checkpoint compatibility amendment
+
+Issue #117's fourth owner review removes exactly four outdoor spikes while
+retaining their art. This is a narrow exception to blanket hash invalidation:
+`SectionedRun.migrateSaved` accepts only stage hash
+`1a28ea49efc5d4e7745fd666ab109a351e543813973cf20e044c509f692108e7` when the
+installed stage is exactly
+`17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9`.
+
+All surviving entity IDs, terrain, six rest locations and the three cave maps
+are unchanged. Outdoor checkpoints must also match the exact old local hash;
+only the four removed spikes' inert entity rows are discarded. All remaining
+state passes normal current-map validation before Campaign persists the new
+hash. Cave checkpoints retain their local bytes and scenic ferry anchors.
+Statistics, visited rests and bridge state remain intact; resuming still begins
+paused and increments Attempt normally. Unknown revisions, missing old entity
+rows and invalid retained state are rejected. No save schema changes, generic
+hash bypass or direct edits to device saves are introduced.

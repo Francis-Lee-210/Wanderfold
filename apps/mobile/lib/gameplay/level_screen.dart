@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show ViewFocusEvent, ViewFocusState;
@@ -20,6 +21,9 @@ import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
 import 'level_hud.dart';
+import 'game_haptics.dart';
+import 'scene_readability.dart';
+import 'death_notice.dart';
 import 'microphone_gameplay_status.dart';
 import 'level_menu.dart';
 import 'thumb_controls.dart';
@@ -41,35 +45,22 @@ import 'audio/game_audio.dart';
 import 'audio/audioplayers_game_audio.dart';
 
 class BundledLevelPage extends StatefulWidget {
-  const BundledLevelPage({super.key, this.workshop = false});
-  final bool workshop;
+  const BundledLevelPage({super.key});
   @override
   State<BundledLevelPage> createState() => _BundledLevelPageState();
 }
 
 class _BundledLevelPageState extends State<BundledLevelPage> {
-  late final Future<Object> _document = rootBundle
-      .loadString(
-        widget.workshop
-            ? 'assets/levels/workshop-trial.v2.json'
-            : 'assets/levels/first-fold.v1.json',
-      )
-      .then(
-        (text) => widget.workshop
-            ? LevelDocumentV2.parse(jsonDecode(text))
-            : LevelDocumentV1.parse(jsonDecode(text)),
-      );
+  late final Future<LevelDocumentV1> _document = rootBundle
+      .loadString('assets/levels/first-fold.v1.json')
+      .then((text) => LevelDocumentV1.parse(jsonDecode(text)));
   @override
-  Widget build(BuildContext context) => FutureBuilder<Object>(
+  Widget build(BuildContext context) => FutureBuilder<LevelDocumentV1>(
     future: _document,
     builder: (context, snapshot) {
       if (snapshot.hasData) {
-        final document = snapshot.requireData;
-        if (document is LevelDocumentV2) {
-          return LevelScreen.v2(document: document);
-        }
         return LevelScreen(
-          document: document as LevelDocumentV1,
+          document: snapshot.requireData,
           title: 'The first fold',
         );
       }
@@ -169,11 +160,14 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       false;
   double get _climbIntent => (_climbPointers.isNotEmpty
       ? _climbPointers.values.last
-      : (_climbDown ? 1.0 : 0.0) - (_climbUp ? 1.0 : 0.0));
+      : (_climbDown || _climbUp)
+      ? (_climbDown ? 1.0 : 0.0) - (_climbUp ? 1.0 : 0.0)
+      : _touch.climbIntent);
   final _keyboard = KeyboardInputAdapter();
   final _touch = TouchInputAdapter();
   late final LevelGame _game;
   late final GameAudio _audio;
+  final _haptics = GameHaptics();
   late final GameplaySensorInput _sensorInput;
   (String, ChannelSource)? _sensorBinding;
   final _movingNeedsFreshInputIds = <String>{};
@@ -233,6 +227,10 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   }
 
   void _syncAudio() {
+    _haptics.enabled = _preferences.haptics;
+    if (_game.simulation.paused || !_foreground || !_routeCurrent) {
+      _haptics.cancel();
+    }
     final sceneActive =
         !_disposing &&
         _foreground &&
@@ -729,6 +727,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
         _game.simulation.paused) {
       return;
     }
+    _haptics.enabled = _preferences.haptics;
+    _haptics.events(events);
     final success = events.contains(LevelEvent.mechanismActivated);
     if (_game.simulation.phase != LevelPhase.playing ||
         events.contains(LevelEvent.respawned)) {
@@ -745,7 +745,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
     for (final event in events) {
       final cue = switch (event) {
-        LevelEvent.jumped => SoundCue.jump,
+        LevelEvent.jumped =>
+          widget.campusAppearance == null ? SoundCue.jump : null,
         LevelEvent.landed => SoundCue.landing,
         LevelEvent.checkpoint => SoundCue.checkpoint,
         LevelEvent.died => SoundCue.death,
@@ -756,15 +757,6 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
       };
       if (cue != null) _audioTask(_audio.play(cue));
     }
-    if (!_preferences.haptics) return;
-    final feedback = events.contains(LevelEvent.completed)
-        ? HapticFeedback.heavyImpact()
-        : events.contains(LevelEvent.died)
-        ? HapticFeedback.mediumImpact()
-        : events.contains(LevelEvent.checkpoint)
-        ? HapticFeedback.lightImpact()
-        : null;
-    if (feedback != null) unawaited(feedback.catchError((Object _) {}));
   }
 
   bool _crossingReady(MechanismView view) =>
@@ -1161,6 +1153,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     _disposing = true;
+    _haptics.cancel();
     _checkpointNoticeTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _preferencesController?.removeListener(_preferencesChanged);
@@ -1209,9 +1202,8 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     }
     _game.campusBackdropSafeInsets = MediaQuery.viewPaddingOf(context);
     _game.bottomOverlayPixels =
-        _preferences.controlHeight +
+        math.max(_preferences.joystickDiameter, _preferences.actionDiameter) +
         ThumbControls.bottomInset +
-        _preferences.controlLift +
         MediaQuery.viewPaddingOf(context).bottom;
     return PopScope(
       canPop: false,
@@ -1241,6 +1233,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                         simulation.phase == LevelPhase.playing;
                     return Stack(
                       children: [
+                        if (widget.runReplay == null &&
+                            !simulation.paused &&
+                            simulation.phase != LevelPhase.completed)
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 96,
+                            bottom: 0,
+                            child: _controls(),
+                          ),
+
                         Positioned(
                           top: 54,
                           left: 12,
@@ -1303,6 +1306,9 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           right: 12,
                           child: LevelHud(
                             title: widget.title,
+                            textColor: sceneTextColor(
+                              widget.campusAppearance?.backdrop ?? 'courtyard',
+                            ),
                             attempts: simulation.attempts,
                             paused: simulation.paused,
                             onExit: widget.exitEnabled ? _exit : null,
@@ -1316,22 +1322,7 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                                 : _togglePause,
                           ),
                         ),
-                        if (widget.runReplay == null &&
-                            !simulation.paused &&
-                            simulation.phase != LevelPhase.completed)
-                          Positioned(
-                            left:
-                                ThumbControls.edgeInset +
-                                _preferences.controlInset,
-                            right:
-                                ThumbControls.edgeInset +
-                                _preferences.controlInset,
-                            bottom:
-                                ThumbControls.bottomInset +
-                                _preferences.controlLift,
-                            height: _preferences.controlHeight,
-                            child: _controls(),
-                          ),
+
                         if (widget.runReplay != null)
                           Positioned(
                             left: 12,
@@ -1350,17 +1341,15 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                               ),
                             ),
                           ),
-                        if (simulation.phase == LevelPhase.respawning)
-                          const Center(
-                            child: Text(
-                              'Another fold. Try again.',
-                              style: TextStyle(
-                                color: PaperPalette.ink,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
-                              ),
+                        Positioned.fill(
+                          child: DeathNotice(
+                            deaths: simulation.deaths,
+                            active: !simulation.paused,
+                            color: sceneTextColor(
+                              widget.campusAppearance?.backdrop ?? 'courtyard',
                             ),
                           ),
+                        ),
                         if (_menu != null ||
                             simulation.paused ||
                             simulation.phase == LevelPhase.completed)
@@ -1798,62 +1787,19 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
     _sensorHelpTitle = name;
     _sensorHelpMessage = unavailable
         ? '$name is not available on this device. This level needs that hardware; you can return to the level list.'
-        : 'Allow $name for Swaybound in the phone’s Settings, then return and continue playing.';
+        : 'Allow $name for Wanderfold in the phone’s Settings, then return and continue playing.';
     _openMenu(_LevelMenu.sensorHelp);
     // Reading hardware help never restarts capture. As before, the player
     // explicitly resumes from Pause after checking device settings.
     _menuOpenedFromPause = true;
   }
 
-  Widget _controls() => Stack(
-    clipBehavior: Clip.none,
-    children: [
-      Positioned.fill(child: _groundControls()),
-      if (_hasClimb)
-        Align(
-          alignment: Alignment.bottomCenter,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final direction in [-1.0, 1.0])
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Listener(
-                    onPointerDown: _tapControls
-                        ? null
-                        : (e) => setState(
-                            () => _climbPointers[e.pointer] = direction,
-                          ),
-                    onPointerUp: (e) =>
-                        setState(() => _climbPointers.remove(e.pointer)),
-                    onPointerCancel: (e) =>
-                        setState(() => _climbPointers.remove(e.pointer)),
-                    child: TouchActionButton(
-                      label: direction < 0 ? 'CLIMB UP' : 'CLIMB DOWN',
-                      icon: direction < 0
-                          ? Icons.arrow_upward
-                          : Icons.arrow_downward,
-                      held: _climbIntent == direction,
-                      size: 58,
-                      tapToHold: _tapControls,
-                      onToggle: () => setState(() {
-                        final active = _climbIntent == direction;
-                        _climbPointers.clear();
-                        if (!active) _climbPointers[-4] = direction;
-                      }),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-    ],
-  );
-
-  Widget _groundControls() => ThumbControls(
+  Widget _controls() => ThumbControls(
     input: _touch,
     tapToHold: _tapControls,
     mirrored: _preferences.mirrorControls,
+    preferences: _preferences,
+    climbing: _hasClimb,
     onChanged: () => setState(() {}),
     onToggle: _toggleControl,
   );

@@ -1,0 +1,734 @@
+{
+  "authorship": "Original oscillator/noise scores by Codex, 2026-10-04; no external samples",
+  "generatorSha256": "705b5e2daf22c90b59415628825dcbe4a00bf7756d8819230fa0e531075cf83e",
+  "scenes": {
+    "5-1": {
+      "pasture": [
+        "chapter5-pasture",
+        "Meadow strings and birds"
+      ],
+      "entrance": [
+        "glowworm-cave-water",
+        "Quiet droplets and peaceful cave melody, including the meeting cave"
+      ],
+      "colony": [
+        "chapter5-depths",
+        "Distant drops and suspended melody, without flowing water"
+      ],
+      "ferry": [
+        "chapter5-river",
+        "Droplets and a slow melody, without flowing water"
+      ]
+    },
+    "5-2": {
+      "foothills": [
+        "alpine-rain",
+        "Minor-key adventure strings, without rain"
+      ],
+      "snowline": [
+        "alpine-wind",
+        "Exposed-ascent melody, without wind"
+      ],
+      "camp": [
+        "alpine-refuge",
+        "Warm shelter"
+      ],
+      "upper": [
+        "chapter5-storm",
+        "Tense ridge ostinato, without weather noise"
+      ],
+      "cliff": [
+        "chapter5-cliffs",
+        "Suspended climbing melody, without weather noise"
+      ],
+      "summit": [
+        "chapter5-dawn",
+        "Broad rising orchestral sunrise phrase"
+      ]
+    },
+    "5-3": {
+      "forest": [
+        "chapter5-birds",
+        "Waipoua birds and leaf air, without a music pad"
+      ],
+      "dunes": [
+        "scenic-dunes-sea",
+        "Quiet coastal sea, without sand"
+      ],
+      "beach": [
+        "scenic-sea",
+        "Gentle surf"
+      ],
+      "geothermal": [
+        "scenic-steam",
+        "Relaxing Rotorua score, without water"
+      ],
+      "napier": [
+        "scenic-town",
+        "Town dusk; existing live duet retained"
+      ],
+      "queenstown": [
+        "scenic-lake",
+        "Lake air"
+      ],
+      "milford": [
+        "scenic-fjord",
+        "Waterfall and fjord air"
+      ],
+      "tekapo": [
+        "scenic-stars",
+        "Night-sky bells"
+      ],
+      "street": [
+        "scenic-city",
+        "Gentle crowd cheers, without sea or traffic"
+      ],
+      "tower": [
+        "scenic-tower",
+        "Sky Tower piano, without sea"
+      ],
+      "orchard": [
+        "chapter5-orchard",
+        "Warm plucked strings and soft watermill rhythm"
+      ]
+    },
+    "5-4": {
+      "village": [
+        "round-door-meadow",
+        "Existing watermill meadow score"
+      ],
+      "threshold": [
+        "chapter5-portal",
+        "Quiet magical doorway chimes"
+      ],
+      "ash": [
+        "round-door-ash",
+        "Existing ash-road drone"
+      ],
+      "causeway": [
+        "chapter5-lava",
+        "Low volcanic rumble and measured crossing pulse"
+      ],
+      "companions": [
+        "chapter5-friends",
+        "Sparse protective crossing motif"
+      ],
+      "return": [
+        "chapter5-homeward",
+        "A gentle hopeful return melody"
+      ],
+      "feast": [
+        "chapter5-orchard",
+        "The same watermill orchard score as 5-3"
+      ]
+    }
+  },
+  "checkpointScores": {
+    "pasture": [
+      [
+        62,
+        66,
+        69,
+        74
+      ],
+      "pluck"
+    ],
+    "entrance": [
+      [
+        69,
+        76,
+        81,
+        76
+      ],
+      "bell"
+    ],
+    "colony": [
+      [
+        57,
+        64,
+        69,
+        76
+      ],
+      "bell"
+    ],
+    "ferry": [
+      [
+        62,
+        69,
+        71,
+        74
+      ],
+      "soft"
+    ],
+    "foothills": [
+      [
+        60,
+        65,
+        67,
+        72
+      ],
+      "soft"
+    ],
+    "snowline": [
+      [
+        65,
+        72,
+        76,
+        79
+      ],
+      "bell"
+    ],
+    "camp": [
+      [
+        60,
+        64,
+        67,
+        72
+      ],
+      "pluck"
+    ],
+    "upper": [
+      [
+        53,
+        60,
+        65,
+        67
+      ],
+      "soft"
+    ],
+    "cliff": [
+      [
+        57,
+        64,
+        71,
+        76
+      ],
+      "soft"
+    ],
+    "summit": [
+      [
+        62,
+        66,
+        74,
+        78
+      ],
+      "bell"
+    ],
+    "village": [
+      [
+        62,
+        66,
+        69,
+        76
+      ],
+      "pluck"
+    ],
+    "threshold": [
+      [
+        64,
+        71,
+        76,
+        78
+      ],
+      "bell"
+    ],
+    "ash": [
+      [
+        48,
+        55,
+        60,
+        63
+      ],
+      "soft"
+    ],
+    "causeway": [
+      [
+        50,
+        57,
+        60,
+        65
+      ],
+      "soft"
+    ],
+    "companions": [
+      [
+        57,
+        60,
+        64,
+        67
+      ],
+      "soft"
+    ],
+    "return": [
+      [
+        62,
+        69,
+        74,
+        78
+      ],
+      "pluck"
+    ],
+    "feast": [
+      [
+        60,
+        64,
+        69,
+        72
+      ],
+      "pluck"
+    ]
+  },
+  "interactionScores": {
+    "forest/moment-0": [
+      [
+        74,
+        81,
+        78,
+        86
+      ],
+      "bell",
+      0
+    ],
+    "dunes/board": [
+      [
+        62,
+        69,
+        74,
+        71
+      ],
+      "soft",
+      1
+    ],
+    "dunes/land": [
+      [
+        74,
+        69,
+        66,
+        62
+      ],
+      "pluck",
+      1
+    ],
+    "beach/board": [
+      [
+        65,
+        69,
+        72,
+        77
+      ],
+      "soft",
+      2
+    ],
+    "beach/put-down": [
+      [
+        77,
+        72,
+        69,
+        65
+      ],
+      "pluck",
+      2
+    ],
+    "geothermal/moment-0": [
+      [
+        57,
+        64,
+        69,
+        73
+      ],
+      "bell",
+      3
+    ],
+    "napier/moment-0": [
+      [
+        60,
+        64,
+        67,
+        69
+      ],
+      "pluck",
+      4
+    ],
+    "milford/board": [
+      [
+        57,
+        64,
+        69,
+        71
+      ],
+      "bell",
+      6
+    ],
+    "tekapo/moment-0": [
+      [
+        76,
+        83,
+        81,
+        88
+      ],
+      "bell",
+      7
+    ],
+    "tekapo/moment-1": [
+      [
+        69,
+        76,
+        80,
+        83
+      ],
+      "soft",
+      7
+    ],
+    "street/moment-0": [
+      [
+        60,
+        67,
+        69,
+        72
+      ],
+      "pluck",
+      8
+    ],
+    "tower/moment-0": [
+      [
+        67,
+        74,
+        79,
+        83
+      ],
+      "bell",
+      9
+    ]
+  },
+  "exports": [
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-pasture.wav",
+      "sha256": "fe4e34adbf15a7609d72c36c90d8b8878f6409e6807eb60ba100d78628a369f0",
+      "seconds": 24.0,
+      "peakDbFS": -27.221,
+      "rmsDbFS": -41.844,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-1-pasture.wav",
+      "sha256": "86265b73890e6e96022cfce54a27b3e5450dddbe4ccff15f612010d1371b8ca4",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.729,
+      "rmsDbFS": -30.229,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-1-entrance.wav",
+      "sha256": "91293bb0f0f1ee7f087c7875bd890fd0f84e0886d1e9bf39890b15f6dc29c3de",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.406,
+      "rmsDbFS": -30.731,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-depths.wav",
+      "sha256": "6775ca537140a854516ab1e3810ab40e8f19dda58ce819bf4a7897cfbb84dc3f",
+      "seconds": 24.0,
+      "peakDbFS": -30.069,
+      "rmsDbFS": -42.899,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-1-colony.wav",
+      "sha256": "78731fb384e40bdae53099e756e980ac7c3adf811f9ea91336c1992d0d225cc3",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.51,
+      "rmsDbFS": -30.506,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-river.wav",
+      "sha256": "638e84029da138f94e4451871f5de6d70f86fd20f5c4d1cf2ce17a7cea864f52",
+      "seconds": 24.0,
+      "peakDbFS": -30.782,
+      "rmsDbFS": -45.783,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-1-ferry.wav",
+      "sha256": "bf2afd4cb9a57f8840277a2abba7789d545f965384414f2a6ea2e6a283b7570c",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.987,
+      "rmsDbFS": -30.054,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-2-foothills.wav",
+      "sha256": "fdd8ce49ceb706a15818227d6279df1cfe7864e0bcc9ac88c7f9dab98e5c9b8d",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.907,
+      "rmsDbFS": -30.053,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-2-snowline.wav",
+      "sha256": "bea61448712216b911b1bac2b433d061b437d3736f98bfae1a513f58e7fdb854",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.388,
+      "rmsDbFS": -30.525,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-2-camp.wav",
+      "sha256": "3470de4be0b8ba6d47299dec91336444bc4edaff2d79efc572a34c4d465af022",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.144,
+      "rmsDbFS": -30.206,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-storm.wav",
+      "sha256": "71dd8f0f38bea9cac698729ac8342aa4c74dfcc9fe9870112f52677a69a9063f",
+      "seconds": 24.0,
+      "peakDbFS": -24.725,
+      "rmsDbFS": -36.611,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-2-upper.wav",
+      "sha256": "2d331a568e3d52f0a3dc877b0c1a8ebee25be6f2481742f48c52e065c2a7d6c7",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.588,
+      "rmsDbFS": -30.069,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-cliffs.wav",
+      "sha256": "4113217a30de0fd0396467a10bf8b77c25a82fa11e9ed1a627479710ee0af803",
+      "seconds": 24.0,
+      "peakDbFS": -25.151,
+      "rmsDbFS": -36.628,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-2-cliff.wav",
+      "sha256": "7d30edbb253fb76199dae88a5ee76ab98f4318b17f17083c3ab90c92b9dc1a6b",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.339,
+      "rmsDbFS": -30.089,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-dawn.wav",
+      "sha256": "23495490428dce2709becad4905d83fea293d9705923b7d14bd6b2c4b7f79912",
+      "seconds": 24.0,
+      "peakDbFS": -19.695,
+      "rmsDbFS": -33.564,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-2-summit.wav",
+      "sha256": "145ecf584667fec1bca380dee94b792527765e9ae47bf9271d160857bb1eb96e",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.847,
+      "rmsDbFS": -30.49,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-birds.wav",
+      "sha256": "c3306f1a3f2ee2924ce75613dc37c65cf4e003e96c812f0aaea51bc9e84b9485",
+      "seconds": 24.0,
+      "peakDbFS": -29.608,
+      "rmsDbFS": -48.8,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-orchard.wav",
+      "sha256": "ce0572a49146a31fdbdd3d53a4a5a2b98786ffd148fcd8b8b456bd0fcd7cb3e9",
+      "seconds": 24.0,
+      "peakDbFS": -27.112,
+      "rmsDbFS": -41.848,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-village.wav",
+      "sha256": "41e915d75e116787ec26ae92bec8a87c9915711ce7d0bc0b71f14e2e3cd8c519",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.652,
+      "rmsDbFS": -30.207,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-portal.wav",
+      "sha256": "e192dd88b5d9d0d52c501d12de5fa0d84dab623188b03cf7eb5216112c799bca",
+      "seconds": 24.0,
+      "peakDbFS": -32.313,
+      "rmsDbFS": -42.93,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-threshold.wav",
+      "sha256": "8a84343d11445c4430928667e86b16d48f6c03e18833a5733a8fb09b6105ea6b",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.912,
+      "rmsDbFS": -30.523,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-ash.wav",
+      "sha256": "e48a728baccb29836935c2ab0f1d1262f70000b763d220b1e148b431899cd587",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.53,
+      "rmsDbFS": -30.002,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-lava.wav",
+      "sha256": "b678d4b810604a5ccc489f844f56bfde6a959f7f84a5dd3508105e99bda0bf71",
+      "seconds": 24.0,
+      "peakDbFS": -30.986,
+      "rmsDbFS": -43.653,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-causeway.wav",
+      "sha256": "96cd1c06120fb7bc8f8fa4763421cc0ae6f5ad02ab6f245319fdd8cac7c41437",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.868,
+      "rmsDbFS": -30.028,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-friends.wav",
+      "sha256": "20b88d72f5d9a2602419502d315410748b8565e1e4d61cfa0e07f6dcda3bc963",
+      "seconds": 24.0,
+      "peakDbFS": -30.949,
+      "rmsDbFS": -43.653,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-companions.wav",
+      "sha256": "bf65f744ec4f2e8c73942e0bfd804871fb6b9e813f729731f12749bcd384ce03",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.992,
+      "rmsDbFS": -30.041,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-homeward.wav",
+      "sha256": "b1f560cc5fa6b56e9f3b03480396d814b7bcbbd36ea1370094bcf9a75eacde21",
+      "seconds": 24.0,
+      "peakDbFS": -32.913,
+      "rmsDbFS": -42.829,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-return.wav",
+      "sha256": "baf4cc54d2812f1a41c0d96b3bec96fec25952df966d167a2a22cd18edb57721",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.45,
+      "rmsDbFS": -30.264,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/chapter5-checkpoint-5-4-feast.wav",
+      "sha256": "e5889ddf24515ccedccc712cdba5177a08d36979da2de74d416ed0d92d8be798",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.459,
+      "rmsDbFS": -30.228,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-forest-moment-0.wav",
+      "sha256": "68179918166bd948348428eddbb999dcd17dd8d268f4821a89c557556f531475",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -17.992,
+      "rmsDbFS": -30.529,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-dunes-board.wav",
+      "sha256": "8db751c7a49a31a31af0a3252bfe8d766f042e44a2cf7915f9ad25f850e5618d",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.354,
+      "rmsDbFS": -29.99,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-dunes-land.wav",
+      "sha256": "f3b204b7696b0266633973863ee6b333a1625d21963aab7c0c66a16a0323b553",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.251,
+      "rmsDbFS": -30.193,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-beach-board.wav",
+      "sha256": "c3a5a32a9f6dbbf427a37738b8de141c483e8f1c0a02b2c339ea547d0e4e0195",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.889,
+      "rmsDbFS": -30.036,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-beach-put-down.wav",
+      "sha256": "3e7f5f245987a1688afb475d03b313f0dfaf89cecb42617c356e091c4b0fe907",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.077,
+      "rmsDbFS": -30.21,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-geothermal-moment-0.wav",
+      "sha256": "da7b1211db6c56438de875aa1073ebb9e940cd539617c9bbfaef0a36a2693777",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.523,
+      "rmsDbFS": -30.523,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-napier-moment-0.wav",
+      "sha256": "615f0ac19ec6df97cb2183fe718273bd086943e39040fec97ba0855c46701496",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.99,
+      "rmsDbFS": -30.222,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-milford-board.wav",
+      "sha256": "c7ad27f55ea6c8cdf1ff87c7f38a42d937efe295e6a7f2f1fe7db709e705e69d",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -18.421,
+      "rmsDbFS": -30.527,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-tekapo-moment-0.wav",
+      "sha256": "d41bb4b890f346f456f8ffab3773e0a85953bb720a6a0c10fa2356119a77905a",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -17.971,
+      "rmsDbFS": -30.529,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-tekapo-moment-1.wav",
+      "sha256": "a655cef6d16394090ea1433a619153c385309714a69b5e3a7439ed71c90cf9a2",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.304,
+      "rmsDbFS": -30.037,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-street-moment-0.wav",
+      "sha256": "74b4258ff90dbc377946d72b5a87d2f20b1808bc5ed7d7ce82a4bb3fd5ec15ed",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -19.106,
+      "rmsDbFS": -30.208,
+      "seamStepPcm": 0
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-interact-tower-moment-0.wav",
+      "sha256": "d4e8b3c52848e7a9b7bc834a467d7235f7c8edba3bee2b638227e2ffaaf03112",
+      "seconds": 1.6499773242630384,
+      "peakDbFS": -17.969,
+      "rmsDbFS": -30.501,
+      "seamStepPcm": 0
+    }
+  ],
+  "boundary": "PCM/hash validation does not prove speaker balance or physical microphone isolation."
+}

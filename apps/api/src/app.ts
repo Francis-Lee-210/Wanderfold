@@ -2,6 +2,8 @@ import Fastify, { type FastifyServerOptions } from 'fastify'
 import type { Services } from './services.js'
 import { productRoutes } from './http/routes.js'
 import { ApiError } from './http/errors.js'
+import { webRoutes } from './http/web.js'
+import { ResendMail } from './mail/resend.js'
 
 const healthResponseSchema = {
   type: 'object',
@@ -13,7 +15,7 @@ const healthResponseSchema = {
 } as const
 
 export function buildApp(options: FastifyServerOptions = {}, services?: Services) {
-  const app = Fastify({ bodyLimit: 2 * 1024 * 1024, ...options })
+  const app = Fastify({ bodyLimit: 2 * 1024 * 1024, ...options, trustProxy: services?.config.trustedProxies.length ? services.config.trustedProxies : false })
 
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof ApiError) {
@@ -26,13 +28,22 @@ export function buildApp(options: FastifyServerOptions = {}, services?: Services
   })
 
   if (services) {
+    if (services.config.staticDirectory) app.register(async (web) => webRoutes(web, services.config.staticDirectory!))
     app.register(async (routes) => productRoutes(routes, services))
     app.addHook('onReady', async () => { await services.database.user.findFirst({ select: { username: true, emailEnabled: true } }); await services.database.emailChange.findFirst({ select: { userId: true } }); await services.database.draft.findFirst({ select: { id: true } }); await services.database.savedVersion.findFirst({ select: { id: true } }); await services.database.savedVersionRestore.findFirst({ select: { id: true } }); await services.database.playtestSession.findFirst({ select: { id: true } }); await services.database.publication.findFirst({ select: { id: true } }); await services.database.communityReport.findFirst({ select: { id: true } }); await services.database.publicationPlayGrant.findFirst({ select: { id: true } }); await services.database.publicationPlayResult.findFirst({ select: { id: true } }); await services.database.forumPost.findFirst({ select: { id: true } }); await services.database.forumComment.findFirst({ select: { id: true } }); await services.database.mapVote.findFirst({ select: { publicationId: true } }); await services.database.playerMapReview.findFirst({ select: { id: true } }); await services.database.communityContentReport.findFirst({ select: { id: true } }); await services.database.communityRankingSnapshot.findFirst({ select: { id: true } }) })
     app.addHook('onClose', async () => {
-      try { await services.mail.flush() } finally { await services.database.$disconnect() }
+      try { if (services.mail instanceof ResendMail) await services.mail.stop(); else await services.mail.flush() } finally { await services.database.$disconnect() }
     })
+    if (services.mail instanceof ResendMail) {
+      const mail = services.mail
+      app.addHook('onReady', async () => {
+        await services.database.mailOutbox.findFirst({ select: { id: true } })
+        mail.start(event => app.log.info(event, 'Transactional email delivery'))
+      })
+    }
     app.get('/api/v1/ready', async (_request, reply) => {
       await services.database.$queryRaw`SELECT 1`
+      if (services.config.production) return { status: 'ready', mail: services.mail.healthy ? 'available' : 'degraded' }
       return services.mail.healthy ? { status: 'ready' } : reply.code(503).send({ status: 'mail_unavailable' })
     })
   }

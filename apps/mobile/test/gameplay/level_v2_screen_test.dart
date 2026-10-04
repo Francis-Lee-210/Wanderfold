@@ -1,3 +1,6 @@
+import '../support/touch_controls.dart';
+
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -362,15 +365,11 @@ void main() {
   );
 
   testWidgets(
-    'bundled workshop bytes retain browser export identity and finish through the game surface',
+    'browser-exported V2 map retains its identity and finishes through the game surface',
     (tester) async {
-      final bytes = File('assets/levels/workshop-trial.v2.json')
-          .readAsBytesSync();
-      expect(
-        bytes,
-        File('../../docs/evidence/2026-09-08-editor/authored-map.v2.json')
-            .readAsBytesSync(),
-      );
+      final bytes = File(
+        '../../docs/evidence/2026-09-08-editor/authored-map.v2.json',
+      ).readAsBytesSync();
       final document = LevelDocumentV2.parse(jsonDecode(utf8.decode(bytes)));
       final game = await _open(tester, document);
       expect(
@@ -462,8 +461,14 @@ void main() {
         await tester.ensureVisible(find.text('Settings'));
         await tester.tap(find.text('Settings'));
         await routeFrames(tester);
-        await tester.tap(find.text('Tap to hold controls'));
+        await tester.tap(find.text('Controls'));
+        await routeFrames(tester);
+        await tester.tap(find.text('Tap to hold'));
         await tester.pump();
+        await tester.tap(find.text('Save'));
+        await routeFrames(tester);
+        await tester.tap(find.text('Back'));
+        await routeFrames(tester);
         expect(preferences.value.tapToHold, isTrue);
         await tester.pageBack();
         await routeFrames(tester);
@@ -471,11 +476,37 @@ void main() {
         await tester.ensureVisible(find.text('Continue'));
         await tester.tap(find.text('Continue'));
         await tester.pump();
-        await tester.tap(find.bySemanticsLabel('RIGHT · tap to hold'));
+        final rightAction = tester
+            .widget<Semantics>(controlSemantics('Movement joystick'))
+            .properties
+            .customSemanticsActions!
+            .keys
+            .singleWhere((a) => a.label == 'Move right');
+        final rightNode = tester.getSemantics(
+          controlSemantics('Movement joystick'),
+        );
+        rightNode.owner!.performAction(
+          rightNode.id,
+          SemanticsAction.customAction,
+          CustomSemanticsAction.getIdentifier(rightAction),
+        );
         game.update(1 / 60);
         await tester.pump();
         expect(game.inputProvider().horizontal, 1);
-        await tester.tap(find.bySemanticsLabel('LEFT · tap to hold'));
+        final leftAction = tester
+            .widget<Semantics>(controlSemantics('Movement joystick'))
+            .properties
+            .customSemanticsActions!
+            .keys
+            .singleWhere((a) => a.label == 'Move left');
+        final leftNode = tester.getSemantics(
+          controlSemantics('Movement joystick'),
+        );
+        leftNode.owner!.performAction(
+          leftNode.id,
+          SemanticsAction.customAction,
+          CustomSemanticsAction.getIdentifier(leftAction),
+        );
         game.update(1 / 60);
         await tester.pump();
         expect(game.inputProvider().horizontal, -1);
@@ -484,7 +515,14 @@ void main() {
         expect(game.inputProvider().horizontal, 0);
         await tester.tap(find.text('Continue'));
         await tester.pump();
-        await tester.tap(find.bySemanticsLabel('RIGHT · tap to hold'));
+        final resumedNode = tester.getSemantics(
+          controlSemantics('Movement joystick'),
+        );
+        resumedNode.owner!.performAction(
+          resumedNode.id,
+          SemanticsAction.customAction,
+          CustomSemanticsAction.getIdentifier(rightAction),
+        );
         for (var frame = 0; frame < 350; frame++) {
           game.update(1 / 60);
         }

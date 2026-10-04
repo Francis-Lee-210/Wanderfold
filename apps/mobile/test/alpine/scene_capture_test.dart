@@ -43,6 +43,7 @@ void main() {
           assets = null;
           assets = await GouacheAssets.load(
             root: 'assets/art/alpine',
+            chapterCues: !run.section.scenic,
             assetIds: AlpineArt.assetsFor(run.section.zone),
           );
           landscape = await AlpineLandscapeCache.build(
@@ -197,6 +198,35 @@ void main() {
       final cliff = AlpineRun(stage)..inspectSection(4);
       cliff.world.placeAtSafeSupport(x: 336, feet: 1408);
       await capture(cliff, 'cliff-gap');
+      cliff.world.placeAtSafeSupport(x: 304, feet: 1856);
+      cliff.world.setPaused(false);
+      for (var i = 0; i < 80; i++) {
+        cliff.world.step(PlayerInputFrame.idle, climbIntent: -1);
+      }
+      cliff.world.step(
+        PlayerInputFrame.idle,
+        climbIntent: -1,
+        worldInput: WorldInputFrame({
+          ChannelSource.audioPulse: WorldSample(
+            value: 1,
+            sequence: 1,
+            tick: cliff.world.ticks + 1,
+            origin: WorldInputOrigin.synthetic,
+          ),
+        }),
+      );
+      expect(cliff.world.alpine!.anchorId, 'first-pin-56');
+      cliff.world.step(
+        const PlayerInputFrame(
+          horizontal: 1,
+          jumpPressed: true,
+          jumpHeld: true,
+        ),
+      );
+      for (var i = 0; i < 35; i++) {
+        cliff.world.step(const PlayerInputFrame(horizontal: 1, jumpHeld: true));
+      }
+      await capture(cliff, 'painted-safety-rope');
       for (final (index, x, feet, name) in <(int, double, double, String)>[
         (3, 140, 1280, 'upper-slope-footer-left'),
         (3, 690, 1152, 'upper-slope-footer-right'),

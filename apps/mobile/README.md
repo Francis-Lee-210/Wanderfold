@@ -1,4 +1,20 @@
-# Swaybound Mobile
+# Wanderfold Mobile
+
+Android and iOS builds default to the deployed workshop at
+`https://wanderfold.app`, including ordinary `flutter run` and Xcode builds.
+Fresh builds inherit that default without an extra command-line flag. Follow the
+[public API installation and test guide](../../docs/DEPLOYED_MOBILE_TESTING.md).
+
+To use another deployment, explicitly supply
+`--dart-define=SWAYBOUND_API_ORIGIN=https://YOUR_CANONICAL_HOST`. For an isolated
+local workshop, use `--dart-define=SWAYBOUND_API_ORIGIN=http://127.0.0.1:3000`
+(or its actual loopback port). An empty value is invalid. The configured origin
+applies to temporary phone playtests and public fixed versions; QR codes and
+public links cannot override it. The bundled campaign remains playable offline.
+Android release builds include Internet permission. Certificate checks,
+redirect rejection, capability/hash validation and result queues remain active.
+See [deployment and physical-device acceptance](../../GUIDE.md); automated tests
+do not establish an external-network phone result.
 
 Ordinary workshop maps support Cave, Alpine and Round Door through the same
 level screen as local and fixed public versions. Explicit indoor/outdoor Cave
@@ -11,14 +27,12 @@ gold-marked station inputs retain their eligibility rules.
 
 Temporary and public entry validate the reviewed per-theme component profiles
 and background version before playing. Unsupported maps require a client
-update. This remains a loopback development build: protocol tests do not prove
-a physical phone completion. See [theme editor verification and device
+update. Protocol tests do not prove a physical phone completion. See [theme editor verification and device
 acceptance](../../docs/evidence/2026-10-03-theme-editor/README.md).
 
-Phone QR/network connectivity is owned by another team member and is not yet
-pushed. This branch retains the existing transport while adding theme parsing,
-rendering and native mechanism input. Merge the connection work together with
-these changes before building the hosted phone candidate. The exact scene,
+This deployment integration combines the configured public API transport with
+theme parsing, rendering and native mechanism input. Additional teammate-owned
+QR/network changes not present in either source PR remain outside this merge. The exact scene,
 background, snapshot/hash and runtime requirements are listed in the
 [theme integration handoff](../../docs/SWAYBOUND_PLAYTEST_PROTOCOL.md#theme-integration-handoff).
 
@@ -28,7 +42,9 @@ The offline campaign needs neither Node nor a backend. The author reports
 manually checking levels 1-1 through 2-2; other levels need polishing. Current
 campaign numbering skips 2-2, so report the stage title and commit as well.
 
-This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play official levels** opens the offline journey with eighteen story stages across five chapters, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Debug builds retain **The first fold**, a bundled V1 integration room. **Built-in workshop sample** opens the fixed offline demo bundled as `assets/levels/workshop-trial.v2.json`. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+This package contains the Android and iOS Flutter application. It uses Flutter 3.47.2 / Dart 3.13.2, Flame for presentation, and pure Dart movement/level simulation. **Play Official Levels** opens the offline journey with eighteen story stages across five chapters, guides, completion unlocks and persisted progress. Ordinary maps and bounded Chapter 5 regions use the same editor-exported V2 format; the retired Garden Steps asset remains available for historical compatibility; physical sensor and final whole-product acceptance remain separate. See [campaign operation and modification boundaries](../../docs/SWAYBOUND_CAMPAIGN.md). Home has four contained entries: **Play Official Levels**, **Workshop**, **Settings** and **More**. Workshop groups published stages and verified playtest entry; More groups help and debug-only tools. The painted Home uses the 5-1 traveller and restrained motion parallax, with a static reduced-motion fallback. See the [Wanderfold implementation and verification guide](../../docs/WANDERFOLD_MOBILE_UI_REDESIGN_GUIDE.md). Debug builds retain **The first fold**, a bundled V1 integration room. To test a map saved in the Web editor, use **Enter workshop playtest** with its QR code, test code or Swaybound link.
+
+The four device experiment stages and built-in workshop sample are retired. The original browser export remains a regression fixture outside the app bundle.
 
 The [campaign story CG guide](../../docs/SWAYBOUND_STORY_CG_GUIDE.md) defines six
 landscape comic/picture-book sequences, automatic first playback and unlockable
@@ -36,13 +52,13 @@ replay. These stories are now integrated into the normal application with a
 separate recoverable story save; see [accepted implementation and verification](../../docs/evidence/2026-10-03-story-cinematics/README.md).
 The Sky Tower CG returns to the existing playable 5-3 orchard closing before 5-4.
 
-For normal play, choose **Play official levels → 1-1 · Firstlight Quay → Start stage**. **Begin · The first fold** is a retained debug fixture. The bottom SafeArea controls move left/right and jump; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In Settings, **Tap to hold controls** optionally makes each control a toggle: tap again to release, or tap the opposite direction to switch. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
+For normal play, choose **Play Official Levels → 1-1 · Firstlight Quay → Start stage**. **More → Begin · The first fold** is a retained debug fixture. Touch and slide in the left movement half to summon the translucent joystick; press the fixed right-hand circle to jump. Alpine uses up/down sectors for climbing and 5-3 uses a sparkle Interact glyph; tapping and holding jump have different heights. Keyboard A/D or Left/Right moves, Space jumps, R opens restart options and Escape pauses. Pause, losing native window focus and backgrounding clear input; returning from the background requires Continue. In **Settings → Controls**, **Tap to hold** optionally latches a directional drag: repeat that direction or tap neutral to stop; a different direction switches. Jump toggles on repeated taps, while Interact remains momentary. This also exposes enabled accessibility actions. The default remains pointer-held movement and jump.
 
 **Restart options**, available from the top restart icon or Pause, separates **Return to checkpoint** from **Restart entire level**. Returning restores the most recently reached checkpoint and its saved mechanism state; the option is disabled before the first checkpoint. Starting the entire level again requires choosing the explicitly labelled action and clears this run’s checkpoints and mechanisms. Official stages save the latest checkpoint and its mechanism state on this device. **Save and leave** waits for persistence; **Continue stage** restores it paused, including after app restart. Run time and input provenance continue; recovery adds one attempt and no death. Changes after the checkpoint roll back. Save failures offer retry or an explicit unsaved exit. Full restart and completion clear that stage’s continuation. Old campaign saves retain their records. Workshop and public runs keep their existing exit behaviour. See [official checkpoint continuation and verification](../../docs/evidence/2026-09-27-official-checkpoint-resume/README.md). See [recovery behaviour and checks](../../docs/evidence/2026-09-27-checkpoint-recovery/README.md).
 
-**Take a breath**, **Restart options**, **Leave this level?**, **Stage guide**, sensor help and the completion screen share one paper panel; choosing a submenu replaces its content instead of stacking a dialog over Pause. Reading Stage guide or hardware help returns to Pause without resuming capture. Campaign stage guides, journey information, reset confirmations and checkpoint warnings reuse the same paper frame, compact spacing and button styles. Primary actions are filled, navigation actions are outlined, and destructive actions keep warning-colour outlines. The Settings page and its own dialogs keep their existing design. **Keep playing** resumes only when the menu was opened during active play. **Back to pause** returns to Pause when opened there, or after a background/focus interruption; Continue is then required. Escape and system Back follow the same cancellation rule. Saving/restoring keeps the panel open, disables repeated actions and shows status above the return button. A failed save or restart stays in that panel for retry; **Leave without saving** uses an explicit confirmation in the same panel. Pause actions appear in this order: **Continue → Restart options → Stage guide → Settings → Return to journey** (or the current route’s return label). Continue is filled; the other actions share an outlined button style. Stage guide and Settings appear when available for that run. The unchanged small **Local map** label sits below the actions. **Tap to hold controls** is configured only in Settings. The body scrolls on small screens and at large text sizes. Scrollbars sit at the right edge of the paper panel, in a separate gutter outside buttons and guide text. See [menu behaviour and verification](../../docs/evidence/2026-09-27-level-menus/README.md).
+**Take a breath**, **Restart options**, **Leave this level?**, **Stage guide**, sensor help and the completion screen share one paper panel; choosing a submenu replaces its content instead of stacking a dialog over Pause. Reading Stage guide or hardware help returns to Pause without resuming capture. Campaign stage guides, journey information, reset confirmations and checkpoint warnings reuse the same paper frame, compact spacing and button styles. Primary actions are filled, navigation actions are outlined, and destructive actions keep warning-colour outlines. Settings, its dialogs and Home submenus now share the same paper palette, button roles and restrained outlines; Controls uses a dedicated full-screen preview. **Keep playing** resumes only when the menu was opened during active play. **Back to pause** returns to Pause when opened there, or after a background/focus interruption; Continue is then required. Escape and system Back follow the same cancellation rule. Saving/restoring keeps the panel open, disables repeated actions and shows status above the return button. A failed save or restart stays in that panel for retry; **Leave without saving** uses an explicit confirmation in the same panel. Pause actions appear in this order: **Continue → Restart options → Stage guide → Settings → Return to journey** (or the current route’s return label). Continue is filled; the other actions share an outlined button style. Stage guide and Settings appear when available for that run. The unchanged small **Local map** label sits below the actions. **Tap to hold** is configured only in Settings → Controls. The body scrolls on small screens and at large text sizes. Scrollbars sit at the right edge of the paper panel, in a separate gutter outside buttons and guide text. See [menu behaviour and verification](../../docs/evidence/2026-09-27-level-menus/README.md).
 
-**Settings** on Home and Pause saves control size, safe-area inset/lift, jump-side layout, tap-to-hold, reduced camera motion, tilt/rotation sensitivity, game volume, music, sound effects and haptic feedback. Changes preserve and pause the active level; Continue resumes it. System Reduce Motion is respected independently of the saved preference. See [preferences, storage recovery and modification entry points](../../docs/SWAYBOUND_PREFERENCES.md). Campaign progress has separate storage. Existing v1 preferences migrate without replacing their original file.
+**Settings** on Home and Pause saves camera/Home reduced motion, tilt/rotation sensitivity, audio and haptics immediately. **Controls** opens a static mechanism-free 5-1 pasture preview with independent joystick/action sizes and opacities, bounded action dragging, side swapping and Tap to hold. These controls use a local draft: Save waits for the serialized write, Undo restores the last saved values, and dirty Back offers Save/Discard/Keep editing. Changes preserve and pause the active level; Continue resumes it. System Reduce Motion is respected independently. See [preferences and recovery](../../docs/SWAYBOUND_PREFERENCES.md). Version 3 migrates v1/v2 settings while preserving original files; campaign/story/progress storage and platform installation identities remain unchanged.
 
 V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
@@ -84,7 +100,7 @@ A short rising pair confirms a successful mechanism activation or ferry/elevator
 
 **Enter workshop playtest** is available in normal and debug builds: scan the workshop QR, enter the local editor PIN or paste its Swaybound link, review the verified snapshot, and play it. Opening a temporary playtest link through the operating system also prefills this page; links received during play or capture wait until returning Home. See [system-link behaviour and limits](../../docs/SWAYBOUND_SYSTEM_LINKS.md). Scanning has explicit camera startup and a PIN fallback; see [QR operation and image-fixture verification](../../docs/SWAYBOUND_MOBILE_QR.md). Completions are persisted before transmission, correlated with the exact snapshot, and retried after network failure or app restart. See [mobile playtest operation and recovery](../../docs/SWAYBOUND_MOBILE_PLAYTESTS.md) and [Android local emulator setup](../../docs/SWAYBOUND_ANDROID_LOCAL.md). Official progress is saved independently on this device.
 
-**Published stages** is also available in normal and debug builds. Browse reviewed maps, search or filter by difficulty/input channel, or paste the Web **Copy version link** URL into **Fixed public version link → Open fixed version**. The app verifies that exact version, supported runtime/art pack and full map hash. **Play this public version** requests a separate 7-day result grant and opens the ordinary level screen; a public link contains no temporary PIN or result token. This build uses the loopback workshop API, not a deployed internet service. See [public play and owner receipts](../../docs/SWAYBOUND_PUBLICATIONS.md).
+**Published stages** is also available in normal and debug builds. Browse reviewed maps, search or filter by difficulty/input channel, or paste the Web **Copy version link** URL into **Fixed public version link → Open fixed version**. The app verifies that exact version, supported runtime/art pack and full map hash. **Play this public version** requests a separate 7-day result grant and opens the ordinary level screen; a public link contains no temporary PIN or result token. This uses the same configured API as phone playtests, defaulting to Wanderfold. See [public play and owner receipts](../../docs/SWAYBOUND_PUBLICATIONS.md).
 
 An issued public run can finish offline. Actual completion is saved before sending in its own two-copy result queue; retries preserve the exact payload and client result ID. **Public results** shows waiting, received, expired or rejected delivery. Backgrounding pauses gameplay and new retry attempts; foregrounding or reopening restores pending delivery. Expiry retains the completion locally but stops further sends. An unfinished game is not restored after process termination. Debug public details additionally offer **Play an input replay**, through the existing validated replay UI and normal game loop, with replay provenance in the result. The 18 focused public-play tests include actual keyboard and Prism replay completion; the native iOS Prism journey has now completed through the real loopback API and matching author view. Android system-link loading and both native builds also passed; see [joint evidence](../../docs/evidence/2026-09-09-publication-api/README.md). Physical sensor acceptance remains deferred.
 
@@ -92,23 +108,23 @@ The V1/V2 paper renderer uses the original shared Paper Theatre vector pack with
 
 The pure Dart core now additionally supports validated V2 maps, generated shared catalogue metadata, processed world-input frames and deterministic mechanism simulation through `LevelSimulation.fromV2`. It includes moving-platform transport/stop behaviour, typed signal propagation, sensor-station thresholds/timers, checkpoint mechanism restoration and stale-input barriers. The visible page renders V1 and V2; ordinary phone gameplay connects native sensors directly through one live session for the selected eligible transport or gold-marked mechanism. A separate stationary Sensor Studio exposes motion, media and one-shot coarse region acquisition with shared synthetic feature processing. See [V2 runtime rules and evidence boundaries](../../docs/SWAYBOUND_V2_RUNTIME.md).
 
-Run a debug build and select **Open Movement Test Room**. Use A/D or Left/Right to move and **Space** to jump; W/Up/S/Down have no movement meaning. R resets the test room. On a phone, the left 40% of the SafeArea contains left/right movement zones; press the right 60% to jump. Holding jump produces a higher jump than tapping. Movement and jump support simultaneous pointers.
+Run a debug build and select **More → Open Movement Test Room**. Use A/D or Left/Right to move and **Space** to jump; W/Up/S/Down have no movement meaning. R resets the test room. On a phone, the left 40% of the SafeArea contains left/right movement zones; press the right 60% to jump. Holding jump produces a higher jump than tapping. Movement and jump support simultaneous pointers.
 
 The test room contains a height ruler, a short-hop block, a coyote gap with a safe lower floor, a raised landing platform, a low ceiling, and a wall. Its debug controls are excluded from release entry points. This slice does not implement official levels, hazards, death/respawn, QR/PIN resolution, remote snapshots, or final art.
 
 The debug room retains its full-room overview and original touch zones. Ordinary levels use a full-screen viewport with a 768 × 432 reference view: uniform scaling extends the visible world to fill wider or taller screens. Bounded follow, look-ahead, dead zones and frame-time easing keep camera movement smooth; thumb or sensor UI updates at the same canvas size preserve that follow position. Only initial layout, a real viewport resize, a checkpoint return or a manual restart can snap it. Essential controls stay inside safe areas. Bottom-boundary solid terrain continues as decorative paper to the visible lower edge, including space exposed above the touch controls, without adding colliders or filling actual pits. Physical-device comfort and frame pacing remain separate acceptance checks.
 
-Debug builds also include **Open Sensor Studio**. Probing does not request access. Select a mechanism signal, choose Native API or Synthetic fixture, then explicitly Start. Microphone/location access has a separate button; granting it does not start capture. Sound level, onset and humming use short PCM windows. Retired camera channels cannot be selected. Native/Synthetic provenance, readiness, quality and all nine hardware-family capabilities are visible. Synthetic media generates in-memory PCM through the same feature pipeline. Leaving the page or backgrounding stops capture, including pending initialization. Location derives a coarse seed inside the native bridge with no coordinate export or travel requirement. The retained station harness supports native, equivalent, synthetic and replay input independently of the normal phone interface; see [sensor runtime and limits](../../docs/SWAYBOUND_SENSOR_RUNTIME.md).
+Debug builds also include **More → Open Sensor Studio**. Probing does not request access. Select a mechanism signal, choose Native API or Synthetic fixture, then explicitly Start. Microphone/location access has a separate button; granting it does not start capture. Sound level, onset and humming use short PCM windows. Retired camera channels cannot be selected. Native/Synthetic provenance, readiness, quality and all nine hardware-family capabilities are visible. Synthetic media generates in-memory PCM through the same feature pipeline. Leaving the page or backgrounding stops capture, including pending initialization. Location derives a coarse seed inside the native bridge with no coordinate export or travel requirement. The retained station harness supports native, equivalent, synthetic and replay input independently of the normal phone interface; see [sensor runtime and limits](../../docs/SWAYBOUND_SENSOR_RUNTIME.md).
 
 ## Structure
 
 - `lib/sensors/` owns pure feature extraction, foreground collection/clock handling, synthetic fixtures and the stationary debug page.
 - `packages/swaybound_sensors` (at the repository root) contains the private iOS/Android device bridge, outside the npm workspace graph.
 
-- `lib/main.dart` configures landscape orientation and renders the Swaybound entrance.
+- `lib/main.dart` configures landscape orientation and renders the Wanderfold entrance.
 - `lib/preferences/` owns versioned device preferences, file storage, serialized persistence and settings UI. Gameplay consumes values without depending on storage.
 - `lib/campaign/` owns curated map loading, independent progression rules, local recovery and the journey UI. `assets/levels/campaign.json` wraps ordinary editor exports with ordering and briefing metadata.
-- `lib/playtests/` separates temporary PIN/QR protocol parsing, bounded loopback HTTP, two-copy result storage, retry scheduling and entry/delivery UI.
+- `lib/playtests/` separates temporary PIN/QR protocol parsing, bounded configured transport, two-copy result storage, retry scheduling and entry/delivery UI.
 - `lib/public_play/` owns reviewed public browsing, fixed-version validation, separate grants and durable completion delivery. It reuses the ordinary level screen and keeps public results separate from temporary playtests and campaign progress.
 - `lib/gameplay/run_completion.dart` records actual movement and processed-input provenance without networking.
 - `test/widget_test.dart` verifies the entrance and retained debug route.
@@ -118,7 +134,7 @@ Debug builds also include **Open Sensor Studio**. Probing does not request acces
 - `lib/gameplay/level_screen.dart` owns the playable page, safe-area controls, pause/completion UI and input lifecycle.
 - `lib/gameplay/audio/` owns the injected game-audio boundary and one audioplayers 6.8.1 backend, with one ambient and three effect players. Live microphone capture, sensor stations and in-game Settings await complete audio shutdown before opening. Live capture keeps music/effects disabled until its complete sensor-release barrier finishes. See [original audio, generation and lifecycle checks](../../art/audio/README.md).
 - `lib/gameplay/flame/level_game.dart` adapts wall time to fixed steps and owns the bounded camera; `level_paper_scene.dart` renders the procedural paper trial without physics.
-- `lib/presentation/` owns paper presentation tokens. `assets/levels/` contains bundled documents loaded through the same V1 parser as shared fixtures.
+- `lib/presentation/` owns paper presentation tokens, the layered Home/motion owner and static pasture preview. `assets/levels/` contains bundled documents loaded through the same V1 parser as shared fixtures.
 - `lib/gameplay/input/` contains touch/keyboard adapters and intent aggregation, plus the normalized world-input boundary and bounded input replay codec. The private `packages/swaybound_sensors` plugin provides capabilities, permissions and device readings; `MediaSensorDevice` adds in-memory microphone acquisition. `station_controller.dart` retains diagnostic preview sessions and `input/gameplay_sensor_input.dart` (`GameplaySensorInput`) owns one live sensor session for the selected eligible transport or gold-marked mechanism. `LevelScreen` owns foreground eligibility and the compact mobile hint without implementing sensor feature extraction or mechanism physics.
 - `lib/gameplay/flame/` composes the fixed-step test game, rendering, and the traversable room.
 - `test/gameplay/` covers controller behaviour, input, widget lifecycle, and mounted Flame integration.
@@ -202,7 +218,7 @@ Visible cyan/magenta print offsets are retained. Cropped background panning is r
 character scale. See
 [phone-ratio previews and checks](../../docs/evidence/2026-10-02-campus-background-color-holds/README.md).
 
-Use the normal `lib/main.dart` entry: **Home → Play official levels → Chapters
+Use the normal `lib/main.dart` entry: **Home → Play Official Levels → Chapters
 1–4**. The fourteen campus stages use the same `LevelHud`, `ThumbControls`,
 `LevelMenuPanel`, settings and campaign completion actions as Chapter 5. The
 stage title and Attempt text have no background fill. Completing **4-4 ·
@@ -323,7 +339,7 @@ will be prepared after user confirmation.
 
 ## Campaign comic and picture-book stories
 
-The normal Home → **Play official levels** flow includes six stories: the new
+The normal Home → **Play Official Levels** flow includes six stories: the new
 profile introduction, entry to 5-1, completion of 5-1 and 5-2, departure from Sky
 Tower within 5-3, and completion of 5-4. Sky Tower's story returns to the playable
 orchard before 5-3 can finish. Journey story controls unlock at those boundaries
@@ -402,3 +418,36 @@ their table on the left. At the start of 5-1's Glowworm Cavern, walking all the
 way left enters an optional project meeting; walking right returns to the normal
 cavern start. See the [review routes, artwork, saves and local recovery guide](../../docs/SWAYBOUND_EASTER_EGGS_IMPLEMENTATION.md)
 and [runtime captures](../../docs/evidence/2026-10-03-teammate-cameos/README.md).
+
+## Mobile artwork exports
+
+Wanderfold runtime art and launcher sources are tracked in
+[the production asset directory](../../art/wanderfold-mobile-ui/production/README.md).
+Generation uses `python3 scripts/generate-wanderfold-mobile-art.py` from the root
+with Pillow 12.2.0; `--check` needs only standard-library Python 3 and is included
+in `npm run check:art`. No new application package or lockfile is required.
+`scripts/generate-brand.mjs` owns Web/legacy references and no longer exports
+Mobile icons. Display labels are Wanderfold; original application IDs, the
+`swaybound` link scheme and save roots remain stable.
+
+## Owner playtest feedback, 4 October 2026
+
+The joystick now fades while idle and appears immediately at a fresh eligible
+touch; Jump uses an upward arrow. Controls has larger inline adjustment panels,
+a full painted preview and an outlined Back action. Chapter 5 uses material
+activation/locked cues, scene-matched `Slide!` signs, regional soundscapes and
+checkpoint melodies. Gameplay adds differentiated haptics, compact outlined
+scene names, short hint/dialogue text and centred 1.6-second death notices; full
+traversal instructions remain in Take a breath → Stage guide. Scenic 5-3 keeps
+its Interact-only contract and the original accordion/guitar duet. See
+[implementation, exact checks and phone delivery](../../docs/evidence/2026-10-04-wanderfold-playtest-feedback/README.md)
+and [original audio synthesis/ownership](../../art/audio/chapter5/README.md).
+
+The subsequent owner corrections replace procedural Chapter 5 cue decorations
+with generated gouache signs, latch housings/pins and the Alpine safety rope,
+matched to existing painted props. Automatic Chapter 5 scene/resource/story
+handoffs keep their busy gates without displaying Take a breath; actual pause,
+background and recovery still require Continue. Weather is quieter and sparse,
+Auckland uses gentle crowd cheering, and Te Paki uses sea only. Scenic walking
+effects are removed. Sky Tower's flat title and Attempt are white; Milford Sound
+is unchanged. See [current artwork, audio and delivery evidence](../../docs/evidence/2026-10-04-wanderfold-painted-assets-feedback/README.md).

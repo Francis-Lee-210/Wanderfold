@@ -1,5 +1,7 @@
 # Built-in workshop sample entry — issue #39
 
+Historical evidence: the sample entrance and bundled map were removed on 2026-10-04. The screenshots and results below describe the earlier implementation.
+
 Home labels the bundled map as **Built-in workshop sample**, with **Included
 offline demo.** underneath. **Enter workshop playtest** explains that players
 can scan a QR code or enter a test code from the Web editor.

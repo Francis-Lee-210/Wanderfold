@@ -37,6 +37,7 @@ class MotionProbe implements CavernCapture {
     bool heading = false,
     bool rotation = false,
     String? ambienceAssetOverride,
+    String? checkpointSound,
   }) async {
     expect(microphone, false);
     expect(tilt, true);

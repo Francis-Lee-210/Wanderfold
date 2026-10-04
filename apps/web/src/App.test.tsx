@@ -42,7 +42,7 @@ describe('Workshop account lifetime', () => {
     vi.spyOn(localApi, 'request').mockResolvedValue({ items: [], nextCursor: null })
     renderApp()
     expect(screen.getByRole('link', { name: 'Community' })).toHaveAttribute('href', '/community')
-    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/?returnTo=%2Fcommunity')
     await screen.findByRole('heading', { name: 'No stages here yet.' })
   })
   it('clears account A views on a verified session switch and ignores account A callbacks after the switch', async () => {

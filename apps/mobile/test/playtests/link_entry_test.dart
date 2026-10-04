@@ -1,3 +1,4 @@
+import '../support/touch_controls.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,7 +22,7 @@ import 'result_queue_test.dart' show MemoryStorage;
 final linkA = 'swaybound://play/session?token=${'A' * 43}';
 final linkB = 'swaybound://play/session?token=${'B' * 43}';
 final linkC = 'swaybound://play/session?token=${'C' * 43}';
-const invalidNotice = 'Dismiss link notice';
+const invalidNotice = 'Link notice';
 
 Future<WidgetApi> boot(WidgetTester tester, {String initial = '/'}) async {
   // These routing/result tests do not host a native playback plugin. Audio
@@ -158,7 +159,7 @@ void main() {
       expect(route.settings.arguments, isNull);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('Swaybound'), findsOneWidget);
+      expect(controlSemantics('Wanderfold'), findsOneWidget);
       expect(find.byType(PlaytestPage), findsNothing);
       expect(tester.takeException(), isNull);
     },
@@ -174,7 +175,9 @@ void main() {
       expect(find.textContaining('extra=secret'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.tap(find.text(invalidNotice));
-      await tester.pump();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dismiss link notice'));
+      await tester.pumpAndSettle();
       expect(find.text(invalidNotice), findsNothing);
       await sendLink(tester, linkA.replaceFirst('//play/', '//other/'));
       await tester.pumpAndSettle();
@@ -235,6 +238,8 @@ void main() {
     'system links preserve scanner and manually entered PIN until returning Home',
     (tester) async {
       final api = await boot(tester);
+      await tester.tap(find.text('Workshop'));
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('Enter workshop playtest'));
       await tester.tap(find.text('Enter workshop playtest'));
       await tester.pumpAndSettle();
@@ -249,6 +254,10 @@ void main() {
       await tester.tap(find.text('Use PIN instead'));
       await tester.pumpAndSettle();
       expect(fieldValue(tester), '001234');
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Workshop'), findsOneWidget);
+      expect(find.byType(PlaytestPage), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(fieldValue(tester), linkA);

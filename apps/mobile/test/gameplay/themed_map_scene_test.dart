@@ -49,6 +49,7 @@ void main() {
         root: 'assets/art/round-door',
         assetIds: roundDoorMapAssetIds,
         maxDecodeWidth: 256,
+        chapterCues: true,
       );
       addTearDown(assets.dispose);
       for (final layer in ['back', 'front']) {
@@ -72,6 +73,7 @@ void main() {
       final assets = await GouacheAssets.load(
         root: 'assets/art/glowworm',
         maxDecodeWidth: 256,
+        chapterCues: true,
       );
       addTearDown(assets.dispose);
       for (final scene in ['glowworm-outdoor', 'glowworm-cave']) {
@@ -104,6 +106,7 @@ void main() {
     final assets = await GouacheAssets.load(
       root: 'assets/art/glowworm',
       maxDecodeWidth: 256,
+      chapterCues: true,
     );
     addTearDown(assets.dispose);
     for (final indoor in [false, true]) {
@@ -137,8 +140,10 @@ void main() {
       root: 'assets/art/round-door',
       assetIds: roundDoorMapAssetIds,
       maxDecodeWidth: 256,
+      chapterCues: true,
     );
     addTearDown(assets.dispose);
+    expect(assets.images.keys, contains('cue-signs-v2'));
     for (final theme in ['round-door-pastoral', 'round-door-volcanic']) {
       final room = V2Room();
       room.data['assetPackId'] = 'round-door-gouache-v1';
@@ -182,9 +187,13 @@ void main() {
     final assets = await GouacheAssets.load(
       root: 'assets/art/alpine',
       maxDecodeWidth: 256,
+      chapterCues: true,
       extraRoot: 'assets/art/alpine-mountain-modules',
     );
     addTearDown(assets.dispose);
+    expect(assets.images.keys, contains('cue-signs-v2'));
+    expect(assets.manifest['sprites'], contains('rain-top'));
+    expect(assets.images.keys, isNot(contains('rain-top')));
     for (final theme in [
       'alpine-rain',
       'alpine-snow',

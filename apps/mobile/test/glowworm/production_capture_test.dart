@@ -1,3 +1,5 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
+
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
@@ -8,6 +10,7 @@ import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/glowworm_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/sectioned_run.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
+import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 import '../sensors/sensor_session_test.dart' show FakeDevice;
 import 'sectioned_run_test.dart' as fixture;
@@ -16,6 +19,12 @@ class _Water extends Fake implements AudioPlayer {
   @override
   PlayerState state = PlayerState.stopped;
   int starts = 0;
+  final volumes = <double>[];
+  @override
+  Future<void> setVolume(double value) async {
+    volumes.add(value);
+  }
+
   final contexts = <AudioContext>[];
   bool fail = false;
   Completer<void>? gate;
@@ -31,6 +40,7 @@ class _Water extends Fake implements AudioPlayer {
     PlayerMode? mode,
   }) async {
     starts++;
+    volumes.add(volume!);
     if (ctx != null) contexts.add(ctx);
     if (fail) {
       throw PlatformException(
@@ -64,21 +74,84 @@ class _ReleasingDevice extends FakeDevice {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('checkpoint melody is preloaded on the recording route and stop cancels queued replay', () async {
+    final device = FakeDevice(), water = _Water(), cue = CaptureCueProbe();
+    final capture = CavernCapture(
+      device: device,
+      ambienceFactory: () => water,
+      feedbackFactory: () => cue,
+    );
+    addTearDown(capture.close);
+    await capture.start(
+      microphone: true,
+      tilt: true,
+      caveAmbience: true,
+      checkpointSound: 'audio/chapter5-checkpoint-5-1-entrance.wav',
+    );
+    expect(cue.asset, 'audio/chapter5-checkpoint-5-1-entrance.wav');
+    expect(cue.context!.iOS.category, AVAudioSessionCategory.playAndRecord);
+    final before = device.requested.toList();
+    await capture.checkpointMusic();
+    expect(cue.resumes, 1);
+    expect(device.active, isTrue);
+    expect(device.requested, before);
+    final playing = capture.checkpointMusic();
+    final stopping = capture.stop();
+    await Future.wait([playing, stopping]);
+    expect(cue.resumes, 1);
+    expect(cue.stops, greaterThan(0));
+    capture.feedbackEnabled = false;
+    await capture.checkpointMusic();
+    expect(cue.resumes, 1);
+  });
+  test(
+    'peaceful cave background follows Music independently from Sound effects',
+    () async {
+      final player = _Water();
+      final c = GlowwormController(
+        stage: await fixture.load(),
+        capture: CavernCapture(
+          device: FakeDevice(),
+          ambienceFactory: () => player,
+          feedbackFactory: CaptureCueProbe.new,
+        ),
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(c.close);
+      c.run.inspectSection(1);
+      await c.initialize();
+      c.preferences = const PlayerPreferences(music: true, soundEffects: false);
+      await c.resume();
+      expect(player.state, PlayerState.playing);
+      expect(c.capture.feedbackEnabled, false);
+      expect(c.capture.ambienceAsset, 'audio/glowworm-cave-water.wav');
+      await c.pause();
+      c.preferences = const PlayerPreferences(music: false, soundEffects: true);
+      await c.resume();
+      expect(player.state, PlayerState.stopped);
+      expect(c.capture.feedbackEnabled, true);
+      expect(c.capture.session.running, true);
+    },
+  );
   test(
     'cave to river retains the water route and stops microphone capture',
     () async {
       final water = _Water(), device = FakeDevice();
       final capture = CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
         device: device,
         ambienceFactory: () => water,
       );
       addTearDown(capture.close);
       await capture.start(microphone: true, tilt: true, caveAmbience: true);
       expect(device.requested, contains(SensorFamily.microphone));
+      capture.backgroundVolume = .12;
       await capture.start(microphone: false, tilt: true, caveAmbience: true);
       expect(capture.error, isNull);
       expect(device.requested, isNot(contains(SensorFamily.microphone)));
       expect(water.starts, 1);
+      expect(water.volumes, [.25, .12]);
       await capture.stop();
       await capture.start(microphone: false, tilt: false, caveAmbience: true);
       expect(water.starts, 2);
@@ -99,6 +172,7 @@ void main() {
       final device = _ReleasingDevice()..releasing = Completer<void>();
       final water = _Water();
       final capture = CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
         device: device,
         ambienceFactory: () => water,
       );
@@ -121,6 +195,7 @@ void main() {
     () async {
       final water = _Water()..fail = true;
       final capture = CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
         device: FakeDevice(),
         ambienceFactory: () => water,
       );
@@ -145,6 +220,7 @@ void main() {
         stage: stage,
         checkpoint: await fixture.rest(stage, 3),
         capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
           author: true,
           device: FakeDevice(),
           ambienceFactory: () => water,
@@ -189,6 +265,7 @@ void main() {
       final c = GlowwormController(
         stage: await fixture.load(),
         capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
           author: true,
           device: FakeDevice(),
           ambienceFactory: () => water,

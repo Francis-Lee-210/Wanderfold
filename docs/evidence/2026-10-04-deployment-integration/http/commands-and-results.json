@@ -1,0 +1,108 @@
+{
+  "startedAt": "2026-10-03T12:53:16.634Z",
+  "status": "passed",
+  "sourceCommit": "f28626fd3cd78dc3749aad1007cf008981237e5f",
+  "database": "127.0.0.1:55438/swaybound_test",
+  "host": "127.0.0.1",
+  "mailTransport": "capture",
+  "credentialHandling": "Private --env-file input; secrets, credentials, cookies, and response bodies are excluded from committed evidence.",
+  "runnerAdaptation": "The existing author runner is copied byte-for-byte to /private/tmp. It only writes stdout; no destination mutation was necessary. Theme output uses the existing supported environment override.",
+  "completionBoundary": "Real HTTP and database persistence. All completion receipts are synthetic protocol fixtures; no human review, phone gameplay, deployment, DNS, or external mail is claimed.",
+  "configuredRateLimitsUnchanged": true,
+  "rateCountersModified": false,
+  "commands": [
+    {
+      "name": "author-playtest",
+      "argv": [
+        "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node",
+        "/private/tmp/deployment-http-verification/isolated-author-http-runner.mjs"
+      ],
+      "cwd": "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy",
+      "environmentOverrides": {},
+      "startedAt": "2026-10-03T12:53:16.635Z",
+      "finishedAt": "2026-10-03T12:53:18.263Z",
+      "exitCode": 0,
+      "rawStdoutSha256": "648674f13da039a1a867c6daa59eead8dc52a34671d723c2e9bc97460d83f417",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "passed",
+      "summaryCount": 2,
+      "requestCount": 0,
+      "observed429Responses": 0
+    },
+    {
+      "name": "publication",
+      "argv": [
+        "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node",
+        "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api/scripts/publication-http-smoke.mjs"
+      ],
+      "cwd": "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy",
+      "environmentOverrides": {
+        "SWAYBOUND_PUBLICATION_SMOKE_PORT": "3011"
+      },
+      "startedAt": "2026-10-03T12:53:18.264Z",
+      "finishedAt": "2026-10-03T12:53:19.459Z",
+      "exitCode": 0,
+      "rawStdoutSha256": "ccd3156b540d2b98c48b1bbd12b3986918095225ae39c5341611de005cc62dbc",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "passed",
+      "summaryCount": 1,
+      "requestCount": 30,
+      "observed429Responses": 0
+    },
+    {
+      "name": "public-play",
+      "argv": [
+        "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node",
+        "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api/scripts/public-play-http-smoke.mjs"
+      ],
+      "cwd": "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy",
+      "environmentOverrides": {},
+      "startedAt": "2026-10-03T12:54:20.467Z",
+      "finishedAt": "2026-10-03T12:54:21.756Z",
+      "exitCode": 0,
+      "rawStdoutSha256": "b0ac4f0e0ec3fc9bcd54209781e8a3d452a4d71c698d422f0aac7a32aed35325",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "passed",
+      "summaryCount": 1,
+      "requestCount": 33,
+      "observed429Responses": 0
+    },
+    {
+      "name": "theme-chain",
+      "argv": [
+        "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node",
+        "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api/scripts/theme-chain-http-smoke.mjs"
+      ],
+      "cwd": "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy",
+      "environmentOverrides": {
+        "SWAYBOUND_THEME_CHAIN_HTTP_PORT": "3012",
+        "SWAYBOUND_THEME_CHAIN_EVIDENCE_PATH": "/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/docs/evidence/2026-10-04-deployment-integration/theme-http-results.json"
+      },
+      "startedAt": "2026-10-03T12:55:22.759Z",
+      "finishedAt": "2026-10-03T12:55:24.383Z",
+      "exitCode": 0,
+      "rawStdoutSha256": "35bbc02b43d3f834fcd112dc8b3a398367beeef0064be4da5ef858aa0eca8d05",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "passed",
+      "summaryCount": 1,
+      "requestCount": 74,
+      "observed429Responses": 0
+    }
+  ],
+  "deliberateRateWindowWaits": [
+    {
+      "reason": "The preceding suites created five synthetic accounts; preserve the configured 5-per-60-second email authentication limit before the next suite.",
+      "milliseconds": 61000,
+      "startedAt": "2026-10-03T12:53:19.460Z",
+      "finishedAt": "2026-10-03T12:54:20.465Z"
+    },
+    {
+      "reason": "Keep the next three theme actors inside the unchanged email authentication limit after three public-play actors.",
+      "milliseconds": 61000,
+      "startedAt": "2026-10-03T12:54:21.756Z",
+      "finishedAt": "2026-10-03T12:55:22.758Z"
+    }
+  ],
+  "finishedAt": "2026-10-03T12:55:24.384Z",
+  "initialInvocation": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' NODE_ENV=development HOST=127.0.0.1 MAIL_TRANSPORT=capture TRUST_PROXY_CIDRS='' bash scripts/node-tool.sh node --env-file='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' /private/tmp/deployment-http-verification/run-http-checks.mjs"
+}

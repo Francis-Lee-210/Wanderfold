@@ -1,0 +1,25 @@
+{
+  "restoreFrom": "fba4dc2",
+  "boundary": "Runtime routes, dynamic cue selection, generators, tests and Web references were checked before deletion. Source masters and current effects remain.",
+  "retired": [
+    {
+      "asset": "apps/mobile/assets/audio/scenic-footstep.wav",
+      "bytes": 7982,
+      "sha256": "be7c55b46aa86fb839a48342f9f9d1de1cd027ec72abe8bccbf807af43b3adb1",
+      "reason": "No walking sounds in scenic 5-3."
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-sand.wav",
+      "bytes": 44144,
+      "sha256": "ba4a9341bb70dc7f13c96a49a6de0f7fd7161d7f44da503ce16e599c0265f8df",
+      "reason": "Te Paki sandboarding effect removed."
+    },
+    {
+      "asset": "apps/mobile/assets/audio/scenic-dunes.wav",
+      "bytes": 529244,
+      "sha256": "957d1bb2770c8a26e151c359ab7c1daae218cd65ac7fa5f9be068bb9c992506e",
+      "reason": "Granular sand ambience replaced by sea-only scenic-dunes-sea.wav."
+    }
+  ],
+  "bytesRemoved": 581370
+}

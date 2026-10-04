@@ -19,6 +19,7 @@ class GouacheAssets {
     String root = 'assets/art/glowworm',
     Set<String>? assetIds,
     int? maxDecodeWidth,
+    bool chapterCues = false,
     String? extraRoot,
     Set<String>? extraAssetIds,
     int? extraMaxDecodeWidth,
@@ -42,13 +43,19 @@ class GouacheAssets {
         if (assetIds?.contains(entry.key) ?? entry.value['deferred'] != true)
           entry.key,
     };
-    final additionalIds = <String>{};
-    if (extraRoot != null) {
+    final decodeWidths = <String, int?>{};
+    Future<void> merge(
+      String extraRoot,
+      Set<String>? extraAssetIds,
+      int? width,
+    ) async {
       final extra = jsonDecode(
         await assets.loadString('$extraRoot/manifest.json'),
       ) as Map<String, dynamic>;
       final extraFiles = extra['files'] as Map<String, dynamic>;
-      additionalIds.addAll(extraFiles.keys);
+      for (final id in extraFiles.keys) {
+        decodeWidths[id] = width;
+      }
       if (extraAssetIds != null &&
           !extraFiles.keys.toSet().containsAll(extraAssetIds)) {
         throw StateError('Missing additional artwork masters.');
@@ -70,6 +77,17 @@ class GouacheAssets {
         }
       }
     }
+
+    if (extraRoot != null) {
+      await merge(
+        extraRoot,
+        extraAssetIds,
+        extraMaxDecodeWidth ?? maxDecodeWidth,
+      );
+    }
+    if (chapterCues) {
+      await merge('assets/art/chapter-cues', null, 1024);
+    }
     final images = <String, ui.Image>{};
     try {
       for (final entry in files.entries) {
@@ -77,8 +95,8 @@ class GouacheAssets {
         final bytes = await assets.load(paths[entry.key]!);
         final codec = await ui.instantiateImageCodec(
           bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-          targetWidth: additionalIds.contains(entry.key)
-              ? extraMaxDecodeWidth ?? maxDecodeWidth
+          targetWidth: decodeWidths.containsKey(entry.key)
+              ? decodeWidths[entry.key]
               : maxDecodeWidth,
           allowUpscaling: false,
         );

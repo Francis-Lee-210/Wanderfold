@@ -1,22 +1,26 @@
 # Swaybound · 倾光之境
 
-Swaybound is Francis Lee's personal prototype for the group to try locally and
-discuss before deciding whether to adopt it. It combines a paper-style mobile
-platform game with a desktop level editor and a local account/sharing backend.
+Swaybound combines a paper-style mobile platform game with a desktop level
+editor and an account/sharing backend. The first public deployment candidate,
+named **Wanderfold**, is available at **https://wanderfold.app**. Full release
+acceptance remains open; see the [deployment guide](GUIDE.md).
 
-**Start with the [Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md).**
-It covers cloning, Windows/macOS setup, Android/iPhone testing, the Web editor,
-local service connections, known limits and a feedback template.
+**For Android/iPhone testing against the public API, start with the
+[deployed mobile guide](docs/DEPLOYED_MOBILE_TESTING.md).** Fresh builds default
+to Wanderfold once the deployment changes are merged into `main`. The
+[Team Playtest Guide](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md) remains a reference
+for local tools, isolated services and offline testing.
 
-Source repository: [Francis-Lee-210/Swaybound](https://github.com/Francis-Lee-210/Swaybound).
-This is a source-based trial: each person builds and runs their own copy. The
-repository does not provide a hosted game, shared online service or installer.
-GitHub publication does not change the application's local-only API transport.
+Source repository: [UOA-CS734-S2-2026/project-implementation-journalocracy](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy).
+Mobile testing currently uses source builds with each tester's own platform
+tooling and iOS signing. App Store, TestFlight and Play Store distribution are
+not configured by this deployment.
 
 ## What you can try
 
 | Route | Experience | Requirements |
 |---|---|---|
+| [Public workshop and phone playtest](docs/DEPLOYED_MOBILE_TESTING.md) | Hosted Web editor, shared accounts, fixed snapshots and phone results | Browser; Flutter and platform tooling for the mobile app |
 | [Offline App](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#1-play-the-offline-app) | Story stages, touch movement, device puzzles, settings and local progress | Flutter plus Android tooling, or a Mac with Xcode for iOS |
 | [Web editor](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor) | Create/import an account stage, edit it, export JSON and use **Play here** | Node/npm, Flutter's Dart compiler and Bash; verified local account and backend |
 | [Full local workshop](docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop) | Accounts, saved revisions, phone playtest snapshots/results and reviewed community stages | Web tools plus Python 3 and PostgreSQL 16; supported local device connection |
@@ -35,8 +39,8 @@ behaviour must not be inferred from a successful Mac build or simulator run.
 ## Clone and choose a route
 
 ```text
-git clone https://github.com/Francis-Lee-210/Swaybound.git
-cd Swaybound
+git clone --branch main https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy.git
+cd project-implementation-journalocracy
 git rev-parse --short HEAD
 ```
 

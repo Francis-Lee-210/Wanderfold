@@ -157,6 +157,7 @@ class LevelGame extends FlameGame {
         assetIds: documentV2!.assetPackId == 'round-door-gouache-v1'
             ? roundDoorMapAssetIds
             : null,
+        chapterCues: true,
         root: documentV2!.assetPackId == 'alpine-gouache-v1'
             ? 'assets/art/alpine'
             : documentV2!.assetPackId == 'round-door-gouache-v1'

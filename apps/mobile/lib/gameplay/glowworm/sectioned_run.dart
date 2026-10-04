@@ -351,6 +351,7 @@ class SectionedRun {
   }
 
   void restore(LevelCheckpoint saved) {
+    saved = migrateSaved(stage, saved);
     validateSaved(stage, saved);
     _rest = saved;
     ticks = saved.ticks;
@@ -360,6 +361,50 @@ class SectionedRun {
     paused = true;
     _recover();
     setPaused(true);
+  }
+
+  /// The four removed outdoor spikes only had inert checkpoint rows. This exact
+  /// revision retains every rest, bridge ID and all three cave documents.
+  /// Unknown content revisions still fail normal checkpoint validation.
+  static LevelCheckpoint migrateSaved(
+    SectionedStage stage,
+    LevelCheckpoint saved,
+  ) {
+    const previous =
+        '1a28ea49efc5d4e7745fd666ab109a351e543813973cf20e044c509f692108e7';
+    const revised =
+        '17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9';
+    if (!saved.sectioned ||
+        saved.contentHash != previous ||
+        stage.contentHash != revised) {
+      return saved;
+    }
+    final data = saved.toJson()..['contentHash'] = revised;
+    if (saved.section == 0) {
+      final local = saved.local;
+      if (local?.contentHash !=
+          'd10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30') {
+        throw const FormatException('Unknown Sheep Trail checkpoint revision.');
+      }
+      final localData = local!.toJson();
+      final mechanisms = localData['mechanisms'] as Map;
+      for (final id in [
+        'spikeUp-2',
+        'spikeUp-12',
+        'spikeUp-13',
+        'spikeUp-14',
+      ]) {
+        if (!mechanisms.containsKey(id)) {
+          throw const FormatException('Missing previous Sheep Trail entity.');
+        }
+        mechanisms.remove(id);
+      }
+      data['local'] = localData
+        ..['contentHash'] = stage.sections.first.document.contentHash;
+    }
+    final migrated = LevelCheckpoint.decode(data);
+    validateSaved(stage, migrated);
+    return migrated;
   }
 
   static void validateSaved(SectionedStage stage, LevelCheckpoint saved) {

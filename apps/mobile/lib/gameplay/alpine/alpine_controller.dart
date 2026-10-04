@@ -1,4 +1,9 @@
 import 'dart:async';
+
+import '../game_haptics.dart';
+import '../audio/chapter_soundscapes.dart';
+import '../audio/background_music.dart';
+
 import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
@@ -30,7 +35,7 @@ class AlpineController extends ChangeNotifier {
            CavernCapture(
              author: kIsWeb,
              soundEnvironment: 'the mountain',
-             playbackWhenListening: false,
+             playbackWhenListening: true,
            ) {
     if (checkpoint != null) run.restore(checkpoint);
     this.capture.addListener(_notify);
@@ -44,6 +49,7 @@ class AlpineController extends ChangeNotifier {
   String? _assetZone;
   Future<void>? _artLoad;
   bool get artReady => assets != null && _assetZone == run.section.zone;
+  late final haptics = GameHaptics(onPulse: () => capture.guardSound());
   PlayerPreferences preferences = const PlayerPreferences();
   bool busy = false, closed = false, saving = false;
   String? error, saveError, resumeNotice;
@@ -76,6 +82,7 @@ class AlpineController extends ChangeNotifier {
     final zone = run.section.zone, level = run.section.document;
     final operation = () async {
       final next = await GouacheAssets.load(
+        chapterCues: !run.section.scenic,
         root: 'assets/art/alpine',
         assetIds: AlpineArt.assetsFor(zone),
       );
@@ -116,12 +123,22 @@ class AlpineController extends ChangeNotifier {
 
   Future<void> resume() async {
     if (closed || busy || assets == null || run.completed) return;
+    await _activate();
+  }
+
+  Future<void> _activate({bool reconfigure = false}) async {
     final generation = ++_generation;
     busy = true;
     error = null;
     resumeNotice = null;
     _notify();
     try {
+      if (reconfigure) {
+        haptics.cancel();
+        run.world.clearInput();
+        await capture.stop();
+        if (closed || generation != _generation) return;
+      }
       await _prepareScene();
     } catch (_) {
       if (!closed && generation == _generation) {
@@ -133,20 +150,20 @@ class AlpineController extends ChangeNotifier {
       return;
     }
     if (closed || generation != _generation) return;
-    capture.audible = run.section.scenic
-        ? preferences.music
-        : preferences.soundEffects;
+    capture.audible = preferences.music;
     capture.volume = .25 * preferences.volume / 100;
+    capture.backgroundVolume = backgroundMusicVolume(
+      chapterSoundscapes['5-2/${run.section.zone}']!,
+      preferences.volume,
+    );
+    capture.feedbackEnabled = preferences.soundEffects;
     capture.motionSensitivity = preferences.motionSensitivity;
     await capture.start(
       microphone: microphone,
       tilt: tilt,
       rotation: rotation,
-      ambienceAssetOverride: run.section.scenic
-          ? 'audio/alpine-refuge.wav'
-          : run.section.zone == 'foothills'
-          ? 'audio/alpine-rain.wav'
-          : 'audio/alpine-wind.wav',
+      ambienceAssetOverride: chapterSoundscapes['5-2/${run.section.zone}'],
+      checkpointSound: chapterCheckpointSounds['5-2/${run.section.zone}'],
     );
     if (closed || generation != _generation) return;
     busy = false;
@@ -157,6 +174,7 @@ class AlpineController extends ChangeNotifier {
   }
 
   Future<void> pause({bool save = true}) async {
+    haptics.cancel();
     ++_generation;
     busy = false;
     run.setPaused(true);
@@ -188,6 +206,11 @@ class AlpineController extends ChangeNotifier {
       climbIntent: climbIntent,
       movementMode: movementMode,
     );
+    haptics.enabled = preferences.haptics;
+    haptics.events(events);
+    if (events.contains(LevelEvent.checkpoint)) {
+      unawaited(capture.checkpointMusic());
+    }
     if (saveRevision != run.saveRevision) unawaited(persist());
     if (run.completed) {
       onCompleted(run.completion);
@@ -200,9 +223,10 @@ class AlpineController extends ChangeNotifier {
   }
 
   Future<void> _reconfigure() async {
-    final generation = _generation + 1;
-    await pause(save: false);
-    if (!closed && generation == _generation) await resume();
+    if (closed || busy || run.paused) return;
+    // A region handover freezes stepping through busy. Only a real pause or
+    // failure opens the pause menu; pause still invalidates this activation.
+    await _activate(reconfigure: true);
   }
 
   Future<void> persist() {
@@ -264,6 +288,7 @@ class AlpineController extends ChangeNotifier {
     if (closed) return;
     await pause(save: save);
     closed = true;
+    haptics.cancel();
     capture.removeListener(_notify);
     await capture.close();
     assets?.dispose();

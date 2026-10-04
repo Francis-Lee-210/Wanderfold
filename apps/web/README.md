@@ -99,6 +99,28 @@ cannot redirect the user or display a late error. A failed current-page request
 keeps private content hidden until **Check connection / session** verifies access.
 See the [sign-out follow-up checks and manual acceptance steps](../../docs/evidence/2026-10-03-sign-out-navigation/README.md).
 
+Community posts, replies, floor edits and player reviews share an unsaved-change
+guard for links, query changes, history, local form replacement and sign-out.
+Same-account session recovery keeps mounted input; confirmed account changes clear
+it. Refresh/close uses the native browser warning. A verified review write receipt
+advances its revision before a separate feedback refresh, so a failed read cannot
+turn into a stale write retry. Community sign-in links preserve the validated
+original path, query and floor hash through confirmed sign-in and account callbacks.
+
+Forum search (`q`, displayed `author`, `publication`) lives in the URL. Post
+attachments and map filters share a searchable, paginated public-map picker with
+fixed-version selection. Administrator content reports show immutable text accepted
+with the report alongside the current target; old reports retain a visible evidence
+gap. The queue follows every cursor before declaring itself empty.
+
+Run `npm run test:community-recovery --workspace @journalocracy/web` for isolated
+Chromium/WebKit recovery, errors, navigation, keyboard and narrow-layout regressions.
+It uses an in-memory loopback HTTP fixture and never connects to the application
+database. `EVIDENCE_DIR` selects a screenshot directory. Run
+`npm run test:community-browser --workspace @journalocracy/web` separately for
+real-authentication/PostgreSQL journeys. See the [Community feature protocol](../../docs/SWAYBOUND_COMMUNITY_FEATURES.md)
+and [Issue #129 evidence](../../docs/evidence/2026-10-04-community-reliability/README.md).
+
 For first-time setup, start with the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#2-prepare-the-web-editor). The current team authoring entry requires a verified local account and backend. Windows/WSL and human acceptance remain separately recorded.
 
 The restrained paper UI uses shared navigation, compact collection/action rows,
@@ -151,6 +173,20 @@ Palette, selected-material headings and Scene contents share the same SVG icon
 registry. See [direct geometry and moving Shores](../../docs/SWAYBOUND_EDITOR_ENGINE.md#direct-geometry-and-moving-marked-shores).
 
 `VITE_API_ORIGIN` optionally selects another HTTP loopback API origin for isolated local verification; it rejects paths, credentials and remote hosts and defaults to `http://127.0.0.1:3000`. Set it before starting Vite.
+
+Production builds use relative, same-origin API URLs and reject a nonempty
+`VITE_API_ORIGIN`. Fastify serves the build, including a content-hashed shared
+Dart runtime. Hosted account pages retain all account actions and direct users
+to their email inbox instead of the local capture viewer. See
+[deployment configuration and acceptance](../../GUIDE.md). The local-only
+`node apps/web/scripts/deployment-browser-check.mjs` checks the actual production
+bundle with a dedicated test database; it does not prove public HTTPS or email delivery.
+
+The authorization, identity and project-navigation browser checks accept their
+suite-specific `*_EVIDENCE_DIRECTORY` first, then `EVIDENCE_DIR`, then their
+existing default directory. Use a fresh output directory to preserve historical
+evidence; the path does not need a trailing slash. See the
+[deployment/router integration checks](../../docs/evidence/2026-10-04-deployment-merge/README.md).
 
 Use `http://127.0.0.1:5173/` consistently; `localhost` is a different origin. Account drafts have separate owner/project recovery keys. Normal entry no longer opens an anonymous editor. Previous browser drafts remain under their original keys. Their recovery card is shown only in the signed-in collection, where an authenticated account can export the newest valid map (or both damaged raw copies) and must explicitly confirm import. Owner/content-scoped durable request IDs and Web Locks prevent duplicate imports after uncertain responses or simultaneous tabs. Import preserves both original copies. An acknowledged receipt opens the existing account stage on later visits. Recovery and database-save statuses are separate. Unavailable/full storage and cross-tab conflicts remain explicit; JSON export provides a portable copy. Database save does not imply a completed mobile playtest.
 

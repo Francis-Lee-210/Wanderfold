@@ -16,6 +16,8 @@ import '../input/player_input_aggregator.dart';
 import '../input/touch_input_adapter.dart';
 import '../input/world_input_frame.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
+import '../death_notice.dart';
 import '../level_menu.dart';
 import '../run_completion.dart';
 import '../sensor_gameplay_hint.dart';
@@ -108,7 +110,9 @@ class _AlpinePageState extends State<AlpinePage>
   _Menu menu = _Menu.pause;
   double get climbIntent {
     if (climbPointers.isNotEmpty) return climbPointers.values.last;
-    if (climbKeys.isEmpty) return climbToggle;
+    if (climbKeys.isEmpty) {
+      return touch.climbIntent != 0 ? touch.climbIntent : climbToggle;
+    }
     final up = climbKeys.any(
       (k) => k == LogicalKeyboardKey.keyW || k == LogicalKeyboardKey.arrowUp,
     );
@@ -288,7 +292,7 @@ class _AlpinePageState extends State<AlpinePage>
     }
   }
 
-  String get instruction {
+  String get _detailedInstruction {
     final r = controller.run, alpine = r.world.alpine;
     if (r.cinematic) {
       return r.section.zone == 'camp'
@@ -373,6 +377,24 @@ class _AlpinePageState extends State<AlpinePage>
     return KeyEventResult.ignored;
   }
 
+  String get instruction => conciseGameplayText(_detailedInstruction);
+
+  IconData get _instructionIcon {
+    final r = controller.run, alpine = r.world.alpine;
+    if (r.cinematic || r.section.scenic) return Icons.landscape_outlined;
+    if (controller.preparingSound) return Icons.mic_none;
+    if (alpine?.climbing == true || alpine?.ropeTaut == true) {
+      return Icons.height;
+    }
+    if (alpine?.storm != null) return Icons.mic_none;
+    final stations = r.world.nearbyStations;
+    if (stations.isNotEmpty) {
+      final v = r.world.mechanisms!.view(stations.first);
+      return v.active ? Icons.lock_outline : mechanismHintIcon(v.entity.kind);
+    }
+    return Icons.hiking;
+  }
+
   @override
   Widget build(BuildContext context) {
     final preferences = PreferencesScope.maybeOf(context);
@@ -412,15 +434,39 @@ class _AlpinePageState extends State<AlpinePage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
+                    if (!r.paused && !r.cinematic)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 96,
+                        bottom: 0,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                          preferences: p,
+                          climbing: true,
+                        ),
+                      ),
+
+                    Positioned.fill(
+                      child: DeathNotice(
+                        deaths: r.deaths,
+                        active: !r.paused,
+                        color: sceneTextColor(r.section.zone),
+                      ),
+                    ),
                     Positioned(
                       top: 8,
                       left: 12,
                       right: 12,
                       child: LevelHud(
-                        title: '${widget.title} · ${r.section.label}',
+                        title: chapterSceneTitle('5-2', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: PaperPalette.paper,
+                        textColor: sceneTextColor(r.section.zone),
                         onExit: () => _pause(_Menu.leave),
                         onRestart: () => _pause(_Menu.restart),
                         onTogglePause: controller.busy || r.completed
@@ -439,42 +485,9 @@ class _AlpinePageState extends State<AlpinePage>
                           alignment: Alignment.topRight,
                           child: SensorGameplayHint(
                             text: instruction,
-                            icon: r.section.scenic
-                                ? Icons.landscape_outlined
-                                : Icons.mic_none,
+                            icon: _instructionIcon,
                             onTap: () => _pause(_Menu.help),
                           ),
-                        ),
-                      ),
-                    if (!r.paused && !r.cinematic)
-                      Positioned(
-                        left: ThumbControls.edgeInset + p.controlInset,
-                        right: ThumbControls.edgeInset + p.controlInset,
-                        bottom: ThumbControls.bottomInset + p.controlLift,
-                        height: p.controlHeight,
-                        child: ThumbControls(
-                          input: touch,
-                          onChanged: _changed,
-                          onToggle: _toggle,
-                          tapToHold: p.tapToHold,
-                          mirrored: p.mirrorControls,
-                        ),
-                      ),
-                    if (!r.paused &&
-                        !r.cinematic &&
-                        r.section.document.entities.any(
-                          (e) => e.kind == ComponentKind.climbWall,
-                        ))
-                      Positioned(
-                        bottom: p.controlHeight + p.controlLift + 18,
-                        left: p.mirrorControls ? null : 16,
-                        right: p.mirrorControls ? 16 : null,
-                        child: Row(
-                          children: [
-                            _climbButton(-1, p.tapToHold),
-                            const SizedBox(width: 8),
-                            _climbButton(1, p.tapToHold),
-                          ],
                         ),
                       ),
                     if (!r.paused &&
@@ -486,7 +499,7 @@ class _AlpinePageState extends State<AlpinePage>
                         top: 80,
                         child: _authorControls(),
                       ),
-                    if (r.paused || controller.busy) _panel(),
+                    if (r.paused) _panel(),
                   ],
                 ),
               ),
@@ -497,33 +510,6 @@ class _AlpinePageState extends State<AlpinePage>
     );
   }
 
-  Widget _climbButton(double value, bool tapToHold) => Listener(
-    onPointerDown: tapToHold
-        ? null
-        : (e) {
-            climbPointers[e.pointer] = value;
-            _changed();
-          },
-    onPointerUp: (e) {
-      climbPointers.remove(e.pointer);
-      _changed();
-    },
-    onPointerCancel: (e) {
-      climbPointers.remove(e.pointer);
-      _changed();
-    },
-    child: TouchActionButton(
-      label: value < 0 ? 'CLIMB UP' : 'CLIMB DOWN',
-      icon: value < 0
-          ? Icons.keyboard_double_arrow_up
-          : Icons.keyboard_double_arrow_down,
-      held: climbIntent == value,
-      size: 64,
-      tapToHold: tapToHold,
-      onToggle: () =>
-          setState(() => climbToggle = climbToggle == value ? 0 : value),
-    ),
-  );
   Widget _authorControls() => Material(
     color: PaperPalette.paper.withValues(alpha: .85),
     borderRadius: BorderRadius.circular(12),
@@ -711,6 +697,7 @@ class _AlpinePageState extends State<AlpinePage>
                 ),
               ],
               if (menu == _Menu.guide) ...[
+                Text('Here: $_detailedInstruction'),
                 for (var i = 0; i < r.stage.sections.length; i++)
                   LevelGuideStep(
                     number: i + 1,

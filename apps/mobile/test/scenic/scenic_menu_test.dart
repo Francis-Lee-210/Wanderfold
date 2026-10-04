@@ -102,7 +102,7 @@ void main() {
       expect(
         tester
             .widget<FilledButton>(
-              find.widgetWithText(FilledButton, 'Return to checkpoint'),
+              find.widgetWithText(FilledButton, 'Resume saved scene'),
             )
             .onPressed,
         isNull,
@@ -159,7 +159,7 @@ void main() {
       expect(find.text('Leave this level?'), findsOneWidget);
       await tapMenu(tester, 'Leave level');
       expect(c.saving, isTrue);
-      expect(find.text('Saving checkpoint…'), findsOneWidget);
+      expect(find.text('Saving progress…'), findsOneWidget);
       expect(
         tester
             .widget<FilledButton>(
@@ -172,12 +172,12 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(find.byType(ScenicPage), findsOneWidget);
-      expect(find.text('Retry saving checkpoint'), findsOneWidget);
+      expect(find.text('Retry saving progress'), findsOneWidget);
       await tapMenu(tester, 'Leave without saving');
       expect(find.text('Leave without saving?'), findsOneWidget);
       expect(find.byType(LevelMenuPanel), findsOneWidget);
       expect(
-        find.text('Only the last successfully saved checkpoint will remain.'),
+        find.text('Only the last successfully saved progress will remain.'),
         findsOneWidget,
       );
       await tapMenu(tester, 'Leave without saving');

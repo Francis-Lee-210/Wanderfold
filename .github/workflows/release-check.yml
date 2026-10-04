@@ -1,0 +1,95 @@
+name: Release checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    name: Full release checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: swaybound
+          POSTGRES_PASSWORD: release-test-only
+          POSTGRES_DB: swaybound_test
+        ports:
+          - 55437:5432
+        options: >-
+          --health-cmd "pg_isready -U swaybound -d swaybound_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://swaybound:release-test-only@127.0.0.1:55437/swaybound_test
+      TEST_DATABASE_URL: postgresql://swaybound:release-test-only@127.0.0.1:55437/swaybound_test
+      BETTER_AUTH_SECRET: release-check-fictional-authentication-secret-not-for-hosting
+      PLAYTEST_PIN_HMAC_SECRET: release-check-independent-fictional-pin-secret-not-for-hosting
+      IDENTITY_EVIDENCE_DIRECTORY: ${{ github.workspace }}/.cache/release/identity
+      ISSUE50_EVIDENCE_DIRECTORY: ${{ github.workspace }}/.cache/release/journey
+      SAVED_VERSIONS_EVIDENCE_DIRECTORY: ${{ github.workspace }}/.cache/release/versions
+      DEPLOYMENT_EVIDENCE_DIRECTORY: ${{ github.workspace }}/.cache/release/deployment
+      AUTHORIZATION_EVIDENCE_DIRECTORY: ${{ github.workspace }}/.cache/release/authorization
+      PROJECT_NAVIGATION_EVIDENCE_DIRECTORY: ${{ github.workspace }}/.cache/release/navigation/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Record exact source commit
+        run: git rev-parse HEAD
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm install --global npm@11.19.0
+      - run: npm ci
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+        working-directory: apps/mobile
+      - run: npm run check
+      - run: npm audit --audit-level=high
+      - run: npm run test:desktop-playtest --workspace @journalocracy/web
+      - run: npm run db:migrate:test --workspace @journalocracy/api
+      - run: npm run test:integration --workspace @journalocracy/api
+      - run: flutter analyze --no-pub
+        working-directory: apps/mobile
+      - run: flutter test --no-pub --concurrency=2
+        working-directory: apps/mobile
+      - run: npx --no-install playwright install --with-deps chromium webkit
+      - run: node apps/web/scripts/identity-browser-check.mjs
+      - run: node apps/web/scripts/saved-versions-browser-check.mjs
+      - run: node apps/web/scripts/issue50-browser-journey.mjs
+      - run: node apps/web/scripts/authorization-browser-check.mjs
+      - name: Let the shared authentication window expire
+        # Earlier real-account journeys leave database-backed login counters.
+        # Respect the existing 60-second window before the hosted-build suite.
+        run: sleep 61
+      - run: node apps/web/scripts/deployment-browser-check.mjs
+      - run: npm run test:responsive --workspace @journalocracy/web
+      - run: npm run test:project-navigation --workspace @journalocracy/web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-browser-evidence
+          path: .cache/release/
+          retention-days: 7
+  image:
+    # The image installs its own Flutter SDK. Keep that build off the runner
+    # already holding the test SDK, browser binaries and generated test assets.
+    name: Release image checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Record exact source commit
+        run: git rev-parse HEAD
+      - name: Build release image and check runtime migration CLI
+        run: |
+          docker build --tag swaybound:release .
+          docker run --rm --entrypoint node swaybound:release node_modules/prisma/build/index.js --version

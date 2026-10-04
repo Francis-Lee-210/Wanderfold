@@ -1,0 +1,2 @@
+chromium: production build, same-origin API, editor save/reload and hashed Dart runtime passed
+webkit: production build, same-origin API, editor save/reload and hashed Dart runtime passed

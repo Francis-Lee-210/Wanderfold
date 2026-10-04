@@ -1,3 +1,5 @@
+import '../support/game_audio.dart' show CaptureCueProbe;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_controller.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
@@ -12,7 +14,11 @@ void main() {
     () async {
       final controller = AlpineController(
         stage: await loadStage(),
-        capture: CavernCapture(author: true, device: FakeDevice()),
+        capture: CavernCapture(
+          feedbackFactory: CaptureCueProbe.new,
+          author: true,
+          device: FakeDevice(),
+        ),
         saveCheckpoint: (_) async => true,
         onCompleted: (_) {},
       );
@@ -51,7 +57,11 @@ void main() {
   test('closing while art decodes discards the pending region', () async {
     final controller = AlpineController(
       stage: await loadStage(),
-      capture: CavernCapture(author: true, device: FakeDevice()),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
       saveCheckpoint: (_) async => true,
       onCompleted: (_) {},
     );

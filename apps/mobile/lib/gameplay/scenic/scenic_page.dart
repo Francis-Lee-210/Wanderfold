@@ -15,6 +15,7 @@ import '../input/touch_input_adapter.dart';
 import '../movement/player_input_frame.dart';
 import '../run_completion.dart';
 import '../level_hud.dart';
+import '../scene_readability.dart';
 import '../level_menu.dart';
 import '../thumb_controls.dart';
 import '../sensor_gameplay_hint.dart';
@@ -290,39 +291,52 @@ class _ScenicPageState extends State<ScenicPage>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Positioned(
-                      top: 8,
-                      left: 12,
-                      right: 12,
-                      child: LevelHud(
-                        title: '${widget.title} · ${r.section.label}',
-                        attempts: r.attempts,
-                        paused: r.paused,
-                        textColor:
-                            const [
-                              'forest',
-                              'milford',
-                              'tekapo',
-                              'street',
-                              'tower',
-                            ].contains(r.section.zone)
-                            ? PaperPalette.paper
-                            : PaperPalette.ink,
-                        onExit: actionBusy ? null : () => _pause(_Menu.leave),
-                        onRestart: actionBusy
-                            ? null
-                            : () => _pause(_Menu.restart),
-                        onTogglePause:
-                            !c.artReady ||
-                                r.completed ||
-                                actionBusy ||
-                                (r.paused && c.saving)
-                            ? null
-                            : r.paused
-                            ? _resume
-                            : _pause,
+                    if (!r.paused && !c.transitioning && !r.cinematic)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 96,
+                        bottom: 0,
+                        child: ThumbControls(
+                          input: touch,
+                          onChanged: _changed,
+                          onToggle: _toggle,
+                          tapToHold: p.tapToHold,
+                          mirrored: p.mirrorControls,
+                          preferences: p,
+                          actionLabel: 'INTERACT',
+                          actionIcon: Icons.auto_awesome,
+                          onAction: () {
+                            c.interact();
+                          },
+                        ),
                       ),
-                    ),
+
+                    if (!c.transitioning)
+                      Positioned(
+                        top: 8,
+                        left: 12,
+                        right: 12,
+                        child: LevelHud(
+                          title: chapterSceneTitle('5-3', r.section.zone),
+                          attempts: r.attempts,
+                          paused: r.paused,
+                          textColor: sceneTextColor(r.section.zone),
+                          onExit: actionBusy ? null : () => _pause(_Menu.leave),
+                          onRestart: actionBusy
+                              ? null
+                              : () => _pause(_Menu.restart),
+                          onTogglePause:
+                              !c.artReady ||
+                                  r.completed ||
+                                  actionBusy ||
+                                  (r.paused && c.saving)
+                              ? null
+                              : r.paused
+                              ? _resume
+                              : _pause,
+                        ),
+                      ),
                     if (!r.paused && !c.transitioning)
                       Positioned(
                         top: 54,
@@ -343,26 +357,6 @@ class _ScenicPageState extends State<ScenicPage>
                           ),
                         ),
                       ),
-                    if (!r.paused && !c.transitioning && !r.cinematic)
-                      Positioned(
-                        left: ThumbControls.edgeInset + p.controlInset,
-                        right: ThumbControls.edgeInset + p.controlInset,
-                        bottom: ThumbControls.bottomInset + p.controlLift,
-                        height: p.controlHeight,
-                        child: ThumbControls(
-                          input: touch,
-                          onChanged: _changed,
-                          onToggle: _toggle,
-                          tapToHold: p.tapToHold,
-                          mirrored: p.mirrorControls,
-                          actionLabel: 'INTERACT',
-                          actionIcon: Icons.auto_awesome,
-                          onAction: () {
-                            _clear();
-                            c.interact();
-                          },
-                        ),
-                      ),
                     if (c.transitioning && !r.paused)
                       Positioned(
                         bottom: 32,
@@ -376,11 +370,12 @@ class _ScenicPageState extends State<ScenicPage>
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
                       ),
-                    if (c.saveError != null && !r.paused)
+                    if (c.saveError != null && !r.paused && !c.transitioning)
                       Positioned(
                         top: 112,
                         left: 20,
@@ -442,7 +437,7 @@ class _ScenicPageState extends State<ScenicPage>
                 Text(text, style: const TextStyle(color: PaperPalette.danger)),
               if (c.saveError case final text?)
                 Text(text, style: const TextStyle(color: PaperPalette.danger)),
-              if (c.saving) const Text('Saving checkpoint…'),
+              if (c.saving) const Text('Saving progress…'),
               if (c.error != null && menu != _Menu.unsaved) ...[
                 FilledButton(
                   onPressed: busy || c.busy ? null : c.retry,
@@ -542,13 +537,13 @@ class _ScenicPageState extends State<ScenicPage>
                   ),
               ] else if (menu == _Menu.restart) ...[
                 const Text(
-                  'Restore the last safe checkpoint, or restart the complete journey.',
+                  'Restore the last saved scene, or restart the complete journey.',
                 ),
                 FilledButton(
                   onPressed: busy || !c.hasCheckpoint
                       ? null
                       : () => _recover(false),
-                  child: const Text('Return to checkpoint'),
+                  child: const Text('Resume saved scene'),
                 ),
                 OutlinedButton(
                   style: LevelMenuPanel.warningStyle,
@@ -557,7 +552,7 @@ class _ScenicPageState extends State<ScenicPage>
                 ),
               ] else if (menu == _Menu.guide) ...[
                 const Text(
-                  'Touch arrows or A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated.',
+                  'Slide the joystick or use A/D to walk. Interact, E or Space starts the nearby experience. There is no jumping. Performances finish naturally; forest, geothermal, music and telescope moments can be repeated.',
                 ),
                 for (var i = 0; i < r.stage.sections.length; i++)
                   LevelGuideStep(
@@ -581,15 +576,15 @@ class _ScenicPageState extends State<ScenicPage>
                   r.completed
                       ? 'This stage is complete. Return to the journey to explore the next page.'
                       : c.hasCheckpoint
-                      ? 'Continue later from the last safe checkpoint. Later changes roll back.'
-                      : 'No checkpoint reached yet. This journey will start from the beginning.',
+                      ? 'Continue later from the last saved scene. Later changes roll back.'
+                      : 'No scene progress saved yet. This journey will start from the beginning.',
                 ),
                 FilledButton(
                   onPressed: busy ? null : () => _leave(),
                   child: Text(
                     c.saveError == null || r.completed
                         ? 'Leave level'
-                        : 'Retry saving checkpoint',
+                        : 'Retry saving progress',
                   ),
                 ),
                 if (c.saveError != null && !r.completed)
@@ -601,7 +596,7 @@ class _ScenicPageState extends State<ScenicPage>
                   ),
               ] else if (menu == _Menu.unsaved) ...[
                 const Text(
-                  'Only the last successfully saved checkpoint will remain.',
+                  'Only the last successfully saved progress will remain.',
                 ),
                 OutlinedButton(
                   style: LevelMenuPanel.warningStyle,

@@ -1,0 +1,494 @@
+{
+  "source": "f1c892a9ac0b67923a0ab817573b1f60d474b3db",
+  "base": "c4458ca4794c35ca386ec9ef63fba97a8bd205fb",
+  "targetSource": "6bd719c38b83522b83edf9775decebcaba5f03b0",
+  "latestMain": "11bf9199dc576a0704541db372fa9bf223391fba",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "status": "identical"
+    },
+    {
+      "path": ".env.example",
+      "status": "identical"
+    },
+    {
+      "path": ".env.production.example",
+      "status": "identical"
+    },
+    {
+      "path": ".github/workflows/release-check.yml",
+      "status": "identical"
+    },
+    {
+      "path": "Dockerfile",
+      "status": "identical"
+    },
+    {
+      "path": "GUIDE.md",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/api/README.md",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/package.json",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/prisma/migrations/20261003000100_mail_outbox/migration.sql",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/prisma/schema.prisma",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/api/src/auth/auth.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/auth/options.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/config.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/http/routes.ts",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/api/src/http/web.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/mail/capture.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/mail/resend.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/mail/server.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/src/services.ts",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/api/test/config.test.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/test/integration/deployment-mail.test.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/test/resend.test.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/api/test/web.test.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/mobile/README.md",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/mobile/android/app/src/main/AndroidManifest.xml",
+      "status": "identical"
+    },
+    {
+      "path": "apps/mobile/lib/playtests/api.dart",
+      "status": "identical"
+    },
+    {
+      "path": "apps/mobile/lib/public_play/api.dart",
+      "status": "identical"
+    },
+    {
+      "path": "apps/mobile/lib/public_play/protocol.dart",
+      "status": "identical"
+    },
+    {
+      "path": "apps/mobile/lib/workshop_endpoint.dart",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/mobile/test/workshop_endpoint_test.dart",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/web/README.md",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/web/scripts/authorization-browser-check.mjs",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/scripts/deployment-browser-check.mjs",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/scripts/identity-browser-check.mjs",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/scripts/project-navigation-browser-check.mjs",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/account/AccountSettings.tsx",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/account/AuthGate.tsx",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/deployment.d.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/desktop-playtest/runtime.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/projects/ProjectLibrary.tsx",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/projects/api.test.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/projects/api.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/src/projects/remote-draft.ts",
+      "status": "identical"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "status": "identical"
+    },
+    {
+      "path": "deploy/prisma.config.ts",
+      "status": "identical"
+    },
+    {
+      "path": "docs/FOUNDATION_MAINTENANCE_NOTES.md",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "docs/evidence/2026-10-03-deployment/README.md",
+      "status": "reviewed-integration-delta"
+    },
+    {
+      "path": "docs/evidence/2026-10-03-deployment/chromium-account.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-03-deployment/chromium-editor.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-03-deployment/chromium-playtest.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-03-deployment/results.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-03-deployment/webkit-editor.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/README.md",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/README.md",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/api-unit.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/closed-capability-audit.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/mobile-focused.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/mobile-hosted-build.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/tls-after.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/tls-before.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/tls-config-reproducer.mjs",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/api-mobile/verification.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/README.md",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/browser-check.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/chromium-account.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/chromium-editor.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/chromium-last-state.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/chromium-playtest.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/commands.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/evidence-sha256.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/observations.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/observer-setup-failure.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/results.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/verification.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/webkit-account.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/webkit-editor.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/webkit-last-state.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/browser/webkit-playtest.png",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/api-integration.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/audit-full.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/audit-runtime.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/db-migration.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/db-runner.mjs",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/desktop-playtest.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/final-api-build.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/final-api-lint.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/final-api-test.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/final-api-typecheck.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/final-browser-eslint.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/flutter-analyze.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/flutter-sandbox-failure.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/flutter-test.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/install-scripts.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/node-check.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/responsive.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/checks/root-dependencies-restored.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/api-build-mail-port-delta.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/deployment-config-check.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/flutter-pub-get-offline.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/npm-build-initial-cache-permission-failure.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/npm-build.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/npm-ci-offline.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/npm-ci-production-only.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/prisma-cli-version.txt",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/clean-source/verification.md",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/dependency-diff.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/README.md",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/author-playtest.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/commands-and-results.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/preservation-and-summary.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/public-evidence-scan.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/public-play.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/publication.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/http/source-fingerprints.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/source-preservation.json",
+      "status": "identical"
+    },
+    {
+      "path": "docs/evidence/2026-10-04-deployment-integration/theme-http-results.json",
+      "status": "identical"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "identical"
+    },
+    {
+      "path": "render.yaml",
+      "status": "reviewed-integration-delta"
+    }
+  ],
+  "pathCount": 121,
+  "identicalCount": 108
+}

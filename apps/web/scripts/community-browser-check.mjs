@@ -108,13 +108,22 @@ async function useSession(page, client) {
 }
 
 async function switchCommunitySession(page, client) {
+  await page.waitForLoadState('networkidle')
+  const pathname = new URL(page.url()).pathname
+  const post = pathname.match(/^\/community\/forum\/posts\/([^/]+)$/)
+  const followupPath = post ? `/api/v1/community/forum/posts/${post[1]}/comments/mine`
+    : pathname === '/community/forum/new' ? '/api/v1/community/publications' : null
+  assert.ok(followupPath, 'Account-switch acceptance must identify the remounted page read')
+  const followup = page.waitForResponse(value => new URL(value.url()).pathname === followupPath
+    && value.request().headers()['x-swaybound-account'] === client.id && value.status() === 200)
   await useSession(page, client)
   const response = page.waitForResponse(value => value.url() === `${authUrl}/api/v1/me` && value.status() === 200)
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
-  await response
-  // The account response remounts private forms and starts their follow-up
-  // reads, including the post editor's public map picker. Finish those reads
-  // before a later hard navigation can cancel them in WebKit.
+  await (await response).finished()
+  // A /me response precedes React's remount and chained post/comments reads;
+  // networkidle alone can observe the gap before those requests begin. Await
+  // the new account's actual final read before changing cookies or navigating.
+  await (await followup).finished()
   await page.waitForLoadState('networkidle')
 }
 
@@ -181,7 +190,7 @@ async function journey(browserType, browserName, document) {
   const moderatorPage = await moderatorContext.newPage()
   const guestPage = await guestContext.newPage()
   const errors = []
-  for (const page of [memberPage, reporterPage, moderatorPage, guestPage]) page.on('pageerror', error => errors.push(`${browserName}: ${error.message}`))
+  for (const page of [memberPage, reporterPage, moderatorPage, guestPage]) page.on('pageerror', error => errors.push(`${browserName} ${new URL(page.url()).pathname}: ${error.message}`))
   let postId
   try {
     await signIn(memberPage, member)
@@ -235,8 +244,10 @@ async function journey(browserType, browserName, document) {
     await memberPage.reload({ waitUntil: 'networkidle' })
     const editableFloor = memberPage.locator('#floor-3')
     await editableFloor.getByRole('button', { name: 'Edit', exact: true }).click()
+    const floorEdit = memberPage.getByLabel('Edit floor #3')
+    const floorEditForm = memberPage.locator('form').filter({ has: floorEdit })
     const editBody = `${browserName} retained floor edit after a failed connection.`
-    await editableFloor.getByLabel('Edit floor #3').fill(editBody)
+    await floorEdit.fill(editBody)
     const commentUrl = `${authUrl}/api/v1/community/forum/comments/${continued.items[0].id}`
     let failEdit = true
     await memberPage.route(commentUrl, async route => {
@@ -245,13 +256,13 @@ async function journey(browserType, browserName, document) {
         await route.abort('failed')
       } else await route.continue()
     })
-    await editableFloor.getByRole('button', { name: 'Save floor edit' }).click()
-    await editableFloor.getByRole('alert').waitFor()
-    assert.equal(await editableFloor.getByLabel('Edit floor #3').inputValue(), editBody, 'A failed floor edit retains its text')
+    await floorEditForm.getByRole('button', { name: 'Save floor edit' }).click()
+    await floorEditForm.getByRole('alert').waitFor()
+    assert.equal(await floorEdit.inputValue(), editBody, 'A failed floor edit retains its text')
     const stillSaved = await (await request(null, `/api/v1/community/forum/posts/${postId}/comments?afterFloor=2&limit=1`)).json()
     assert.equal(stillSaved.items[0].body, continued.items[0].body, 'The failed connection did not write the edit')
-    await editableFloor.getByRole('button', { name: 'Retry floor edit' }).click()
-    await editableFloor.getByLabel('Edit floor #3').waitFor({ state: 'detached' })
+    await floorEditForm.getByRole('button', { name: 'Retry floor edit' }).click()
+    await floorEdit.waitFor({ state: 'detached' })
     await editableFloor.getByText(editBody, { exact: true }).waitFor()
     await memberPage.unroute(commentUrl)
 

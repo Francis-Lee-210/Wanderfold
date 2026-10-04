@@ -160,7 +160,7 @@ class StationInputActions extends StatelessWidget {
             if (signal.reason.isNotEmpty) Text(signal.reason),
             if (signal.state == SensorSignalState.denied)
               const Text(
-                'Allow access for Swaybound in iPhone Settings, then return and start again. Touch input is also available.',
+                'Allow access for Wanderfold in iPhone Settings, then return and start again. Touch input is also available.',
               ),
             const SizedBox(height: 12),
             Text(controller.sensor!.message),
