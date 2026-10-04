@@ -29,6 +29,15 @@ iOS owns one `CMMotionManager` and `CMAltimeter`. Fusion may internally use gyro
 
 Android registers each requested sensor type once, uses gravity/linear acceleration/game rotation vector when present, and preserves acquisition timestamps and magnetic accuracy. Native activity pause/detach stops listeners. No background collection service, location history, raw-media files or coordinate network calls exist. Android stores only permission-requested booleans in private preferences. Core Location and Android LocationManager may use system location providers; the app does not implement network positioning or claim every fix is direct GNSS.
 
+Android route replacement shares one Dart broadcast subscription per native
+channel. A new device takes ownership on Start; only that owner can Stop the
+bridge. Process-unique native session IDs reject delayed packets before mapping
+back to the caller's session ID. Thus the old route's asynchronous disposal
+cannot detach or stop the next stage. The final subscriber still cancels the
+native stream; iOS retains its original per-device lifecycle. Mobile
+`test/sensors/native_sensor_handoff_test.dart` reproduces both teardown orders
+through the real Dart adapters and simulated native method/event channels.
+
 Run the mobile application's `flutter analyze`, `flutter test`, iOS simulator build and Android debug build. To analyze this library separately, run `flutter pub get --offline` then `dart analyze lib` here. The generated library lock and caches are ignored. See [runtime semantics and limits](../../docs/SWAYBOUND_SENSOR_RUNTIME.md).
 
 ## Optional coarse region

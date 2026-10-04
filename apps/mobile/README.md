@@ -515,3 +515,9 @@ normal production sweeps require zero recovery events. Official campaign
 landings are silent while landing haptics remain enabled. The orchard sluice
 uses its painted artwork without the former flat green overlay. Follow-up
 fault-injection evidence is included in the verification record above.
+
+The next 5-1 review removes the single Depths spike overlapping its first Slide
+sign, with exact migration for known checkpoints and unchanged slide geometry.
+Ferry shore movement now forwards jump/landing feedback. Android native capture
+also preserves the next stage's listener when the completed route disposes;
+iOS keeps its existing native lifecycle. See [reproduction and validation](../../docs/evidence/2026-10-04-depths-ferry-handoff/README.md).
