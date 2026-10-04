@@ -126,6 +126,12 @@ describe('theme artwork with workshop placement previews', () => {
       if (kind === 'fixedLamp') {
         for (const x of [80, 272, 528]) expect(ctx.createRadialGradient).toHaveBeenCalledWith(x, 116, 0, x, 116, 240)
         expect(vi.mocked(ctx.setLineDash).mock.calls.filter(([dash]) => Array.from(dash).join(',') === '3,7')).toHaveLength(2)
+      } else if (kind === 'slideZone') {
+        for (const x of [64, 256, 512]) {
+          expect(ctx.strokeRect).toHaveBeenCalledWith(x + .5, 128.5, placed.width * 32 - 1, placed.height * 32 - 1)
+          expect(ctx.fillRect).not.toHaveBeenCalledWith(x, 128, placed.width * 32, placed.height * 32)
+        }
+        expect(ctx.quadraticCurveTo).toHaveBeenCalled()
       } else for (const x of [64, 256, 512]) expect(ctx.fillRect).toHaveBeenCalledWith(x, 128, placed.width * 32, placed.height * 32)
       expect(ctx.fillText).not.toHaveBeenCalled()
       expect(JSON.stringify(level)).toBe(before)

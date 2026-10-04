@@ -212,3 +212,9 @@ describe('shared mechanisms use their scene materials and authoritative state', 
     expect(ctx.save).not.toHaveBeenCalled()
   })
 })
+
+it('keeps slide Marked-shore state logical without painting a generic gold bar or badge', () => {
+  const e = entity('slideZone'), ctx = canvas(), m = mechanism(e, { activationBounds: { x: 128, y: 128, width: 96, height: 64 } })
+  drawThemedMechanismFeedback(ctx, level('alpine-rain', e), e, m)
+  expect(ctx.strokeRect).not.toHaveBeenCalled(); expect(ctx.arc).not.toHaveBeenCalled()
+})

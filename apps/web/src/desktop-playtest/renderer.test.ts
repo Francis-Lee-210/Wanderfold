@@ -11,7 +11,7 @@ const state: DesktopState = {
   player: { x: 160, y: 300, velocityX: 0, velocityY: 0, grounded: true }, checkpoints: [], mechanisms: [], nearbyStations: [], riddenTransport: null, station: null, inputs: [],
 }
 function canvas() {
-  return { globalAlpha: 1, save: vi.fn(), restore: vi.fn(), clearRect: vi.fn(), fillRect: vi.fn(), strokeRect: vi.fn(), setLineDash: vi.fn(), translate: vi.fn(), rotate: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), rect: vi.fn(), clip: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn(), closePath: vi.fn(), transform: vi.fn(), ellipse: vi.fn(), arc: vi.fn(), roundRect: vi.fn(), fill: vi.fn(), stroke: vi.fn(), createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })) } as unknown as CanvasRenderingContext2D
+  return { globalAlpha: 1, save: vi.fn(), restore: vi.fn(), clearRect: vi.fn(), fillRect: vi.fn(), strokeRect: vi.fn(), setLineDash: vi.fn(), translate: vi.fn(), rotate: vi.fn(), scale: vi.fn(), beginPath: vi.fn(), rect: vi.fn(), clip: vi.fn(), moveTo: vi.fn(), lineTo: vi.fn(), quadraticCurveTo: vi.fn(), closePath: vi.fn(), transform: vi.fn(), ellipse: vi.fn(), arc: vi.fn(), roundRect: vi.fn(), fill: vi.fn(), stroke: vi.fn(), createRadialGradient: vi.fn(() => ({ addColorStop: vi.fn() })) } as unknown as CanvasRenderingContext2D
 }
 beforeEach(() => vi.clearAllMocks())
 
@@ -79,7 +79,8 @@ it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses native %s hazard 
   expect(ctx.fillRect).toHaveBeenCalledWith(64, 96, 96, 8)
   expect(ctx.rect).toHaveBeenCalledWith(265, 195, 25, 25)
   expect(vi.mocked(ctx.rect).mock.calls.filter(call => call.join(',') === '265,195,25,25')).toHaveLength(1)
-  expect(ctx.arc).not.toHaveBeenCalled()
+  expect(ctx.arc).toHaveBeenCalled()
+  expect(vi.mocked(ctx.arc).mock.calls.every(([, , radius]) => radius <= 1.1)).toBe(true)
   expect(ctx.roundRect).not.toHaveBeenCalled()
   expect(JSON.stringify({ level, runtime })).toBe(before)
 })
@@ -94,7 +95,7 @@ it('draws a low arch ceiling and removes a collapsed shelf even without mechanis
   expect(ctx.fillRect).not.toHaveBeenCalledWith(shelf.x * 32, shelf.y * 32, shelf.width * 32, 8)
 })
 
-it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses native %s journey artwork and retains real activation bounds without duplicate devices or walls', assetPackId => {
+it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses native %s journey artwork and preserves slide activation logically without generic gold paint', assetPackId => {
   const entities = (['slideZone', 'fixedLamp', 'climbWall'] as const).map((kind, index) => hazard(kind, index))
   const original = createLevelV2(), ctx = canvas(), colours: unknown[] = []
   vi.mocked(ctx.fillRect).mockImplementation(() => { colours.push(ctx.fillStyle) })
@@ -109,7 +110,7 @@ it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses native %s journey
   const before = JSON.stringify({ level, runtime })
   renderDesktopPlaytest(ctx, { width: 768, height: 432 }, level, runtime)
   expect(ctx.createRadialGradient).toHaveBeenCalledWith(176, 84, 0, 176, 84, 240)
-  expect(ctx.fillRect).toHaveBeenCalledWith(51, 73, 181, 91)
+  expect(ctx.fillRect).not.toHaveBeenCalledWith(51, 73, 181, 91)
   expect(ctx.fillRect).toHaveBeenCalledWith(256, 96, 64, 448)
   expect(colours).not.toContain('#698a9655')
   expect(ctx.ellipse).not.toHaveBeenCalled()

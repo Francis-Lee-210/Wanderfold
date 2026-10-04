@@ -71,7 +71,9 @@ void paintPaperMechanisms(
       );
     }
     final area = state.activationBounds;
-    if (area != null) {
+    // Flow traces own slide reach feedback; a second gold standing badge
+    // would obscure its direction and highlight an inactive field.
+    if (area != null && kind != ComponentKind.slideZone) {
       final bounds = Rect.fromLTRB(
         area.left,
         area.top,

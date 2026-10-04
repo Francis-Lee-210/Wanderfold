@@ -69,7 +69,7 @@ their existing fixed portal without stale hidden overflow. See the
 [integration validation](../../docs/evidence/2026-10-04-paper-web/main-135-138/README.md).
 
 The current React Router workshop separates **Theme** and **Scene** before stage
-creation and under **Theme and scene** in the palette. Cave/Alpine/Round Door offer the reviewed 27/28/22
+creation and under **Theme and scene** in the palette. Cave/Alpine/Round Door offer the reviewed 28/29/23
 component unions across all their scenes. Paper Theatre retains its entry and
 tools; 5-3 scenic flows are deferred. Imported components remain editable; a
 mixed unsupported paste is rejected as a whole. Theme conversion previews
@@ -90,6 +90,15 @@ snapshot and shares role selection across editor previews and play. Supplemental
 atlases load for their required raster roles; wind is drawn from runtime state.
 Set `THEME_AUTHORING_EVIDENCE_DIRECTORY` to a new evidence folder when rerunning
 the browser script to keep prior records intact.
+
+Issue #140 adds Sway ferry V1/V2 across these scenes and explicit execution
+profiles, retaining the universal Tilt elevator. Fixed caps and an extensible
+centre share native transparent art between clients; docks and the carriage
+are culled independently. Slide flow traces and fall dust replace arrow marks,
+with complete fine boundaries visible in play. Run
+`UNIVERSAL_COMPONENTS_SCOPE=transport-reaches` with
+`scripts/universal-components-browser-check.mjs` and a fresh evidence directory
+for the focused nine-scene pass. See [transport/reach verification](../../docs/evidence/2026-10-04-universal-transports-reach-art/README.md).
 
 ## Authoring usability (4 October 2026)
 
@@ -552,7 +561,7 @@ No additional runtime or test dependency was introduced.
 
 The editor's **Theme** selector offers **Alpine gouache**; **Scene** offers
 **rainy foothills**, **snowline**, **upper mountain** and **climbing wall**. All
-four scenes share the reviewed 28-component palette, including climbing walls,
+four scenes share the reviewed 29-component palette, including climbing walls,
 pitons and authored hazards. New Alpine sheets start at 32 × 64 with the
 extending background. Legacy sheets retain their dimensions and appearance
 until adoption. The optional `mountain-modules-v1` background extends ordinary

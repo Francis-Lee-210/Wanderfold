@@ -21,6 +21,7 @@ const universalTraversalKinds = {
   ComponentKind.compassBridge,
   ComponentKind.fallZone,
   ComponentKind.tiltElevator,
+  ComponentKind.ferryPlatform,
   ComponentKind.spikeUp,
   ComponentKind.spikeDown,
   ComponentKind.spikeLeft,
@@ -85,6 +86,44 @@ void paintGouacheTraversalMechanism(
       ),
     );
     canvas.restore();
+    return;
+  }
+  if (entity.kind == ComponentKind.ferryPlatform) {
+    // Mooring posts belong to the authored endpoints, independently of the
+    // current boat. Only its live deck can determine moving-body visibility.
+    _ferryDocks(
+      canvas,
+      state,
+      visible,
+      sprite,
+      ink,
+      gold,
+      danger,
+      paintBodies: paintBodies,
+      paintFeedback: paintFeedback,
+    );
+    if (!rect.inflate(36).overlaps(visible)) return;
+    if (paintBodies) {
+      final opacity = state.enabled ? 1.0 : .45;
+      sprite(
+        'ferry-left',
+        Rect.fromLTWH(rect.left, rect.top, 24, 28),
+        opacity: opacity,
+      );
+      sprite(
+        'ferry-middle',
+        Rect.fromLTWH(rect.left + 24, rect.top, rect.width - 48, 28),
+        opacity: opacity,
+      );
+      sprite(
+        'ferry-right',
+        Rect.fromLTWH(rect.right - 24, rect.top, 24, 28),
+        opacity: opacity,
+      );
+    }
+    if (paintFeedback) {
+      _ferryFeedback(canvas, state, rect, ink, gold, danger);
+    }
     return;
   }
   if (entity.kind == ComponentKind.tiltElevator) {
@@ -353,6 +392,98 @@ void _compass(
     canvas.drawLine(
       center + const Offset(-7, 7),
       center + const Offset(7, -7),
+      line,
+    );
+  }
+}
+
+void _ferryDocks(
+  Canvas canvas,
+  MechanismView state,
+  Rect visible,
+  TraversalSprite sprite,
+  Color ink,
+  Color gold,
+  Color danger, {
+  required bool paintBodies,
+  required bool paintFeedback,
+}) {
+  final points = state.entity.track;
+  if (points.isEmpty) return;
+  final width = state.entity.width * 32.0;
+  for (final point in [points.first, points.last]) {
+    final x = point.x * 32.0, y = point.y * 32.0;
+    final occupied =
+        state.docked && (state.x - x).abs() < 2 && (state.y - y).abs() < 2;
+    for (final right in [false, true]) {
+      final post = Rect.fromLTWH(x + (right ? width : 0) - 10, y - 4, 20, 32);
+      if (!post.inflate(4).overlaps(visible)) continue;
+      if (paintBodies) sprite('ferry-dock', post);
+      if (paintFeedback && occupied) {
+        canvas.drawCircle(
+          Offset(post.center.dx, y + 5),
+          3,
+          Paint()
+            ..color = state.blocked
+                ? danger
+                : state.departureReady
+                ? gold
+                : ink,
+        );
+      }
+    }
+  }
+}
+
+void _ferryFeedback(
+  Canvas canvas,
+  MechanismView state,
+  Rect rect,
+  Color ink,
+  Color gold,
+  Color danger,
+) {
+  final at = Offset(rect.center.dx, rect.top + 18);
+  final line = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.5
+    ..strokeCap = StrokeCap.round
+    ..color = state.blocked
+        ? danger
+        : state.departureReady
+        ? gold
+        : ink;
+  if (state.blocked) {
+    canvas.drawLine(at + const Offset(-5, -4), at + const Offset(5, 4), line);
+    canvas.drawLine(at + const Offset(-5, 4), at + const Offset(5, -4), line);
+  } else if (state.reboardRequired) {
+    // Two separated footprints show that docking needs a step ashore/reboard.
+    for (final offset in [const Offset(-4, -1), const Offset(4, 1)]) {
+      canvas.drawOval(
+        Rect.fromCenter(center: at + offset, width: 3, height: 6),
+        line,
+      );
+    }
+  } else if (state.docked) {
+    canvas.drawCircle(at, 5, line);
+    if (state.departureReady) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(at.dx - 3, at.dy)
+          ..lineTo(at.dx - 1, at.dy + 2)
+          ..lineTo(at.dx + 3, at.dy - 2),
+        line,
+      );
+    } else {
+      canvas.drawLine(at + const Offset(0, -2), at + const Offset(0, 2), line);
+    }
+  } else {
+    final input = state.inputValue ?? 0;
+    final sign = input.sign.toDouble();
+    canvas.drawPath(
+      Path()
+        ..moveTo(at.dx - sign * 7, at.dy + 1)
+        ..quadraticBezierTo(at.dx, at.dy - 3, at.dx + sign * 7, at.dy),
       line,
     );
   }

@@ -2,8 +2,8 @@
 
 Issue #55. The selected [concepts](../p1/SELECTION.md), short ochre parka,
 diamond hood and opaque gouache treatment define the final visual baseline.
-The current runtime pack has 99 Mobile masters / 123 named frames and 20 Web
-masters / 97 frames. `masters/` also retains nine geology inputs needed to
+The current runtime pack has 100 Mobile masters / 131 named frames and 21 Web
+masters / 105 frames. `masters/` also retains nine geology inputs needed to
 reproduce the official mountains; these are not runtime overlays.
 
 `sources.json` records exact prompts, tool outputs and references. All painted
@@ -75,6 +75,25 @@ archived candidate is excluded from client exports.
 byte-for-byte, with their original ink bounds/feet/pivots. No raster pixels
 were changed during export or measurement. These two deferred 1536×1024 atlases
 add 12 MiB of source RGBA only when the corresponding map kinds request them.
-Current exports are 99 Mobile masters / 123 frames and 20 Web masters / 97
-frames. Direction, warnings, charging, catches and elevator state are runtime
+The traversal revision exported 99 Mobile masters / 123 frames and 20 Web
+masters / 97 frames. Direction, warnings, charging, catches and elevator state are runtime
 cues shared by the ordinary Workshop renderers.
+
+## Ordinary ferry transport
+
+Issue #140 adds [`masters/ordinary-ferries-v1.png`](masters/ordinary-ferries-v1.png),
+one native transparent 1536×1024 output from built-in `image_gen.imagegen`.
+The [exact prompt](prompts/ordinary-ferries-v1.txt) references the existing
+shared-mechanism atlas. Its `sources.json` row records the output path,
+master/prompt/reference hashes, reviewed object rectangles and left/middle/right
+splits. Snow/storm/cliff use snow-dusted timber with brass fittings; rain uses
+wet timber. No original pixels or alpha were modified.
+
+`shared-ferry-*` and `rain-shared-ferry-*` supply three body sections and a
+mooring post. Renderers keep 24-world-pixel end caps, stretch only the centre,
+and anchor the 28-pixel body below the actual boarding surface for widths of
+2–8 cells. Endpoint moorings and live position/status are runtime layers;
+ordinary maps retain the existing ferry V1/V2 rules. The deferred atlas adds
+6 MiB of source RGBA only when requested. See the
+[transport/reach evidence](../../../docs/evidence/2026-10-04-universal-transports-reach-art/README.md)
+for automated rendering and its device-verification limits.

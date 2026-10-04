@@ -2,12 +2,12 @@ import type { LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState } from '../desktop-playtest/types'
 import { paperPack } from './paper-pack.generated'
 import type { PaperTerrainView } from './paper-terrain'
-import { slideDirections, slideStatus } from './themed-traversal'
+import { drawReachTraces } from './reach-traces'
 
 const C = paperPack.palette, TILE = 32
 const kinds = ['slideZone', 'fixedLamp', 'climbWall'] as const
 type Point = readonly [number, number]
-type Runtime = Pick<DesktopState, 'player' | 'cavern' | 'alpine'> & Partial<Pick<DesktopState, 'inputs'>>
+type Runtime = Pick<DesktopState, 'player' | 'cavern' | 'alpine'> & Partial<Pick<DesktopState, 'inputs' | 'station' | 'paused' | 'phase'>>
 interface Appearance { runtime?: Runtime; outline?: string; showReach?: boolean }
 
 export function isPaperJourneyKind(kind: string): boolean {
@@ -57,30 +57,7 @@ function playerNear(b: PaperTerrainView, runtime: Runtime | undefined): boolean 
 }
 
 function slideReach(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView, appearance: Appearance) {
-  const b = bounds(entity), { runtime, outline } = appearance
-  const status = slideStatus(entity, runtime), directions = slideDirections(entity)
-  ctx.save(); clip(ctx, b); regionFrame(ctx, b, outline)
-  // Versioned arrows describe intent; only the runtime owner receives active ink.
-  const x0 = b.left + 36 + Math.max(0, Math.floor((view.left - b.left - 36) / 72)) * 72
-  const y0 = b.top + 40 + Math.max(0, Math.floor((view.top - b.top - 40) / 64)) * 64
-  for (let y = y0; y < Math.min(b.bottom - 5, view.bottom + 10); y += 64) for (let x = x0; x < Math.min(b.right - 5, view.right + 20); x += 72) {
-    for (const d of directions) {
-      const near = status.owner && status.drive === d && Math.abs(runtime!.player.x - x) < 60 && Math.abs(runtime!.player.y - y) < 48
-      const offset = directions.length === 2 ? d * 8 : 0
-      path(ctx, [[x + offset - d * 8, y - 7], [x + offset + d * 2, y], [x + offset - d * 8, y + 7], [x + offset - d * 4, y]], near ? C.gold : `${C.tealShade}AC`, 1.2, `${C.paper}${near ? 'C0' : '50'}`)
-      path(ctx, [[x + offset - d * 4, y], [x + offset + d * 2, y]], near ? C.gold : `${C.tealLight}A0`, 1)
-    }
-  }
-  // A small tilted sheet links the region to tilt input without adding a sign
-  // sprite or a physical object at the source cell.
-  const x = b.left + 17, y = b.top + 16
-  if (x + 28 >= view.left && x - 8 <= view.right && y + 11 >= view.top && y - 11 <= view.bottom) {
-    path(ctx, [[x - 7, y - 6], [x + 2, y - 10], [x + 8, y + 7], [x - 1, y + 10], [x - 7, y - 6]], C.tealShade, 1.4)
-    path(ctx, [[x - 3, y - 5], [x + 1, y - 7]], C.paper, 1)
-    for (const d of directions) { const ax = x + 18 + (directions.length === 2 ? d * 5 : 0); path(ctx, [[ax - d * 3, y - 4], [ax + d * 3, y], [ax - d * 3, y + 4]], status.drive === d ? C.gold : C.tealShade, 1.6) }
-    if (runtime) { ctx.beginPath(); ctx.arc(x + 2, y + 14, 3, 0, Math.PI * 2); ctx.strokeStyle = status.inputAvailable || status.owner ? C.gold : C.tealShade; ctx.stroke(); if (status.drive) { ctx.fillStyle = C.gold; ctx.fill() } }
-  }
-  ctx.restore()
+  drawReachTraces(ctx, entity, view, { runtime: appearance.runtime, outline: appearance.outline, color: C.tealShade, gold: C.gold })
 }
 
 function climbingPaper(ctx: CanvasRenderingContext2D, entity: LevelEntity, view: PaperTerrainView, appearance: Appearance) {

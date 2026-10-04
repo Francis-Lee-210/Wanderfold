@@ -1037,6 +1037,42 @@
         512,
         512
       ]
+    },
+    "shared-ferry-left": {
+      "asset": "boat-v2",
+      "rect": [
+        52,
+        395,
+        301,
+        150
+      ]
+    },
+    "shared-ferry-middle": {
+      "asset": "boat-v2",
+      "rect": [
+        353,
+        395,
+        1277,
+        150
+      ]
+    },
+    "shared-ferry-right": {
+      "asset": "boat-v2",
+      "rect": [
+        1630,
+        395,
+        301,
+        150
+      ]
+    },
+    "shared-ferry-dock": {
+      "asset": "boat-atlas-v1",
+      "rect": [
+        676,
+        872,
+        90,
+        152
+      ]
     }
   },
   "terrainThemes": {

@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "auditKind": "post-capture hash audit",
+  "auditTimeUtc": "2026-10-04T07:18:34Z",
+  "captureTimeUtc": null,
+  "sourceBasis": "Final working-tree files audited after successful capture; implementation commit should be attached only after these hashes match it.",
+  "headAtAudit": "a4adbad4e895f4e5a02213f3724e7ef2756a727f",
+  "implementationCommit": "9ac8d076ecbeb7984ad9b322ff40c55318280bb5",
+  "captureCommand": "SWAYBOUND_FLUTTER_SDK='/Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/.cache/toolchains/flutter' UNIVERSAL_SCENE_CAPTURE_DIR='/Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/docs/evidence/2026-10-04-universal-transports-reach-art/flutter' bash scripts/flutter-tool.sh test --no-pub test/gameplay/universal_theme_traversal_test.dart --name 'shared transport fixture|cave ferry feedback'",
+  "captureWorkingDirectory": "/Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy",
+  "captureResult": {
+    "testsPassed": 2,
+    "images": 18,
+    "claim": "Flutter renderer tests only; no native installation, physical-device run, or sensor acceptance is claimed."
+  },
+  "overview": {
+    "worldViewport": [
+      0,
+      0,
+      2048,
+      768
+    ],
+    "imageSize": [
+      1024,
+      384
+    ],
+    "worldToImageScale": 0.5,
+    "regions": [
+      {
+        "id": "slide-left",
+        "worldRect": [
+          1280,
+          320,
+          320,
+          128
+        ],
+        "imageRect": [
+          640.0,
+          160.0,
+          160.0,
+          64.0
+        ],
+        "fullyVisible": true
+      },
+      {
+        "id": "slide-right",
+        "worldRect": [
+          1280,
+          480,
+          320,
+          128
+        ],
+        "imageRect": [
+          640.0,
+          240.0,
+          160.0,
+          64.0
+        ],
+        "fullyVisible": true
+      },
+      {
+        "id": "slide-both",
+        "worldRect": [
+          64,
+          544,
+          576,
+          128
+        ],
+        "imageRect": [
+          32.0,
+          272.0,
+          288.0,
+          64.0
+        ],
+        "fullyVisible": true
+      },
+      {
+        "id": "fall-reach",
+        "worldRect": [
+          1664,
+          256,
+          160,
+          448
+        ],
+        "imageRect": [
+          832.0,
+          128.0,
+          80.0,
+          224.0
+        ],
+        "fullyVisible": true
+      }
+    ]
+  },
+  "darkCaveImage": {
+    "file": "glowworm-cave-ferry-reaches-beyond-lamp.png",
+    "worldViewport": [
+      0,
+      0,
+      1024,
+      576
+    ],
+    "imageSize": [
+      1024,
+      576
+    ],
+    "headlampRadius": 64
+  },
+  "fixtureCanonicalContentHash": "aee225008283814095559fcc3bcd12f78c2d279ce2afed95118cf08ac21d39bf",
+  "sourceSha256": {
+    "apps/mobile/lib/gameplay/flame/paper_mechanisms.dart": "9d6667a5d7bb4c431310dd0727bca4ebb086f2ce737a59ab803f9c014f8a83b7",
+    "apps/mobile/lib/gameplay/flame/paper_traversal_cues.dart": "dff5bc2ea0f10fc151be4feb4dfdd5d4a4d1261cdf66631bb999956c8fbc578d",
+    "apps/mobile/lib/gameplay/flame/paper_transport_platforms.dart": "73b7d0157bc4cec583cf4765b036b5d02da0b33407b3465877cc9b00c765db22",
+    "apps/mobile/lib/gameplay/flame/level_paper_scene.dart": "108d1fe3cdde74e460948e34632f8aa6fb60465e1c39867dcb67345770158795",
+    "apps/mobile/lib/gameplay/glowworm/gouache_shared_mechanisms.dart": "e2315ddbab8855d09dd635ccabd452bbb2e68bcc523bf376b553aa5d559cb574",
+    "apps/mobile/lib/gameplay/glowworm/gouache_traversal_mechanisms.dart": "ff175822b49a9329007f0e2d0274207e834e6c6e0c7793d09d81cd5fcbaad2fc",
+    "apps/mobile/lib/gameplay/glowworm/ordinary_gouache_scene.dart": "8564a5ab6d382cb8b0f8de70ab0293003f2ca0aacf129a7780f69a7011cfbaa5",
+    "apps/mobile/lib/gameplay/glowworm/gouache_assets.dart": "413216da85ccc20bc281fbe5fe6aaf45090e24a9d9b78b3c4730837443c3536d",
+    "apps/mobile/lib/gameplay/glowworm/gouache_scene.dart": "7264c8c299dcd53e337f3fe0fc4f91d382acdae682e943d745149cb1ca0a9f62",
+    "apps/mobile/lib/gameplay/alpine/alpine_scene.dart": "2279b09fd9abe407a5d174849a7aa1a46df73e5dd4ec5ec5f5278cedd3e00aae",
+    "apps/mobile/lib/gameplay/round_door/round_door_map_scene.dart": "26a9ee70fbe2fcf381047d6559734ba4bc2aa3984494afc2611fa60fb9b0bc9a",
+    "apps/mobile/lib/gameplay/world/mechanism_simulation.dart": "cf8738729def3a09615be6affb5f114a7262a9cff7d9037fa8f6ead2dd265d77",
+    "apps/mobile/lib/gameplay/world/transport_motion.dart": "e33f94af012385c284411a55ad4bae8acd9bea692f786487242bb3ff07568f6d",
+    "apps/mobile/lib/gameplay/world/level_geometry.dart": "b2e596f4ce98e84f8a1b70c8e00800e86cb83397dd25eac97863cc8b988b2947",
+    "apps/mobile/lib/gameplay/world/level_simulation.dart": "2e6f52e7ec53780f1ce892e080f6ac35a14eccb15b1b80164ec20afa2a7f991e",
+    "apps/mobile/lib/playtests/protocol.dart": "54a8cf16483f68de3f8358645484e326f039f2a2f76587462abfaf0b2fc71bfa",
+    "apps/mobile/lib/levels/component_catalogue.dart": "0ddc7a385b085ed7b2b46979581428976225687a95742cdc4939ea0037fd8e74",
+    "apps/mobile/lib/levels/level_document_v2.dart": "2e55304b774ec493faf3f87ed6bf8fbd009fada5301ca8659a7e85cd6f1374ed",
+    "apps/mobile/lib/presentation/paper_atlas.dart": "b1bd09c1551656eaf12125b89c542137f03f5e949bcb1d511fdcb0a47ab92cf0",
+    "apps/mobile/test/gameplay/universal_theme_traversal_test.dart": "63a9747a6b57a3563df613a89790f4c5989b0029f12ce7f2ed225d7893fce202",
+    "packages/contracts/fixtures/v2/universal-transports.json": "0c83d79bc1a43ed2e89dfc3bee1a28c1a25374d7890b036e76e2a527e5592320"
+  },
+  "artSha256": {
+    "apps/mobile/assets/art/chapter-cues/manifest.json": "b4597f2de8d277aa927674404b0d8b898eddbf866038ad5816167ed896d528fd",
+    "apps/mobile/assets/art/glowworm/manifest.json": "048b575d25903db462af4fb81d0102288577e46e861850ab4511c3f57de0c3de",
+    "apps/mobile/assets/art/glowworm/boat-atlas-v1.png": "64402c83118d5baf209b70dc273e6ede7e4179d21c7ae74bd0f7f0537d526399",
+    "apps/mobile/assets/art/glowworm/boat-v2.png": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0",
+    "apps/mobile/assets/art/alpine/manifest.json": "860d71b3de2b543d5b317fa71e8743a9e1fa65612a29c79adc447d09956ee083",
+    "apps/mobile/assets/art/alpine/ordinary-ferries-v1.png": "56cdf5b692180eff76d22aa5ee920208c99d527379edba5812b1c3f8e9f26b4c",
+    "apps/mobile/assets/art/round-door/manifest.json": "7f5bacb928b93c9d6eaad3d1322194135491ebb0d4e89b65ebddd0515bac721d",
+    "apps/mobile/assets/art/round-door/ordinary-ferries-v1.png": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df"
+  },
+  "ferrySpriteAssetIds": {
+    "glowworm": [
+      "boat-atlas-v1",
+      "boat-v2"
+    ],
+    "alpine": [
+      "ordinary-ferries-v1"
+    ],
+    "round-door": [
+      "ordinary-ferries-v1"
+    ]
+  },
+  "images": [
+    {
+      "file": "alpine-cliff-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 712521,
+      "sha256": "065dc9a581356a937bdd820b352be3d08f9f6a4b8032a78fdfba8c7e459000ca"
+    },
+    {
+      "file": "alpine-cliff-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 712351,
+      "sha256": "a2f1e9cc22d13fcff18a10d2ffa0702c96cf0c8a22c063ed47e7eb51d64ea98c"
+    },
+    {
+      "file": "alpine-rain-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 757916,
+      "sha256": "a54cf77dc68aea7c88873b7f95beb232ee6c9066f99b19cb2c09060c817f64f5"
+    },
+    {
+      "file": "alpine-rain-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 757886,
+      "sha256": "ce5ab145ff9c9ab15949a6fdec5e72a6506e4c4d9400496c7d7e42e3f4d79769"
+    },
+    {
+      "file": "alpine-snow-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 712521,
+      "sha256": "065dc9a581356a937bdd820b352be3d08f9f6a4b8032a78fdfba8c7e459000ca"
+    },
+    {
+      "file": "alpine-snow-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 712351,
+      "sha256": "a2f1e9cc22d13fcff18a10d2ffa0702c96cf0c8a22c063ed47e7eb51d64ea98c"
+    },
+    {
+      "file": "alpine-storm-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 670943,
+      "sha256": "1e92a4ce9e063155734a1ddce3129e359d603c9f6114e032b564146eab018b78"
+    },
+    {
+      "file": "alpine-storm-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 670883,
+      "sha256": "b8f6def3ef4d8361fa9703884ad6730f9717d09eef5f65301dcde88b95b5ee29"
+    },
+    {
+      "file": "glowworm-cave-ferry-reaches-beyond-lamp.png",
+      "width": 1024,
+      "height": 576,
+      "bytes": 17178,
+      "sha256": "77918fed5d569b8ff164243645f67b64104ef33f35271f808b5f92952902d9b7"
+    },
+    {
+      "file": "glowworm-cave-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 345874,
+      "sha256": "250d450fcb6df07c1bd9a6399c079258040bda858c1b8bfdea9397930d531c85"
+    },
+    {
+      "file": "glowworm-cave-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 345538,
+      "sha256": "85e1668f0f365a88e1c5bb3019edb83e08451791a6244527e8843d7c544c2aa6"
+    },
+    {
+      "file": "glowworm-outdoor-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 795574,
+      "sha256": "42da65a3d7ebb5fcb5d61b00b6b140d3c3b0d92522a8c8a3a6b716a77600605e"
+    },
+    {
+      "file": "glowworm-outdoor-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 795605,
+      "sha256": "bdd27587ad63755d85929aa269dd6f19bb05751eca1ac1963c7e6da48ad8e923"
+    },
+    {
+      "file": "paper-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 27556,
+      "sha256": "93acddf31a26ff2ae53ca982225db462ed06d0bbbce1fd742707ec5d19d238be"
+    },
+    {
+      "file": "round-door-pastoral-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 987924,
+      "sha256": "55693dcb8b2a8e5023412f47384df59ad2bf4036a6d69a03e237d87a940aa83f"
+    },
+    {
+      "file": "round-door-pastoral-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 987852,
+      "sha256": "b8c0f3e57845e94a4e5bdf8193be3581a3fad8ae22b74c920dce88d7540ad62f"
+    },
+    {
+      "file": "round-door-volcanic-transport-fixture.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 767996,
+      "sha256": "5bb9cc80abec60cedcf2cfe79ac721409b8edd0cf8512fb0cb504c8b00df4dbc"
+    },
+    {
+      "file": "round-door-volcanic-transport-preview.png",
+      "width": 1024,
+      "height": 384,
+      "bytes": 768004,
+      "sha256": "70c4c699a12e5632d19a752bc8e188970ef92f940399618eba46918280c76446"
+    }
+  ],
+  "committedSourceAudit": "All recorded source and art bytes match this post-main-merge commit; images remain the original successful capture. This records a hash audit, not a new capture timestamp.",
+  "finalIntegrationAudit": {
+    "commit": "f3f0a1e7ed9e561f225ef7bc712ff3f98144472c",
+    "auditedAtUtc": "2026-10-04T08:16:12.762416+00:00",
+    "sourceAndArtFilesMatched": 29,
+    "imagesMatched": 18,
+    "claim": "All captured native source/art bytes remain identical after the independent main mail merge. This is a hash audit; no new capture or device run is claimed."
+  }
+}

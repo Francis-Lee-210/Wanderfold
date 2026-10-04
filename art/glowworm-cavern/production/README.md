@@ -11,11 +11,11 @@ The manifest also records SHA-256, dimensions and hand-reviewed sprite source
 rectangles. Backgrounds are opaque; atlas backgrounds use alpha transparency.
 原始文件保留不变；清单记录选用版本、哈希、尺寸和检查过的运行时裁切区域。
 
-23 selected PNG files provide 99 named frames: traveller poses and supplemental
+23 selected PNG files provide 103 named frames: traveller poses and supplemental
 walk sequences, ferryman poses, boat/hull/oar/dock, terrain, bridge and mirror parts, natural cave props,
 and five background plates. The hero uses the approved cream hood and teal
 cloak. The ferryman is taller; passengers are drawn between the boat and its
-near hull. 23 张选用 PNG 共提供 99 个命名画面；逻辑碰撞与素材尺寸独立。
+near hull. 23 张选用 PNG 共提供 103 个命名画面；逻辑碰撞与素材尺寸独立。
 
 Terrain fill rectangles deliberately sample the opaque interior. Renderers tile
 those samples rather than stretching a cliff face to the bottom of the screen.
@@ -59,6 +59,23 @@ Exports are identical in `apps/mobile/assets/art/glowworm/` and
 verifies master hashes, PNG dimensions, source rectangles and client copies.
 Mobile atlas decoding is covered by `test/glowworm/gouache_assets_test.dart`.
 脚本不会修改原图；检查模式核对原图、锚点范围和两端导出的一致性。
+
+## Ordinary ferry transport / 普通地图摆渡平台
+
+Issue #140 reuses `boat-v2` and `boat-atlas-v1` without another raster generation.
+[`ferry-crops.json`](ferry-crops.json) records the original source hashes and
+native rectangles: the existing shallow hull is split into left/middle/right
+sections, and the dock aliases a narrow wooden mooring post. Both clients share
+these four new named crops; previous named frames and source bytes are unchanged.
+The exporter validates hashes before emitting them. No decoded texture is added.
+
+The ordinary ferry supports 2–8-cell widths using fixed 24-world-pixel end caps,
+a stretched centre and a 28-pixel body anchored at the boarding surface. Outdoor
+and cave maps use the same approved timber. Cave reach cues draw above the dark
+layer; official ferryman story control remains separate. See the
+[transport/reach evidence](../../../docs/evidence/2026-10-04-universal-transports-reach-art/README.md).
+普通地图复用已确认木船与泊位原图，清单记录分段裁切和来源哈希，不修改像素或新增纹理；
+碰撞面、版本与倾斜控制保持不变，洞穴范围提示绘制在暗层之上。
 
 ## Device-feedback animation revision / 真机反馈动画修订
 

@@ -34,6 +34,13 @@ rhythm feedback. Resonance remains gentle shake; rhythm remains microphone
 onsets. Official scene entries retain their existing rendering. See the
 [shared-mechanism checks and device acceptance](../../docs/evidence/2026-10-04-shared-theme-mechanisms/README.md).
 
+Issue #140 extends ordinary maps to Sway ferry V1/V2 in all four current packs.
+The existing Tilt elevator keeps its cross-theme support. Ordinary ferry drawing uses native fixed end
+caps and an extensible centre, endpoint docks and live transport feedback.
+Slide flow traces and fall dust retain full fine boundaries during play,
+including after the cave darkness pass. Both kinds keep their current physics
+and stored parameters. See [transport/reach verification](../../docs/evidence/2026-10-04-universal-transports-reach-art/README.md).
+
 Temporary and public entry validate the reviewed per-theme component profiles
 and background version before playing. Unsupported maps require a client
 update. Protocol tests do not prove a physical phone completion. See [theme editor verification and device

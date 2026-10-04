@@ -13,6 +13,20 @@ function Reach({ danger = false }: { danger?: boolean }) {
   return <path d="M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29" stroke={danger ? C.coral : C.teal} strokeWidth="1.8" />
 }
 
+function FlowReach({ color, danger = false }: { color: string; danger?: boolean }) {
+  return <>
+    <rect x="5" y="5" width="30" height="30" stroke={color} strokeWidth=".8" opacity=".4" />
+    <path d="M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29" stroke={color} strokeWidth="1.5" />
+    {danger ? <>
+      <path d="M14 10Q12 18 14 24M24 13Q26 21 24 29" stroke={color} strokeWidth=".9" />
+      <circle cx="20" cy="15" r=".8" fill={color} /><circle cx="19" cy="25" r="1.2" fill={color} /><circle cx="29" cy="22" r=".8" fill={color} /><circle cx="13" cy="30" r=".7" fill={color} />
+    </> : <>
+      <path d="M9 15Q19 8 31 15Q19 11 9 17Z" fill={color} stroke="none" />
+      <path d="M31 25Q21 18 9 25Q21 21 31 27Z" fill={color} stroke="none" />
+    </>}
+  </>
+}
+
 function Spikes({ turn }: { turn: number }) {
   return <g transform={`rotate(${turn} 20 20)`}>
     <path d="M4 28H36V35H4Z" fill={C.paper} />
@@ -191,10 +205,7 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
     <path d="M5 33L34 7" stroke={C.teal} strokeWidth="3" />
     <path d="M17 33L26 21L34 33" fill={C.mist} />
   </>,
-  'component:slideZone': <>
-    <Reach /><path d="M9 9L16 6L19 15L12 18Z" fill={C.paper} />
-    <path d="M17 22L9 27L17 32L14 27ZM23 22L31 27L23 32L26 27Z" fill={C.teal} />
-  </>,
+  'component:slideZone': <FlowReach color={C.teal} />,
   'component:headlamp': <>
     <path d="M6 25V19A10 10 0 0 1 24 13L26 25Z" fill={C.paper} />
     <path d="M5 22H26M12 28V34H24" stroke={C.teal} strokeWidth="3" />
@@ -262,10 +273,7 @@ const glyphs: Record<MaterialIconId, ReactNode> = {
     <path d="M5 33H35V37H5Z" fill={C.mist} />
     <path d="M12 33V36M20 33V36M28 33V36" />
   </>,
-  'component:fallZone': <>
-    <Reach danger /><path d="M20 8V29M12 23L20 31L28 23" stroke={C.coral} strokeWidth="2.4" />
-    <path d="M11 10V16M29 10V16" stroke={C.coral} strokeDasharray="2 4" />
-  </>,
+  'component:fallZone': <FlowReach color={C.coral} danger />,
   'component:quietCrystal': <>
     <path d="M7 21L13 16L17 34H9ZM24 34L28 19L34 24L30 34Z" fill={C.mist} />
     <path d="M20 4L27 17L23 35H15L12 18Z" fill={C.paper} />
@@ -334,20 +342,21 @@ function ThemedGlyph({ id, theme }: { id: MaterialIconId; theme: NonNullable<Mat
       <path d="M18 25Q15 22 21 17Q20 21 24 24" fill="#ffde91" stroke="#ffde91" />
       {snowy && <path d="M8 31L12 29L16 31M27 31L30 29L33 31" stroke="#edf2ef" />}
     </>
-    case 'component:slideZone': return <>
-      <path d="M10 5H5V10M30 5H35V10M5 30V35H10M35 30V35H30" stroke={stone} />
-      <path d="M15 14L8 20L15 26M25 14L32 20L25 26M9 20H31" stroke={metal} strokeWidth="2.5" />
-      <path d="M18 9L22 7L25 13L21 15Z" fill={stone} stroke={light} strokeWidth="1.3" />
-    </>
-    case 'component:fallZone': return <>
-      <path d="M11 5H5V11M29 5H35V11M5 29V35H11M35 29V35H29" stroke="#cb755d" />
-      <path d="M20 11V19M13 17L20 24L27 17M15 25L20 30L25 25" stroke="#cb755d" />
-    </>
+    case 'component:slideZone': return <FlowReach color={metal} />
+    case 'component:fallZone': return <FlowReach color="#cb755d" danger />
     case 'component:compassBridge': return <>
       <circle cx="20" cy="20" r="15" fill={stone} /><circle cx="20" cy="20" r="11" fill="none" stroke={metal} />
       <path d="M5 22H35V26H5Z" fill={wood} /><path d="M10 23V25M17 23V25M24 23V25M31 23V25" stroke={metal} strokeWidth="1" />
       <path d="M20 21L20 10L16 15M20 10L24 15" stroke={light} /><circle cx="20" cy="21" r="2.5" fill={metal} />
       <path d="M3 28V23H7M37 28V23H33" stroke={metal} />
+    </>
+    case 'component:ferryPlatform': return <>
+      <path d="M4 20H36L31 29H9Z" fill={wood} />
+      <path d="M5 20H35M10 21L12 26M19 21V27M28 21L26 26" stroke={metal} strokeWidth="1.4" />
+      <path d="M3 17V25H7M37 17V25H33" stroke={stone} strokeWidth="2.5" />
+      <path d="M8 33Q14 30 20 33Q26 30 32 33" stroke={metal} strokeWidth="1" opacity=".7" />
+      <circle cx="20" cy="24" r="2" fill={light} stroke="none" />
+      {snowy && <path d="M6 19L13 18L19 19L26 18L34 19" stroke="#edf2ef" strokeWidth="2" />}
     </>
     case 'component:tiltElevator': return <>
       <path d="M7 5V35M33 5V35M5 10H9M31 10H35M5 30H9M31 30H35" stroke={metal} />
