@@ -682,6 +682,7 @@ affordance, panel placement, independent settings/material scrolling, full
 visibility of keyboard-focused categories and existing below-900px guidance. Use
 `THEME_PANEL_EVIDENCE_DIRECTORY` to select an evidence directory. See the
 [combined current-Main evidence](../../docs/evidence/2026-10-04-sensor-controls-layout/main-integration/README.md).
+
 ## Account avatars
 
 Account Settings offers the default App icon and all 31 chapter portraits in a

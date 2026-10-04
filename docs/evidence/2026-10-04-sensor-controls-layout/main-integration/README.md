@@ -1,12 +1,17 @@
 # Workshop controls on current Main
 
 Date: 4 October 2026 (Pacific/Auckland). Main target:
-`1bd0071be54d57c771dd854560b4ee4c3cc9950e` (universal ferry/reach presentation, PR #141).
-The final full repository check and both fresh browser matrices ran on the
+`9e450a3b9f9f095913c1b291a4d2d18e25ae2a48` (account avatars, PR #143).
+The successful full repository check and both browser matrices ran on the
 implementation checkpoint `f11320d597d9e547374b7c0873ad7641c93ce29a`, after
 integrating Main's paper presentation (PR #136), mail templates (PR #139) and
-universal ferry/reach presentation (PR #141).
-All 22 recorded UI/browser source hashes match the final implementation.
+universal ferry/reach presentation (PR #141), on the `1bd0071` base.
+The final avatar-Main update is integrated at `8dfe2c940c04fc81c8663a008bd9fd2511570cb1`.
+All 17 Sensor report sources and nine of ten Theme report sources still match.
+Only Theme's recorded `App.tsx` changed, in the upstream account callback;
+the button, panel, category navigation and styles are unchanged. The supplement
+below records this compatibility audit, rather than claiming fresh whole-head
+browser acceptance.
 
 The desktop player fits the viewport while Sensor controls scrolls separately.
 Its heading stays visible; the stage, player actions, title and movement-key
@@ -29,7 +34,7 @@ All commands ran from the repository root with its pinned Node/Flutter wrappers.
 
 | Command | Result |
 | --- | --- |
-| `VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check` | Final run exit 0: 7 local-services checks, 1310 Web tests in 101 files, 75 API tests in 15 files and 84 contract tests. Resource/audio checks, lint, type checking and all builds passed with existing test timeouts. |
+| `VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check` | On the `1bd0071` UI-verification base, exit 0: 7 local-services checks, 1310 Web tests in 101 files, 75 API tests in 15 files and 84 contract tests. Resource/audio checks, lint, type checking and all builds passed with existing test timeouts. |
 | `VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx` | Exit 0: all 67 tests in three files passed with default timeouts after the initial loaded-host run described below. |
 | `SENSOR_BROWSER_PORT=5293 SENSOR_EVIDENCE_DIRECTORY=/private/tmp/sensor-controls-transport-main-check bash scripts/node-tool.sh node apps/web/scripts/sensor-controls-browser-check.mjs` | Exit 0: eight input journeys and ten layout cases against the compiled Dart player. |
 | `THEME_PANEL_EVIDENCE_DIRECTORY=/private/tmp/theme-panel-transport-main-check bash scripts/node-tool.sh node apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0: six desktop layout/interaction cases and two narrow-screen guidance cases. |
@@ -52,24 +57,58 @@ The earlier mail-Main API-only supplement also passed lint, type checking,
 [build output](./api-main-build.txt) are retained; the final full check now
 includes its expanded 75-test API suite.
 
-[Final full repository check log](./root-check.txt),
+[Successful `1bd0071` repository check log](./root-check.txt),
 [Sensor journey results](./sensor-controls-results.json),
 [Sensor scroll measurements](./sensor-scroll-measurements.json) and
 [Theme panel results](./theme-panel/browser-results.json) contain the evidence.
-[Source hashes](./verification-source.json) bind both browser runs to the final
-implementation and actual compiled runtime. All recorded source hashes match
-the final files; Theme hashes also match before and after its run. Both browser
-runs followed the successful full check and build with production sources frozen.
+[Source hashes](./verification-source.json) bind both browser runs to their
+recorded implementation and actual compiled runtime. Theme hashes match before
+and after its run; the final App callback difference is recorded separately. Both browser
+runs followed the successful full check and build with production sources frozen
+on the `1bd0071` verification base.
 All 24 screenshots referenced recursively by the passed reports are archived.
 The additional [Main inputs before](./upstream-inputs-before.json) and
 [after](./upstream-inputs-after.json) snapshots match exactly: 12 capability/render
 sources, three compiled contracts/runtime files and seven Web art manifests or
-ferry atlases. They bind the UI runs to the latest Main rendering inputs.
+ferry atlases. Their recorded bytes also match the final avatar-Main integration.
 Archived console logs omit trailing whitespace only.
 
-[Independent Standards and Spec review](./code-review.md) found no actionable
-issues on the fixed latest-Main-to-evidence range, including the fresh reports
-and extended input hashes. Codex review does not replace teammate approval.
+[Independent Standards and Spec review](./code-review.md) records the previous
+pinned integration review and will be refreshed for the final supplement.
+Codex review does not replace teammate approval.
+
+## Final account-Main supplement
+
+The final `9e450a3` local full-check attempt passed assets, audio, lint, types,
+seven local-service checks, 75 API tests and 86 contract tests. Web passed 1312
+tests and exceeded the unchanged 5000ms limit in five tests across four files;
+there were no assertion failures. Host load averaged 45.04/41.96/34.85 when
+inspected. The full command exited 1 and did not reach its build step. See the
+[complete attempt](./avatar-main-check.txt).
+
+Only the relevant WorkshopConnection and WorkshopGuide files were retried with
+one worker and default timeouts: all five tests passed in two files. The remaining
+LearnPage and CommunityDiscovery timeout cases were not repeated. The affected
+Web app was then built successfully, including the actual Dart runtime, whose
+hash remains unchanged. No tests or timeout settings were edited.
+
+| Focused command | Result |
+| --- | --- |
+| `VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx` | Exit 0; [five tests, two files](./avatar-editor-retry.txt). |
+| `bash scripts/node-tool.sh npm run build --workspace @journalocracy/web` | Exit 0; [Web and compiled runtime build](./avatar-web-build.txt). |
+
+The [final Main input snapshot](./avatar-main-inputs.json) records 19 render,
+capability, account and header sources, four compiled files and seven art files.
+The [verification manifest](./verification-source.json) keeps the original
+browser hashes and separately records the current App hash and compatibility
+audit. App changes only the session broadcast reason and avatar callback;
+account ID still determines identity. ProjectEditor only passes the avatar into
+PublicationPanel, and missing fixture avatar IDs default to `app-icon`. Avatar
+styles do not affect the palette, canvas or dialog. No additional whole browser
+matrix was run after these unchanged UI paths were established. The fixtures
+do not establish avatar saving or cross-tab real-account acceptance.
+
+Final exact-head PR CI remains a separate requirement before merging.
 
 ## Browser coverage and boundaries
 
@@ -140,8 +179,11 @@ to the desktop playtest dialog because the updated common dialog stylesheet no
 longer provides them. Its canvas resets the common narrow-screen minimum height
 so the stage can fit its allotted row. The palette uses actual remaining height
 instead of Main's additional 150px cap; its short-window spacing is retained.
-These conflict-resolution choices need fresh independent team review before
-merging. No gameplay, schema, lockfile or API behavior changed.
+These integration choices need fresh independent team review before merging.
+The final avatar-Main update conflicted only in `apps/web/README.md`; both the
+Sensor/Theme checker instructions and upstream Account avatars section were
+retained. The responsible teammate must confirm this resolution during review.
+No gameplay, schema, lockfile or API behavior changed relative to current Main.
 
 The records one directory above are explicitly historical Sensor-only evidence
 on the earlier `11bf9199` base. They are not current-Main acceptance.
