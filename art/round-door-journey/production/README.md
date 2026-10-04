@@ -8,11 +8,11 @@ The user retained classic high-fantasy silhouettes, short curly-haired barefoot 
 
 All images use the built-in image generation tool. `sources.json` records exact tool output paths, prompts, reference files and current/archive status; `toolReferences`, where present, records original external paths before byte-identical reference copies were placed in the repository. Unknown model metadata stays null. `measure-art.py` only reads pixels to measure alpha and anchors. Generated pixels are not recolored, repainted, composited or resized by scripts. Runtime crops and transforms are declared in manifests.
 
-There are 46 preserved generation masters, 29 current native masters / 123 logical sprites and 14 generic Web masters / 68 sprites after the shared mechanics revision. Superseded named movie-like character masters are removed from runtime export directories; history remains under `masters/` with archived status. Exact counts are checked by the build scripts.
+There are 49 preserved generation masters, 32 current native masters / 151 logical sprites and 17 generic Web masters / 96 sprites after the ordinary ferry revision. Superseded named movie-like character masters are removed from runtime export directories; history remains under `masters/` with archived status. Exact counts are checked by the build scripts.
 
 M01 watermill and M02 orchard deliveries now form the playable pre-cloak region. M03 thermal/glide, M04 pressure transfer, M05 lava tide and M06 basalt rockfall are implemented and checked in the volcanic course. M07–M08 now share a complete rescue route with counterweights, three voice-only backward echo diversions, an initial protective grate and a final upper shelf over bounded ground fire and far-bank reversal of the same folding bridge. The feast foreground has a separate cottage/pergola layer with connected lantern suspension; checkpoint lamps have painted ground supports. `review/` contains actual painter captures, not proof of device input, performance or user acceptance.
 
-Only checked stages are committed locally. No push, pull request or merge is part of this work. Original synthesized audio and shared game cues are retained.
+The original story-art handoff committed checked stages locally and did not include a push, pull request or merge. Original synthesized audio and shared game cues are retained; later ordinary-map work is recorded below.
 
 The R17–R23 preview and signed iPhone Profile package were built, installed and successfully launched. User playthrough acceptance remains pending; the earlier lock-screen failure is historical. Browser access was denied during this handoff, so `review/browser-preview.png` remains historical evidence only. Current captures use the real painter with each region’s actual loaded asset set. See the revision log for exact commands and limits.
 
@@ -79,6 +79,25 @@ spike directions rotate the canonical upward fang.
 with its original six cells and measured ink bounds/anchors. Warning, active
 fire and cooling are separate authoritative phases. Exporters never repaint
 or remove alpha pixels. The two deferred additions cost 12 MiB of source RGBA
-when requested. Current exports are 31 Mobile masters / 143 sprites and 16 Web
+when requested. The traversal revision exported 31 Mobile masters / 143 sprites and 16 Web
 masters / 88 sprites; 48 provenance masters remain recorded. Historical story
 sprites, scene entrances and measurements stay intact.
+
+## Ordinary ferry transport
+
+Issue #140 adds [`masters/ordinary-ferries-v1.png`](masters/ordinary-ferries-v1.png),
+one native transparent 1536×1024 output from built-in `image_gen.imagegen`.
+Its [exact prompt](prompts/ordinary-ferries-v1.txt) references the existing
+shared-mechanism atlas. `sources.json` and the read-only `measurements.json`
+record the output path, hashes, reviewed object rectangles and section splits.
+The pastoral row uses weathered village timber and brass; the volcanic row
+uses dark charred timber with muted iron/brass fittings. Source pixels and alpha
+remain byte-identical to the generated output.
+
+The `shared-ferry-*` and `volcanic-shared-ferry-*` roles supply fixed end caps,
+a stretchable middle and endpoint mooring. Both renderers anchor the body at
+the collision surface, use 24-world-pixel caps and a 28-pixel body height, and
+support 2–8-cell platforms. Authoritative movement and Marked Shore rules remain
+unchanged. This deferred atlas adds 6 MiB of source RGBA when requested; official
+story controllers retain their existing component boundaries. See the
+[transport/reach evidence](../../../docs/evidence/2026-10-04-universal-transports-reach-art/README.md).

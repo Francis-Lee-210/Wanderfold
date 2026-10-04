@@ -50,6 +50,12 @@ Set<String> sharedGouacheSpriteIds(LevelDocumentV2 level) => {
       ],
       ComponentKind.compassBridge => ['compass-ring', 'deck'],
       ComponentKind.tiltElevator => ['deck', 'rail-fitting'],
+      ComponentKind.ferryPlatform => [
+        'ferry-left',
+        'ferry-middle',
+        'ferry-right',
+        'ferry-dock',
+      ],
       ComponentKind.slideZone => ['slide-hero'],
       ComponentKind.spikeUp ||
       ComponentKind.spikeDown ||
@@ -144,7 +150,11 @@ void paintSharedGouacheMechanisms(
           ..color = ink.withValues(alpha: .5),
       );
     }
-    if (paintFeedback && state.activationBounds != null) {
+    // Slides expose their full region through Flow traces, with gold reserved
+    // for the runtime's actual drive. Their logical activation is unchanged.
+    if (paintFeedback &&
+        state.activationBounds != null &&
+        entity.kind != ComponentKind.slideZone) {
       canvas.save();
       canvas.clipRect(
         Rect.fromLTWH(0, 0, level.width * 32.0, level.height * 32.0),

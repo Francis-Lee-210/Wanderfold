@@ -1491,5 +1491,110 @@
     "cropReview": {
       "method": "Reused the six approved 512x512 flame cells and original alpha > 100 ink bounds/feet/pivot. Source pixels unchanged."
     }
+  },
+  {
+    "id": "ordinary-ferries-v1",
+    "file": "ordinary-ferries-v1.png",
+    "source": "/Users/LITC/.codex/generated_images/01a105a5-99ec-78c3-aa0f-6a7b662895ed/exec-bf21d890-3078-4d04-831b-404f51f51d72.png",
+    "prompt": "prompts/ordinary-ferries-v1.txt",
+    "tool": "image_gen.imagegen",
+    "model": null,
+    "date": "2026-10-04",
+    "status": "current",
+    "transparent_background": true,
+    "deferred": true,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df",
+    "promptSha256": "4ffee1c950db5a9a6e6e82714712b959583e6ea4eb5d31717e6b4566c3cb276c",
+    "references": [
+      "art/round-door-journey/production/masters/shared-mechanisms-v1.png"
+    ],
+    "referenceHashes": {
+      "art/round-door-journey/production/masters/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b"
+    },
+    "grid": [
+      2,
+      2
+    ],
+    "cells": [
+      [
+        52,
+        197,
+        1050,
+        204
+      ],
+      [
+        1181,
+        79,
+        208,
+        401
+      ],
+      [
+        51,
+        658,
+        1051,
+        208
+      ],
+      [
+        1176,
+        540,
+        221,
+        409
+      ]
+    ],
+    "sprites": {
+      "shared-ferry-left": [
+        52,
+        197,
+        168,
+        204
+      ],
+      "shared-ferry-middle": [
+        220,
+        197,
+        714,
+        204
+      ],
+      "shared-ferry-right": [
+        934,
+        197,
+        168,
+        204
+      ],
+      "shared-ferry-dock": [
+        1181,
+        79,
+        208,
+        401
+      ],
+      "volcanic-shared-ferry-left": [
+        51,
+        658,
+        168,
+        208
+      ],
+      "volcanic-shared-ferry-middle": [
+        219,
+        658,
+        715,
+        208
+      ],
+      "volcanic-shared-ferry-right": [
+        934,
+        658,
+        168,
+        208
+      ],
+      "volcanic-shared-ferry-dock": [
+        1176,
+        540,
+        221,
+        409
+      ]
+    },
+    "cropReview": {
+      "method": "Read-only alpha > 1 isolated-object measurement. Body sliced into fixed end caps and extensible centre; source pixels and existing crop metadata unchanged."
+    }
   }
 ]

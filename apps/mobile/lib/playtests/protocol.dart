@@ -126,6 +126,7 @@ const localPlaytestComponents = {
   ComponentKind.slideZone,
   ComponentKind.fallZone,
   ComponentKind.tiltElevator,
+  ComponentKind.ferryPlatform,
 };
 
 /// Closed, reviewed ordinary-map capabilities; authoring catalogue presence
@@ -157,6 +158,7 @@ const localPlaytestComponentsByPack = {
     ComponentKind.flameVent,
     ComponentKind.fallZone,
     ComponentKind.tiltElevator,
+    ComponentKind.ferryPlatform,
     ComponentKind.spikeDown,
     ComponentKind.spikeLeft,
     ComponentKind.spikeRight,
@@ -186,6 +188,7 @@ const localPlaytestComponentsByPack = {
     ComponentKind.slideZone,
     ComponentKind.compassBridge,
     ComponentKind.tiltElevator,
+    ComponentKind.ferryPlatform,
     ComponentKind.spikeUp,
     ComponentKind.spikeDown,
     ComponentKind.spikeLeft,
@@ -206,6 +209,7 @@ const localPlaytestComponentsByPack = {
     ComponentKind.spikeUp,
     ComponentKind.gate,
     ComponentKind.tiltElevator,
+    ComponentKind.ferryPlatform,
     ComponentKind.foldingBridge,
     ComponentKind.prismBridge,
     ComponentKind.slideZone,
@@ -234,6 +238,7 @@ void validateLocalPlaytestRuntime(
     ComponentKind.railPlatform,
     ComponentKind.pressureLift,
     ComponentKind.tiltElevator,
+    ComponentKind.ferryPlatform,
   };
   if (supported == null ||
       level.retiredCameraIssues.isNotEmpty ||

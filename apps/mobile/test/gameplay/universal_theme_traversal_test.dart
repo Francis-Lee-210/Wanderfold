@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 import 'dart:typed_data' show BytesBuilder;
 import 'dart:ui' as ui;
 
@@ -6,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:journalocracy_mobile/gameplay/alpine/alpine_scene.dart';
 import 'package:journalocracy_mobile/gameplay/flame/level_paper_scene.dart';
+import 'package:journalocracy_mobile/gameplay/flame/paper_mechanisms.dart';
+import 'package:journalocracy_mobile/presentation/paper_atlas.dart';
 import 'package:journalocracy_mobile/gameplay/flame/paper_traversal_cues.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_assets.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/gouache_shared_mechanisms.dart';
@@ -21,6 +24,7 @@ import 'package:journalocracy_mobile/gameplay/world/level_geometry.dart';
 import 'package:journalocracy_mobile/gameplay/world/level_simulation.dart';
 import 'package:journalocracy_mobile/gameplay/world/mechanism_simulation.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
+import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 import '../support/v2_room.dart';
 
@@ -93,14 +97,18 @@ Future<void> captureScene(
   });
 }
 
-Future<void> capturePainter(String name, void Function(ui.Canvas) paint) async {
+Future<void> capturePainter(
+  String name,
+  void Function(ui.Canvas) paint, {
+  ui.Size size = const ui.Size(1024, 576),
+}) async {
   final dir = Platform.environment['UNIVERSAL_SCENE_CAPTURE_DIR'];
   if (dir == null) return;
   await Directory(dir).create(recursive: true);
   final recorder = ui.PictureRecorder();
   paint(ui.Canvas(recorder));
   final picture = recorder.endRecording();
-  final image = await picture.toImage(1024, 576);
+  final image = await picture.toImage(size.width.ceil(), size.height.ceil());
   final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
   await File('$dir/$name.png').writeAsBytes(bytes.buffer.asUint8List());
   image.dispose();
@@ -121,17 +129,24 @@ void main() {
   });
 
   for (final theme in themes.keys) {
-    test('$theme paints all nine traversal kinds and defers unrelated new art', () async {
+    test('$theme paints all ten traversal kinds and defers unrelated new art', () async {
       final room = themed(theme)
         ..add(ComponentKind.flameVent, 'flame', 1, 14)
         ..add(ComponentKind.slideZone, 'slide', 1, 8)
         ..add(ComponentKind.compassBridge, 'compass', 14, 3)
         ..add(ComponentKind.fallZone, 'fall', 24, 8)
         ..add(ComponentKind.tiltElevator, 'lift', 8, 14)
+        ..add(ComponentKind.ferryPlatform, 'ferry', 22, 4)
         ..add(ComponentKind.spikeUp, 'up', 14, 14)
         ..add(ComponentKind.spikeDown, 'down', 16, 14)
         ..add(ComponentKind.spikeLeft, 'left', 18, 14)
         ..add(ComponentKind.spikeRight, 'right', 20, 14);
+      room.entity('ferry')['activation'] = {
+        'x': 22,
+        'y': 1,
+        'width': 3,
+        'height': 3,
+      };
       room.entity('fall')
         ..['width'] = 8
         ..['height'] = 8;
@@ -231,6 +246,11 @@ void main() {
       expect(oldAssets.images, isNot(contains('universal-components-v1')));
       expect(oldAssets.images, isNot(contains('universal-components-v2')));
       expect(oldAssets.images, isNot(contains('universal-flames-v1')));
+      expect(oldAssets.images, isNot(contains('ordinary-ferries-v1')));
+      expect(
+        sharedGouacheSpriteIds(older.level),
+        isNot(contains(sharedGouacheSprite(older.level, 'ferry-left'))),
+      );
       oldAssets.dispose();
     }, timeout: const Timeout(Duration(minutes: 2)));
 
@@ -406,6 +426,338 @@ void main() {
                 : 16,
           );
         }
+      }
+    }
+  });
+
+  test('cave ferry feedback and full reach boundaries remain readable beyond the actual headlamp', () async {
+    final room = themed('glowworm-cave')
+      ..add(ComponentKind.headlamp, 'lamp', 0, 0, parameters: {'radius': 64})
+      ..add(ComponentKind.slideZone, 'slide', 12, 8)
+      ..add(ComponentKind.fallZone, 'fall', 18, 8)
+      ..add(ComponentKind.ferryPlatform, 'boat', 22, 14);
+    room.entity('slide')
+      ..['width'] = 2
+      ..['height'] = 1
+      ..['definitionVersion'] = 2
+      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+    room.entity('fall')
+      ..['width'] = 1
+      ..['height'] = 4;
+    room.entity('boat')['activation'] = {
+      'x': 22,
+      'y': 11,
+      'width': 3,
+      'height': 3,
+    };
+    final world = LevelSimulation.fromV2(room.level);
+    world.cavern!
+      ..lampSeconds = 2
+      ..lampRadius = 64;
+    final assets = await loadOrdinaryGouacheAssets(
+      room.level,
+      maxDecodeWidth:
+          Platform.environment['UNIVERSAL_SCENE_CAPTURE_DIR'] == null
+          ? 128
+          : null,
+    );
+    addTearDown(assets.dispose);
+    final bytes = await scene(assets, world);
+    int channel(int x, int y, int color) => bytes[(y * 1024 + x) * 4 + color];
+    for (final point in [
+      const ui.Offset(400, 256),
+      const ui.Offset(400, 287),
+      const ui.Offset(384, 271),
+      const ui.Offset(447, 271),
+    ]) {
+      expect(channel(point.dx.toInt(), point.dy.toInt(), 1), greaterThan(15));
+    }
+    for (final point in [
+      const ui.Offset(592, 256),
+      const ui.Offset(592, 383),
+      const ui.Offset(576, 320),
+      const ui.Offset(607, 320),
+    ]) {
+      expect(channel(point.dx.toInt(), point.dy.toInt(), 0), greaterThan(15));
+    }
+    expect(
+      channel(704, 453, 1),
+      greaterThan(40),
+      reason: 'Docking feedback is painted after darkness.',
+    );
+    await captureScene(
+      'glowworm-cave-ferry-reaches-beyond-lamp',
+      assets,
+      world,
+    );
+  });
+
+  test('shared transport fixture renders both versions and all Flow Trace directions in Paper and eight scenes', () async {
+    final fixture = jsonDecode(
+      File('../../packages/contracts/fixtures/v2/universal-transports.json')
+          .readAsStringSync(),
+    ) as Map;
+    final paperLevel = LevelDocumentV2.parse(fixture['document']);
+    expect(paperLevel.canonical, fixture['canonical']);
+    expect(paperLevel.contentHash, fixture['sha256']);
+    for (final theme in <String?>[null, ...themes.keys]) {
+      final data =
+          jsonDecode(jsonEncode(fixture['document'])) as Map<String, dynamic>;
+      if (theme != null) {
+        data['themeId'] = theme;
+        data['assetPackId'] = themes[theme];
+      }
+      final level = LevelDocumentV2.parse(data);
+      final world = LevelSimulation.fromV2(level);
+      const overview = ui.Rect.fromLTWH(0, 0, 2048, 768);
+      const size = ui.Size(1024, 384),
+          frame = ui.Rect.fromLTWH(0, 0, 1024, 384);
+      if (theme == null) {
+        final paper = LevelPaperScene(
+          terrain: level.terrain,
+          columns: level.width,
+          documentV2: level,
+          simulation: world,
+          visibleBounds: () => overview,
+          hazardDirections: [],
+        );
+        addTearDown(paper.atlas.dispose);
+        await capturePainter('paper-transport-fixture', (canvas) {
+          canvas.scale(.5);
+          paper.render(canvas);
+        }, size: size);
+      } else {
+        final assets = await loadOrdinaryGouacheAssets(
+          level,
+          maxDecodeWidth:
+              Platform.environment['UNIVERSAL_SCENE_CAPTURE_DIR'] == null
+              ? 128
+              : null,
+        );
+        try {
+          // The same scene adapter accepts a distinct preview and its live
+          // positions. Rendering leaves the live fixed-step world untouched.
+          final preview = MechanismSimulation(
+            level,
+            LevelGeometry.fromV2(level).collision,
+          );
+          final before = world.mechanisms!.view('ferry-v2');
+          for (var tick = 1; tick <= 120; tick++) {
+            final boat = preview.view('ferry-v2');
+            preview.step(
+              player: PlayerKinematicState(
+                x: boat.x + 32,
+                y: boat.y - 14,
+                grounded: true,
+              ),
+              input: WorldInputFrame(
+                {
+                  ChannelSource.tiltX: WorldSample(
+                    value: tick <= 24 ? 0 : 700,
+                    tick: tick,
+                    origin: WorldInputOrigin.synthetic,
+                  ),
+                },
+                targets: {ChannelSource.tiltX: 'ferry-v2'},
+              ),
+              tick: tick,
+              tuning: const GameTuning(),
+            );
+          }
+          expect(preview.view('ferry-v2').x, greaterThan(before.x));
+          final live = await raster(
+            (canvas) => paintOrdinaryGouacheScene(
+              canvas,
+              size,
+              assets,
+              world,
+              viewport: overview,
+            ),
+            view: frame,
+          );
+          final altered = await raster(
+            (canvas) => paintOrdinaryGouacheScene(
+              canvas,
+              size,
+              assets,
+              world,
+              viewport: overview,
+              mechanismPreview: preview,
+            ),
+            view: frame,
+          );
+          expect(altered, isNot(orderedEquals(live)));
+          expect(world.mechanisms!.view('ferry-v2').x, before.x);
+          expect(world.ticks, 0);
+          await capturePainter(
+            '$theme-transport-fixture',
+            (canvas) => paintOrdinaryGouacheScene(
+              canvas,
+              size,
+              assets,
+              world,
+              viewport: overview,
+              reducedMotion: true,
+            ),
+            size: size,
+          );
+          await capturePainter(
+            '$theme-transport-preview',
+            (canvas) => paintOrdinaryGouacheScene(
+              canvas,
+              size,
+              assets,
+              world,
+              viewport: overview,
+              reducedMotion: true,
+              mechanismPreview: preview,
+            ),
+            size: size,
+          );
+        } finally {
+          assets.dispose();
+        }
+      }
+    }
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
+  test('ferry caps follow the live deck and endpoint docks remain independently visible', () async {
+    final room = themed('alpine-rain')
+      ..add(ComponentKind.ferryPlatform, 'boat', 2, 10);
+    room.entity('boat')
+      ..['width'] = 2
+      ..['activation'] = {'x': 2, 'y': 7, 'width': 2, 'height': 3};
+    final world = LevelSimulation.fromV2(room.level);
+    // No body pixels are needed for this painter-contract check.
+    final assets = await GouacheAssets.load(
+      root: 'assets/art/alpine',
+      maxDecodeWidth: 64,
+    );
+    addTearDown(assets.dispose);
+    final original = world.mechanisms!.view('boat');
+    final live = MechanismView(
+      entity: original.entity,
+      x: 608,
+      y: 320,
+      active: true,
+      enabled: true,
+      progress: 0,
+      blocked: false,
+      seed: 0,
+      inputValue: 700,
+    );
+    final calls = <String, List<ui.Rect>>{};
+    Future<void> paint(ui.Rect visible, {bool bodies = true}) async {
+      calls.clear();
+      await raster(
+        (canvas) => paintGouacheTraversalMechanism(
+          canvas,
+          live,
+          assets,
+          room.level,
+          visible,
+          sprite: (role, rect, {double opacity = 1}) {
+            calls.putIfAbsent(role, () => []).add(rect);
+          },
+          ink: const ui.Color(0xff999999),
+          gold: const ui.Color(0xffffcc88),
+          danger: const ui.Color(0xffcc7777),
+          geometry: world.geometry,
+          paintBodies: bodies,
+        ),
+        view: visible,
+      );
+    }
+
+    await paint(const ui.Rect.fromLTWH(584, 288, 128, 96));
+    expect(
+      calls.keys,
+      containsAll(['ferry-left', 'ferry-middle', 'ferry-right']),
+    );
+    expect(
+      calls['ferry-left']!.single,
+      const ui.Rect.fromLTWH(608, 320, 24, 28),
+    );
+    expect(
+      calls['ferry-middle']!.single,
+      const ui.Rect.fromLTWH(632, 320, 16, 28),
+    );
+    expect(
+      calls['ferry-right']!.single,
+      const ui.Rect.fromLTWH(648, 320, 24, 28),
+    );
+    await paint(const ui.Rect.fromLTWH(36, 296, 136, 72));
+    expect(calls.keys, ['ferry-dock']);
+    expect(calls['ferry-dock'], hasLength(2));
+    await paint(const ui.Rect.fromLTWH(228, 296, 136, 72));
+    expect(calls.keys, ['ferry-dock']);
+    expect(calls['ferry-dock'], hasLength(2));
+    await paint(const ui.Rect.fromLTWH(584, 288, 128, 96), bodies: false);
+    expect(
+      calls,
+      isEmpty,
+      reason:
+          'The above-darkness feedback pass never duplicates ferry body art.',
+    );
+  });
+
+  test('ferry dock, neutral readiness, reboard and blocked feedback are distinct authoritative states', () async {
+    final room = themed('glowworm-cave')
+      ..add(ComponentKind.ferryPlatform, 'boat', 4, 10);
+    room.entity('boat')['activation'] = {
+      'x': 4,
+      'y': 7,
+      'width': 3,
+      'height': 3,
+    };
+    final world = LevelSimulation.fromV2(room.level);
+    final assets = await GouacheAssets.load(maxDecodeWidth: 64);
+    addTearDown(assets.dispose);
+    final entity = world.mechanisms!.view('boat').entity;
+    Future<Uint8List> feedback({
+      bool ready = false,
+      bool reboard = false,
+      bool blocked = false,
+    }) => raster((canvas) {
+      paintGouacheTraversalMechanism(
+        canvas,
+        MechanismView(
+          entity: entity,
+          x: 128,
+          y: 320,
+          active: false,
+          enabled: true,
+          progress: 0,
+          blocked: blocked,
+          seed: 0,
+          docked: true,
+          departureReady: ready,
+          reboardRequired: reboard,
+        ),
+        assets,
+        room.level,
+        const ui.Rect.fromLTWH(96, 296, 160, 72),
+        sprite: (role, rect, {double opacity = 1}) =>
+            fail('Feedback must not draw $role.'),
+        ink: const ui.Color(0xff999999),
+        gold: const ui.Color(0xffffcc88),
+        danger: const ui.Color(0xffcc7777),
+        geometry: world.geometry,
+        paintBodies: false,
+      );
+    }, view: const ui.Rect.fromLTWH(96, 296, 160, 72));
+    final states = [
+      await feedback(),
+      await feedback(ready: true),
+      await feedback(reboard: true),
+      await feedback(blocked: true),
+    ];
+    for (var i = 0; i < states.length; i++) {
+      expect([
+        for (var p = 3; p < states[i].length; p += 4) states[i][p],
+      ], contains(isPositive));
+      for (var j = i + 1; j < states.length; j++) {
+        expect(states[i], isNot(orderedEquals(states[j])));
       }
     }
   });
@@ -669,7 +1021,7 @@ void main() {
     ].length;
     expect(
       opaque,
-      lessThan(2000),
+      lessThan(6000),
       reason: 'Open reach cues cannot suggest a solid pit or slide floor.',
     );
 
@@ -689,6 +1041,197 @@ void main() {
     final feet = world.player.y + 8;
     expect(paper.travellerBounds.height, 22);
     expect(paper.travellerBounds.bottom, feet + 2);
+  });
+
+  test('entry painters do not duplicate inactive Flow reach with gold standing badges or chevrons', () async {
+    final room = V2Room()..add(ComponentKind.slideZone, 'slide', 2, 8);
+    room.entity('slide')
+      ..['width'] = 2
+      ..['height'] = 1
+      ..['definitionVersion'] = 2
+      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+    final paperWorld = LevelSimulation.fromV2(room.level);
+    final atlas = PaperAtlas();
+    addTearDown(atlas.dispose);
+    final logicalMark = paperWorld.mechanisms!.view('slide').activationBounds!;
+    const view = ui.Rect.fromLTWH(0, 0, 1024, 576);
+    final paper = await raster(
+      (canvas) =>
+          paintPaperMechanisms(canvas, paperWorld.mechanisms!, view, atlas),
+      view: view,
+    );
+    room.data['assetPackId'] = 'glowworm-gouache-v1';
+    room.data['themeId'] = 'glowworm-cave';
+    final gouacheWorld = LevelSimulation.fromV2(room.level);
+    final assets = await loadOrdinaryGouacheAssets(
+      room.level,
+      maxDecodeWidth: 64,
+    );
+    addTearDown(assets.dispose);
+    final gouache = await raster(
+      (canvas) => paintSharedGouacheMechanisms(
+        canvas,
+        gouacheWorld.mechanisms!,
+        assets,
+        view,
+        world: gouacheWorld,
+        paintBodies: false,
+      ),
+      view: view,
+    );
+    for (final bytes in [paper, gouache]) {
+      var gold = 0;
+      for (var p = 0; p < bytes.length; p += 4) {
+        if (bytes[p] > 220 &&
+            bytes[p + 1] > 150 &&
+            bytes[p + 2] < 120 &&
+            bytes[p + 3] > 120) {
+          gold++;
+        }
+      }
+      expect(
+        gold,
+        0,
+        reason: 'An inactive slide must not gain generic Marked Shore gold.',
+      );
+    }
+    final after = paperWorld.mechanisms!.view('slide').activationBounds!;
+    expect(after.left, logicalMark.left);
+    expect(after.right, logicalMark.right);
+    expect(after.top, logicalMark.top);
+    expect(after.bottom, logicalMark.bottom);
+  });
+
+  test('Flow Traces retain full boundaries at minimum slide and fall sizes and clip to the actual region', () async {
+    final room = V2Room()
+      ..add(ComponentKind.slideZone, 'slide', 2, 8)
+      ..add(ComponentKind.fallZone, 'fall', 8, 8);
+    room.entity('slide')
+      ..['width'] = 2
+      ..['height'] = 1
+      ..['definitionVersion'] = 2
+      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+    room.entity('fall')
+      ..['width'] = 1
+      ..['height'] = 4;
+    final world = LevelSimulation.fromV2(room.level);
+    const view = ui.Rect.fromLTWH(48, 240, 272, 160);
+    final bytes = await raster((canvas) {
+      paintSlideReachCue(canvas, world.mechanisms!.view('slide'), view);
+      paintFallReachCue(canvas, world.mechanisms!.view('fall'), view);
+    }, view: view);
+    int alpha(int x, int y) =>
+        bytes[((y - view.top.toInt()) * view.width.toInt() +
+                    x -
+                    view.left.toInt()) *
+                4 +
+            3];
+    for (final rect in [
+      const ui.Rect.fromLTWH(64, 256, 64, 32),
+      const ui.Rect.fromLTWH(256, 256, 32, 128),
+    ]) {
+      // Every side is identifiable, including the narrow fall and one-row slide.
+      expect(alpha(rect.center.dx.floor(), rect.top.floor()), isPositive);
+      expect(
+        alpha(rect.center.dx.floor(), rect.bottom.floor() - 1),
+        isPositive,
+      );
+      expect(alpha(rect.left.floor(), rect.center.dy.floor()), isPositive);
+      expect(alpha(rect.right.floor() - 1, rect.center.dy.floor()), isPositive);
+    }
+    for (var y = view.top.toInt(); y < view.bottom; y++) {
+      for (var x = view.left.toInt(); x < view.right; x++) {
+        if (!const ui.Rect.fromLTWH(
+              64,
+              256,
+              64,
+              32,
+            ).contains(ui.Offset(x + .5, y + .5)) &&
+            !const ui.Rect.fromLTWH(
+              256,
+              256,
+              32,
+              128,
+            ).contains(ui.Offset(x + .5, y + .5))) {
+          expect(
+            alpha(x, y),
+            0,
+            reason: 'Reach paint must not escape authored geometry.',
+          );
+        }
+      }
+    }
+  });
+
+  test('Flow Traces are world anchored across viewports and gold belongs only to the actual drive owner', () async {
+    final room = V2Room()
+      ..add(ComponentKind.slideZone, 'slide', 2, 2)
+      ..add(ComponentKind.fallZone, 'fall', 16, 2);
+    room.entity('slide')
+      ..['width'] = 12
+      ..['height'] = 12
+      ..['definitionVersion'] = 2
+      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+    room.entity('fall')
+      ..['width'] = 8
+      ..['height'] = 12;
+    final world = LevelSimulation.fromV2(room.level);
+    const full = ui.Rect.fromLTWH(0, 0, 832, 512),
+        crop = ui.Rect.fromLTWH(137, 149, 538, 217);
+    Future<Uint8List> paint(
+      ui.Rect view, {
+      String? owner = 'slide',
+      int drive = -1,
+    }) => raster((canvas) {
+      paintSlideReachCue(
+        canvas,
+        world.mechanisms!.view('slide'),
+        view,
+        ownerId: owner,
+        driveDirection: drive,
+      );
+      paintFallReachCue(canvas, world.mechanisms!.view('fall'), view);
+    }, view: view);
+    final all = await paint(full), clipped = await paint(crop);
+    final extracted = BytesBuilder(copy: false);
+    for (var y = crop.top.toInt(); y < crop.bottom; y++) {
+      final at = (y * full.width.toInt() + crop.left.toInt()) * 4;
+      extracted.add(all.sublist(at, at + crop.width.toInt() * 4));
+    }
+    final reference = extracted.takeBytes();
+    for (var p = 0; p < clipped.length; p++) {
+      final pixel = p ~/ 4,
+          x = pixel % crop.width.toInt(),
+          y = pixel ~/ crop.width.toInt();
+      if (x > 0 && x < crop.width - 1 && y > 0 && y < crop.height - 1) {
+        expect(
+          clipped[p],
+          reference[p],
+          reason: 'World-anchored interior pixel $p',
+        );
+      }
+      // Skia recomputes subpixel coverage on the viewport edge; the interior
+      // has exactly the same world-anchored pixels.
+    }
+    int goldCount(Uint8List bytes) {
+      var count = 0;
+      for (var p = 0; p < bytes.length; p += 4) {
+        if (bytes[p] > 200 &&
+            bytes[p + 1] > 140 &&
+            bytes[p + 2] < 180 &&
+            bytes[p + 3] > 100) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    expect(goldCount(all), greaterThan(20));
+    expect(goldCount(await paint(full, owner: 'another')), 0);
+    expect(goldCount(await paint(full, drive: 0)), 0);
+    // Rendering repeatedly makes no progress in the world or gesture clock.
+    expect(await paint(crop), orderedEquals(clipped));
+    expect(world.ticks, 0);
   });
 
   test('Alpine crouched facing follows both slide drives while inside a blizzard', () async {
@@ -780,17 +1323,24 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 2)));
 
-  test('Paper renders all nine with the lowered leftward traveller', () async {
+  test('Paper renders all ten with the lowered leftward traveller', () async {
     final room = V2Room()
       ..add(ComponentKind.flameVent, 'flame', 1, 14)
       ..add(ComponentKind.slideZone, 'slide', 1, 8)
       ..add(ComponentKind.compassBridge, 'compass', 14, 3)
       ..add(ComponentKind.fallZone, 'fall', 24, 8)
       ..add(ComponentKind.tiltElevator, 'lift', 8, 14)
+      ..add(ComponentKind.ferryPlatform, 'ferry', 22, 4)
       ..add(ComponentKind.spikeUp, 'up', 14, 14)
       ..add(ComponentKind.spikeDown, 'down', 16, 14)
       ..add(ComponentKind.spikeLeft, 'left', 18, 14)
       ..add(ComponentKind.spikeRight, 'right', 20, 14);
+    room.entity('ferry')['activation'] = {
+      'x': 22,
+      'y': 1,
+      'width': 3,
+      'height': 3,
+    };
     room.entity('fall')
       ..['width'] = 8
       ..['height'] = 8;

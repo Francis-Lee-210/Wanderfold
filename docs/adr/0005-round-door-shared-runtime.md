@@ -84,3 +84,14 @@ The existing playtest/publication/report protocols and pack identity remain
 unchanged. Release matching Web/Mobile code and atlases before enabling these
 ordinary combinations in the production API. Automated local verification does
 not establish physical phone sensing, public deployment or owner acceptance.
+
+## Ordinary universal ferry amendment — 4 October 2026
+
+Issue #140 extends both ordinary scenes to `ferryPlatform` V1/V2, producing a
+23-kind authoring union and explicit matching API/Dart runtime profiles.
+Pastoral oak/limestone and volcanic dark timber/basalt ferry parts use the
+ordinary shared painter, endpoint docks and authoritative transport state.
+The full-bounds slide-flow/fall-dust presentation follows the
+[shared amendment](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-universal-transport-and-reach-presentation-amendment).
+Official story controllers, encounter identity and transport rules retain
+their existing scope.

@@ -76,7 +76,7 @@ test('module layout covers every row exactly once with bottom-anchored alternati
 });
 
 test('reviewed profiles have exact theme component unions, preserve Paper support and fail closed for backgrounds', () => {
-  const counts = { 'glowworm-gouache-v1': 27, 'alpine-gouache-v1': 28, 'round-door-gouache-v1': 22 };
+  const counts = { 'glowworm-gouache-v1': 28, 'alpine-gouache-v1': 29, 'round-door-gouache-v1': 23 };
   for (const [pack, kinds] of Object.entries(THEME_AUTHORING_COMPONENTS)) {
     assert.equal(kinds.length, counts[pack]);
     assert.equal(new Set(kinds).size, kinds.length);

@@ -17,16 +17,16 @@ describe('actual authoring direction and theme scope', () => {
     const themes = [
       ['glowworm-gouache-v1', [
         'playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'lightSwarm', 'fixedLamp',
-        'glowThread', 'crumblingLedge', 'lowArch', 'foldingBridge', 'prismBridge',
+        'glowThread', 'crumblingLedge', 'lowArch', 'foldingBridge', 'prismBridge', 'ferryPlatform',
         'gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock', ...UNIVERSAL_TRAVERSAL_COMPONENTS,
       ], ['avalanche', 'pressureLift']],
       ['alpine-gouache-v1', [
         'playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche',
-        'blizzard', 'climbWall', 'piton', 'foldingBridge', 'prismBridge',
+        'blizzard', 'climbWall', 'piton', 'foldingBridge', 'prismBridge', 'ferryPlatform',
         'gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock', ...UNIVERSAL_TRAVERSAL_COMPONENTS,
       ], ['lightSwarm', 'pressureLift']],
       ['round-door-gouache-v1', [
-        'playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'gate', 'foldingBridge', 'prismBridge',
+        'playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'gate', 'foldingBridge', 'prismBridge', 'ferryPlatform',
         'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock', ...UNIVERSAL_TRAVERSAL_COMPONENTS,
       ], ['headlamp', 'lightSwarm', 'pressureLift']],
     ] as const

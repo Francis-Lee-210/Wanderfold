@@ -10,8 +10,9 @@ String slideDirection(LevelEntity entity) => entity.definitionVersion == 1
     ? 'right'
     : entity.parameters['direction'] as String? ?? 'both';
 
-/// Reach marks stay open: neither a slide region nor a high-fall warning is a
-/// landing surface. The active arrow follows the runtime's selected owner.
+/// Flow traces expose the complete authored reach without suggesting a solid
+/// surface. Patterns stay anchored to the entity as the camera moves; only
+/// visible cells are visited. Gold follows the runtime's actual owner/drive.
 void paintSlideReachCue(
   Canvas canvas,
   MechanismView state,
@@ -24,63 +25,69 @@ void paintSlideReachCue(
 }) {
   final b = state.bounds;
   final rect = Rect.fromLTRB(b.left, b.top, b.right, b.bottom);
+  final clip = rect.intersect(visible);
+  if (clip.isEmpty) return;
   final owner = ownerId == state.entity.id;
   final direction = slideDirection(state.entity);
-  final paint = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.5
-    ..color = ink.withValues(alpha: .55);
-  for (final x in [rect.left + 8, rect.right - 8]) {
-    final mark = Offset(x, math.max(rect.top + 12, visible.top + 12));
-    if (!visible.inflate(12).contains(mark) || mark.dy > rect.bottom) continue;
-    canvas.drawPath(
-      Path()
-        ..moveTo(x, mark.dy - 6)
-        ..lineTo(x, mark.dy + 6)
-        ..moveTo(x - 4, mark.dy - 6)
-        ..lineTo(x + 4, mark.dy - 6),
-      paint,
-    );
-  }
-  final center = Offset(
-    visible.width < 48
-        ? visible.center.dx
-        : rect.center.dx.clamp(visible.left + 24, visible.right - 24),
-    math.max(rect.top + 14, visible.top + 14),
-  );
-  if (center.dy > rect.bottom || !visible.inflate(16).contains(center)) return;
   final signs = direction == 'both' ? [-1, 1] : [direction == 'left' ? -1 : 1];
-  for (final sign in signs) {
-    final responding = owner && driveDirection == sign;
-    final at = center + Offset(signs.length == 2 ? sign * 12.0 : 0, 0);
-    canvas.save();
-    canvas.translate(at.dx, at.dy);
-    if (sign < 0) canvas.rotate(math.pi);
-    canvas.drawPath(
-      Path()
-        ..moveTo(-8, 0)
-        ..lineTo(8, 0)
-        ..moveTo(2, -5)
-        ..lineTo(8, 0)
-        ..lineTo(2, 5),
-      paint
-        ..color = responding ? accent : ink.withValues(alpha: .65)
-        ..strokeWidth = responding ? 3 : 1.5,
-    );
-    canvas.restore();
+  canvas.save();
+  canvas.clipRect(clip);
+  _reachBoundary(canvas, rect, ink);
+  // A short trace also fits the minimum 64 x 32 slide footprint. Two lanes
+  // distinguish Both without arrowheads or a filled directional badge.
+  for (
+    var row = math.max(0, ((clip.top - rect.top - 32) / 56).floor());
+    rect.top + row * 56 < clip.bottom;
+    row++
+  ) {
+    final y = rect.top + 16 + row * 56;
+    for (
+      var column = math.max(0, ((clip.left - rect.left - 56) / 88).floor());
+      rect.left + column * 88 < clip.right;
+      column++
+    ) {
+      final x = rect.left + 32 + column * 88;
+      for (final sign in signs) {
+        final responding = owner && driveDirection == sign;
+        final center = Offset(x, y + (signs.length == 2 ? sign * 5.0 : 0));
+        final line = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..color = responding
+              ? accent.withValues(alpha: .82)
+              : ink.withValues(alpha: .28);
+        // Separate quadratic pieces progressively taper towards the allowed
+        // direction; the final thin wisp remains an open curve.
+        for (var segment = 0; segment < 3; segment++) {
+          final a = -17 + segment * 11.0;
+          final z = a + 11;
+          final bow = sign * (segment == 1 ? -2.0 : 1.0);
+          canvas.drawPath(
+            Path()
+              ..moveTo(center.dx + sign * a, center.dy)
+              ..quadraticBezierTo(
+                center.dx + sign * (a + 5.5),
+                center.dy + bow,
+                center.dx + sign * z,
+                center.dy,
+              ),
+            line..strokeWidth = (responding ? 2.0 : 1.25) - segment * .4,
+          );
+        }
+      }
+    }
   }
-  if (owner) {
+  if (owner && driveDirection == 0) {
     canvas.drawCircle(
-      center + const Offset(0, 15),
-      crouched && driveDirection == 0 ? 4 : 3,
+      Offset(rect.left + 12, rect.top + 16),
+      crouched ? 3 : 2,
       Paint()
-        ..style = crouched && driveDirection == 0
-            ? PaintingStyle.stroke
-            : PaintingStyle.fill
-        ..strokeWidth = 2
-        ..color = accent,
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = ink.withValues(alpha: .45),
     );
   }
+  canvas.restore();
 }
 
 void paintFallReachCue(
@@ -91,31 +98,71 @@ void paintFallReachCue(
 }) {
   final b = state.bounds;
   final rect = Rect.fromLTRB(b.left, b.top, b.right, b.bottom);
-  final top = math.max(rect.top + 12, visible.top + 12);
-  if (top > rect.bottom || !rect.overlaps(visible)) return;
+  final clip = rect.intersect(visible);
+  if (clip.isEmpty) return;
+  canvas.save();
+  canvas.clipRect(clip);
+  _reachBoundary(canvas, rect, ink);
+  // Fine downward strokes and one dust speck fit even a 32 px wide reach.
   final line = Paint()
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.5
-    ..color = ink.withValues(alpha: .6);
-  // Short, separated downward marks expose the reach without filling the pit.
+    ..strokeCap = StrokeCap.round
+    ..color = ink.withValues(alpha: .3);
   for (
-    var x =
-        rect.left +
-        16 +
-        math.max(0, ((visible.left - rect.left) / 80).floor()) * 80;
-    x < math.min(rect.right, visible.right);
-    x += 80
+    var row = math.max(0, ((clip.top - rect.top - 32) / 64).floor());
+    rect.top + row * 64 < clip.bottom;
+    row++
   ) {
-    canvas.drawPath(
-      Path()
-        ..moveTo(x - 5, top - 3)
-        ..lineTo(x, top + 3)
-        ..lineTo(x + 5, top - 3)
-        ..moveTo(x - 5, top + 4)
-        ..lineTo(x, top + 10)
-        ..lineTo(x + 5, top + 4),
-      line,
-    );
+    final y = rect.top + 10 + row * 64;
+    for (
+      var column = math.max(0, ((clip.left - rect.left - 24) / 72).floor());
+      rect.left + column * 72 < clip.right;
+      column++
+    ) {
+      final x = rect.left + 16 + column * 72;
+      canvas.drawPath(
+        Path()
+          ..moveTo(x - 1, y)
+          ..quadraticBezierTo(x + 1, y + 4, x, y + 8),
+        line..strokeWidth = 1.2,
+      );
+      canvas.drawLine(
+        Offset(x, y + 8),
+        Offset(x, y + 14),
+        line..strokeWidth = .65,
+      );
+      canvas.drawCircle(
+        Offset(x + 2, y + 18),
+        .8,
+        Paint()..color = ink.withValues(alpha: .22),
+      );
+    }
+  }
+  canvas.restore();
+}
+
+void _reachBoundary(Canvas canvas, Rect rect, Color ink) {
+  final line = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1
+    ..color = ink.withValues(alpha: .24);
+  final edge = rect.deflate(.5);
+  canvas.drawRect(edge, line);
+  line
+    ..strokeWidth = 1.25
+    ..color = ink.withValues(alpha: .38);
+  for (final x in [edge.left, edge.right]) {
+    for (final y in [edge.top, edge.bottom]) {
+      final dx = x == edge.left ? 6.0 : -6.0;
+      final dy = y == edge.top ? 6.0 : -6.0;
+      canvas.drawPath(
+        Path()
+          ..moveTo(x + dx, y)
+          ..lineTo(x, y)
+          ..lineTo(x, y + dy),
+        line,
+      );
+    }
   }
 }
 

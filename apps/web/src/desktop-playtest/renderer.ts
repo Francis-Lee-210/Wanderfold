@@ -360,12 +360,12 @@ export function renderDesktopPlaytest(ctx: CanvasRenderingContext2D, size: { wid
     const entity = entities.get(view.id)
     if (!entity || entity.kind === 'playerSpawn' || entity.kind === 'goal' || entity.kind === 'checkpoint' || entity.kind === 'slope' || entity.kind === 'flameVent' || entity.kind.startsWith('spike') || isPaperHazardKind(entity.kind)) continue
     if (isPaperJourneyKind(entity.kind) || isPaperLightMaterialKind(entity.kind)) {
-      if (!isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
+      if (entity.kind !== 'slideZone' && !isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
       continue
     }
     if (isPaperTransport(entity)) paintPaperTransportTrack(ctx, entity, view, visible)
     else if (entity.track.length > 1) line(ctx, entity.track.map(point => [point.x * TILE + entity.width * 16, point.y * TILE + 6] as Point), `${PAPER.ink}40`, 2)
-    if (!isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
+    if (entity.kind !== 'slideZone' && !isMovingMarkedShore(entity)) activation(ctx, view, state.station?.id === entity.id, state.nearbyStations.includes(entity.id))
     const width = entity.width * TILE; const height = entity.height * TILE
     const bounds = entity.kind === 'foldingBridge' ? { x: view.x - width, y: view.y - width, width: width * 3, height: height + width + 16 } : { x: view.x - 40, y: view.y - 40, width: width + 80, height: height + 80 }
     if (!overlaps(visible, bounds)) continue

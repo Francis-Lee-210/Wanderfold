@@ -30,6 +30,12 @@ for(const [name,original] of Object.entries(shared.aliases ?? {})) {
 if(shared.anchors)manifest.anchors={...manifest.anchors,...shared.anchors};
 if(shared.inkBounds)manifest.inkBounds={...manifest.inkBounds,...shared.inkBounds};
 }
+// Ordinary ferry parts reuse the approved boat and dock masters. Crops are
+// declarative and validated independently; no source pixels are rewritten.
+const ferry=JSON.parse(readFileSync(new URL('ferry-crops.json',source)));
+for(const [id,expected] of Object.entries(ferry.sourceHashes))if(manifest.files[id]?.sha256!==expected)throw Error(`Changed ferry source: ${id}`);
+for(const name of Object.keys(ferry.sprites))delete manifest.sprites[name];
+for(const [name,crop] of Object.entries(ferry.sprites))manifest.sprites[name]=crop;
 const manifestText=Buffer.from(JSON.stringify(manifest,null,2)+'\n');
 output(new URL('manifest.json',source),manifestText);
 for(const target of targets){
