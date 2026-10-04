@@ -356,11 +356,8 @@ class _GlowwormPageState extends State<GlowwormPage>
       };
     }
     if (r.world.cavern
-            ?.of(ComponentKind.slideZone)
-            .any(
-              (e) =>
-                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
-            ) ==
+            ?.slideZonesAt(r.player.hitbox(r.world.playerTuning))
+            .isNotEmpty ==
         true) {
       return 'Hold neutral briefly, then tilt right to slide.';
     }
@@ -385,11 +382,8 @@ class _GlowwormPageState extends State<GlowwormPage>
       return v.active ? Icons.lock_outline : mechanismHintIcon(v.entity.kind);
     }
     if (r.world.cavern
-            ?.of(ComponentKind.slideZone)
-            .any(
-              (e) =>
-                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
-            ) ==
+            ?.slideZonesAt(r.player.hitbox(r.world.playerTuning))
+            .isNotEmpty ==
         true) {
       return Icons.screen_rotation;
     }

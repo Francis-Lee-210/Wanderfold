@@ -97,6 +97,20 @@ class CavernMechanics {
   bool get enabled => entities.isNotEmpty;
   Iterable<LevelEntity> of(ComponentKind kind) =>
       _byKind[kind] ?? const <LevelEntity>[];
+
+  /// Include the painted sign (centred 18 px before the zone, 70 px wide).
+  /// Reading the sign, holding neutral and tilting must be one valid gesture,
+  /// even before the player walks into the authored descent/arch rectangle.
+  Iterable<LevelEntity> slideZonesAt(Aabb body) =>
+      of(ComponentKind.slideZone).where((e) {
+        final bounds = cavernBounds(e);
+        return Aabb(
+          left: bounds.left - 64,
+          top: bounds.top,
+          right: bounds.right,
+          bottom: bounds.bottom,
+        ).overlaps(body);
+      });
   double currentStrength(LevelEntity e) {
     final period = e.integer('periodMs') / 1000;
     final phase = (_age / 120) % period / period;
@@ -142,11 +156,15 @@ class CavernMechanics {
     final dt = tuning.fixedStep;
     final feet = player.y + (sliding ? 8 : tuning.playerHalfHeight);
     final body = player.hitbox(movementTuning(tuning));
-    final slideAreas = of(ComponentKind.slideZone).where(
+    final slideAreas = slideZonesAt(body).where(
       (e) =>
-          cavernBounds(e).overlaps(body) &&
-          (world.targets[ChannelSource.tiltX] == null ||
-              world.targets[ChannelSource.tiltX] == e.id),
+          world.usable(
+            ChannelSource.tiltX,
+            tick,
+            minimumTick: _minimumTick,
+            entityId: e.id,
+          ) !=
+          null,
     );
     final tilt =
         world
@@ -157,11 +175,14 @@ class CavernMechanics {
       _slideArmed = false;
       _slideDwell = 0;
     }
-    if (slideAreas.isNotEmpty && tilt.abs() < 120) _slideArmed = true;
+    if (slideAreas.isNotEmpty && !transport && tilt.abs() < 120) {
+      _slideArmed = true;
+    }
     _slideDwell = _slideArmed && tilt > 420 ? _slideDwell + 1 : 0;
     var wantsSlide =
         !transport &&
         slideAreas.isNotEmpty &&
+        _slideArmed &&
         (sliding ? tilt > 220 : _slideDwell >= 15) &&
         (player.grounded || sliding);
     if (sliding && !wantsSlide) {
