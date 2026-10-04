@@ -1,0 +1,1404 @@
+{
+  "generatedAt": "2026-10-04T05:37:21.454Z",
+  "phase": "before",
+  "status": "passed",
+  "commit": "44e6fdc18fbde2fc6b0aea5ffa2171d19349a7b0",
+  "sourceState": "Working-tree source hashes identify the exact diagram and style under test.",
+  "fixtureBoundary": "Own ephemeral loopback Vite server and intercepted fictional guest/author account transport; no running user services, real accounts, database, production deployment or physical sensors.",
+  "runtimeObservation": "Read-only wrapper observes responses from the compiled Dart bridge; all commands execute unchanged.",
+  "sourceSha256": {
+    "src/learn/GuideArt.tsx": "3a1374b93718b0b60ee686cab5660b325e089675c5a83f05830236cb01adba5d",
+    "src/learn/learn.css": "058c853c04ba18bafd61a27f91cba8013337035c86c73638d8f939542a638c93",
+    "public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1"
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "status": "passed",
+      "figures": [
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 426,
+            "y": 327.15625,
+            "width": 638,
+            "height": 300
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.47999572753906,
+                "width": 77.18999481201172,
+                "height": 14.079999923706055
+              },
+              "screenBox": {
+                "x": 495,
+                "y": 440.40625,
+                "width": 120.609375,
+                "height": 22
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 18.75,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.47999572753906,
+                "width": 63.87999725341797,
+                "height": 14.079999923706055
+              },
+              "screenBox": {
+                "x": 738.75,
+                "y": 440.40625,
+                "width": 99.8125,
+                "height": 22
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 18.75,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description"
+          ]
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 356,
+            "height": 178
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 31.999998092651367,
+                "y": 72.13482666015625,
+                "width": 77.15730285644531,
+                "height": 14.02247142791748
+              },
+              "screenBox": {
+                "x": 46.666664123535156,
+                "y": 501.421875,
+                "width": 71.53125,
+                "height": 13
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.125,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 187.99998474121094,
+                "y": 72.13482666015625,
+                "width": 63.85955047607422,
+                "height": 14.02247142791748
+              },
+              "screenBox": {
+                "x": 191.29165649414062,
+                "y": 501.421875,
+                "width": 59.20310974121094,
+                "height": 13
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.125,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 326,
+            "height": 163
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.22086334228516,
+                "width": 77.13497161865234,
+                "height": 14.134969711303711
+              },
+              "screenBox": {
+                "x": 44.166664123535156,
+                "y": 495.859375,
+                "width": 65.48438262939453,
+                "height": 12
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.1875,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.22086334228516,
+                "width": 63.84662628173828,
+                "height": 14.134969711303711
+              },
+              "screenBox": {
+                "x": 176.6041717529297,
+                "y": 495.859375,
+                "width": 54.20310974121094,
+                "height": 12
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.1875,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1038,
+            "y": 427.46875,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.03116607666016,
+                "width": 77.18961334228516,
+                "height": 14.961039543151855
+              },
+              "screenBox": {
+                "x": 1070.0833740234375,
+                "y": 499.6875,
+                "width": 77.390625,
+                "height": 15
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.03116607666016,
+                "width": 63.88051986694336,
+                "height": 14.961039543151855
+              },
+              "screenBox": {
+                "x": 1226.4896240234375,
+                "y": 499.6875,
+                "width": 64.046875,
+                "height": 15
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description"
+          ]
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 417.859375,
+            "width": 355,
+            "height": 177.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 31.999998092651367,
+                "y": 72.10140228271484,
+                "width": 77.17182922363281,
+                "height": 14.061970710754395
+              },
+              "screenBox": {
+                "x": 47.58333206176758,
+                "y": 484.515625,
+                "width": 71.34375,
+                "height": 13
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.09375,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.10140228271484,
+                "width": 63.870418548583984,
+                "height": 14.061970710754395
+              },
+              "screenBox": {
+                "x": 191.8020782470703,
+                "y": 484.515625,
+                "width": 59.046875,
+                "height": 13
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.09375,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 417.859375,
+            "width": 325,
+            "height": 162.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.18461608886719,
+                "width": 77.15077209472656,
+                "height": 14.178461074829102
+              },
+              "screenBox": {
+                "x": 45.083335876464844,
+                "y": 478.953125,
+                "width": 65.296875,
+                "height": 12
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.15625,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188.00001525878906,
+                "y": 72.18461608886719,
+                "width": 63.84000015258789,
+                "height": 14.178461074829102
+              },
+              "screenBox": {
+                "x": 177.11459350585938,
+                "y": 478.953125,
+                "width": 54.03125,
+                "height": 12
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.15625,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1008.1875,
+            "y": 553.625,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.03116607666016,
+                "width": 77.18961334228516,
+                "height": 14.961039543151855
+              },
+              "screenBox": {
+                "x": 1040.2708740234375,
+                "y": 625.84375,
+                "width": 77.390625,
+                "height": 15
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.03116607666016,
+                "width": 63.88051986694336,
+                "height": 14.961039543151855
+              },
+              "screenBox": {
+                "x": 1196.6771240234375,
+                "y": 625.84375,
+                "width": 64.046875,
+                "height": 15
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description"
+          ]
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 379.828125,
+            "width": 333,
+            "height": 166.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.46846771240234,
+                "width": 77.15315246582031,
+                "height": 13.837838172912598
+              },
+              "screenBox": {
+                "x": 56.75,
+                "y": 442.671875,
+                "width": 66.90625,
+                "height": 12
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.40625,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.46846771240234,
+                "width": 63.855857849121094,
+                "height": 13.837838172912598
+              },
+              "screenBox": {
+                "x": 192.03125,
+                "y": 442.671875,
+                "width": 55.37501525878906,
+                "height": 12
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.40625,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 356.796875,
+            "width": 303,
+            "height": 151.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.59405517578125,
+                "width": 77.12870788574219,
+                "height": 13.940593719482422
+              },
+              "screenBox": {
+                "x": 54.25,
+                "y": 414.078125,
+                "width": 60.85936737060547,
+                "height": 11
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 9.46875,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.59405517578125,
+                "width": 63.821781158447266,
+                "height": 13.940593719482422
+              },
+              "screenBox": {
+                "x": 177.34375,
+                "y": 414.078125,
+                "width": 50.359375,
+                "height": 11
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 9.46875,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "surface": "learn",
+          "width": 1440,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 390,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 360,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "editor-guide",
+          "directAvalancheSelection": "passed",
+          "searchAndChapterLink": "passed",
+          "EnterOpenEscapeAndCloseFocusReturn": "passed",
+          "mobile": "Opened at 1440 then resized; editing intentionally unavailable below 900."
+        },
+        {
+          "surface": "playtest-guide",
+          "compiledDartRuntime": "passed",
+          "searchAndChapterLink": "passed",
+          "openingHelpPauses": "passed",
+          "EscapeAndCloseRetainPause": "passed",
+          "onlyExplicitResumeAdvancesTicks": "passed",
+          "ReturnToEditor": "passed",
+          "returnFocus": {
+            "restoredToPlayHere": false,
+            "activeTag": "BODY",
+            "activeLabel": null,
+            "activeText": "← My stagesRowanDatabase revision 3WanderfoldWorkshopLevel titleWorking Draft  /"
+          }
+        }
+      ],
+      "screenshots": [
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-learn-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-learn-1440-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-learn-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-learn-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-learn-360-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-editor-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-editor-guide-1440-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-editor-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-editor-guide-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-editor-guide-360-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-playtest-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-playtest-guide-1440-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-playtest-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-playtest-guide-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-chromium-playtest-guide-360-context.png"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "expectedGuestResponses": [],
+      "browserVersion": "153.0.8010.12",
+      "foldingBridgeSha256": "8e6e37dba148488f4e9e9061031ab17b9707188def56a85855db2eee65189824",
+      "fixtureRequests": [
+        "GET /api/v1/me",
+        "GET /api/v1/me",
+        "GET /api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd"
+      ]
+    },
+    {
+      "name": "webkit",
+      "status": "passed",
+      "figures": [
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 426,
+            "y": 327.15625,
+            "width": 638,
+            "height": 300
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 73.609375,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 495,
+                "y": 440.2666015625,
+                "width": 115.0146484375,
+                "height": 22.0947265625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 18.75,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 60.84375,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 738.75,
+                "y": 440.2666015625,
+                "width": 95.068359375,
+                "height": 22.0947265625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 18.75,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description"
+          ]
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 356,
+            "height": 178
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 78.359375,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 46.66666793823242,
+                "y": 501.6590270996094,
+                "width": 72.64567565917969,
+                "height": 13.109527587890625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.125,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 64.40625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 191.2916717529297,
+                "y": 501.6590270996094,
+                "width": 59.7099609375,
+                "height": 13.109527587890625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.125,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 326,
+            "height": 163
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 79.140625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 44.16666793823242,
+                "y": 496.0035095214844,
+                "width": 67.18708801269531,
+                "height": 12.004791259765625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.1875,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 65,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 176.6041717529297,
+                "y": 496.0035095214844,
+                "width": 55.182281494140625,
+                "height": 12.004791259765625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.1875,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1038,
+            "y": 414.171875,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 77.65625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 1070.0833740234375,
+                "y": 486.7510070800781,
+                "width": 77.8583984375,
+                "height": 14.177459716796875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 63.890625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 1226.4896240234375,
+                "y": 486.7510070800781,
+                "width": 64.0570068359375,
+                "height": 14.177459716796875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description"
+          ]
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 404.5625,
+            "width": 355,
+            "height": 177.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 78.359375,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 47.58333206176758,
+                "y": 471.4861145019531,
+                "width": 72.44160461425781,
+                "height": 13.072723388671875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.09375,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 64.40625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 191.8020782470703,
+                "y": 471.4861145019531,
+                "width": 59.542236328125,
+                "height": 13.072723388671875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 11.09375,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 404.5625,
+            "width": 325,
+            "height": 162.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 79.203125,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 45.08333206176758,
+                "y": 465.8305969238281,
+                "width": 67.03388977050781,
+                "height": 11.967987060546875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.15625,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 65.046875,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 177.1145782470703,
+                "y": 465.8305969238281,
+                "width": 55.052703857421875,
+                "height": 11.967987060546875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.15625,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1008.1875,
+            "y": 540.328125,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 77.65625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 1040.2708740234375,
+                "y": 612.9072875976562,
+                "width": 77.8583984375,
+                "height": 14.17742919921875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 63.890625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 1196.6771240234375,
+                "y": 612.9072875976562,
+                "width": 64.0570068359375,
+                "height": 14.17742919921875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 12.03125,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description"
+          ]
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 379.53125,
+            "width": 333,
+            "height": 166.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 79,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 56.75,
+                "y": 442.3074951171875,
+                "width": 68.5078125,
+                "height": 12.2625732421875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.40625,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 64.890625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 192.03125,
+                "y": 442.3074951171875,
+                "width": 56.2723388671875,
+                "height": 12.2625732421875
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 10.40625,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 356.5,
+            "width": 303,
+            "height": 151.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": null,
+          "descriptionId": null,
+          "ariaDescribedBy": null,
+          "caption": "Shared Paper Theatre artwork on the logical tile grid. Artwork does not define collision. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Marked shore",
+              "logicalBox": {
+                "x": 32,
+                "y": 72.390625,
+                "width": 79.84375,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 54.25,
+                "y": 413.6207275390625,
+                "width": 63.001708984375,
+                "height": 11.1578369140625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 9.46875,
+              "clipped": false
+            },
+            {
+              "text": "component",
+              "logicalBox": {
+                "x": 188,
+                "y": 72.390625,
+                "width": 65.515625,
+                "height": 14.140625
+              },
+              "screenBox": {
+                "x": 177.34375,
+                "y": 413.6207275390625,
+                "width": 51.6959228515625,
+                "height": 11.1578369140625
+              },
+              "logicalFontPx": 12,
+              "renderedFontPx": 9.46875,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 0,
+          "baselineFindings": [
+            "Generic Marked shore/component labels",
+            "No Avalanche-specific accessible description",
+            "SVG labels scale below 12 CSS px"
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "surface": "learn",
+          "width": 1440,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 390,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 360,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "editor-guide",
+          "directAvalancheSelection": "passed",
+          "searchAndChapterLink": "passed",
+          "EnterOpenEscapeAndCloseFocusReturn": "passed",
+          "mobile": "Opened at 1440 then resized; editing intentionally unavailable below 900."
+        },
+        {
+          "surface": "playtest-guide",
+          "compiledDartRuntime": "passed",
+          "searchAndChapterLink": "passed",
+          "openingHelpPauses": "passed",
+          "EscapeAndCloseRetainPause": "passed",
+          "onlyExplicitResumeAdvancesTicks": "passed",
+          "ReturnToEditor": "passed",
+          "returnFocus": {
+            "restoredToPlayHere": false,
+            "activeTag": "BODY",
+            "activeLabel": null,
+            "activeText": "← My stagesRowanDatabase revision 3WanderfoldWorkshopLevel titleWorking Draft  /"
+          }
+        }
+      ],
+      "screenshots": [
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-learn-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-learn-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-learn-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-editor-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-editor-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-editor-guide-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-playtest-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-playtest-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//before-webkit-playtest-guide-360-figure.png"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "expectedGuestResponses": [],
+      "browserVersion": "26.6",
+      "foldingBridgeSha256": "8e6e37dba148488f4e9e9061031ab17b9707188def56a85855db2eee65189824",
+      "fixtureRequests": [
+        "GET /api/v1/me",
+        "GET /api/v1/me",
+        "GET /api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd"
+      ]
+    }
+  ],
+  "fixture": {
+    "assetPackId": "alpine-gouache-v1",
+    "themeId": "alpine-snow",
+    "dimensions": {
+      "width": 32,
+      "height": 24,
+      "tileSize": 32
+    },
+    "entities": [
+      {
+        "kind": "playerSpawn",
+        "x": 4,
+        "y": 21,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "goal",
+        "x": 28,
+        "y": 21,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "avalanche",
+        "x": 18,
+        "y": 2,
+        "width": 5,
+        "height": 20
+      }
+    ]
+  }
+}

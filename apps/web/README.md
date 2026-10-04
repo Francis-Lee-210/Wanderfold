@@ -243,8 +243,20 @@ Selected component fields precede the collapsed Map size and boundary controls;
 Next width / Next height configure click and palette-drag placement together.
 Alpine exposes its reviewed palette, including climbing walls, pitons and
 hazards. Its guides describe the compact falling snowball and existing movement
-and sensor rules. Help hints use a viewport-bounded fixed portal
+and sensor rules. Avalanche's static schematic marks the source warning, fall
+path, landing area and a waiting position outside that path. Learn and contextual
+help share this illustration and its accessible scene description.
+Help hints use a viewport-bounded fixed portal
 inside their owning modal or the editor body.
+
+After preparing contracts and the desktop runtime, run
+`node apps/web/scripts/avalanche-help-browser-check.mjs` from the repository root
+for Chromium/WebKit checks of the Avalanche diagram in Learn, editor help and
+playtest help at 1440, 390 and 360px. It checks label size/geometry, navigation,
+guide focus and the player pause/resume boundary using fictional account
+responses. `AVALANCHE_HELP_EVIDENCE_DIRECTORY` redirects output; the default
+after phase compares the unrelated Folding bridge with the recorded baseline.
+See the [before/after evidence](../../docs/evidence/2026-10-04-avalanche-help-diagram/README.md).
 
 Issue #87 browser and engine evidence is in
 [the novice authoring report](../../docs/evidence/2026-10-01-issue87/README.md).

@@ -1,0 +1,1972 @@
+{
+  "generatedAt": "2026-10-04T05:38:24.215Z",
+  "phase": "after",
+  "status": "passed",
+  "commit": "44e6fdc18fbde2fc6b0aea5ffa2171d19349a7b0",
+  "sourceState": "Working-tree source hashes identify the exact diagram and style under test.",
+  "fixtureBoundary": "Own ephemeral loopback Vite server and intercepted fictional guest/author account transport; no running user services, real accounts, database, production deployment or physical sensors.",
+  "runtimeObservation": "Read-only wrapper observes responses from the compiled Dart bridge; all commands execute unchanged.",
+  "sourceSha256": {
+    "src/learn/GuideArt.tsx": "7773ae655f0bf411c426d162f275ddf5053a1abe668ab8056380608264a0b61b",
+    "src/learn/learn.css": "79c7737009d7c6c51f3806cc21c76607bc5ee7c50768a87b5e9884580d087884",
+    "public/desktop-playtest/runtime.js": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1"
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "status": "passed",
+      "figures": [
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 426,
+            "y": 327.15625,
+            "width": 638,
+            "height": 300
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_2_",
+          "ariaDescribedBy": "_r_2_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.63999938964844,
+                "width": 68.54000091552734,
+                "height": 18.559999465942383
+              },
+              "screenBox": {
+                "x": 495,
+                "y": 465.65625,
+                "width": 107.09375,
+                "height": 29
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.66000366210938,
+                "y": 8.639999389648438,
+                "width": 112.68000030517578,
+                "height": 18.559999465942383
+              },
+              "screenBox": {
+                "x": 719.46875,
+                "y": 340.65625,
+                "width": 176.0625,
+                "height": 29
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.63999938964844,
+                "width": 61.03999710083008,
+                "height": 18.559999465942383
+              },
+              "screenBox": {
+                "x": 866.875,
+                "y": 478.15625,
+                "width": 95.375,
+                "height": 29
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.63999938964844,
+                "width": 93.52999877929688,
+                "height": 18.559999465942383
+              },
+              "screenBox": {
+                "x": 866.875,
+                "y": 537.53125,
+                "width": 146.140625,
+                "height": 29
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 356,
+            "height": 178
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_2_",
+          "ariaDescribedBy": "_r_2_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 31.999998092651367,
+                "y": 88.89887237548828,
+                "width": 68.52809143066406,
+                "height": 18.337078094482422
+              },
+              "screenBox": {
+                "x": 46.666664123535156,
+                "y": 516.9635620117188,
+                "width": 63.53125762939453,
+                "height": 16.99993896484375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.67416381835938,
+                "y": 8.898876190185547,
+                "width": 112.65167999267578,
+                "height": 18.337078094482422
+              },
+              "screenBox": {
+                "x": 179.86459350585938,
+                "y": 442.796875,
+                "width": 104.43746948242188,
+                "height": 17
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.89887237548828,
+                "width": 61.0280876159668,
+                "height": 18.337078094482422
+              },
+              "screenBox": {
+                "x": 267.3125,
+                "y": 524.3801879882812,
+                "width": 56.578125,
+                "height": 17
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.8988800048828,
+                "width": 93.505615234375,
+                "height": 18.337078094482422
+              },
+              "screenBox": {
+                "x": 267.3125,
+                "y": 559.609375,
+                "width": 86.6875,
+                "height": 17
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 326,
+            "height": 163
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_2_",
+          "ariaDescribedBy": "_r_2_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.68711853027344,
+                "width": 68.53987884521484,
+                "height": 18.84662628173828
+              },
+              "screenBox": {
+                "x": 44.166664123535156,
+                "y": 509.83856201171875,
+                "width": 58.18750762939453,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.6717987060547,
+                "y": 8.687116622924805,
+                "width": 112.65644836425781,
+                "height": 18.84662628173828
+              },
+              "screenBox": {
+                "x": 166.13803100585938,
+                "y": 441.921875,
+                "width": 95.64065551757812,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.6871109008789,
+                "width": 61.030677795410156,
+                "height": 18.84662628173828
+              },
+              "screenBox": {
+                "x": 246.21875,
+                "y": 516.6301879882812,
+                "width": 51.8125,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.68711853027344,
+                "width": 93.51534271240234,
+                "height": 18.84662628173828
+              },
+              "screenBox": {
+                "x": 246.21875,
+                "y": 548.890625,
+                "width": 79.390625,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1038,
+            "y": 427.46875,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_i_",
+          "ariaDescribedBy": "_r_i_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.04155731201172,
+                "width": 68.5402603149414,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1070.0833740234375,
+                "y": 515.7395629882812,
+                "width": 68.71875,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.66232299804688,
+                "y": 8.041558265686035,
+                "width": 112.67532348632812,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1214.1197509765625,
+                "y": 435.53125,
+                "width": 112.96875,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.04155731201172,
+                "width": 61.04415512084961,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1308.703125,
+                "y": 523.7604370117188,
+                "width": 61.203125,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.04156494140625,
+                "width": 93.52207946777344,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1308.703125,
+                "y": 561.859375,
+                "width": 93.765625,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 417.859375,
+            "width": 355,
+            "height": 177.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_i_",
+          "ariaDescribedBy": "_r_i_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 31.999998092651367,
+                "y": 88.85633850097656,
+                "width": 68.53520965576172,
+                "height": 18.388731002807617
+              },
+              "screenBox": {
+                "x": 47.58333206176758,
+                "y": 500.0052185058594,
+                "width": 63.359371185302734,
+                "height": 16.999969482421875
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.66758728027344,
+                "y": 8.856337547302246,
+                "width": 112.66477966308594,
+                "height": 18.388731002807617
+              },
+              "screenBox": {
+                "x": 180.40103149414062,
+                "y": 426.046875,
+                "width": 104.15625,
+                "height": 17
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 269.9999694824219,
+                "y": 96.85633850097656,
+                "width": 61.047882080078125,
+                "height": 18.388731002807617
+              },
+              "screenBox": {
+                "x": 267.6093444824219,
+                "y": 507.4010314941406,
+                "width": 56.4375,
+                "height": 17.000030517578125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 269.9999694824219,
+                "y": 134.8563232421875,
+                "width": 93.51548767089844,
+                "height": 18.388731002807617
+              },
+              "screenBox": {
+                "x": 267.6093444824219,
+                "y": 542.53125,
+                "width": 86.45309448242188,
+                "height": 17
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 417.859375,
+            "width": 325,
+            "height": 162.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_i_",
+          "ariaDescribedBy": "_r_i_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.63999938964844,
+                "width": 68.54769134521484,
+                "height": 18.90461540222168
+              },
+              "screenBox": {
+                "x": 45.083335876464844,
+                "y": 492.8802185058594,
+                "width": 58.015625,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.6645965576172,
+                "y": 8.640000343322754,
+                "width": 112.67076873779297,
+                "height": 18.90461540222168
+              },
+              "screenBox": {
+                "x": 166.67446899414062,
+                "y": 425.171875,
+                "width": 95.35934448242188,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.64000701904297,
+                "width": 61.03384780883789,
+                "height": 18.90461540222168
+              },
+              "screenBox": {
+                "x": 246.515625,
+                "y": 499.65106201171875,
+                "width": 51.65625,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.63999938964844,
+                "width": 93.52615356445312,
+                "height": 18.90461540222168
+              },
+              "screenBox": {
+                "x": 246.515625,
+                "y": 531.8125,
+                "width": 79.15625,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1008.1875,
+            "y": 553.625,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_p_",
+          "ariaDescribedBy": "_r_p_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.04155731201172,
+                "width": 68.5402603149414,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1040.2708740234375,
+                "y": 641.8958129882812,
+                "width": 68.71875,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.66232299804688,
+                "y": 8.041558265686035,
+                "width": 112.67532348632812,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1184.3072509765625,
+                "y": 561.6875,
+                "width": 112.96875,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.04155731201172,
+                "width": 61.04415512084961,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1278.890625,
+                "y": 649.9166870117188,
+                "width": 61.203125,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.04156494140625,
+                "width": 93.52207946777344,
+                "height": 18.95064926147461
+              },
+              "screenBox": {
+                "x": 1278.890625,
+                "y": 688.015625,
+                "width": 93.765625,
+                "height": 19
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 370.828125,
+            "width": 333,
+            "height": 166.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_p_",
+          "ariaDescribedBy": "_r_p_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 89.0090103149414,
+                "width": 68.52252197265625,
+                "height": 18.450450897216797
+              },
+              "screenBox": {
+                "x": 56.75,
+                "y": 448.015625,
+                "width": 59.421875,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.67567443847656,
+                "y": 9.00900936126709,
+                "width": 112.64865112304688,
+                "height": 18.450450897216797
+              },
+              "screenBox": {
+                "x": 181.34375,
+                "y": 378.640625,
+                "width": 97.6875,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 97.0090103149414,
+                "width": 61.02702713012695,
+                "height": 18.450450897216797
+              },
+              "screenBox": {
+                "x": 263.140625,
+                "y": 454.953125,
+                "width": 52.921875,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 135.00901794433594,
+                "width": 93.49549865722656,
+                "height": 18.450450897216797
+              },
+              "screenBox": {
+                "x": 263.140625,
+                "y": 487.90625,
+                "width": 81.078125,
+                "height": 16
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 347.796875,
+            "width": 303,
+            "height": 151.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_p_",
+          "ariaDescribedBy": "_r_p_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.79207611083984,
+                "width": 68.51484680175781,
+                "height": 19.00990104675293
+              },
+              "screenBox": {
+                "x": 54.25,
+                "y": 417.859375,
+                "width": 54.0625,
+                "height": 15
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.68316650390625,
+                "y": 8.792078971862793,
+                "width": 112.63365936279297,
+                "height": 19.00990104675293
+              },
+              "screenBox": {
+                "x": 167.625,
+                "y": 354.734375,
+                "width": 88.875,
+                "height": 15
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.79207611083984,
+                "width": 61.029701232910156,
+                "height": 19.00990104675293
+              },
+              "screenBox": {
+                "x": 242.046875,
+                "y": 424.171875,
+                "width": 48.15625,
+                "height": 15
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.79208374023438,
+                "width": 93.50495147705078,
+                "height": 19.00990104675293
+              },
+              "screenBox": {
+                "x": 242.046875,
+                "y": 454.15625,
+                "width": 73.78125,
+                "height": 15
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        }
+      ],
+      "interactions": [
+        {
+          "surface": "learn",
+          "width": 1440,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 390,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 360,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "editor-guide",
+          "directAvalancheSelection": "passed",
+          "searchAndChapterLink": "passed",
+          "EnterOpenEscapeAndCloseFocusReturn": "passed",
+          "mobile": "Opened at 1440 then resized; editing intentionally unavailable below 900."
+        },
+        {
+          "surface": "playtest-guide",
+          "compiledDartRuntime": "passed",
+          "searchAndChapterLink": "passed",
+          "openingHelpPauses": "passed",
+          "EscapeAndCloseRetainPause": "passed",
+          "onlyExplicitResumeAdvancesTicks": "passed",
+          "ReturnToEditor": "passed",
+          "returnFocus": {
+            "expected": "Play here button",
+            "restoredToPlayHere": false,
+            "activeTag": "BODY",
+            "activeLabel": null,
+            "activeText": "← My stagesRowanDatabase revision 3WanderfoldWorkshopLevel titleWorking Draft  /",
+            "baselineComparison": "unchanged"
+          }
+        }
+      ],
+      "screenshots": [
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-learn-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-learn-1440-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-learn-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-learn-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-learn-360-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-editor-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-editor-guide-1440-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-editor-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-editor-guide-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-editor-guide-360-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-playtest-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-playtest-guide-1440-context.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-playtest-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-playtest-guide-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-chromium-playtest-guide-360-context.png"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "expectedGuestResponses": [],
+      "browserVersion": "153.0.8010.12",
+      "foldingBridgeSha256": "8e6e37dba148488f4e9e9061031ab17b9707188def56a85855db2eee65189824",
+      "fixtureRequests": [
+        "GET /api/v1/me",
+        "GET /api/v1/me",
+        "GET /api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd"
+      ]
+    },
+    {
+      "name": "webkit",
+      "status": "passed",
+      "figures": [
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 426,
+            "y": 327.15625,
+            "width": 638,
+            "height": 300
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_2_",
+          "ariaDescribedBy": "_r_2_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 66.0625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 495,
+                "y": 465.486328125,
+                "width": 103.22265625,
+                "height": 29.443359375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 178.40625,
+                "y": 8.53125,
+                "width": 107.1875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 723.759765625,
+                "y": 340.486328125,
+                "width": 167.48046875,
+                "height": 29.443359375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 58.40625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 866.875,
+                "y": 477.986328125,
+                "width": 91.259765625,
+                "height": 29.443359375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 89.203125,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 866.875,
+                "y": 537.361328125,
+                "width": 139.3798828125,
+                "height": 29.443359375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 25,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 356,
+            "height": 178
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_2_",
+          "ariaDescribedBy": "_r_2_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 70.265625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 46.66666793823242,
+                "y": 516.6227416992188,
+                "width": 65.14208984375,
+                "height": 17.4697265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 174.953125,
+                "y": 8.53125,
+                "width": 114.09375,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 179.1961212158203,
+                "y": 442.4560546875,
+                "width": 105.77442932128906,
+                "height": 17.4697265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 62.296875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 267.3125,
+                "y": 524.0393676757812,
+                "width": 57.75439453125,
+                "height": 17.4697265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 94.703125,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 267.3125,
+                "y": 559.2685546875,
+                "width": 87.79769897460938,
+                "height": 17.4697265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.833333333333334,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "learn",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 17,
+            "y": 434.546875,
+            "width": 326,
+            "height": 163
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_2_",
+          "ariaDescribedBy": "_r_2_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 71.171875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 44.16666793823242,
+                "y": 509.7062072753906,
+                "width": 60.42195510864258,
+                "height": 15.997589111328125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 174.25,
+                "y": 8.53125,
+                "width": 115.5,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 164.9309844970703,
+                "y": 441.78955078125,
+                "width": 98.05470275878906,
+                "height": 15.99755859375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 63.203125,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 246.21875,
+                "y": 516.4978637695312,
+                "width": 53.656829833984375,
+                "height": 15.99755859375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 95.921875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 246.21875,
+                "y": 548.75830078125,
+                "width": 81.43368530273438,
+                "height": 15.99755859375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.583333333333334,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1038,
+            "y": 414.171875,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_i_",
+          "ariaDescribedBy": "_r_i_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 69.5625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1070.0833740234375,
+                "y": 502.9336853027344,
+                "width": 69.74365234375,
+                "height": 18.892791748046875
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.5,
+                "y": 8.53125,
+                "width": 113,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1213.95703125,
+                "y": 422.725341796875,
+                "width": 113.2943115234375,
+                "height": 18.892822265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 61.59375,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1308.703125,
+                "y": 510.9544982910156,
+                "width": 61.754150390625,
+                "height": 18.892852783203125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 93.765625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1308.703125,
+                "y": 549.053466796875,
+                "width": 94.009765625,
+                "height": 18.892822265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 404.5625,
+            "width": 355,
+            "height": 177.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_i_",
+          "ariaDescribedBy": "_r_i_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 70.328125,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 47.58333206176758,
+                "y": 486.4078063964844,
+                "width": 65.01689147949219,
+                "height": 17.420654296875
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 174.90625,
+                "y": 8.53125,
+                "width": 114.1875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 179.6971893310547,
+                "y": 412.449462890625,
+                "width": 105.56394958496094,
+                "height": 17.420654296875
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 62.359375,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 267.609375,
+                "y": 493.8036193847656,
+                "width": 57.649932861328125,
+                "height": 17.420654296875
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 94.796875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 267.609375,
+                "y": 528.933837890625,
+                "width": 87.63772583007812,
+                "height": 17.420654296875
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 14.791666666666666,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "editor-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 18,
+            "y": 404.5625,
+            "width": 325,
+            "height": 162.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_i_",
+          "ariaDescribedBy": "_r_i_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 71.171875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 45.08333206176758,
+                "y": 479.4913024902344,
+                "width": 60.23661422729492,
+                "height": 15.948486328125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 174.25,
+                "y": 8.53125,
+                "width": 115.5,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 165.4772186279297,
+                "y": 411.782958984375,
+                "width": 97.75389099121094,
+                "height": 15.948486328125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 63.203125,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 246.515625,
+                "y": 486.2621154785156,
+                "width": 53.492218017578125,
+                "height": 15.948486328125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 95.921875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 246.515625,
+                "y": 518.423583984375,
+                "width": 81.18386840820312,
+                "height": 15.948486328125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.541666666666666,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 1440,
+            "height": 960
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 1008.1875,
+            "y": 540.328125,
+            "width": 385,
+            "height": 192.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_p_",
+          "ariaDescribedBy": "_r_p_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 69.5625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1040.2708740234375,
+                "y": 629.0899047851562,
+                "width": 69.74365234375,
+                "height": 18.892822265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 175.5,
+                "y": 8.53125,
+                "width": 113,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1184.14453125,
+                "y": 548.881591796875,
+                "width": 113.2943115234375,
+                "height": 18.892822265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 61.59375,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1278.890625,
+                "y": 637.1107788085938,
+                "width": 61.754150390625,
+                "height": 18.892822265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 93.765625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 1278.890625,
+                "y": 675.209716796875,
+                "width": 94.009765625,
+                "height": 18.892822265625
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 16.041666666666668,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 370.53125,
+            "width": 333,
+            "height": 166.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_p_",
+          "ariaDescribedBy": "_r_p_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 70.96875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 56.75,
+                "y": 447.304443359375,
+                "width": 61.543212890625,
+                "height": 16.341064453125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 174.40625,
+                "y": 8.53125,
+                "width": 115.1875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 180.242919921875,
+                "y": 377.929443359375,
+                "width": 99.88916015625,
+                "height": 16.341064453125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 63,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 263.140625,
+                "y": 454.241943359375,
+                "width": 54.6328125,
+                "height": 16.341064453125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 95.640625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 263.140625,
+                "y": 487.195068359375,
+                "width": 82.9383544921875,
+                "height": 16.341064453125
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 13.875,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        },
+        {
+          "surface": "playtest-guide",
+          "viewport": {
+            "width": 360,
+            "height": 800
+          },
+          "viewBox": "0 0 384 192",
+          "svgBox": {
+            "x": 29,
+            "y": 347.5,
+            "width": 303,
+            "height": 151.5
+          },
+          "title": "Avalanche chute illustration on a 32 pixel tile grid",
+          "description": "A traveller waits on green-marked ground to the left, outside the vertical fall path. A source warning precedes one round snowball falling toward the marked landing area. Cross during the clear interval between snowballs.",
+          "descriptionId": "_r_p_",
+          "ariaDescribedBy": "_r_p_",
+          "caption": "Wait outside the fall path. Watch the source warning, then cross during the clear interval between snowballs. Schematic: use Inspector values for the authored footprint.",
+          "texts": [
+            {
+              "text": "Wait here",
+              "logicalBox": {
+                "x": 32,
+                "y": 88.53125,
+                "width": 71.875,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 54.25,
+                "y": 417.356689453125,
+                "width": 56.7138671875,
+                "height": 14.868896484375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            },
+            {
+              "text": "Source warning",
+              "logicalBox": {
+                "x": 173.703125,
+                "y": 8.53125,
+                "width": 116.59375,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 166.0626220703125,
+                "y": 354.231689453125,
+                "width": 91.999755859375,
+                "height": 14.868896484375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            },
+            {
+              "text": "Fall path",
+              "logicalBox": {
+                "x": 270,
+                "y": 96.53125,
+                "width": 63.90625,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 242.046875,
+                "y": 423.669189453125,
+                "width": 50.426025390625,
+                "height": 14.868896484375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            },
+            {
+              "text": "Landing area",
+              "logicalBox": {
+                "x": 270,
+                "y": 134.53125,
+                "width": 96.859375,
+                "height": 18.84375
+              },
+              "screenBox": {
+                "x": 242.046875,
+                "y": 453.653564453125,
+                "width": 76.4281005859375,
+                "height": 14.868896484375
+              },
+              "logicalFontPx": 16,
+              "renderedFontPx": 12.625,
+              "clipped": false
+            }
+          ],
+          "overlaps": [],
+          "documentWidth": 360,
+          "viewportWidth": 360,
+          "figureOutsideViewport": false,
+          "snowballCircles": 1
+        }
+      ],
+      "interactions": [
+        {
+          "surface": "learn",
+          "width": 1440,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 390,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "learn",
+          "width": 360,
+          "guestDeepLinkAndReload": "passed",
+          "snowballSearchAndChapterHash": "passed",
+          "articleFocus": "passed",
+          "fixtureRequests": []
+        },
+        {
+          "surface": "editor-guide",
+          "directAvalancheSelection": "passed",
+          "searchAndChapterLink": "passed",
+          "EnterOpenEscapeAndCloseFocusReturn": "passed",
+          "mobile": "Opened at 1440 then resized; editing intentionally unavailable below 900."
+        },
+        {
+          "surface": "playtest-guide",
+          "compiledDartRuntime": "passed",
+          "searchAndChapterLink": "passed",
+          "openingHelpPauses": "passed",
+          "EscapeAndCloseRetainPause": "passed",
+          "onlyExplicitResumeAdvancesTicks": "passed",
+          "ReturnToEditor": "passed",
+          "returnFocus": {
+            "expected": "Play here button",
+            "restoredToPlayHere": false,
+            "activeTag": "BODY",
+            "activeLabel": null,
+            "activeText": "← My stagesRowanDatabase revision 3WanderfoldWorkshopLevel titleWorking Draft  /",
+            "baselineComparison": "unchanged"
+          }
+        }
+      ],
+      "screenshots": [
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-learn-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-learn-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-learn-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-editor-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-editor-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-editor-guide-360-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-playtest-guide-1440-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-playtest-guide-390-figure.png",
+        "/Users/LITC/.codex/worktrees/fa33/project-implementation-journalocracy/docs/evidence/2026-10-04-avalanche-help-diagram//after-webkit-playtest-guide-360-figure.png"
+      ],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "expectedGuestResponses": [],
+      "browserVersion": "26.6",
+      "foldingBridgeSha256": "8e6e37dba148488f4e9e9061031ab17b9707188def56a85855db2eee65189824",
+      "fixtureRequests": [
+        "GET /api/v1/me",
+        "GET /api/v1/me",
+        "GET /api/v1/drafts/36be5fda-02eb-4d76-a8c3-77c938bb10cd"
+      ]
+    }
+  ],
+  "fixture": {
+    "assetPackId": "alpine-gouache-v1",
+    "themeId": "alpine-snow",
+    "dimensions": {
+      "width": 32,
+      "height": 24,
+      "tileSize": 32
+    },
+    "entities": [
+      {
+        "kind": "playerSpawn",
+        "x": 4,
+        "y": 21,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "goal",
+        "x": 28,
+        "y": 21,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "avalanche",
+        "x": 18,
+        "y": 2,
+        "width": 5,
+        "height": 20
+      }
+    ]
+  }
+}
