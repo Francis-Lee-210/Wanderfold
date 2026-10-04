@@ -88,3 +88,25 @@ Safari/Firefox and physical-device acceptance are unverified. No Mobile source,
 database schema, gameplay behaviour or dependency version changed. Original art
 is AI-generated with repository-owned style/costume references; the user selected
 these 31 images for this implementation.
+
+
+## PR preparation: latest-main integration
+
+Feature commit: `5fff712`. Main `551ba97` (the Wanderfold email-template update,
+PR #139) was merged without conflicts as `6a06658`. The PR diff remains the
+avatar feature; no mail-template changes are attributed to this branch.
+
+After the merge, the exact commands below completed successfully:
+
+- `npm run check` — passed: artwork/audio checks, lint, typechecks, 7 local-service
+  tests, 1,279 Web tests, 62 API unit tests, 83 contract tests, compiled desktop
+  runtime and all production builds.
+- `BETTER_AUTH_URL=http://127.0.0.1:3000 WEB_ORIGIN=http://127.0.0.1:5173 PORT=3000 npm run test:integration --workspace @journalocracy/api`
+  — passed: 117 tests. This rerun includes current main's email-template
+  integration as well as avatar persistence, permissions and public projections.
+- `git diff --check origin/main...HEAD` and `git diff --cached --check` — passed.
+
+The retained Chrome screenshots and browser results cover the feature before
+this conflict-free integration. Avatar source and runtime exports were unchanged
+by the merge. This follow-up is documentation only. Required hosted checks and
+independent team review are separate from these local results.
