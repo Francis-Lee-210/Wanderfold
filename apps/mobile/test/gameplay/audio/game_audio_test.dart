@@ -8,6 +8,7 @@ import 'package:journalocracy_mobile/gameplay/audio/background_music.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
 
 class PlayerProbe extends Fake implements AudioPlayer {
+  void Function(PlayerProbe)? onPlay;
   final plays = <String>[];
   final volumes = <double>[];
   final positions = <Duration?>[];
@@ -48,6 +49,7 @@ class PlayerProbe extends Fake implements AudioPlayer {
     volumes.add(volume!);
     context = ctx;
     audible = true;
+    onPlay?.call(this);
   }
 
   @override
@@ -71,7 +73,14 @@ void main() {
     players = [];
     audio = AudioplayersGameAudio(
       createPlayer: () {
-        final player = PlayerProbe();
+        final player = PlayerProbe()
+          ..onPlay = (owner) {
+            if (owner.context!.android.audioFocus == AndroidAudioFocus.gain) {
+              for (final other in players.where((p) => p != owner)) {
+                other.audible = false;
+              }
+            }
+          };
         players.add(player);
         return player;
       },
@@ -83,6 +92,51 @@ void main() {
       player.failStop = false;
     }
     await audio.dispose();
+  });
+
+  test('Android death effects do not permanently take focus from the music loop', () async {
+    await audio.setScene(active: true, music: true);
+    // audioplayers_android pauses the previous player on permanent focus loss;
+    // ending the new effect does not restart that previous player.
+    for (final player in players) {
+      player.onPlay = (owner) {
+        if (owner.context!.android.audioFocus == AndroidAudioFocus.gain) {
+          for (final other in players.where((p) => p != owner)) {
+            other.audible = false;
+          }
+        }
+      };
+    }
+    for (final cue in [
+      ...List.filled(4, SoundCue.death),
+      SoundCue.checkpoint,
+      SoundCue.mechanismSuccess,
+      SoundCue.gate,
+      SoundCue.completion,
+    ]) {
+      await audio.play(cue);
+      for (final effect in players.skip(1)) {
+        await effect.stop();
+      }
+      await audio.setScene(active: true, music: true); // Respawn into play.
+      expect(players.first.audible, isTrue);
+      expect(players.first.plays, [
+        'audio/ambient.wav',
+      ], reason: 'Keep the loop continuous, without restarting on each cue.');
+    }
+    expect(players.first.context!.android.audioFocus, AndroidAudioFocus.gain);
+    expect(
+      players
+          .skip(1)
+          .every((player) => player.context!.iOS == players.first.context!.iOS),
+      isTrue,
+      reason:
+          'iOS retains the same ambient audio session for music and effects.',
+    );
+    await audio.stop();
+    expect(players.every((p) => !p.audible), isTrue);
+    await audio.setScene(active: true, music: true);
+    expect(players.first.audible, isTrue);
   });
 
   test('fixed pool plays original cues; music, effects and haptics are independent', () async {
@@ -221,6 +275,25 @@ void main() {
     expect(duet.plays, hasLength(2));
     expect(duet.audible, false);
   });
+
+  test(
+    'scenic performance and interaction cues preserve the background loop',
+    () async {
+      await audio.setAmbience('audio/scenic-sea.wav');
+      await audio.setScene(active: true, music: true);
+      final background = players.first;
+      await audio.playPerformance(
+        'audio/scenic-duet.wav',
+        position: Duration.zero,
+      );
+      await audio.playAmbientCue('audio/scenic-row.wav');
+      await audio.stopPerformance();
+      expect(background.audible, isTrue);
+      expect(background.plays, ['audio/scenic-sea.wav']);
+      expect(players.last.context!.android.audioFocus, AndroidAudioFocus.none);
+      expect(players.last.context!.iOS, background.context!.iOS);
+    },
+  );
 
   test('a stop error propagates after all players are stopped', () async {
     await audio.setScene(active: true, music: true);

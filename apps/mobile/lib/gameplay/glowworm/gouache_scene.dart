@@ -57,10 +57,11 @@ class GouacheScene extends CustomPainter {
     this.mechanismPreview,
     this.viewport,
     this.activeTargetId,
-    super.repaint,
+    Listenable? repaint,
     // Keep the existing public time argument while reading live run time per paint.
     // ignore: prefer_initializing_formals
-  }) : _time = time;
+  }) : _time = time,
+       super(repaint: Listenable.merge([repaint, assets]));
   final GouacheAssets assets;
   final LevelSimulation world;
   final SectionedRun? run;

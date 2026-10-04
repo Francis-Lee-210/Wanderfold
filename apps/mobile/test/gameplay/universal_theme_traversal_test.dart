@@ -151,9 +151,9 @@ void main() {
         ..['width'] = 8
         ..['height'] = 8;
       room.entity('slide')
-        ..['definitionVersion'] = 2
+        ..['definitionVersion'] = 1
         ..['height'] = 9
-        ..['parameters'] = {'speed': 360, 'direction': 'both'};
+        ..['parameters'] = {'speed': 360};
       room.entity('lift')['activation'] = {
         'x': 8,
         'y': 12,
@@ -205,7 +205,7 @@ void main() {
           worldInput: WorldInputFrame(
             {
               ChannelSource.tiltX: WorldSample(
-                value: tick <= 3 ? 0 : -700,
+                value: tick <= 3 ? 0 : 700,
                 tick: tick,
                 origin: WorldInputOrigin.synthetic,
               ),
@@ -218,17 +218,17 @@ void main() {
         world.cavern!.sliding,
         isTrue,
         reason:
-            'ticks=${world.ticks}, owner=${world.cavern!.slideOwnerId}, player=${world.player.x},${world.player.y}, grounded=${world.player.grounded}, phase=${world.phase}',
+            'ticks=${world.ticks}, player=${world.player.x},${world.player.y}, grounded=${world.player.grounded}, phase=${world.phase}',
       );
-      expect(world.cavern!.slideDriveDirection, -1);
-      final left = await scene(assets, world);
-      expect(left, isNot(orderedEquals(standing)));
-      await captureScene('$theme-slide-left', assets, world);
-      world.cavern!.slideDriveDirection = 0;
+      expect(world.cavern!.facing, 1);
+      final right = await scene(assets, world);
+      expect(right, isNot(orderedEquals(standing)));
+      await captureScene('$theme-slide-right', assets, world);
+      world.setPaused(true);
       expect(
         await scene(assets, world),
-        isNot(orderedEquals(left)),
-        reason: 'A stopped owner retains the lowered traveller and removes drive feedback.',
+        isNot(orderedEquals(right)),
+        reason: 'A paused scene retains the lowered traveller and removes active feedback.',
       );
       await captureScene('$theme-slide-stopped', assets, world);
       for (var tick = 0; tick < 2400; tick++) {
@@ -439,8 +439,8 @@ void main() {
     room.entity('slide')
       ..['width'] = 2
       ..['height'] = 1
-      ..['definitionVersion'] = 2
-      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+      ..['definitionVersion'] = 1
+      ..['parameters'] = {'speed': 360};
     room.entity('fall')
       ..['width'] = 1
       ..['height'] = 4;
@@ -492,7 +492,7 @@ void main() {
     );
   });
 
-  test('shared transport fixture renders both versions and all Flow Trace directions in Paper and eight scenes', () async {
+  test('shared transport fixture renders both transport versions and rightward Flow Traces in Paper and eight scenes', () async {
     final fixture = jsonDecode(
       File('../../packages/contracts/fixtures/v2/universal-transports.json')
           .readAsStringSync(),
@@ -981,15 +981,15 @@ void main() {
     );
   }, timeout: const Timeout(Duration(minutes: 2)));
 
-  test('Paper slide and fall cues show signed ownership without filling their regions', () async {
+  test('Paper slide and fall cues show rightward activity without filling their regions', () async {
     final room = V2Room()
       ..add(ComponentKind.slideZone, 'slide', 2, 8)
       ..add(ComponentKind.fallZone, 'fall', 16, 8);
     room.entity('fall')
       ..['width'] = 12
       ..['height'] = 8;
-    room.entity('slide')['definitionVersion'] = 2;
-    room.entity('slide')['parameters'] = {'speed': 360, 'direction': 'both'};
+    room.entity('slide')['definitionVersion'] = 1;
+    room.entity('slide')['parameters'] = {'speed': 360};
     final world = LevelSimulation.fromV2(room.level);
     final state = world.mechanisms!.view('slide');
     const view = ui.Rect.fromLTWH(0, 240, 768, 256);
@@ -1008,13 +1008,11 @@ void main() {
       );
       paintFallReachCue(canvas, world.mechanisms!.view('fall'), view);
     }, view: view);
-    final left = await cues(-1),
-        right = await cues(1),
+    final right = await cues(1),
         stopped = await cues(0),
-        other = await cues(-1, owner: 'another');
-    expect(left, isNot(orderedEquals(right)));
-    expect(stopped, isNot(orderedEquals(left)));
-    expect(other, isNot(orderedEquals(left)));
+        other = await cues(1, owner: 'another');
+    expect(stopped, isNot(orderedEquals(right)));
+    expect(other, isNot(orderedEquals(right)));
     final opaque = [
       for (var i = 3; i < stopped.length; i += 4)
         if (stopped[i] > 0) i,
@@ -1034,10 +1032,7 @@ void main() {
       hazardDirections: [],
     );
     addTearDown(paper.atlas.dispose);
-    world.cavern!
-      ..sliding = true
-      ..slideOwnerId = 'slide'
-      ..slideDriveDirection = 0;
+    world.cavern!.sliding = true;
     final feet = world.player.y + 8;
     expect(paper.travellerBounds.height, 22);
     expect(paper.travellerBounds.bottom, feet + 2);
@@ -1048,8 +1043,8 @@ void main() {
     room.entity('slide')
       ..['width'] = 2
       ..['height'] = 1
-      ..['definitionVersion'] = 2
-      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+      ..['definitionVersion'] = 1
+      ..['parameters'] = {'speed': 360};
     final paperWorld = LevelSimulation.fromV2(room.level);
     final atlas = PaperAtlas();
     addTearDown(atlas.dispose);
@@ -1109,8 +1104,8 @@ void main() {
     room.entity('slide')
       ..['width'] = 2
       ..['height'] = 1
-      ..['definitionVersion'] = 2
-      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+      ..['definitionVersion'] = 1
+      ..['parameters'] = {'speed': 360};
     room.entity('fall')
       ..['width'] = 1
       ..['height'] = 4;
@@ -1170,8 +1165,8 @@ void main() {
     room.entity('slide')
       ..['width'] = 12
       ..['height'] = 12
-      ..['definitionVersion'] = 2
-      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+      ..['definitionVersion'] = 1
+      ..['parameters'] = {'speed': 360};
     room.entity('fall')
       ..['width'] = 8
       ..['height'] = 12;
@@ -1181,7 +1176,7 @@ void main() {
     Future<Uint8List> paint(
       ui.Rect view, {
       String? owner = 'slide',
-      int drive = -1,
+      int drive = 1,
     }) => raster((canvas) {
       paintSlideReachCue(
         canvas,
@@ -1234,9 +1229,9 @@ void main() {
     expect(world.ticks, 0);
   });
 
-  test('Alpine crouched facing follows both slide drives while inside a blizzard', () async {
+  test('Alpine painter keeps rightward crouch when a storm cue is present', () async {
     for (final blowsLeft in [true, false]) {
-      for (final direction in [-1, 1]) {
+      for (final direction in [1]) {
         final room = themed('alpine-storm')
           ..add(ComponentKind.slideZone, 'slide', 1, 8)
           ..add(
@@ -1261,8 +1256,8 @@ void main() {
             ..['height'] = 9;
         }
         room.entity('slide')
-          ..['definitionVersion'] = 2
-          ..['parameters'] = {'speed': 360, 'direction': 'both'};
+          ..['definitionVersion'] = 1
+          ..['parameters'] = {'speed': 360};
         room.entity('start')
           ..['x'] = 6
           ..['y'] = 15;
@@ -1287,7 +1282,13 @@ void main() {
             ),
           );
         }
-        expect(world.alpine!.storm, isNotNull);
+        // V1 restores the original standing-body storm contact rule.
+        expect(world.alpine!.storm, isNull);
+        // Exercise presentation precedence independently of that contact rule.
+        world.alpine!.storm = room.level.entities.firstWhere(
+          (e) => e.id == 'storm',
+        );
+        world.alpine!.resisting = true;
         expect(world.cavern!.sliding, isTrue);
         expect(world.cavern!.facing, direction);
         final assets = await loadOrdinaryGouacheAssets(
@@ -1305,12 +1306,12 @@ void main() {
           expect(world.elapsedSeconds, before);
           if (blowsLeft) {
             await captureScene(
-              'alpine-storm-blizzard-slide-${direction < 0 ? 'left' : 'right'}',
+              'alpine-storm-blizzard-slide-right',
               assets,
               world,
             );
           }
-          world.cavern!.slideDriveDirection = 0;
+          world.setPaused(true);
           expect(
             painter.heroFacing,
             direction.toDouble(),
@@ -1323,7 +1324,7 @@ void main() {
     }
   }, timeout: const Timeout(Duration(minutes: 2)));
 
-  test('Paper renders all ten with the lowered leftward traveller', () async {
+  test('Paper renders all ten with the lowered rightward traveller', () async {
     final room = V2Room()
       ..add(ComponentKind.flameVent, 'flame', 1, 14)
       ..add(ComponentKind.slideZone, 'slide', 1, 8)
@@ -1345,9 +1346,9 @@ void main() {
       ..['width'] = 8
       ..['height'] = 8;
     room.entity('slide')
-      ..['definitionVersion'] = 2
+      ..['definitionVersion'] = 1
       ..['height'] = 9
-      ..['parameters'] = {'speed': 360, 'direction': 'both'};
+      ..['parameters'] = {'speed': 360};
     room.entity('lift')['activation'] = {
       'x': 8,
       'y': 12,
@@ -1381,7 +1382,7 @@ void main() {
         worldInput: WorldInputFrame(
           {
             ChannelSource.tiltX: WorldSample(
-              value: tick <= 3 ? 0 : -700,
+              value: tick <= 3 ? 0 : 700,
               tick: tick,
               origin: WorldInputOrigin.synthetic,
             ),
@@ -1391,10 +1392,10 @@ void main() {
       );
     }
     expect(world.cavern!.sliding, isTrue);
-    expect(world.cavern!.facing, -1);
+    expect(world.cavern!.facing, 1);
     expect(paper.travellerBounds.bottom, 546);
-    await capturePainter('paper-slide-left', paper.render);
-    world.cavern!.slideDriveDirection = 0;
+    await capturePainter('paper-slide-right', paper.render);
+    world.setPaused(true);
     await capturePainter('paper-slide-stopped', paper.render);
     for (var tick = 0; tick < 2400; tick++) {
       world.flames!.ticks = tick;

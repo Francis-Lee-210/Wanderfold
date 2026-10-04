@@ -167,3 +167,32 @@ The optional local scenario filter is reported in the output and fails if it
 matches no checks. CI leaves it unset and still executes all recovery scenarios.
 Local screenshots and intermediate logs remain diagnostic artifacts; no new
 product UI or full-suite pass is claimed by this follow-up.
+
+## Latest main conflict resolution
+
+Merged main `e95029e` into the existing PR branch at `f35761d` without rewriting
+shared history. The five conflicts were resolved with both changes in view:
+
+- Keep Web Paper retirement and its replacement renderer tests. Main's sole
+  change to the removed Paper renderer tests deleted left-slide expectations;
+  it does not require restoring the deleted renderer or atlas tests.
+- Keep main's V1-only rightward Slide guidance and checks, the retirement
+  exclusion for Mobile-only help, and the browser harness's configuration/undo
+  tracking. Preserve both the retirement and Mobile decision amendments.
+- Retain main's theme-settings and sensor-panel layout updates. Its sensor
+  browser fixtures still used Paper, so all four now use the existing retained
+  adapter before playable validation. A focused fixture check confirms they
+  remain visible, preserve every entity and leave the source map unchanged.
+
+Local checks, performed once except the single lint correction:
+
+- `bash scripts/node-tool.sh npm run typecheck --workspace @journalocracy/web`: passed, including the prerequisite contracts build.
+- `bash scripts/node-tool.sh node node_modules/vitest/vitest.mjs run --root apps/web --maxWorkers=1 src/editor/authoring-guidance.test.ts src/desktop-playtest/renderer.test.ts src/desktop-playtest/themed-renderer.test.ts src/desktop-playtest/sensor-feedback.test.ts`: **67/67 passed**.
+- The same Vitest command for `src/editor/core/editor-model.test.ts src/editor/view/Inspector.test.tsx -t 'rightward slide'`: **2 passed, 96 deliberately unselected**.
+- `bash scripts/node-tool.sh node apps/web/scripts/retained-browser-fixture.check.mjs`: passed, including all four playable sensor fixtures.
+- Node syntax checks and scoped recommended ESLint for the three edited scripts; repository ESLint for the three conflicted TypeScript files: passed. Script lint found an existing empty diagnostic-capture catch; its new comment explains that the original failure is retained, with no behavior change.
+- `git diff --check` and the staged equivalent passed; no unresolved entries remain. `git diff --exit-code origin/main -- apps/mobile packages/contracts packages/swaybound_sensors` confirms those trees exactly match latest main.
+
+No full repository, API, Mobile, browser matrix or desktop runtime suite was
+repeated. The new source is left to normal push CI and renewed review; this
+record does not claim CI completion, merge readiness or physical-device results.

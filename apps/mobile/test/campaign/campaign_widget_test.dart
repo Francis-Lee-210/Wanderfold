@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
+import 'package:journalocracy_mobile/campaign/campaign_audio_notice.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
 import 'package:journalocracy_mobile/campaign/campaign_progress.dart';
@@ -95,6 +96,12 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await tester.ensureVisible(found);
   await tester.tap(found);
   await routeFrames(tester);
+  if (text == 'Play Official Levels') {
+    expect(find.byType(CampaignAudioNotice), findsOneWidget);
+    await tester.pump(CampaignAudioNotice.duration);
+    await routeFrames(tester);
+    expect(find.byType(CampaignAudioNotice), findsNothing);
+  }
 }
 
 Future<void> keyboardWalk(WidgetTester tester, LevelGame game, double x) async {
@@ -204,7 +211,8 @@ void main() {
       await tapText(tester, 'Play Official Levels');
       await tester.tap(find.byTooltip('4 · ${library.chapters[4]}'));
       await routeFrames(tester);
-      expect(find.byKey(const ValueKey('story-replay-1')), findsOneWidget);
+      expect(find.byTooltip('Story gallery'), findsOneWidget);
+      expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);
       await tester.tap(find.byTooltip('5 · ${library.chapters[5]}'));
       await routeFrames(tester);
       expect(find.byKey(const ValueKey('story-replay-1')), findsNothing);

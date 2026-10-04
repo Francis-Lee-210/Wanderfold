@@ -78,8 +78,12 @@ function region(name, width, floor = 24) {
 async function save(r, id, zone, label, hint, checkpoint) {
   const d = r.finish(), asset = `glowworm-${id}.region.json`;
   // Remove only the outdoor pointed stones, after assigning stable entity IDs.
-  // Existing checkpoint/bridge IDs and every cave hazard remain unchanged.
+  // Keep every surviving entity ID stable for validated checkpoint migration.
   if (zone === 'pasture') d.entities = d.entities.filter(e => e.kind !== 'spikeUp');
+  // This stone overlaps the final painted Slide sign at the cave entrance.
+  if (zone === 'entrance') d.entities = d.entities.filter(e => e.id !== 'spikeUp-27');
+  // The first depths Slide sign also overlaps a pointed stone at tile 82.
+  if (zone === 'colony') d.entities = d.entities.filter(e => e.id !== 'spikeUp-39');
   parseOfficialGlowwormRegion(d);
   write(new URL(asset, root), JSON.stringify(d) + '\n');
   sections.push({ id, asset, hash: await canonicalHash(d), zone, label, hint, checkpoint });

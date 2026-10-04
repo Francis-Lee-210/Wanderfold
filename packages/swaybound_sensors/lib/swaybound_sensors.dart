@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// Hardware families, kept distinct from derived signals and input provenance.
@@ -155,9 +156,24 @@ abstract interface class SensorDevice {
 class NativeSensorDevice implements SensorDevice {
   NativeSensorDevice({MethodChannel? methods, EventChannel? eventChannel})
     : _methods = methods ?? const MethodChannel('swaybound/sensors/methods') {
-    events = (eventChannel ?? const EventChannel('swaybound/sensors/events'))
-        .receiveBroadcastStream()
+    final channel =
+        eventChannel ?? const EventChannel('swaybound/sensors/events');
+    _android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? _AndroidSensorChannel.forChannels(_methods, channel)
+        : null;
+    final stream = _android?.events ?? channel.receiveBroadcastStream();
+    events = stream
+        .where(
+          (value) =>
+              _android == null ||
+              (identical(_android.owner, this) &&
+                  value is Map &&
+                  value['session'] == _platformSession),
+        )
         .map((value) {
+          if (_android != null) {
+            value = {...value as Map, 'session': _session};
+          }
           if (value is Map && value['fault'] == true) {
             final reason = value['reason'];
             if (reason is! String || reason.length > 240) {
@@ -175,6 +191,9 @@ class NativeSensorDevice implements SensorDevice {
         });
   }
   final MethodChannel _methods;
+  late final _AndroidSensorChannel? _android;
+  int _session = 0, _platformSession = 0;
+  bool _disposed = false;
   @override
   Future<void> requestAccess(SensorFamily family) =>
       _methods.invokeMethod<void>('requestAccess', {'family': family.name});
@@ -192,9 +211,15 @@ class NativeSensorDevice implements SensorDevice {
 
   @override
   Future<void> start(Set<SensorFamily> families, int session) async {
+    if (_android case final channel?) {
+      if (_disposed) throw StateError('Sensor device is closed');
+      _session = session;
+      _platformSession = ++channel.sequence;
+      channel.owner = this;
+    }
     await _methods.invokeMethod<Object?>('start', {
       'families': families.map((v) => v.name).toList(),
-      'session': session,
+      'session': _android == null ? session : _platformSession,
     });
   }
 
@@ -208,7 +233,45 @@ class NativeSensorDevice implements SensorDevice {
   }
 
   @override
-  Future<void> stop() => _methods.invokeMethod<void>('stop');
+  Future<void> stop() {
+    if (_android case final channel?) {
+      _session = _platformSession = 0;
+      if (!identical(channel.owner, this)) return Future.value();
+      channel.owner = null;
+    }
+    return _methods.invokeMethod<void>('stop');
+  }
+
   @override
-  Future<void> dispose() => stop();
+  Future<void> dispose() {
+    _disposed = true;
+    return stop();
+  }
+}
+
+/// Android route replacement can mount the new device before the old route's
+/// async teardown. Share one broadcast subscription so an old cancel cannot
+/// detach the new native sink. Only the current owner may stop the bridge;
+/// process-unique wire IDs also reject delayed packets from the previous stage.
+/// iOS retains its existing per-device channel and session lifecycle.
+class _AndroidSensorChannel {
+  _AndroidSensorChannel(EventChannel channel)
+    : events = channel.receiveBroadcastStream();
+  static final _channels =
+      <
+        (String, BinaryMessenger, String, BinaryMessenger),
+        _AndroidSensorChannel
+      >{};
+  static _AndroidSensorChannel forChannels(
+    MethodChannel methods,
+    EventChannel events,
+  ) => _channels.putIfAbsent((
+    methods.name,
+    methods.binaryMessenger,
+    events.name,
+    events.binaryMessenger,
+  ), () => _AndroidSensorChannel(events));
+  final Stream<Object?> events;
+  NativeSensorDevice? owner;
+  int sequence = 0;
 }

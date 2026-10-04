@@ -1,4 +1,6 @@
 // Pure authored mechanism fixtures; validation is separate from browser/runtime evidence.
+import { retainedFixtureDocument } from './retained-browser-fixture.mjs'
+
 export function buildSensorFixtures({ COMPONENTS, CHANNELS, componentDefaults, createLevelV2, parseLevelV2 }, northGarden) {
   function entity(id, kind, x, y, extra = {}) {
     const definition = COMPONENTS[kind]
@@ -26,15 +28,16 @@ export function buildSensorFixtures({ COMPONENTS, CHANNELS, componentDefaults, c
   const tilt = flat('W08 held tilt and same-source responders')
   tilt.channels = [channel('tilt-shared', 'tiltX'), channel('tilt-second', 'tiltX'), channel('vertical-shared', 'tiltY')]
   tilt.entities.push(
-    entity('near-rail', 'railPlatform', 12, 12, { binding: 'tilt-shared', activation: nearby,
+    // Fixture-only: keep these authored-shore cases on legacy v1 semantics.
+    entity('near-rail', 'railPlatform', 12, 12, { definitionVersion: 1, binding: 'tilt-shared', activation: nearby,
       track: [{ x: 12, y: 12 }, { x: 18, y: 12 }] }),
     entity('near-fold', 'foldingBridge', 22, 15, { binding: 'tilt-shared', activation: nearby,
       parameters: { ...componentDefaults('foldingBridge'), dwellMs: 1500 } }),
-    entity('far-rail', 'railPlatform', 16, 10, { binding: 'tilt-second', activation: { x: 20, y: 14, width: 6, height: 2 },
+    entity('far-rail', 'railPlatform', 16, 10, { definitionVersion: 1, binding: 'tilt-second', activation: { x: 20, y: 14, width: 6, height: 2 },
       track: [{ x: 16, y: 10 }, { x: 20, y: 10 }] }),
-    entity('near-wind', 'windField', 10, 8, { binding: 'vertical-shared', activation: nearby,
+    entity('near-wind', 'windField', 10, 8, { definitionVersion: 1, binding: 'vertical-shared', activation: nearby,
       parameters: { ...componentDefaults('windField'), force: 0 } }),
-    entity('shared-wind', 'windField', 18, 8, { binding: 'vertical-shared', activation: nearby,
+    entity('shared-wind', 'windField', 18, 8, { definitionVersion: 1, binding: 'vertical-shared', activation: nearby,
       parameters: { ...componentDefaults('windField'), force: 0 } }),
   )
 
@@ -50,12 +53,13 @@ export function buildSensorFixtures({ COMPONENTS, CHANNELS, componentDefaults, c
   const transport = flat('W08 actual boarded neutral readiness', 17)
   transport.entities[0] = entity('start', 'playerSpawn', 5, 12)
   transport.channels = [channel('vehicle-shared', 'tiltX')]
+  // Fixture-only: preserve legacy v1 authored-shore semantics for aboard tests.
   transport.entities.push(
-    entity('boarding-ferry', 'ferryPlatform', 4, 15, { binding: 'vehicle-shared',
+    entity('boarding-ferry', 'ferryPlatform', 4, 15, { definitionVersion: 1, binding: 'vehicle-shared',
       activation: { x: 4, y: 13, width: 3, height: 3 }, track: [{ x: 4, y: 15 }, { x: 12, y: 15 }] }),
-    entity('shared-rail', 'railPlatform', 20, 11, { binding: 'vehicle-shared',
+    entity('shared-rail', 'railPlatform', 20, 11, { definitionVersion: 1, binding: 'vehicle-shared',
       activation: { x: 20, y: 15, width: 6, height: 2 }, track: [{ x: 20, y: 11 }, { x: 25, y: 11 }] }),
   )
   return Object.fromEntries(Object.entries({ compass, tilt, pulse, transport })
-    .map(([name, document]) => [name, parseLevelV2(document, 'playable')]))
+    .map(([name, document]) => [name, parseLevelV2(retainedFixtureDocument(document), 'playable')]))
 }

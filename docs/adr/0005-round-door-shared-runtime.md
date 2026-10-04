@@ -64,7 +64,7 @@ these ordinary component combinations, under the existing snapshot protocols.
 ## Ordinary universal traversal amendment — 4 October 2026
 
 The approved [universal traversal amendment](0004-alpine-ascent-and-reusable-themes.md#2026-10-04-universal-traversal-amendment)
-adds flame vents, versioned directional slide reaches, compass bridges,
+adds flame vents, rightward slide reaches, compass bridges,
 dangerous fall reaches, tilt elevators and all four spike orientations to both
 ordinary Round Door scenes, for a 22-kind authoring/execution union. Existing
 shared mechanisms and their versions remain supported. These authored entities
@@ -72,13 +72,11 @@ run through `LevelSimulation`; the theme supplies appearance only. No ordinary
 map invokes `RoundDoorRun`, acquires the cloak, starts a story encounter or
 inherits official lava/animal controllers.
 
-New slides default to V2 Both; legacy V1 slides keep their exact speed-only
-parameters and original rightward rules. Only the selected, undoable upgrade
-adds V2 Right. Fixed snapshots, import/open/recovery/restore/theme operations
-and official stage recipes preserve their existing component versions and
-hashes. Runtime crouch/drive/ownership is transient and is not checkpoint or
-publication data. Fall checks use the actual collision body, so crouching does
-not enlarge a dangerous reach.
+The later owner-approved Slide withdrawal in ADR 0004 supersedes the original
+V2 Both default and selected upgrade. Only V1 speed-only, rightward slides are
+supported; retired V2 snapshots fail validation without mutation. Official
+stage recipes and saved identities remain unchanged. Other universal traversal
+mechanisms and versions remain supported.
 
 The existing playtest/publication/report protocols and pack identity remain
 unchanged. Release matching Web/Mobile code and atlases before enabling these

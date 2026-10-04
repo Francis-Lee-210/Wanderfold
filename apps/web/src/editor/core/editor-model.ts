@@ -425,15 +425,6 @@ export class EditorModel {
       if (source === 'tiltX' || source === 'tiltY') this.rebind(draft, entity, entity.parameters.axis === 'vertical' ? 'tiltY' : 'tiltX')
     }, [id])
   }
-  /** Upgrade this Working Draft reach only; preserve the legacy rightward route. */
-  upgradeSlideControls(id: string) {
-    return this.commit('Upgrade slide controls', draft => {
-      const entity = draft.entities.find(item => item.id === id)
-      if (!entity || entity.kind !== 'slideZone' || entity.definitionVersion !== 1) return
-      entity.definitionVersion = 2
-      entity.parameters.direction = 'right'
-    }, [id])
-  }
   parameters(id: string, parameters: Readonly<Record<string, ParameterValue>>) {
     return this.commit('Edit component properties', draft => {
       const entity = draft.entities.find(entity => entity.id === id)

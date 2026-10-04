@@ -2,9 +2,7 @@
   "measurement": "FFmpeg loudnorm input; dual_mono=true",
   "toolVersion": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
   "targetLUFS": -46.0,
-  "listeningTrimDB": {
-    "audio/alpine-wind.wav": -2.0
-  },
+  "listeningTrimDB": {},
   "routes": {
     "5-1/pasture": "audio/chapter5-pasture.wav",
     "5-1/entrance": "audio/glowworm-cave-water.wav",

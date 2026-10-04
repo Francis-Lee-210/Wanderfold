@@ -182,7 +182,14 @@ function AvailableWorkshop({ draft: suppliedDraft, navigation, syncStatus, saveS
   function handleCategoryKey(event: ReactKeyboardEvent<HTMLButtonElement>, current: PaletteCategory) {
     const index = availableCategories.findIndex(([id]) => id === current)
     const nextIndex = event.key === 'ArrowRight' ? (index + 1) % availableCategories.length : event.key === 'ArrowLeft' ? (index + availableCategories.length - 1) % availableCategories.length : event.key === 'Home' ? 0 : event.key === 'End' ? availableCategories.length - 1 : -1
-    if (nextIndex >= 0) { event.preventDefault(); event.stopPropagation(); const next = availableCategories[nextIndex][0]; setFocusedCategory(next); categoryTabs.current[next]?.focus() }
+    if (nextIndex >= 0) {
+      event.preventDefault(); event.stopPropagation()
+      const next = availableCategories[nextIndex][0]
+      setFocusedCategory(next)
+      const target = categoryTabs.current[next]
+      target?.focus({ preventScroll: true })
+      target?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+    }
     else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); chooseCategory(current) }
   }
   function chooseMaterial(layer: PaintBrush['layer'], value: TerrainKind | DecorationKind) {
@@ -376,6 +383,21 @@ function AvailableWorkshop({ draft: suppliedDraft, navigation, syncStatus, saveS
       <aside id="editor-palette" className="palette" aria-label="Tile palette" inert={viewport === 'narrow'}><div className="panel-heading"><span>01 / PALETTE</span><HelpButton topic="tools" label="Help: palette" onOpen={setHelp} /><span>32 px</span></div>
         <div className="palette-controls">
           <button type="button" className="palette-theme-summary" aria-expanded={themeOptionsOpen} aria-controls="palette-theme-settings" onClick={() => setThemeOptionsOpen(value => !value)}><span>Theme and scene</span><small>{packLabel(snapshot.document.assetPackId)}{snapshot.document.themeId ? ` · ${LEVEL_THEMES[snapshot.document.themeId].label.split(' · ')[1]}` : snapshot.document.assetPackId === 'paper-theatre-v1' ? '' : ' · Legacy appearance'}</small></button>
+          <section id="palette-theme-settings" className="palette-theme-settings" aria-label="Theme and scene settings" hidden={!themeOptionsOpen}>
+            <ThemeFields profile={themeProfile(snapshot.document)} onChange={changeProfile} showPreview={themeOptionsOpen} />
+            {alpineTheme && !snapshot.document.alpineBackground && <button className="adopt-background" onClick={() => changeProfile({ ...themeProfile(snapshot.document), themeId: snapshot.document.themeId ?? 'alpine-rain', alpineBackground: ALPINE_BACKGROUND })}>Adopt extending mountain background</button>}
+            <p className="micro-copy theme-guidance">{themeAuthoringGuidance(snapshot.document.assetPackId)}</p>
+            {(alpineTheme || snapshot.document.assetPackId === 'round-door-gouache-v1') && <button onClick={async () => {
+              const revision = model.getSnapshot().revision;
+              try { const zone = snapshot.document.themeId === 'alpine-rain' ? 'rain' : 'snow';
+                const path = snapshot.document.assetPackId === 'round-door-gouache-v1' ? `/levels/${snapshot.document.themeId}.horizontal.json` : `/levels/alpine-${zone}.horizontal.json`;
+                const response = await fetch(path); if (!response.ok) throw new Error('Template unavailable.');
+                const template = parseLevelV2(await response.json());
+                if (model.getSnapshot().revision !== revision) throw new Error('Your map changed while the example loaded. Open the example again when ready.');
+                model.replace(template); model.upgradeMovingMechanisms(); setRegion(null); reportStatus('Opened a horizontal material example. Undo restores your previous map.');
+              } catch (error) { reportError(error instanceof Error ? error.message : 'Could not open template.'); }
+            }}>Open horizontal example · undoable</button>}
+          </section>
           {outsideTheme.length > 0 && <p className="palette-compatibility" role="status">{outsideTheme.length} existing components outside this palette · still editable</p>}
           {getWebAvailability(snapshot.document).legacyDecorations && <p className="palette-compatibility" role="status">This map retains old decorations that display only on Mobile. Their saved data is preserved.</p>}
         <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>
@@ -383,21 +405,6 @@ function AvailableWorkshop({ draft: suppliedDraft, navigation, syncStatus, saveS
         <div className="palette-tabs" role="tablist" aria-label="Palette categories">{availableCategories.map(([id, label]) => <button key={id} id={`palette-tab-${id}`} ref={node => { categoryTabs.current[id] = node }} role="tab" aria-selected={currentCategory === id} aria-controls="palette-panel" tabIndex={currentFocusedCategory === id ? 0 : -1} onFocus={() => setFocusedCategory(id)} onKeyDown={event => handleCategoryKey(event, id)} onClick={() => chooseCategory(id)}>{label}</button>)}</div>
         </div>
         <div className="palette-scroll">
-          <section id="palette-theme-settings" className="palette-theme-settings" aria-label="Theme and scene settings" hidden={!themeOptionsOpen}>
-        <ThemeFields profile={themeProfile(snapshot.document)} onChange={changeProfile} showPreview={themeOptionsOpen} />
-        {alpineTheme && !snapshot.document.alpineBackground && <button className="adopt-background" onClick={() => changeProfile({ ...themeProfile(snapshot.document), themeId: snapshot.document.themeId ?? 'alpine-rain', alpineBackground: ALPINE_BACKGROUND })}>Adopt extending mountain background</button>}
-        <p className="micro-copy theme-guidance">{themeAuthoringGuidance(snapshot.document.assetPackId)}</p>
-        {(alpineTheme || snapshot.document.assetPackId === 'round-door-gouache-v1') && <button onClick={async () => {
-          const revision = model.getSnapshot().revision;
-          try { const zone = snapshot.document.themeId === 'alpine-rain' ? 'rain' : 'snow';
-            const path = snapshot.document.assetPackId === 'round-door-gouache-v1' ? `/levels/${snapshot.document.themeId}.horizontal.json` : `/levels/alpine-${zone}.horizontal.json`;
-            const response = await fetch(path); if (!response.ok) throw new Error('Template unavailable.');
-            const template = parseLevelV2(await response.json());
-            if (model.getSnapshot().revision !== revision) throw new Error('Your map changed while the example loaded. Open the example again when ready.');
-            model.replace(template); model.upgradeMovingMechanisms(); setRegion(null); reportStatus('Opened a horizontal material example. Undo restores your previous map.');
-          } catch (error) { reportError(error instanceof Error ? error.message : 'Could not open template.'); }
-        }}>Open horizontal example · undoable</button>}
-          </section>
         <div id="palette-panel" role="tabpanel" aria-label={search.trim() ? 'Search results' : undefined} aria-labelledby={search.trim() ? undefined : `palette-tab-${currentCategory}`}>
           {search.trim() ? (() => {
             const query = search.trim().toLowerCase()

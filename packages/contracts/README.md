@@ -48,3 +48,10 @@ bridge has no configurable `latch` flag: its completed bridge remains locked.
 ```bash
 bash scripts/node-tool.sh npm run test --workspace @journalocracy/contracts
 ```
+
+### Slide compatibility
+
+Slide reaches use V1 speed-only rightward controls. Bidirectional Slide V2 and
+its upgrade action are withdrawn; validation rejects retired V2 snapshots
+without modifying their contents. Other Workshop traversal features remain
+supported. See [the decision](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md#slide-withdrawal--owner-decision-4-october-2026).

@@ -356,11 +356,8 @@ class _GlowwormPageState extends State<GlowwormPage>
       };
     }
     if (r.world.cavern
-            ?.of(ComponentKind.slideZone)
-            .any(
-              (e) =>
-                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
-            ) ==
+            ?.slideZonesAt(r.player.hitbox(r.world.playerTuning))
+            .isNotEmpty ==
         true) {
       return 'Hold neutral briefly, then tilt right to slide.';
     }
@@ -385,11 +382,8 @@ class _GlowwormPageState extends State<GlowwormPage>
       return v.active ? Icons.lock_outline : mechanismHintIcon(v.entity.kind);
     }
     if (r.world.cavern
-            ?.of(ComponentKind.slideZone)
-            .any(
-              (e) =>
-                  r.player.x >= e.x * 32 && r.player.x <= (e.x + e.width) * 32,
-            ) ==
+            ?.slideZonesAt(r.player.hitbox(r.world.playerTuning))
+            .isNotEmpty ==
         true) {
       return Icons.screen_rotation;
     }
@@ -494,7 +488,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                       child: DeathNotice(
                         deaths: r.deaths,
                         active: !r.paused,
-                        color: sceneTextColor(r.section.zone),
+                        color: gameplayTextColor,
                       ),
                     ),
                     Positioned(
@@ -505,7 +499,7 @@ class _GlowwormPageState extends State<GlowwormPage>
                         title: chapterSceneTitle('5-1', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: sceneTextColor(r.section.zone),
+                        textColor: gameplayTextColor,
                         onExit: () => _showMenu(_CaveMenu.leave),
                         onRestart: () => _showMenu(_CaveMenu.restart),
                         onTogglePause: r.completed || controller.reconfiguring

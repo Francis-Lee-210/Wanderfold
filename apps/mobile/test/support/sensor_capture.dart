@@ -25,6 +25,12 @@ Future<void> loadSensorCaptureFonts() async {
         ))
         .load();
   }
+  final georgia = File('/System/Library/Fonts/Supplemental/Georgia.ttf');
+  if (await georgia.exists()) {
+    await (FontLoader(
+      'Georgia',
+    )..addFont(georgia.readAsBytes().then(ByteData.sublistView))).load();
+  }
 }
 
 /// Opt-in evidence of the real widget and Flame tree; no alternate mock UI.

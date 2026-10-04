@@ -12,40 +12,22 @@ import 'package:journalocracy_mobile/gameplay/input/world_input_frame.dart';
 import 'package:journalocracy_mobile/levels/component_catalogue.dart';
 
 void main() {
-  testWidgets(
-    'scene contrast uses one flat label; white remains the dark-scene default',
-    (tester) async {
-      expect(sceneTextColor('entrance'), Colors.white);
-      expect(sceneTextColor('ash'), Colors.white);
-      expect(sceneTextColor('tower'), Colors.white);
-      expect(chapterSceneTitle('5-3', 'milford'), '5-3 · Milford Sound');
-      for (final zone in [
-        'pasture',
-        'foothills',
-        'snowline',
-        'camp',
-        'upper',
-        'cliff',
-        'summit',
-      ]) {
-        expect(sceneTextColor(zone), Colors.white, reason: zone);
-      }
-      expect(mechanismHintIcon(ComponentKind.prismBridge), Icons.rotate_right);
-      expect(
-        mechanismHintIcon(ComponentKind.foldingBridge),
-        Icons.screen_rotation,
-      );
-      await tester.pumpWidget(
-        MaterialApp(
-          home: SceneText('Attempt 2', color: sceneTextColor('entrance')),
-        ),
-      );
-      final text = tester.widget<Text>(find.text('Attempt 2'));
-      expect(text.style!.foreground, isNull);
-      expect(text.style!.shadows, isNull);
-      expect(find.byType(RichText), findsOneWidget);
-    },
-  );
+  testWidgets('all gameplay labels use one flat white label', (tester) async {
+    expect(gameplayTextColor, Colors.white);
+    expect(chapterSceneTitle('5-3', 'milford'), '5-3 · Milford Sound');
+    expect(mechanismHintIcon(ComponentKind.prismBridge), Icons.rotate_right);
+    expect(
+      mechanismHintIcon(ComponentKind.foldingBridge),
+      Icons.screen_rotation,
+    );
+    await tester.pumpWidget(
+      MaterialApp(home: SceneText('Attempt 2', color: gameplayTextColor)),
+    );
+    final text = tester.widget<Text>(find.text('Attempt 2'));
+    expect(text.style!.foreground, isNull);
+    expect(text.style!.shadows, isNull);
+    expect(find.byType(RichText), findsOneWidget);
+  });
   testWidgets(
     'distinct haptic strengths, death rhythm and interruption cancellation',
     (tester) async {

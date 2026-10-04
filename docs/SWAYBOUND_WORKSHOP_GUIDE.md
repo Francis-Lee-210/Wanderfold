@@ -110,32 +110,24 @@ remain visible during play; selecting a reach adds the editor outline. Only
 the actual driven slide direction brightens in gold. The transparent artwork
 matches the authored gameplay region and does not create a landing surface.
 
-New **Tilt slide reach** components default to **Both** directions. In Details,
-choose **Slide direction → Left / Right / Both** and set **Slide speed**. Enter
-the reach, centre the tilt, then briefly hold an allowed direction to start.
-Keep tilting that way to continue. Neutral or opposite tilt stops the drive and
-slows the traveller; centre again before holding the opposite direction to
-reverse. Under a low ceiling the traveller stays crouched while slowing to a
-stop, then stands when there is room. A slide reach supplies no solid surface;
-author its real slopes, ceiling clearance and safe landings separately. Jump
-keeps its ordinary press, hold and release behavior.
+**Tilt slide reach** uses the existing rightward gesture and a **Slide speed**
+field. Enter the reach, centre the tilt, then briefly hold **Tilt right** to
+start. Keep tilting right to continue. Under a low ceiling the traveller keeps
+sliding right until there is enough room to stand. Author real slopes, ceiling
+clearance and safe rightward landings; a reach is not a solid surface. Jump keeps
+its ordinary press, hold and release behavior.
 
-A legacy version-1 slide keeps its original rightward gesture and **Slide
-speed** field. Select that reach and choose **Upgrade slide controls** to add
-the direction choice. The upgrade starts with **Right**, preserving its route,
-geometry, speed, sensor binding and activation area. It changes only the
-selected Working Draft reach and is one Undo action. Import, opening a draft,
-browser recovery, Saved Version restoration and theme changes do not upgrade
-slides. Existing Saved Versions, published snapshots and official stage slides
-retain their original bytes and rules.
+Leftward/bidirectional Slide V2 and **Upgrade slide controls** have been
+withdrawn. New placements use V1. Existing supported V1 maps retain their exact
+parameters and identity; previously created V2 Slide snapshots are rejected
+without rewriting them. Their authors must revise a Working Draft to use
+rightward V1 reaches before testing or publishing. Saved Versions and published
+snapshots are never silently downgraded.
 
-An explicitly targeted tilt controls that slide alone. Otherwise overlapping
-reaches retain the current owner until exit, then choose the first authored
-eligible reach. Changing owners requires a fresh neutral reading; missing,
-stale or unavailable input does not prepare a slide. Pause, retry and checkpoint
-restoration clear the unfinished gesture. Physical transport and grounded
-station priorities remain in effect. Slide reaches use live traversal input and
-do not open an isolated station preview.
+Missing, stale or unavailable input cannot prepare a slide. Pause, retry and
+checkpoint restoration clear the unfinished gesture; resume with a fresh
+neutral reading. Automatic input targeting keeps proximity ordering and the
+existing priority of transports and grounded stations.
 
 **Dangerous fall reach** measures downward travel. Exceeding **Fatal drop
 distance** while the actual traveller body overlaps the reach can be fatal in

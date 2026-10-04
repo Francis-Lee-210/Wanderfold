@@ -39,6 +39,9 @@ class _LifecycleWaterPlayer extends Fake implements AudioPlayer {
   }
 
   @override
+  Future<void> setVolume(double value) async {}
+
+  @override
   Future<void> stop() async {
     stops++;
     playing = false;
@@ -54,9 +57,12 @@ void _sample(FakeDevice device, double rms, {int? epoch}) {
   device.emit(SensorReadingKind.audioFeatures, [rms, 0, 220, 1], epoch: epoch);
 }
 
-void _calibrate(FakeDevice device) {
-  for (var i = 0; i <= 60; i++) {
+Future<void> _calibrate(WidgetTester tester, FakeDevice device) async {
+  // Run sensor and playback clocks together through quiet capture, restoration
+  // and a fresh quiet rearm after restored-music measurement.
+  for (var i = 0; i < 70; i++) {
     _sample(device, .01);
+    await tester.pump(const Duration(milliseconds: 50));
   }
 }
 
@@ -92,7 +98,7 @@ void main() {
     final world = PrototypeWorld(room: PrototypeRoom.scenic)..boatX = 429;
     await _mount(tester, capture, world);
     expect(device.requested, {SensorFamily.accelerometer});
-    _calibrate(device);
+    await _calibrate(tester, device);
     device.time += 50000;
     device.emit(SensorReadingKind.gravity, [0, .3, -.954]);
     await tester.pump(const Duration(milliseconds: 50));
@@ -155,7 +161,7 @@ void main() {
       );
       final world = PrototypeWorld(room: PrototypeRoom.cave);
       await _mount(tester, capture, world);
-      _calibrate(device);
+      await _calibrate(tester, device);
       _sample(device, .08);
       _sample(device, .08);
       await tester.pump(const Duration(milliseconds: 16));
@@ -219,7 +225,7 @@ void main() {
       );
       _sample(device, .08, epoch: oldEpoch);
       _sample(device, .08, epoch: oldEpoch);
-      _calibrate(device);
+      await _calibrate(tester, device);
       for (var i = 0; i < 20; i++) {
         _sample(device, .01);
         await tester.pump(const Duration(milliseconds: 16));

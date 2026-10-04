@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
 import 'package:journalocracy_mobile/campaign/campaign_page.dart';
+import 'package:journalocracy_mobile/campaign/campaign_audio_notice.dart';
 import 'package:journalocracy_mobile/story/story_player_page.dart';
+import 'package:journalocracy_mobile/story/story_gallery_page.dart';
 import 'package:journalocracy_mobile/story/story_catalogue.dart';
 import 'package:journalocracy_mobile/story/story_progress.dart';
 
@@ -119,6 +121,11 @@ void main() {
         ),
       );
       await tester.tap(find.text('Play Official Levels'));
+      await tester.pump();
+      expect(find.byType(CampaignAudioNotice), findsOneWidget);
+      await tester.pump();
+      await tester.pump(CampaignAudioNotice.duration);
+      await tester.pump();
       await settleStoryRoute(tester, find.byType(StoryPlayerPage));
       expect(c.progress.lastStage, isNull);
       expect(c.progress.cleared, isEmpty);
@@ -137,9 +144,13 @@ void main() {
       final selected = tester
           .widget<Text>(find.byKey(const ValueKey('campaign-selected-stage')))
           .data;
+      await tester.tap(find.byTooltip('Story gallery'));
+      await settleStoryRoute(tester, find.byType(StoryGalleryPage));
       await tester.tap(find.byKey(const ValueKey('story-replay-0')));
       await settleStoryRoute(tester, find.byType(StoryPlayerPage));
       await tester.tap(find.byTooltip('Close replay'));
+      await settleStoryRoute(tester, find.byType(StoryGalleryPage));
+      Navigator.of(tester.element(find.byType(StoryGalleryPage))).pop();
       await settleStoryRoute(tester, find.byType(CampaignPage));
       expect(c.progress.encode(), campaignBytes);
       expect(c.stories.progress.encode(), storyBytes);
@@ -152,6 +163,11 @@ void main() {
       Navigator.of(tester.element(find.byType(CampaignPage))).pop();
       await tester.pumpAndSettle();
       await tester.tap(find.text('Play Official Levels'));
+      await tester.pump();
+      expect(find.byType(CampaignAudioNotice), findsOneWidget);
+      await tester.pump();
+      await tester.pump(CampaignAudioNotice.duration);
+      await tester.pump();
       await settleStoryRoute(tester, find.byType(CampaignPage));
       expect(find.byType(StoryPlayerPage), findsNothing);
       await tester.pumpWidget(const SizedBox.shrink());

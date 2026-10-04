@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILE = ROOT / "art/audio/chapter5/background-loudness.json"
 DART = ROOT / "apps/mobile/lib/gameplay/audio/background_music.dart"
 TARGET = -46.0  # Preserve the preceding Foothills scene's approximate level.
-TRIMS = {"audio/alpine-wind.wav": -2.0}  # Owner's First Snow listening feedback.
+TRIMS = {}  # One Foothills reference after removing capture-induced ducking.
 
 
 def routes():
@@ -89,7 +89,7 @@ def main():
     else:
         DART.write_text(expected)
     print(f"Verified {len(profile['assets'])} background assets across "
-          f"{len(profile['routes'])} routes; target {TARGET} LUFS, First Snow trim -2 dB.")
+          f"{len(profile['routes'])} routes; target {TARGET} LUFS, shared Foothills reference.")
 
 
 if __name__ == "__main__":

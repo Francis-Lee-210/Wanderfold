@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../presentation/paper_palette.dart';
+import '../presentation/platform_layout.dart';
 import 'scene_readability.dart';
 
 /// The player's only sensor surface. Permission/retry actions reuse the hint;
@@ -30,7 +31,107 @@ class SensorGameplayHint extends StatelessWidget {
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
+  Widget build(BuildContext context) =>
+      adaptiveAndroidMenus ? _androidHint(context) : _classicHint(context);
+
+  Widget _androidHint(BuildContext context) {
+    final available =
+        MediaQuery.sizeOf(context).width -
+        MediaQuery.viewPaddingOf(context).horizontal -
+        24;
+    final label = conciseGameplayText(text);
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: available.clamp(0, 320)),
+      child: Material(
+        color: PaperPalette.light.withValues(alpha: .94),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        clipBehavior: Clip.antiAlias,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // The explicit action already says what to do (e.g. Use platform).
+            // Avoid repeating its status beside it on a short phone screen.
+            if (action != null)
+              Flexible(child: action!)
+            else
+              Flexible(
+                child: Tooltip(
+                  message: label,
+                  excludeFromSemantics: true,
+                  child: InkWell(
+                    onTap: onTap,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: onTap == null ? 32 : 48,
+                        minWidth: onTap == null ? 0 : 48,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(icon, color: PaperPalette.ink, size: 18),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                label,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                // Full text remains available to screen readers
+                                // and through the long-press tooltip at large scale.
+                                semanticsLabel: label,
+                                style: const TextStyle(
+                                  color: PaperPalette.ink,
+                                  fontSize: 12,
+                                  height: 1.15,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            if (showRecalibrate && action == null)
+              IconButton(
+                key: const ValueKey('recalibrate-microphone'),
+                tooltip: 'Recalibrate microphone',
+                onPressed: onRecalibrate,
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                iconSize: 18,
+                color: PaperPalette.ink,
+                icon: const Icon(Icons.refresh),
+              ),
+            if (choices.length > 1)
+              PopupMenuButton<String>(
+                key: const ValueKey('choose-mechanism'),
+                tooltip: 'Choose mechanism',
+                initialValue: selectedId,
+                onSelected: onSelect,
+                icon: const Icon(
+                  Icons.swap_horiz,
+                  color: PaperPalette.ink,
+                  size: 18,
+                ),
+                color: PaperPalette.paper,
+                itemBuilder: (_) => [
+                  for (final choice in choices.entries)
+                    PopupMenuItem(value: choice.key, child: Text(choice.value)),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _classicHint(BuildContext context) => ConstrainedBox(
     constraints: BoxConstraints(
       maxWidth:
           (MediaQuery.sizeOf(context).width -

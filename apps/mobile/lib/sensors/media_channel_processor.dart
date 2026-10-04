@@ -73,12 +73,17 @@ class MediaChannelProcessor {
           calibrationRemainingMs: remainingMs,
         ),
     ];
-    if (r.quality < 500 || rms < 1 / 32768 || clipped >= 0.02) {
-      _resetAudio();
+    final clearClippedOnset = _noiseFloor != null && rms >= _noiseFloor! * 4;
+    if (r.quality < 500 || (clipped >= 0.02 && !clearClippedOnset)) {
+      // Silent PCM is valid quiet input. A loud clipped sound should not force
+      // another two-second calibration once the background is established.
+      if (_noiseFloor == null || r.quality < 500) _resetAudio();
+      _hum.clear();
+      _armed = false;
       _lastAudio = r.timestampUs;
       return waiting(
         SensorSignalState.degraded,
-        'Audio is missing, constant or clipped. Check access and recenter in a quiet place.',
+        'Audio is missing or clipped. Check access or try a softer sound.',
         issue: clipped >= 0.02
             ? SensorSignalIssue.audioClipped
             : SensorSignalIssue.audioMissing,
@@ -110,7 +115,7 @@ class MediaChannelProcessor {
       _noise.clear();
       _armed = true;
     }
-    final db = 20 * math.log(rms / _noiseFloor!) / math.ln10;
+    final db = 20 * math.log(math.max(rms, .000001) / _noiseFloor!) / math.ln10;
     if (db <= 6) _armed = true;
     final onset = _armed && db >= 12;
     final pulse = onset && r.timestampUs - _lastPulse >= _audioPulseCooldownUs;
@@ -135,7 +140,11 @@ class MediaChannelProcessor {
       ),
     ];
     final validPitch =
-        pitch >= 70 && pitch <= 700 && confidence >= 0.85 && db >= 6;
+        clipped < .02 &&
+        pitch >= 70 &&
+        pitch <= 700 &&
+        confidence >= 0.85 &&
+        db >= 6;
     if (!validPitch) {
       _hum.clear();
       result.add(

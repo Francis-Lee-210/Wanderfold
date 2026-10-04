@@ -629,29 +629,24 @@ describe('Folded wind version 2 authoring', () => {
 })
 
 
-describe('directional slide authoring', () => {
-  it('creates V2 Both slides and upgrades only the selected legacy reach with undo', () => {
+describe('rightward slide authoring', () => {
+  it('creates speed-only V1 slides and preserves document identity through theme and speed edits', () => {
     const editor = model(), first = editor.place('slideZone', { x: 0, y: 4 }), second = editor.place('slideZone', { x: 16, y: 4 })
-    expect(editor.getSnapshot().document.entities.find(item => item.id === first)).toMatchObject({ definitionVersion: 2, parameters: { speed: 360, direction: 'both' } })
-    const latest = editor.getSnapshot().document
-    const legacy = { ...latest, entities: latest.entities.map(item => item.kind === 'slideZone' ? { ...item, definitionVersion: 1 as const, parameters: { speed: 400 } } : item) }
-    editor.replace(legacy)
+    expect(editor.getSnapshot().document.entities.find(item => item.id === first)).toMatchObject({ definitionVersion: 1, parameters: { speed: 360 } })
     editor.setTheme('glowworm-cave')
-    expect(editor.getSnapshot().document.entities.filter(item => item.kind === 'slideZone').every(item => item.definitionVersion === 1)).toBe(true)
-    const before = editor.getSnapshot().document, original = before.entities.find(item => item.id === first)!
-    editor.upgradeSlideControls(first)
+    const before = editor.getSnapshot().document
+    editor.parameters(first, { speed: 400 })
     const after = editor.getSnapshot().document
-    expect(after.entities.find(item => item.id === first)).toEqual({ ...original, definitionVersion: 2, parameters: { speed: 400, direction: 'right' } })
+    expect(after.entities.find(item => item.id === first)).toMatchObject({ definitionVersion: 1, parameters: { speed: 400 } })
     expect(after.entities.find(item => item.id === second)).toEqual(before.entities.find(item => item.id === second))
     expect(after.channels).toEqual(before.channels)
     expect(after.links).toEqual(before.links)
-    expect(legacy.entities.find(item => item.id === first)?.parameters).toEqual({ speed: 400 })
-    expect(editor.getSnapshot().undoLabel).toBe('Upgrade slide controls')
     editor.undo(); expect(editor.getSnapshot().document).toEqual(before)
     editor.redo(); expect(editor.getSnapshot().document).toEqual(after)
-    editor.parameters(first, { direction: 'left' }); expect(validateLevelV2(editor.getSnapshot().document)).toEqual([])
-    expect(() => editor.parameters(second, { direction: 'both' })).toThrow()
-    const restored = new EditorModel(before)
-    expect(restored.getSnapshot().document).toEqual(before)
+    expect(() => editor.parameters(first, { direction: 'both' })).toThrow()
+    expect(editor.getSnapshot().document).toEqual(after)
+    expect(new EditorModel(before).getSnapshot().document).toEqual(before)
+    const retired = { ...before, entities: before.entities.map(item => item.kind === 'slideZone' ? { ...item, definitionVersion: 2 as const, parameters: { speed: 360, direction: 'both' } } : item) }
+    expect(() => new EditorModel(retired)).toThrow()
   })
 })

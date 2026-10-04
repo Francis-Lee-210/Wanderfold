@@ -162,6 +162,7 @@ class AlpineController extends ChangeNotifier {
       microphone: microphone,
       tilt: tilt,
       rotation: rotation,
+      preserveRecordingRoute: true,
       ambienceAssetOverride: chapterSoundscapes['5-2/${run.section.zone}'],
       checkpointSound: chapterCheckpointSounds['5-2/${run.section.zone}'],
     );

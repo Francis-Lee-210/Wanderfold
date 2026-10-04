@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../sensors/sensor_lab_page.dart';
+import '../presentation/platform_layout.dart';
+import 'android_preferences_page.dart';
 import 'controls_page.dart';
 import 'player_preferences.dart';
 import 'preferences_controller.dart';
@@ -36,7 +38,11 @@ class PreferencesPage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => adaptiveAndroidMenus
+      ? AndroidPreferencesPage(controller: controller)
+      : _classicSettings(context);
+
+  Widget _classicSettings(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Settings')),
     body: SafeArea(
       child: ListenableBuilder(

@@ -1,3 +1,5 @@
+import '../../mobile/lib/gameplay/world/slide_cue.dart';
+
 import 'dart:convert';
 
 import '../../mobile/lib/gameplay/input/equivalent_world_input.dart';
@@ -636,8 +638,9 @@ class DesktopPlaytestEngine {
           ? null
           : {
               'sliding': simulation.cavern!.sliding,
-              'slideDriveDirection': simulation.cavern!.slideDriveDirection,
-              'slideOwnerId': simulation.cavern!.slideOwnerId,
+              'slideDriveDirection':
+                  !simulation.paused && simulation.cavern!.sliding ? 1 : 0,
+              'slideOwnerId': activeSlideCueId(simulation),
               'facing': simulation.cavern!.facing,
               'lampSeconds': simulation.cavern!.lampSeconds,
               'lampRadius': simulation.cavern!.lampRadius,

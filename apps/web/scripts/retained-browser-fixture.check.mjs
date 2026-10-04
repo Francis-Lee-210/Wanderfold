@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
-import { COMPONENTS, componentDefaults, createLevelV2 } from '../../../packages/contracts/dist/index.js'
+import { readFile } from 'node:fs/promises'
+import { CHANNELS, COMPONENTS, componentDefaults, createLevelV2, parseLevelV2 } from '../../../packages/contracts/dist/index.js'
 import { includedByAppearance, retainedFixtureDocument } from './retained-browser-fixture.mjs'
+import { buildSensorFixtures } from './sensor-fixtures.mjs'
 
 const source = createLevelV2('Synthetic fixture boundary')
 const retired = ['prismWheel', 'echoBellows', 'pitchBloom', 'proximityWard', 'ambientBloom', 'pressureLift', 'regionStar', 'sideCurrent', 'quietCrystal']
@@ -21,4 +23,16 @@ const url = new URL('http://fixture.invalid/api/v1/drafts?excludeAssetPack=paper
 assert.equal(includedByAppearance(url, source), false)
 assert.equal(includedByAppearance(url, { schemaVersion: 1 }), false)
 assert.equal(includedByAppearance(url, adapted), true)
-console.log('Synthetic retained-theme fixture defaults, retired nine omission, retained universal ferry, source immutability and V1/Paper query exclusions passed')
+
+const northGarden = JSON.parse(await readFile(new URL('../../mobile/assets/levels/north-garden.v2.json', import.meta.url), 'utf8'))
+const gardenBefore = JSON.stringify(northGarden)
+const sensors = buildSensorFixtures({ CHANNELS, COMPONENTS, componentDefaults, createLevelV2, parseLevelV2 }, northGarden)
+const entityCounts = { compass: northGarden.entities.length + 1, tilt: 7, pulse: 5, transport: 4 }
+for (const [name, document] of Object.entries(sensors)) {
+  assert.equal(document.assetPackId, 'glowworm-gouache-v1', name)
+  assert.equal(document.themeId, 'glowworm-outdoor', name)
+  assert.equal(includedByAppearance(url, document), true, `${name} remains visible in the account map picker`)
+  assert.equal(document.entities.length, entityCounts[name], `${name} retains every sensor fixture entity`)
+}
+assert.equal(JSON.stringify(northGarden), gardenBefore, 'Sensor fixtures never rewrite their source map')
+console.log('Retained-theme defaults, retired nine omission, universal ferry, source immutability, V1/Paper exclusions and four playable sensor fixtures passed')

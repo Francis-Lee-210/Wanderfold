@@ -37,8 +37,7 @@ List<MechanismView> eligibleWorldMechanisms(LevelSimulation simulation) {
         ComponentKind.lightSwarm =>
           view.activationBounds?.overlaps(body) ?? false,
         ComponentKind.blizzard =>
-          simulation.alpine?.slopeUnder(player, simulation.playerTuning) !=
-                  null &&
+          simulation.alpine?.slopeUnder(player, simulation.tuning) != null &&
               cavernBounds(view.entity).overlaps(body),
         ComponentKind.piton =>
           (simulation.alpine?.climbing ?? false) &&
@@ -59,16 +58,6 @@ List<MechanismView> eligibleWorldMechanisms(LevelSimulation simulation) {
   views.sort((a, b) {
     final rank = priority(a.entity.kind).compareTo(priority(b.entity.kind));
     if (rank != 0) return rank;
-    if (a.entity.kind == ComponentKind.slideZone &&
-        b.entity.kind == ComponentKind.slideZone) {
-      final owner = simulation.cavern?.slideOwnerId;
-      if (a.entity.id == owner) return -1;
-      if (b.entity.id == owner) return 1;
-      // Overlap ownership follows authored order, not shifting centre distance.
-      return simulation.cavern!.entities
-          .indexOf(a.entity)
-          .compareTo(simulation.cavern!.entities.indexOf(b.entity));
-    }
     double distance(MechanismView view) =>
         math.pow((view.entity.x + .5) * 32 - player.x, 2).toDouble() +
         math.pow((view.entity.y + .5) * 32 - player.y, 2).toDouble();

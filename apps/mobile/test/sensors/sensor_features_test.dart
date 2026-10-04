@@ -34,6 +34,76 @@ void settle(SensorFeatures f, {int turns = 1}) {
 }
 
 void main() {
+  for (final range in [25.0, 180.0]) {
+    test(
+      'interleaved Android callbacks keep rotation, balance and heading ready ($range)',
+      () {
+        final f = SensorFeatures(
+          [
+            ChannelSource.relativeRotation,
+            ChannelSource.stability,
+            ChannelSource.heading,
+          ],
+          rotationRangeDegrees: range,
+          asynchronousDependencies: true,
+        );
+        settle(f);
+        final halfAngle = 20 * math.pi / 360;
+        for (var t = 1020000; t <= 3020000; t += 20000) {
+          // Android fusion and physical sensors have independent timestamps.
+          // A newer dependency can arrive before this frame's fused quaternion.
+          f.ingest(sample(SensorReadingKind.gravity, [0, 0, -1], t + 8000));
+          f.ingest(sample(SensorReadingKind.acceleration, [0, 0, 0], t + 8000));
+          final balance = f
+              .ingest(
+                sample(SensorReadingKind.rotationRate, [0, 0, 0], t + 4000),
+              )
+              .single;
+          final rotation = f
+              .ingest(
+                sample(SensorReadingKind.attitude, [
+                  0,
+                  0,
+                  math.sin(halfAngle),
+                  math.cos(halfAngle),
+                ], t),
+              )
+              .single;
+          final heading = f
+              .ingest(sample(SensorReadingKind.magneticField, [-30, 0, -25], t))
+              .single;
+          for (final signal in [balance, rotation, heading]) {
+            expect(
+              signal.state,
+              SensorSignalState.ready,
+              reason: '${signal.source} at $t',
+            );
+          }
+          expect(balance.value, 1000);
+          expect(rotation.value, closeTo(range == 180 ? 111 : 773, 1));
+          expect(heading.value, 0);
+        }
+        // The history must not turn missing hardware into indefinitely fresh data.
+        expect(
+          f
+              .ingest(sample(SensorReadingKind.attitude, [0, 0, 0, 1], 3200000))
+              .single
+              .state,
+          SensorSignalState.calibrating,
+        );
+        f.reset();
+        expect(
+          f
+              .ingest(
+                sample(SensorReadingKind.rotationRate, [0, 0, 0], 3220000),
+              )
+              .single
+              .state,
+          SensorSignalState.degraded,
+        );
+      },
+    );
+  }
   test('active gameplay channels use eight hardware families and exclude the camera', () {
     expect(
       familiesFor(ChannelSource.values),

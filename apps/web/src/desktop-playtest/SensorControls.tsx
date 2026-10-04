@@ -64,7 +64,7 @@ export function SensorControls({ level, state, disabled, send, onHelp, initialFo
     </fieldset>}
     {!state.station && !!sources.length && <div className="desktop-playtest-live-status">
       <strong>{state.nearbyStations.length || state.eligibleMovingIds?.length || winds.length ? 'Marked shore reached' : 'Find a Marked shore'}</strong>
-      <p>Controls start equivalent phone input immediately. Each object responds within its own Marked shore. Moving platforms and wind fields keep responding while you jump inside their area.</p>
+      <p>Choose a control to start. Objects respond inside their marked area.</p>
       <button type="button" disabled={disabled || !hasEnabledInputs} onClick={() => {
         // Keep aboard ownership: clearing it would automatically re-enable the
         // same vehicle on the next Dart tick. Centre, then disable its input.
@@ -157,13 +157,16 @@ function SensorChannel({ source, level, state, disabled, send, onHelp, expanded,
           width: mechanism.activationBounds.width / 32, height: mechanism.activationBounds.height / 32,
         } : markedShoreBounds(entity)
         return <SensorResponder key={entity.id} entity={entity} expanded={showAll || entity.id === focusedId || nearbySensor(entity, state)} feedback={feedback.text} onHelp={onHelp}>
-          {shared > 1 && <span className="sensor-shared-binding">{targetId ? entity.id === targetId ? 'This control addresses only this wind.' : 'The selected wind’s input does not operate this object.' : `Shares this channel with ${shared - 1} other object${shared === 2 ? '' : 's'}.`}</span>}
-          <p>{requiredSensorAction(entity, source)}</p>
-          {shore && <p className="sensor-location">{isWindFieldControl(entity) ? 'Entire wind field / Marked shore' : moving ? 'Moving Marked shore' : 'Marked shore'}: ({Number(shore.x.toFixed(1))}, {Number(shore.y.toFixed(1))}) · {shore.width} × {shore.height} tiles{moving && ' · follows the platform'}</p>}
           <div className="sensor-responder-status">
             <div className="sensor-responder-feedback">{feedback.text}</div>
             {feedback.progress != null && <progress aria-label={`${COMPONENTS[entity.kind].label} (${entity.x}, ${entity.y}) ${feedback.progressLabel}`} max={1} value={feedback.progress} />}
           </div>
+          <details className="sensor-responder-action-details">
+            <summary>Action &amp; reach</summary>
+            <p>{requiredSensorAction(entity, source)}</p>
+            {shore && <p className="sensor-location">{isWindFieldControl(entity) ? 'Entire wind field / Marked shore' : moving ? 'Moving Marked shore' : 'Marked shore'}: ({Number(shore.x.toFixed(1))}, {Number(shore.y.toFixed(1))}) · {shore.width} × {shore.height} tiles{moving && ' · follows the platform'}</p>}
+            {shared > 1 && <p className="sensor-shared-binding">{targetId ? entity.id === targetId ? 'This control addresses only this wind.' : 'The selected wind’s input does not operate this object.' : `Shares this channel with ${shared - 1} other object${shared === 2 ? '' : 's'}.`}</p>}
+          </details>
         </SensorResponder>
       })}</ul>
     </div>

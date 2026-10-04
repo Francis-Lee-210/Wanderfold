@@ -89,6 +89,7 @@ void main() {
           run: run,
           devicePixelRatio: 2622 / 960,
         ).paint(ui.Canvas(recorder), const ui.Size(960, 540));
+        expect(assets!.missingImageIds, isEmpty);
         final picture = recorder.endRecording();
         final image = await picture.toImage(960, 540);
         final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!

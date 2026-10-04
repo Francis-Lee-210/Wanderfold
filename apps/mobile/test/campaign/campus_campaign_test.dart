@@ -34,6 +34,9 @@ void expectClearHud(WidgetTester tester, String title) {
     final text = tester.widget<Text>(
       find.descendant(of: hud, matching: find.text(label)),
     );
+    expect(text.style?.color, Colors.white);
+    expect(text.style?.shadows, isNull);
+    expect(text.style?.foreground, isNull);
     expect(text.style?.backgroundColor, isNull);
     expect(text.style?.background, isNull);
   }

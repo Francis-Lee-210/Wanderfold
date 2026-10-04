@@ -81,7 +81,7 @@ class _PasturePreviewState extends State<PasturePreview> {
 }
 
 class PasturePreviewPainter extends CustomPainter {
-  PasturePreviewPainter(this.assets, this.level);
+  PasturePreviewPainter(this.assets, this.level) : super(repaint: assets);
   final GouacheAssets assets;
   final LevelDocumentV2 level;
   @override

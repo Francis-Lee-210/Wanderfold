@@ -4689,15 +4689,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -4864,7 +4863,7 @@
         }
       ]
     },
-    "sha256": "35908d58f0328879337739e6de622cbb2429767511c1803f6a3ecd27721b33d9"
+    "sha256": "829b0a1c3ec46cd80b9051f0a16cbd0734281944bf8e9fccb28a3e362abb5c27"
   },
   {
     "document": {
@@ -9557,15 +9556,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -9732,7 +9730,7 @@
         }
       ]
     },
-    "sha256": "97f441057257fe19ec0cdfa45272f0314576260730b1373312b40095b36680d3"
+    "sha256": "a13ce18548d8e5a4c1e5d8809eb48c35f9cc471ebeead0531fa0c3925d68162a"
   },
   {
     "document": {
@@ -14425,15 +14423,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -14600,7 +14597,7 @@
         }
       ]
     },
-    "sha256": "2c2a0a657321a05c820035d13b6dd525879e36adbed7d4bf2ed704780aa1053f"
+    "sha256": "ae83859d2cb888657e6c8a043bc1a7c8337627536baa2942e8799339cf703b08"
   },
   {
     "document": {
@@ -19293,15 +19290,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -19468,7 +19464,7 @@
         }
       ]
     },
-    "sha256": "56b8cf30810158434bbfa29964515a1fb13981fb0fa87a0d77b914b35ad9b160"
+    "sha256": "a47bf4246f3d02effe68c2b5db58a9d2c7eea2e7679239d1cfc52fc6b0811c40"
   },
   {
     "document": {
@@ -24161,15 +24157,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -24336,7 +24331,7 @@
         }
       ]
     },
-    "sha256": "5f12ba83f59dfe2162eff177c57cc1a02112527b2a6afb920d98e26fdd543920"
+    "sha256": "fb0b4ce03741c670ce8d3d98a248e97295b229976991b5ea0e358137cd295625"
   },
   {
     "document": {
@@ -29029,15 +29024,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -29204,7 +29198,7 @@
         }
       ]
     },
-    "sha256": "35ac15ef0d23bb343372d375450ec5a88e4689795d3a2754475c3c31a1df7879"
+    "sha256": "ec5669104ef8ada28a74b2a35a10c15f4a67026eec2ca88633c16169c6c83d9a"
   },
   {
     "document": {
@@ -33897,15 +33891,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -34072,7 +34065,7 @@
         }
       ]
     },
-    "sha256": "cbae40e1dd02792d5003e8df4ffd3bca858e8c5968c3e67e5757b99a02a8084d"
+    "sha256": "49f4b81bfdb4239707ea69c6b3b78b284e0fa4f77c27204c3889fc900c02e82d"
   },
   {
     "document": {
@@ -38765,15 +38758,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -38940,7 +38932,7 @@
         }
       ]
     },
-    "sha256": "37ced49fc950b0ca49fcb24081ed3b2fe105eb603189aab8f4438cfc4653fefb"
+    "sha256": "724a893ff5bee396cc9bc1634f35e48dfefab8a114a864d91528aa100f1ded48"
   },
   {
     "document": {
@@ -43633,15 +43625,14 @@
         {
           "id": "universal-slideZone",
           "kind": "slideZone",
-          "definitionVersion": 2,
+          "definitionVersion": 1,
           "x": 1,
           "y": 18,
           "width": 18,
           "height": 4,
           "rotation": 0,
           "parameters": {
-            "speed": 360,
-            "direction": "both"
+            "speed": 360
           },
           "binding": "universal-tiltX",
           "activation": {
@@ -43808,6 +43799,6 @@
         }
       ]
     },
-    "sha256": "540fc75daf53e2fd76bd8d0af5e78541b60bd4552f2207e125aed91e97363337"
+    "sha256": "31ed89e1c850a6ac2abf8b4b97e9957bdbdab7b2a6eac8fe727fc2381245198d"
   }
 ]
