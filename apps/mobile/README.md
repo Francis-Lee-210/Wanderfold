@@ -81,6 +81,13 @@ Android sound effects mix with the active game's music instead of claiming perma
 audio focus from it. Android haptics respect the system touch-feedback setting. The existing iOS menu
 layout, dependency sampling and audio context remain unchanged.
 
+Chapter 5 Android checkpoint melodies, Echo replies and scenic performances also
+mix without interrupting capture or the background loop. Android gameplay hints
+reserve less vertical space and keep calibration/selection actions accessible;
+checkpoint notices appear beside them. CG02 and ordinary 5-1 entry share the
+complete atlas, including the optional meeting's actors and props on both
+platforms. See [cave, audio and hint regression evidence](../../docs/evidence/2026-10-04-mobile-cave-audio-hints/README.md).
+
 V2 gameplay uses one compact yellow instruction at the upper right and clear gold activation marks in the paper world. Stand on a mark, or board a ferry/elevator, to start the selected sensor when access is already available. If first access is needed, tap the same hint for the system request; the mechanism then responds in the running game. The hint also reports calibration, unavailable hardware and retry conditions. **Equivalent controls**, **Touch controls** and source-specific **Use/Open…** panels belong to author/diagnostic tools, not ordinary phone gameplay. The Web workshop keeps equivalent sliders, dials and pulses for author testing. See [sensor interaction](../../docs/SWAYBOUND_SENSOR_INTERACTION.md).
 
 Motion, compass, microphone, proximity, ambient light, pressure and region input use the same foreground owner. Native samples address the selected eligible mechanism, so another object sharing its channel cannot receive them. Leaving its mark/deck, pausing, losing focus, dying or retrying releases capture. Fixed marks and version-one moving mechanisms restart available input on return during active play; version-two moving platforms require **Use platform** as described below. A permanent latch stops capture and retains its result. Timed stability bridges and proximity wards keep their authored durations. Permission denial, missing hardware and invalid readings remain explicit; they never silently become equivalent success.

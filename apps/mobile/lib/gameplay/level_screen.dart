@@ -20,6 +20,7 @@ import 'input/live_world_mechanisms.dart';
 import 'input/world_input_frame.dart';
 import '../sensors/sensor_signal.dart';
 import 'sensor_gameplay_hint.dart';
+import 'gameplay_notices.dart';
 import 'level_hud.dart';
 import 'game_haptics.dart';
 import 'scene_readability.dart';
@@ -1249,56 +1250,17 @@ class _LevelScreenState extends State<LevelScreen> with WidgetsBindingObserver {
                           top: 54,
                           left: 12,
                           right: 12,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              IgnorePointer(
-                                child: AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 300),
-                                  switchInCurve: Curves.easeOut,
-                                  switchOutCurve: Curves.easeIn,
-                                  child: showCheckpointSaved
-                                      ? Padding(
-                                          key: ValueKey(
-                                            _checkpointSaveRevision,
-                                          ),
-                                          padding: const EdgeInsets.only(
-                                            top: 10,
-                                            bottom: 8,
-                                          ),
-                                          child: Semantics(
-                                            liveRegion: true,
-                                            child: const Text(
-                                              'Checkpoint saved',
-                                              textAlign: TextAlign.center,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 16,
-                                                height: 1.25,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      : const SizedBox.shrink(),
-                                ),
-                              ),
-                              // AnimatedSwitcher keeps the outgoing notice in
-                              // this column until its fade finishes, so sensor
-                              // instructions cannot overlap the fading text.
-                              if (widget.runReplay == null &&
-                                  widget.documentV2 != null &&
-                                  widget.documentV2!.channels.isNotEmpty &&
-                                  !simulation.paused &&
-                                  simulation.phase == LevelPhase.playing)
-                                Align(
-                                  alignment: Alignment.topRight,
-                                  child: _sensorPrompt(),
-                                ),
-                            ],
+                          child: GameplayNotices(
+                            checkpointVisible: showCheckpointSaved,
+                            checkpointRevision: _checkpointSaveRevision,
+                            hint:
+                                widget.runReplay == null &&
+                                    widget.documentV2 != null &&
+                                    widget.documentV2!.channels.isNotEmpty &&
+                                    !simulation.paused &&
+                                    simulation.phase == LevelPhase.playing
+                                ? _sensorPrompt()
+                                : null,
                           ),
                         ),
                         Positioned(
