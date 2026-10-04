@@ -20,13 +20,24 @@ import 'sectioned_run_test.dart' as fixture;
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late SectionedStage previous, current;
-  late Map<String, dynamic> delta;
+  late Map<String, dynamic> delta, entranceDelta;
+  late SectionedStage beforeEntranceRemoval;
   setUpAll(() async {
     current = await fixture.load();
     delta = jsonDecode(
       File('test/fixtures/glowworm/sheep-trail-spikes.delta.json')
           .readAsStringSync(),
     ) as Map<String, dynamic>;
+    entranceDelta = jsonDecode(
+      File('test/fixtures/glowworm/entrance-slide-spike.delta.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final entrance = jsonDecode(
+      File('assets/levels/glowworm-entrance.region.json').readAsStringSync(),
+    );
+    for (final row in entranceDelta['removedEntities'] as List) {
+      (entrance['entities'] as List).insert(row['index'] as int, row['entity']);
+    }
     final pasture = jsonDecode(
       File('assets/levels/glowworm-outside.region.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -36,19 +47,29 @@ void main() {
     final manifest = jsonDecode(
       File('assets/levels/glowworm-cavern.stage.json').readAsStringSync(),
     );
+    manifest['sections'][1]['hash'] = entranceDelta['entranceHash'];
+    beforeEntranceRemoval = await SectionedStage.load(
+      jsonEncode(manifest),
+      (asset) async => asset == 'glowworm-entrance.region.json'
+          ? jsonEncode(entrance)
+          : File('assets/levels/$asset').readAsString(),
+    );
+    expect(beforeEntranceRemoval.contentHash, entranceDelta['stageHash']);
     manifest['sections'][0]['hash'] = delta['pastureHash'];
     previous = await SectionedStage.load(
       jsonEncode(manifest),
       (asset) async => asset == 'glowworm-outside.region.json'
           ? jsonEncode(pasture)
+          : asset == 'glowworm-entrance.region.json'
+          ? jsonEncode(entrance)
           : File('assets/levels/$asset').readAsString(),
     );
     expect(previous.contentHash, delta['stageHash']);
     expect(previous.sections.first.document.contentHash, delta['pastureHash']);
   });
 
-  LevelCheckpoint checkpoint(int section, int ordinal) {
-    final r = SectionedRun(previous)
+  LevelCheckpoint checkpoint(int section, int ordinal, {SectionedStage? from}) {
+    final r = SectionedRun(from ?? previous)
       ..inspectSection(section)
       ..setPaused(false);
     final marker = r.section.document.entities
@@ -84,6 +105,13 @@ void main() {
             );
           }
         }
+        if (section == 1) {
+          (expected['local'] as Map)['contentHash'] =
+              current.sections[1].document.contentHash;
+          ((expected['local'] as Map)['mechanisms'] as Map).remove(
+            'spikeUp-27',
+          );
+        }
         expect(migrated.toJson(), expected);
         expect(saved.contentHash, previous.contentHash);
         expect(SectionedRun.migrateSaved(current, migrated), same(migrated));
@@ -102,6 +130,45 @@ void main() {
     }
     expect(restNumber, 6);
   });
+
+  test(
+    'entrance sign hazard removal preserves the six current saved rests',
+    () {
+      for (var section = 0; section < current.sections.length; section++) {
+        final count = current.sections[section].document.entities
+            .where((e) => e.kind == ComponentKind.checkpoint)
+            .length;
+        for (var ordinal = 0; ordinal < count; ordinal++) {
+          final saved = checkpoint(
+            section,
+            ordinal,
+            from: beforeEntranceRemoval,
+          );
+          final expected = saved.toJson()
+            ..['contentHash'] = current.contentHash;
+          if (section == 1) {
+            (expected['local'] as Map)['contentHash'] =
+                current.sections[1].document.contentHash;
+            ((expected['local'] as Map)['mechanisms'] as Map).remove(
+              'spikeUp-27',
+            );
+          }
+          expect(SectionedRun.migrateSaved(current, saved).toJson(), expected);
+          final restored = SectionedRun(current)..restore(saved);
+          expect(restored.sectionIndex, section);
+          expect(restored.attempts, 8);
+          expect(restored.deaths, 3);
+          expect(restored.ticks, 9876);
+        }
+      }
+      final invalid = checkpoint(1, 0, from: beforeEntranceRemoval).toJson();
+      ((invalid['local'] as Map)['mechanisms'] as Map).remove('spikeUp-27');
+      expect(
+        () => SectionedRun(current).restore(LevelCheckpoint.decode(invalid)),
+        throwsFormatException,
+      );
+    },
+  );
 
   test(
     'unknown hashes, invalid rest and unknown mechanism remain rejected',

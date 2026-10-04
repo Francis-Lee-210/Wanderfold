@@ -1,0 +1,23 @@
+{
+  "stageHash": "17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9",
+  "entranceHash": "535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a",
+  "removedEntities": [
+    {
+      "index": 27,
+      "entity": {
+        "id": "spikeUp-27",
+        "kind": "spikeUp",
+        "definitionVersion": 2,
+        "x": 224,
+        "y": 23,
+        "width": 1,
+        "height": 1,
+        "rotation": 0,
+        "parameters": {},
+        "binding": null,
+        "activation": null,
+        "track": []
+      }
+    }
+  ]
+}

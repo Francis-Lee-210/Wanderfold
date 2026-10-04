@@ -122,7 +122,7 @@ void main() {
     },
   );
 
-  test('retirement preserves story identity and Chapter 5 except the approved Sheep Trail revision', () {
+  test('retirement preserves story identity and Chapter 5 except the approved hazard removals', () {
     expect(library.levels, hasLength(18));
     final manifest = jsonDecode(
       File('assets/levels/campaign.json').readAsStringSync(),
@@ -140,7 +140,7 @@ void main() {
       );
       var expectedAssetHash = old['assetSha256'];
       if (metadata['id'] == 'glowworm-cavern') {
-        // Issue #117 removes exactly four Sheep Trail spikes. The migration
+        // Owner reviews remove four Sheep Trail spikes and one entrance spike. The migration
         // suite checks that delta and all six saved rests; every other Chapter
         // 5 asset and metadata field still uses the original cleanup baseline.
         final delta = jsonDecode(
@@ -149,9 +149,9 @@ void main() {
         );
         expect(metadata['contentHash'], delta['stageHash']);
         metadata['contentHash'] =
-            '17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9';
+            '6635453bc566e1e7331df96286ac3877538a4192b52e0fb7433f95740bfed2d1';
         expectedAssetHash =
-            'c308ed9e99db66544949485d18b0f9ee20605789d5d4ae4c986ca0a9201b2166';
+            'b2acae05905aeebfc7b1aed2562b0cd18a34684efe9cc4a0ca91042b7813da1b';
       }
       if (metadata['chapter'] <= 4) {
         // Hash alone changes; numbering, guide text and asset identity do not.
