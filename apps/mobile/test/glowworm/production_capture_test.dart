@@ -16,6 +16,8 @@ import '../sensors/sensor_session_test.dart' show FakeDevice;
 import 'sectioned_run_test.dart' as fixture;
 
 class _Water extends Fake implements AudioPlayer {
+  _Water([this.focus]);
+  final _AudioFocus? focus;
   @override
   PlayerState state = PlayerState.stopped;
   int starts = 0;
@@ -42,6 +44,9 @@ class _Water extends Fake implements AudioPlayer {
     starts++;
     volumes.add(volume!);
     if (ctx != null) contexts.add(ctx);
+    if (ctx?.android.audioFocus != AndroidAudioFocus.none) {
+      focus?.claim(this, () => state = PlayerState.paused);
+    }
     if (fail) {
       throw PlatformException(
         code: 'DarwinAudioError',
@@ -63,6 +68,47 @@ class _Water extends Fake implements AudioPlayer {
   }
 }
 
+// Android sends permanent focus loss to the previous owner, including another
+// player/recorder in this same process. Model that interaction across start,
+// checkpoint, detour and respawn instead of assuming every play succeeds.
+class _AudioFocus {
+  Object? owner;
+  void Function()? lost;
+  void claim(Object next, void Function() onLost) {
+    if (owner != next) lost?.call();
+    owner = next;
+    lost = onLost;
+  }
+}
+
+class _RecordingDevice extends FakeDevice {
+  _RecordingDevice(this.focus);
+  final _AudioFocus focus;
+  int interruptions = 0;
+  @override
+  Future<void> start(Set<SensorFamily> families, int id) async {
+    await super.start(families, id);
+    if (families.contains(SensorFamily.microphone)) {
+      focus.claim(this, () {
+        interruptions++;
+        active = false;
+      });
+    }
+  }
+}
+
+class _FocusCue extends CaptureCueProbe {
+  _FocusCue(this.focus);
+  final _AudioFocus focus;
+  @override
+  Future<void> resume() async {
+    if (context!.android.audioFocus != AndroidAudioFocus.none) {
+      focus.claim(this, () {});
+    }
+    await super.resume();
+  }
+}
+
 class _ReleasingDevice extends FakeDevice {
   Completer<void>? releasing;
   @override
@@ -74,6 +120,48 @@ class _ReleasingDevice extends FakeDevice {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'Android cave playback cannot interrupt music or microphone capture',
+    () async {
+      final focus = _AudioFocus();
+      final water = _Water(focus), device = _RecordingDevice(focus);
+      final cue = _FocusCue(focus);
+      final capture = CavernCapture(
+        device: device,
+        ambienceFactory: () => water,
+        feedbackFactory: () => cue,
+      );
+      addTearDown(capture.close);
+      Future<void> start(bool microphone) => capture.start(
+        microphone: microphone,
+        tilt: microphone,
+        caveAmbience: true,
+        checkpointSound: 'audio/chapter5-checkpoint-5-1-entrance.wav',
+      );
+      await start(true);
+      expect(water.state, PlayerState.playing);
+      await capture.checkpointMusic();
+      expect(device.active, isTrue);
+      expect(water.state, PlayerState.playing);
+      await start(false); // Optional meeting and return keep the same music.
+      await start(true);
+      expect(water.starts, 1);
+      expect(water.state, PlayerState.playing);
+      await capture.stop(); // Death/pause and Continue restart both safely.
+      await start(true);
+      await capture.checkpointMusic();
+      expect(water.starts, 2);
+      expect(water.state, PlayerState.playing);
+      expect(device.active, isTrue);
+      expect(device.interruptions, 0);
+      expect(capture.error, isNull);
+      expect(cue.context!.iOS.category, AVAudioSessionCategory.playAndRecord);
+      expect(
+        water.contexts.last.iOS.category,
+        AVAudioSessionCategory.playAndRecord,
+      );
+    },
+  );
   test('checkpoint melody is preloaded on the recording route and stop cancels queued replay', () async {
     final device = FakeDevice(), water = _Water(), cue = CaptureCueProbe();
     final capture = CavernCapture(

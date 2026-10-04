@@ -73,7 +73,14 @@ void main() {
     players = [];
     audio = AudioplayersGameAudio(
       createPlayer: () {
-        final player = PlayerProbe();
+        final player = PlayerProbe()
+          ..onPlay = (owner) {
+            if (owner.context!.android.audioFocus == AndroidAudioFocus.gain) {
+              for (final other in players.where((p) => p != owner)) {
+                other.audible = false;
+              }
+            }
+          };
         players.add(player);
         return player;
       },
@@ -268,6 +275,25 @@ void main() {
     expect(duet.plays, hasLength(2));
     expect(duet.audible, false);
   });
+
+  test(
+    'scenic performance and interaction cues preserve the background loop',
+    () async {
+      await audio.setAmbience('audio/scenic-sea.wav');
+      await audio.setScene(active: true, music: true);
+      final background = players.first;
+      await audio.playPerformance(
+        'audio/scenic-duet.wav',
+        position: Duration.zero,
+      );
+      await audio.playAmbientCue('audio/scenic-row.wav');
+      await audio.stopPerformance();
+      expect(background.audible, isTrue);
+      expect(background.plays, ['audio/scenic-sea.wav']);
+      expect(players.last.context!.android.audioFocus, AndroidAudioFocus.none);
+      expect(players.last.context!.iOS, background.context!.iOS);
+    },
+  );
 
   test('a stop error propagates after all players are stopped', () async {
     await audio.setScene(active: true, music: true);

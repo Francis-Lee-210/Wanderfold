@@ -126,6 +126,11 @@ class CavernCapture extends ChangeNotifier {
             await player.stop();
             await player.setAudioContext(
               AudioContext(
+                // The recorder owns Android focus while listening. A short
+                // checkpoint cue must not pause capture or the background loop.
+                android: const AudioContextAndroid(
+                  audioFocus: AndroidAudioFocus.none,
+                ),
                 iOS: AudioContextIOS(
                   category: microphone || caveAmbience
                       ? AVAudioSessionCategory.playAndRecord
@@ -158,6 +163,12 @@ class CavernCapture extends ChangeNotifier {
               AssetSource(ambienceAsset),
               volume: (backgroundVolume ?? volume).clamp(0, 1),
               ctx: AudioContext(
+                // Keep the loop on one mixing route through microphone starts,
+                // detours and respawns. Focus changes between two players in
+                // this process otherwise permanently pause one another.
+                android: const AudioContextAndroid(
+                  audioFocus: AndroidAudioFocus.none,
+                ),
                 iOS: AudioContextIOS(
                   // Keep the same route throughout the cave, including the
                   // river where capture is off. Switching to ambient after

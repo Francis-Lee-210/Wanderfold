@@ -214,7 +214,9 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
         return;
       }
       final player = _performance ??= _createPlayer();
-      await player.setAudioContext(context);
+      // The scene loop remains the Android focus owner during an in-world
+      // performance, so finishing the performance cannot leave it paused.
+      await player.setAudioContext(_effectContext);
       await player.setReleaseMode(ReleaseMode.stop);
       await player.stop();
       if (_disposed ||
@@ -227,7 +229,7 @@ class AudioplayersGameAudio implements RegionalGameAudio, PerformanceGameAudio {
         AssetSource(asset),
         position: position,
         volume: backgroundMusicVolume(asset, _settings.volume),
-        ctx: context,
+        ctx: _effectContext,
       );
     });
   }
