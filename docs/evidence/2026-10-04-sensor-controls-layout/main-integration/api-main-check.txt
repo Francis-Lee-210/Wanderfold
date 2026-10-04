@@ -1,0 +1,66 @@
+Sequential API checks after Main 551ba977 mail integration; every command exited 0:
+bash scripts/node-tool.sh npm run lint --workspace @journalocracy/api
+bash scripts/node-tool.sh npm run typecheck --workspace @journalocracy/api
+VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run test --workspace @journalocracy/api
+bash scripts/node-tool.sh npm run build --workspace @journalocracy/api
+
+
+> @journalocracy/api@0.0.0 pretypecheck
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 9.57s
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> @journalocracy/api@0.0.0 pretest
+> npm run prepare:source
+
+
+> @journalocracy/api@0.0.0 prepare:source
+> npm run db:generate && npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/api@0.0.0 db:generate
+> prisma generate
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+
+✔ Generated Prisma Client (7.10.0) to ./src/generated/prisma in 1.62s
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/api@0.0.0 test
+> vitest run
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/947e/project-implementation-journalocracy/apps/api
+
+
+ Test Files  14 passed (14)
+      Tests  62 passed (62)
+   Start at  21:02:16
+   Duration  14.50s (transform 2.91s, setup 0ms, import 11.20s, tests 6.93s, environment 6ms)

@@ -1,0 +1,33 @@
+{
+  "mainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+  "implementationCheckpoint": "f11320d597d9e547374b7c0873ad7641c93ce29a",
+  "sourceSha256": {
+    "packages/contracts/src/themes.ts": "c4f2ca3514c1f37a7dbcd196231eabc07514a15f33d31b832af4673ffdd45af3",
+    "packages/contracts/src/runtime-support.ts": "95ce3dbc5f815bcba73212e870aeceb74c1aa8ddaaffd6a6d981648bbdb7b94e",
+    "apps/web/src/desktop-playtest/renderer.ts": "790891374350d9e7490e5d53bbdf2f4b92a12045a0f909faf435e07c37702153",
+    "apps/web/src/desktop-playtest/gouache-renderer.ts": "2a5b7be6a9c772b3bffb1595ec36fb51df19b577ed65c8acf7305434a11bfa4a",
+    "apps/web/src/editor/view/material-icons.tsx": "ab3af2ecaf98affa757d2c61a80ce25a3b6b75ec4c4000813d913a2ad4656b01",
+    "apps/web/src/editor/view/paper-renderer.ts": "2d3abb8e0942f9ebb0d8eb4393e3b1e595749a5ceb4c7619e8f614fdd28339d4",
+    "apps/web/src/art/reach-traces.ts": "51c58c89c3284bd0768d1bdb5e952c71024688cbc31a6f1976d35cebe85393f7",
+    "apps/web/src/art/paper-hazards.ts": "ab0cf2efb0b70849b0445940573c6ec2d5c24b919a927629de3101c93f67303c",
+    "apps/web/src/art/paper-journey.ts": "cc369ec7b8c1fbd1ca8380424a7593071d57f3d856269cfd69432e344ce4fe1c",
+    "apps/web/src/art/themed-mechanisms.ts": "21d9a76c04b9a4c2c20445176fa74b299580e52f238075a7c9caa9d43dba4375",
+    "apps/web/src/art/themed-traversal.ts": "c1c4460f037b6a2bca724528d5b37fa4c71dc7dec3d88a9d3ca88e7953590470",
+    "apps/mobile/lib/playtests/protocol.dart": "54a8cf16483f68de3f8358645484e326f039f2a2f76587462abfaf0b2fc71bfa"
+  },
+  "compiledSha256": {
+    "packages/contracts/dist/themes.js": "7f8ec670e9ae4ccb1aa0af49a0efdf1ce9f83c31654872053601df96672094a4",
+    "packages/contracts/dist/runtime-support.js": "387cfbda98ab22ebb5cc7ca2d4017458b8b2c26c9b3bcf19ebcab43780a99949",
+    "apps/web/public/desktop-playtest/runtime.js": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e"
+  },
+  "artSha256": {
+    "apps/web/public/art/glowworm/manifest.json": "048b575d25903db462af4fb81d0102288577e46e861850ab4511c3f57de0c3de",
+    "apps/web/public/art/glowworm/boat-atlas-v1.png": "64402c83118d5baf209b70dc273e6ede7e4179d21c7ae74bd0f7f0537d526399",
+    "apps/web/public/art/glowworm/boat-v2.png": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0",
+    "apps/web/public/art/alpine/manifest.json": "5eb6e52677b945594f9af2e7c071af5378e2bbbe04e11bc25479ad4268e94981",
+    "apps/web/public/art/alpine/ordinary-ferries-v1.png": "56cdf5b692180eff76d22aa5ee920208c99d527379edba5812b1c3f8e9f26b4c",
+    "apps/web/public/art/round-door/manifest.json": "9a6e290cb898dd841c24068149aa8b5152badcea964a136ff01b7264722223cd",
+    "apps/web/public/art/round-door/ordinary-ferries-v1.png": "792e5a5e94331b1423b2738cc98e092ed7e0587bab7f81813ddbf400dcb997df"
+  },
+  "scope": "Additional Main integration inputs. This snapshot binds browser UI checks to current rendering/capability inputs; it is not an all-theme ferry or physical-device acceptance claim."
+}

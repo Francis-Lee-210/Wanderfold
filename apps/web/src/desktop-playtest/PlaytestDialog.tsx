@@ -120,7 +120,7 @@ function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { l
       if (event.metaKey || event.ctrlKey || event.altKey || failed) return
       const target = event.target
       if (root.querySelector('.guide-sidebar')) return
-      if (target instanceof HTMLElement && target.closest('input, select, textarea, button, a')) return
+      if (target instanceof HTMLElement && target.closest('input, select, textarea, button, a, summary')) return
       if (session.key(event.code, true)) { event.preventDefault(); event.stopPropagation() }
       else if (!event.repeat && event.code === 'KeyR') { event.preventDefault(); event.stopPropagation(); session.command({ type: 'restart' }) }
       else if (!event.repeat && event.code === 'KeyE') {
@@ -129,7 +129,7 @@ function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { l
     }
     const keyup = (event: KeyboardEvent) => {
       const handled = session.key(event.code, false)
-      const interactive = event.target instanceof HTMLElement && event.target.closest('input, select, textarea, button, a')
+      const interactive = event.target instanceof HTMLElement && event.target.closest('input, select, textarea, button, a, summary')
       if (handled && !interactive) { event.preventDefault(); event.stopPropagation() }
     }
     root.addEventListener('keydown', keydown); root.addEventListener('keyup', keyup)
@@ -158,7 +158,7 @@ function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { l
       </section>
       {hasSensors && <aside ref={controls} tabIndex={-1} className="desktop-playtest-controls" aria-label="Sensor controls">
         <div className="guide-heading"><h3>{activeEntity ? `Preview · ${COMPONENTS[activeEntity.kind].label}` : 'Sensor controls'}</h3><HelpButton topic={activeEntity ? topicForComponent(activeEntity.kind) : 'activation'} onOpen={openGuide} /></div>
-        <p>{activeEntity ? 'The traveller is paused. Only this mechanism and its linked response are previewed.' : 'Equivalent phone input, directly in the running stage.'}</p>
+        {activeEntity && <p>The traveller is paused. Only this mechanism and its linked response are previewed.</p>}
         {!state.station && legacyTransport && <TransportControls key={legacyTransport.id} transport={legacyTransport} disabled={paused || state.phase !== 'playing'} send={send} />}
         {!state.station && hasLegacyTransport && !legacyTransport && <p className="desktop-playtest-boarding">Board a ferry or elevator to use its live tilt controls.</p>}
         {activeEntity ? <section className="desktop-playtest-station"><p>{requiredSensorAction(activeEntity, state.station?.source)}</p><div className="desktop-playtest-station-progress">{state.station?.ready ? 'Ready to keep' : 'Adjust the input and hold the target.'}</div><button className="primary-button" disabled={!state.station?.canConfirm} onClick={() => send({ type: 'confirm' }, true)}>Keep result & play</button><button onClick={() => send({ type: 'cancel' }, true)}>Cancel preview</button></section> : null}
@@ -169,7 +169,6 @@ function PlaytestRun({ level, session, onProgress, initialFocusedEntityId }: { l
           <p>Optional author tool: freeze the traveller, inspect one mechanism, then keep or discard the result. Use the live controls above to test the normal journey.</p>
           {state.nearbyStations.length ? state.nearbyStations.map(id => { const entity = level.entities.find(item => item.id === id)!; return <button className="desktop-playtest-station-entry" key={id} disabled={paused || state.phase !== 'playing'} onClick={() => send({ type: 'station', id })}>Inspect {COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</button> }) : <p className="desktop-playtest-muted">Stand inside a Marked shore to choose a mechanism.</p>}
         </details>}
-        <p className="desktop-playtest-muted">Return to the editor to make changes, then start another playtest to try the updated draft.</p>
       </aside>}
     </div>
     {error && <p className="desktop-playtest-error" role="alert">{error}</p>}
