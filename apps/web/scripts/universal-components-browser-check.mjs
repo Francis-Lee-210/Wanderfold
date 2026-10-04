@@ -33,7 +33,7 @@ const report = { scope, suite: 'universal-components-browser-check', startedAt: 
   requestedBrowsers: ['chromium', 'webkit'], results: [] }
 const sourcePaths = ['apps/web/scripts/universal-components-browser-check.mjs', 'apps/web/src/art/reach-traces.ts', 'packages/contracts/fixtures/v2/universal-transports.json', 'packages/contracts/src/themes.ts', 'apps/web/src/art/themed-traversal.ts', 'apps/web/src/art/themed-mechanisms.ts', 'apps/web/src/art/themed-mechanism-assets.ts', 'apps/web/src/art/gouache-pack.ts', 'apps/web/src/art/alpine-pack.ts', 'apps/web/src/art/round-door-pack.ts', 'apps/web/src/art/paper-journey.ts', 'apps/web/src/art/paper-hazards.ts', 'apps/web/src/art/flame-vent.ts', 'apps/web/src/editor/view/paper-renderer.ts', 'apps/web/src/editor/view/material-icons.tsx', 'apps/web/src/editor/view/MapCanvas.tsx', 'apps/web/src/editor/view/static-map-preview.ts', 'apps/web/src/desktop-playtest/renderer.ts', 'apps/web/src/desktop-playtest/gouache-renderer.ts', 'apps/web/src/desktop-playtest/alpine-renderer.ts', 'apps/web/src/desktop-playtest/round-door-renderer.ts', 'apps/web/src/desktop-playtest/flame-renderer.ts', 'apps/web/src/desktop-playtest/sensor-feedback.ts', 'apps/web/public/desktop-playtest/runtime.js', 'packages/contracts/fixtures/v2/theme-universal-components.json', ...['glowworm', 'alpine', 'round-door'].map(pack => `apps/web/public/art/${pack}/manifest.json`)]
 const hashes = async () => {
-  const guidance = ['apps/web/src/learn/topics.ts', 'apps/web/src/editor/authoring-guidance.ts', 'apps/web/src/desktop-playtest/paper-prefabs.ts']
+  const guidance = ['apps/web/scripts/paper-select-helper.mjs', 'apps/web/src/learn/topics.ts', 'apps/web/src/editor/authoring-guidance.ts', 'apps/web/src/desktop-playtest/paper-prefabs.ts']
   const artwork = (await Promise.all(['glowworm', 'alpine', 'round-door'].map(async pack => {
     const manifest = JSON.parse(await readFile(join(root, `apps/web/public/art/${pack}/manifest.json`), 'utf8'))
     return Object.values(manifest.files).map(asset => `apps/web/public/art/${pack}/${asset.file}`)
@@ -236,7 +236,7 @@ async function transportReachChecks(page, d, result) {
   await search.fill(''); result.screenshots.push(await screenshot(page, `${prefix}-transport-reaches-editor`))
   const themeToggle = page.getByRole('button', { name: /^Theme and scene/ }); if (await themeToggle.getAttribute('aria-expanded') === 'false') await themeToggle.click()
   const target = d.assetPackId === 'paper-theatre-v1' ? 'round-door-gouache-v1' : 'paper-theatre-v1'
-  await palette.getByLabel('Theme', { exact: true }).selectOption(target); await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
+  await selectPaperOption(palette.getByLabel('Theme', { exact: true }), target); await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
   assert.deepEqual((await exportDocument(page)).entities, d.entities)
   await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), d)
   result.themeSwitch = { target, componentsPreserved: true, exactUndo: true }
