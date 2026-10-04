@@ -1,3 +1,4 @@
+import { drawUnavailableAppearance, drawUnavailableEntity, hasThemeArtwork } from '../art/unavailable-art'
 import { paintFlameVents } from './flame-renderer'
 import { paintMovingMarkedShores } from './moving-shore'
 import { paintAlpineFallback } from './alpine-fallback'
@@ -6,8 +7,6 @@ import { gouacheEntity, gouacheSprite, loadGouachePack } from '../art/gouache-pa
 import type { DesktopState } from './types'
 import { drawGouacheTerrain } from '../art/gouache-terrain'
 import { isCaveScene } from '../art/cave-scene'
-import { drawPaperSprite } from '../art/paper-atlas'
-import { decorationVisibility } from '../art/decoration-visibility'
 import { drawThemedMechanism, drawThemedMechanismFeedback, sharedMechanismRoles, isThemedMechanismKind } from '../art/themed-mechanisms'
 let artworkKey: string | null = null
 let lightLayer: HTMLCanvasElement | null = null
@@ -20,32 +19,24 @@ export function renderGouacheRuntime(ctx: CanvasRenderingContext2D, size: {width
   const cave=isCaveScene(level), darkness = cave && !!state.cavern && level.entities.some(e => e.kind === 'headlamp')
   ctx.save();ctx.clearRect(0,0,size.width,size.height);ctx.scale(scale,scale)
   ctx.fillStyle=cave?'#101b2d':'#718791';ctx.fillRect(0,0,800,height)
-  gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)
+  if(gouacheSprite(ctx,cave?'cave-background':'pasture-background',0,0,800,height)===false){ctx.restore();drawUnavailableAppearance(ctx,size,'Artwork unavailable · retrying');return}
   ctx.translate(-cameraX,-cameraY)
   const view = { left: cameraX, top: cameraY, right: cameraX+800, bottom: cameraY+height }
-  const policy=decorationVisibility(level)
-  const decorations=(layer:'back'|'front')=>{
-    for(let row=Math.max(0,Math.floor(cameraY/32));row<Math.min(level.dimensions.height,Math.ceil((cameraY+height)/32));row++)for(let col=Math.max(0,Math.floor(cameraX/32));col<Math.min(level.dimensions.width,Math.ceil((cameraX+800)/32));col++){
-      const i=row*level.dimensions.width+col,kind=level.decorations[layer][i]
-      if(kind!=='none'&&!policy.hiddenReason(kind,i))drawPaperSprite(ctx,kind,col*32,row*32)
-    }
-  }
-  decorations('back')
   drawGouacheTerrain(ctx,level,cave?'limestone':'pasture',{left:cameraX,top:cameraY,right:cameraX+800,bottom:cameraY+height})
   paintAlpineFallback(ctx,level,state)
   for(const e of level.entities) {
+    if (!hasThemeArtwork(level, e)) { drawUnavailableEntity(ctx, e, 'Mobile-only component'); continue }
     if((!isThemedMechanismKind(e.kind)&&(e.x*32>cameraX+1050||(e.x+e.width)*32<cameraX-250))||e.kind==='playerSpawn'||e.kind==='slope')continue
     if(e.kind==='lightSwarm'&&state.cavern)continue
     if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)>=1)continue
     if (darkness && (e.kind === 'slideZone' || e.kind === 'fallZone')) continue
     const mechanism = state.mechanisms.find(v=>v.id===e.id)
-    if (!drawThemedMechanism(ctx,level,e,{mechanism,runtime:state,view,elapsedSeconds:state.elapsedSeconds,feedback:false})) gouacheEntity(ctx,e,mechanism)
+    if (!drawThemedMechanism(ctx,level,e,{mechanism,runtime:state,view,elapsedSeconds:state.elapsedSeconds,feedback:false}) && !gouacheEntity(ctx,e,mechanism)) drawUnavailableEntity(ctx,e,'Artwork unavailable',mechanism)
   }
   const c=state.cavern
   for(const swarm of c?.swarms??[]) {
     for(let i=0;i<9;i++) {ctx.fillStyle='#d4f3db';ctx.beginPath();ctx.arc(swarm.x+Math.sin(i*2.1+state.elapsedSeconds)*14,swarm.y+Math.cos(i*1.7+state.elapsedSeconds*.6)*12,2,0,Math.PI*2);ctx.fill()}
   }
-  decorations('front')
   const sliding=state.phase==='playing'&&c?.sliding===true
   const frame=!state.player.grounded?(state.player.velocityY<0?5:6):Math.abs(state.player.velocityX)>5?1+Math.floor(state.elapsedSeconds*9)%4:0
   ctx.save();ctx.translate(state.player.x,state.player.y+(sliding?8:14));ctx.scale(c?.facing??1,1)

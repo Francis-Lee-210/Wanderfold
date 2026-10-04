@@ -25,6 +25,17 @@ snapshots or run in the current Mobile/desktop engine. The workshop palette hide
 the two retired devices; existing drafts can still remove them and undo edits.
 QR/PIN playtest entry is preserved. See the [retirement evidence](../../docs/evidence/2026-10-02-campus-comic-review/README.md).
 
+Web retired Paper Theatre on 4 October 2026. Related lists now accept optional
+`excludeAssetPack=paper-theatre-v1`, excluding explicit Paper V2 and implicit
+Paper V1 before pagination/counts. This covers draft/version/phone history,
+public/owner/version/review/report/blocked publication lists, player review and
+result lists, forum map attachments and rankings. Filtering uses the actual
+fixed version; ranking cursors preserve the selected filter. Invalid exclusions
+are rejected. Omitting the parameter preserves the previous API results and
+Mobile access. Direct reads, save/restore, QR/PIN, grants, reports, authentication
+and runtime capabilities retain their existing contracts. No migration, data
+cleanup or hash rewrite is part of this change. See [retirement verification](../../docs/evidence/2026-10-04-web-paper-retirement/README.md).
+
 This expanded branch runs Fastify, Better Auth 1.7.3, Prisma 7.10.0 and real PostgreSQL. It implements username or verified-email identity/local recovery mail, server-owned multi-map drafts, revision checks, archive/restore, immutable snapshots, temporary PIN/QR-token sessions and idempotent client reports. Web/mobile playtests are connected. Local publication/moderation APIs support fixed approved versions, public profiles, visibility controls and private community reports; the Web author/community/moderation interface is connected. Public-play APIs issue separate seven-day result capabilities and expose owner-only version-correlated results. Mobile fixed-version loading, public gameplay and result delivery are connected; see the [joint local evidence](../../docs/evidence/2026-09-09-publication-api/README.md) for the checks and remaining physical-device limits.
 
 For a first-time clone, follow the [Team Playtest Guide](../../docs/SWAYBOUND_TEAM_PLAYTEST_GUIDE.md#3-run-the-full-local-workshop). Local mode remains loopback-only. Public hosting uses explicit production configuration, same-origin Web serving, managed PostgreSQL and an encrypted transactional-mail outbox; see [GUIDE.md](../../GUIDE.md). Hosting and real-recipient acceptance remain incomplete.

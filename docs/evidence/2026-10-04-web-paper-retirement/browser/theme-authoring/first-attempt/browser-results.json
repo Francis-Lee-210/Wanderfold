@@ -1,0 +1,2353 @@
+{
+  "suite": "theme-authoring-browser-check",
+  "startedAt": "2026-10-04T06:44:04.452Z",
+  "status": "running",
+  "sourceCommit": "3fedc6e0030866de6cbe96b4adc8afb50bb57e50",
+  "sourceState": "Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.",
+  "boundary": {
+    "app": "Actual Vite-served Web source, actual browser editor, and actual canvas rendering.",
+    "accountTransport": "account-browser-fixture.mjs and preview-browser-fixture.mjs intercept fictional verified authors and in-memory draft APIs. No local API listener, account, database, mail, publication, or deployment is used.",
+    "externalTraffic": "Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.",
+    "nativeAcceptance": "This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.",
+    "alpineArtwork": "Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.",
+    "oldImport": "Two synthetic retained-theme V2 compatibility files are derived from the unchanged checked-in authored-map fixture; Paper-exclusive synthetic entities are omitted, without modifying any production map and imported through the actual file input. Each covers both retained v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.",
+    "mutableImport": "Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.",
+    "savedPreviews": "Owner-bound summaries and GETs use separate fictional transport data. Failures and newer revisions are injected only at the fixture HTTP boundary; no browser recovery or application state is altered."
+  },
+  "requestedBrowsers": [
+    "chromium",
+    "webkit"
+  ],
+  "expectedScenes": {
+    "glowworm-gouache-v1": [
+      "glowworm-outdoor",
+      "glowworm-cave"
+    ],
+    "alpine-gouache-v1": [
+      "alpine-rain",
+      "alpine-snow",
+      "alpine-storm",
+      "alpine-cliff"
+    ],
+    "round-door-gouache-v1": [
+      "round-door-pastoral",
+      "round-door-volcanic"
+    ]
+  },
+  "expectedPaletteCounts": {
+    "glowworm-gouache-v1": 27,
+    "alpine-gouache-v1": 28,
+    "round-door-gouache-v1": 22
+  },
+  "selectedScenes": [
+    "glowworm-cave",
+    "glowworm-outdoor",
+    "alpine-rain",
+    "alpine-snow",
+    "alpine-storm",
+    "alpine-cliff",
+    "round-door-pastoral",
+    "round-door-volcanic"
+  ],
+  "includesLegacyScenarios": true,
+  "includesPreviewScenarios": true,
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "creation-scene-previews",
+      "status": "passed",
+      "checks": [
+        "All requested Theme/Scene choices rendered real artwork before Create; representative scene pairs have different actual canvas pixels. No stage was created."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-glowworm-cave.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-glowworm-outdoor.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-rain.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-snow.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-storm.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-cliff.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-round-door-pastoral.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-round-door-volcanic.png"
+      ],
+      "scenes": [
+        {
+          "scene": "glowworm-cave",
+          "label": "Glowworm · cavern",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 299,
+            "sha256": "114234a9ba9eba528ae978c533643413f2e693c2d77ce45ff8a31e5156dd871e"
+          },
+          "imagePaths": [
+            "/art/glowworm/cave-background-v1.png",
+            "/art/glowworm/terrain-atlas-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "glowworm-outdoor",
+          "label": "Glowworm · outdoors",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 323,
+            "sha256": "8df5c6fc3d1875194d1a72ffff6175216fc902c4d02b5e15846a8ba5ddb6c983"
+          },
+          "imagePaths": [
+            "/art/glowworm/pasture-background-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "alpine-rain",
+          "label": "Alpine · rainy foothills",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 275,
+            "sha256": "97fdb704ef4cc3f4d2f29995859e3065dc39423ce25b4b6210c14a3ae7624be1"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "alpine-snow",
+          "label": "Alpine · snowline",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 270,
+            "sha256": "3b578ad86458397fb28ea03bcc4fbb6668f504949b6b76a5bfac05aa6d986d37"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "alpine-storm",
+          "label": "Alpine · upper mountain",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 268,
+            "sha256": "a37c85729b15f25af8ccb18f906a8b96e622d621a342ee70a49c8cd04b3dfa24"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/storm-top-v1.png",
+            "/art/alpine-mountain-modules/storm-connector-v1.png",
+            "/art/alpine-mountain-modules/storm-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-bottom-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "alpine-cliff",
+          "label": "Alpine · climbing wall",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 273,
+            "sha256": "544c64871c4c9f65f0e50b3c88b32ad07fe14a1985ad6bd4dc9bcb7f0070caf1"
+          },
+          "imagePaths": [
+            "/art/alpine-mountain-modules/manifest.json",
+            "/art/alpine-mountain-modules/rain-top-v1.png",
+            "/art/alpine-mountain-modules/rain-connector-v1.png",
+            "/art/alpine-mountain-modules/rain-bottom-v1.png",
+            "/art/alpine-mountain-modules/rain-middle-a-v1.png",
+            "/art/alpine-mountain-modules/snow-top-v1.png",
+            "/art/alpine-mountain-modules/snow-connector-v1.png",
+            "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+            "/art/alpine-mountain-modules/snow-bottom-v1.png",
+            "/art/alpine-mountain-modules/storm-top-v1.png",
+            "/art/alpine-mountain-modules/storm-connector-v1.png",
+            "/art/alpine-mountain-modules/storm-middle-a-v1.png",
+            "/art/alpine-mountain-modules/storm-bottom-v1.png",
+            "/art/alpine-mountain-modules/cliff-top-v1.png",
+            "/art/alpine-mountain-modules/cliff-connector-v1.png",
+            "/art/alpine-mountain-modules/cliff-middle-a-v1.png",
+            "/art/alpine-mountain-modules/cliff-bottom-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "round-door-pastoral",
+          "label": "Round door · pastoral",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 325,
+            "sha256": "e3303d1f60692afbb1ac0730f2684f646c62c2010b6617555dcb4e8cbd0b3758"
+          },
+          "imagePaths": [
+            "/art/round-door/meadow-village-day-v2.png",
+            "/art/round-door/terrain-props-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        },
+        {
+          "scene": "round-door-volcanic",
+          "label": "Round door · volcanic",
+          "rendered": {
+            "width": 126,
+            "height": 71,
+            "sampledColours": 323,
+            "sha256": "ec758652a700c6307b12390e295bfa632425641624a9482673b187928a857f2e"
+          },
+          "imagePaths": [
+            "/art/round-door/mordor-distance-v1.png",
+            "/art/round-door/terrain-props-v1.png"
+          ],
+          "geometry": {
+            "form": {
+              "x": 57.59375,
+              "y": 246.046875,
+              "width": 1324.8125,
+              "height": 100
+            },
+            "illustration": {
+              "x": 1129.8125,
+              "y": 246.046875,
+              "width": 128,
+              "height": 98.265625
+            },
+            "controls": [
+              {
+                "name": "Name a new stage",
+                "rectangle": {
+                  "x": 57.59375,
+                  "y": 272.34375,
+                  "width": 463.203125,
+                  "height": 36.296875
+                }
+              },
+              {
+                "name": "Theme",
+                "rectangle": {
+                  "x": 534.796875,
+                  "y": 272.34375,
+                  "width": 282.5,
+                  "height": 37
+                }
+              },
+              {
+                "name": "Scene",
+                "rectangle": {
+                  "x": 831.296875,
+                  "y": 272.34375,
+                  "width": 282.515625,
+                  "height": 37
+                }
+              }
+            ],
+            "createButton": {
+              "x": 1269.8125,
+              "y": 270.046875,
+              "width": 112.59375,
+              "height": 35.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "saved-card-previews-and-retry",
+      "status": "passed",
+      "checks": [
+        "Eight explicit saved scenes and both extreme aspect ratios rendered; low-detail views name Whole map overview. Newer GET revision updated title, Scene, revision and picture together. GET and hash failures kept Open usable and recovered through Retry saved preview. Account cache reused a revisited record; at most two GETs overlapped. Four completed Alpine snapshots remained mounted without idle redraws after the shared bounded cache cycled through all scenes."
+      ],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-cave-0.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-outdoor-1.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-rain-2.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-snow-3.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-storm-4.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-cliff-5.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-pastoral-6.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-volcanic-7.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-cave-8.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-pastoral-9.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-volcanic-10.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-failure-11.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-cave-11.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-failure-12.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-volcanic-12.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-alpine-snapshots-idle.png"
+      ],
+      "fixture": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/chromium-saved-preview-gallery.json",
+      "cards": [
+        {
+          "title": "Saved preview · glowworm-cave",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "c824e068af6a2bea56785a67514139045abac9c94b901c0f7deb17416dca9b4b",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1493,
+            "sha256": "532b5a39e43d710c79a5cc47dd2c83cd58027384b203a0dbffde403765c4c473"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · glowworm-outdoor",
+          "themeId": "glowworm-outdoor",
+          "revision": 1,
+          "contentHash": "09ef74db7ea28494feb08d6e60ed155ffdd3ab81b406dc5708253eecd2263215",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2088,
+            "sha256": "498c7ba158690fd91b7f59cb00ae4366943844e232d846855b6b7177f130b054"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · alpine-rain",
+          "themeId": "alpine-rain",
+          "revision": 1,
+          "contentHash": "b642ce0124c9f0f41b0b092bdd6404342b6dcd0e7dc662c08bd5ba76b576f1cb",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 288,
+            "height": 162,
+            "sampledColours": 1343,
+            "sha256": "d69175d329c40e9abf24862582a98ab23818afebbedd69e9e6dfe71f17f210bd"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · alpine-snow",
+          "themeId": "alpine-snow",
+          "revision": 1,
+          "contentHash": "85e09396153a8ef1486ba751e536234941be4c92143043086cb22a71ba131cfd",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1560,
+            "sha256": "a357785b98ebacd28a1888c6042ade41448676e9272d0e19418219a08b7df464"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · alpine-storm",
+          "themeId": "alpine-storm",
+          "revision": 1,
+          "contentHash": "cf13eb7f0d502f37aae66631a3b59303f4171bb600eb6096250c71b615e970d2",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1524,
+            "sha256": "dedd4340c4d674d518c95e272992c63fefa8d31e847fb957c5868f40a43dc3d3"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · alpine-cliff",
+          "themeId": "alpine-cliff",
+          "revision": 1,
+          "contentHash": "2057ff75a0b8c52e64c5d5c286b0f641e74b4bd0784d5f8b9e776ec70a411b1c",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1584,
+            "sha256": "ae4c15f2225ef2823f9796bc2a408c506ca908530fbb446eeaca2606a6a4b272"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · round-door-pastoral",
+          "themeId": "round-door-pastoral",
+          "revision": 1,
+          "contentHash": "fd607d98fa476ae25c3661046e708715d04bb53503c1cdd8a7b267b3b1464e25",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2096,
+            "sha256": "461a59d6f2e5a0cb4656703fc7660c9952e96d4301177edbbe0213ff4c0c20af"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Saved preview · round-door-volcanic",
+          "themeId": "round-door-volcanic",
+          "revision": 1,
+          "contentHash": "f80430d096b19be63f143dcdd8bb1d37c7113bd9c54f90c3aa642ba6fbe81412",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2028,
+            "sha256": "7edaa15376ff6719902f6e235ae89f89dc5825cef2676cfd91f37043976bd622"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Whole map · 16 by 1024",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "9ede0b744cb523f7e7a9d06ae366171c69f0175a2642cae753ad971d91a3bfe6",
+          "dimensions": {
+            "width": 16,
+            "height": 1024,
+            "tileSize": 32
+          },
+          "overview": true,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 7,
+            "sha256": "5b578a35073e43e4b0e8c6541efbeb545ea5b3b59bfee5f8cd8ae515c342cd2a"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Whole map · 1024 by 16",
+          "themeId": "round-door-pastoral",
+          "revision": 1,
+          "contentHash": "f9abf1b5542f30b64cb1a218f58418c55f69b49a755553e5f491e96284a01e62",
+          "dimensions": {
+            "width": 1024,
+            "height": 16,
+            "tileSize": 32
+          },
+          "overview": true,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 6,
+            "sha256": "12f05ac4c4a76e47b3444e8a8b893188db147c1418031e763d88e23455ff7268"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Updated revision · volcanic",
+          "themeId": "round-door-volcanic",
+          "revision": 2,
+          "contentHash": "27e520fc886ee2c5d669c6e491703300bfa046845fabebf3d207f31f7eb980a6",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2028,
+            "sha256": "7edaa15376ff6719902f6e235ae89f89dc5825cef2676cfd91f37043976bd622"
+          },
+          "reads": 1
+        },
+        {
+          "title": "Retry downloaded map",
+          "themeId": "glowworm-cave",
+          "revision": 1,
+          "contentHash": "6214c562b43faed374c23790832401689d6a7e504bd691aa4713a2b14e1554ae",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 1493,
+            "sha256": "532b5a39e43d710c79a5cc47dd2c83cd58027384b203a0dbffde403765c4c473"
+          },
+          "reads": 2
+        },
+        {
+          "title": "Retry content hash",
+          "themeId": "round-door-volcanic",
+          "revision": 1,
+          "contentHash": "27be38d60db8ad19ddb21426af1268545ac32dcdc64d7183c74c6afcbbba9881",
+          "dimensions": {
+            "width": 32,
+            "height": 18,
+            "tileSize": 32
+          },
+          "overview": false,
+          "rendered": {
+            "width": 315,
+            "height": 177,
+            "sampledColours": 2028,
+            "sha256": "7edaa15376ff6719902f6e235ae89f89dc5825cef2676cfd91f37043976bd622"
+          },
+          "reads": 2
+        }
+      ],
+      "alpineIdlePaints": [
+        {
+          "label": "Saved map preview: Saved preview · alpine-rain",
+          "before": 18,
+          "after": 18
+        },
+        {
+          "label": "Saved map preview: Saved preview · alpine-snow",
+          "before": 19,
+          "after": 19
+        },
+        {
+          "label": "Saved map preview: Saved preview · alpine-storm",
+          "before": 12,
+          "after": 12
+        },
+        {
+          "label": "Saved map preview: Saved preview · alpine-cliff",
+          "before": 12,
+          "after": 12
+        }
+      ],
+      "transport": {
+        "activeReads": 0,
+        "maxActiveReads": 2,
+        "requests": [
+          {
+            "id": "d0d83bf1-72b1-4f39-b2cb-3782e27192c3",
+            "attempt": 1
+          },
+          {
+            "id": "4db21c3f-8dba-49f8-9e19-e8c72e3eb0a1",
+            "attempt": 1
+          },
+          {
+            "id": "aa33e04e-0d61-46ed-b464-4b1e14136c90",
+            "attempt": 1
+          },
+          {
+            "id": "b943ac09-40ae-499d-b11c-1c3606621f22",
+            "attempt": 1
+          },
+          {
+            "id": "4898285d-c613-41a6-8529-ea11c179a8a3",
+            "attempt": 1
+          },
+          {
+            "id": "3ff46316-cde2-450e-b23e-166c79fb8e9c",
+            "attempt": 1
+          },
+          {
+            "id": "5cbfb0f6-2ac2-4038-906c-86fa785a7019",
+            "attempt": 1
+          },
+          {
+            "id": "6e6e354b-7607-4f21-aaaa-36cfb595e0aa",
+            "attempt": 1
+          },
+          {
+            "id": "76575d1b-d8c7-4c06-84f9-37c9f1f13710",
+            "attempt": 1
+          },
+          {
+            "id": "3b71887e-78f7-4ec8-836a-dc368a2ec3df",
+            "attempt": 1
+          },
+          {
+            "id": "69f0a2f2-fd2f-47b4-9b84-0c838f27e966",
+            "attempt": 1
+          },
+          {
+            "id": "95e87b2e-8f53-4edf-87af-1debc1324f10",
+            "attempt": 1
+          },
+          {
+            "id": "5579f1cb-790f-461d-9a0a-6504481020b3",
+            "attempt": 1
+          },
+          {
+            "id": "95e87b2e-8f53-4edf-87af-1debc1324f10",
+            "attempt": 2
+          },
+          {
+            "id": "5579f1cb-790f-461d-9a0a-6504481020b3",
+            "attempt": 2
+          }
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "artwork-preview-failure-and-retry",
+      "status": "failed",
+      "checks": [],
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-artwork-preview-failure-and-retry-failure.png"
+      ],
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.new-stage .static-map-preview').getByText('Artwork preview unavailable.', { exact: true }) to be visible\u001b[22m\n",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "transport": {
+        "activeReads": 0,
+        "maxActiveReads": 0,
+        "requests": []
+      },
+      "failureState": {
+        "url": "http://127.0.0.1:60606/",
+        "cards": 0,
+        "text": "Wanderfold\nWorkshop\nMy stages\nCommunity\nLearn\nAccount settings\nPreview fixture author\nAuthor\nSign out\nAuthor’s desk\nYour reports\nMy stages\n\nCreate a stage, continue a draft, or revisit an archived map. Publish saved work from the editor.\n\npreview-fixture@swaybound.test · Verified email · Signed in · Author\n\nName a new stage\nTheme\nGlowworm gouache\nAlpine gouache\nRound door gouache\nScene\noutdoors\ncavern\nScene appearance\n\nStarts at 32 × 18. Resize within the shared map budget.\n\nCreate stage\nActive stagesArchived\nRefresh\nCreate your first stage.\n\nGive it a name above, then start building in the editor.\n\nStages belong to this account.\nLocal inbox ↗"
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-glowworm-cave",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Explicit cave scene rendered actual artwork with no headlamp entity."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-cave",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-cave",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "gouacheImageDraws": 572,
+        "drawnImagePaths": [
+          "/art/glowworm/cave-background-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png",
+          "/art/glowworm/terrain-atlas-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-cave-no-headlamp.png"
+      ],
+      "assetResponses": 22
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-glowworm-outdoor",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Outdoor theme remains explicit with a placed headlamp and renders differently from the cave scene."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · glowworm-outdoor",
+        "assetPackId": "glowworm-gouache-v1",
+        "themeId": "glowworm-outdoor",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "scenePixelDifferences": 5,
+      "artwork": {
+        "gouacheImageDraws": 16,
+        "drawnImagePaths": [
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png",
+          "/art/glowworm/pasture-background-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-outdoor-with-headlamp.png"
+      ],
+      "assetResponses": 22
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-rain",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-rain",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-rain",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 45
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-snow",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "New Alpine snow sheet defaults to 32×64, keeps width fixed, permits height 12–512, and rendered modular mountain images at low and normal zoom."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-snow",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-snow",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "alpineBackground": {
+        "identifier": "mountain-modules-v1",
+        "defaultDimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "heightResize": {
+          "width": 32,
+          "height": 80,
+          "tileSize": 32
+        },
+        "afterUndo": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "widthDisabled": true,
+        "rowsEnabled": true,
+        "heightLimits": {
+          "min": 12,
+          "max": 512
+        },
+        "lowZoom": {
+          "scale": 0.2315216064453125,
+          "mountainDraws": 115,
+          "pixels": [
+            [
+              178,
+              198,
+              224
+            ],
+            [
+              177,
+              195,
+              228
+            ],
+            [
+              183,
+              199,
+              228
+            ],
+            [
+              188,
+              204,
+              233
+            ],
+            [
+              212,
+              215,
+              225
+            ]
+          ]
+        },
+        "normalZoom": {
+          "scale": 0.3617525100708008,
+          "mountainDraws": 131,
+          "pixels": [
+            null,
+            [
+              178,
+              197,
+              229
+            ],
+            [
+              181,
+              199,
+              229
+            ],
+            [
+              172,
+              192,
+              226
+            ],
+            null
+          ]
+        }
+      },
+      "artwork": {
+        "mountainDraws": 131,
+        "sourceHeights": {
+          "258": 29,
+          "514": 102
+        },
+        "moduleImagePaths": [
+          "/art/alpine-mountain-modules/manifest.json",
+          "/art/alpine-mountain-modules/snow-top-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-a-v1.png",
+          "/art/alpine-mountain-modules/snow-middle-b-v1.png",
+          "/art/alpine-mountain-modules/snow-bottom-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-alpine-low-zoom.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-alpine-normal-zoom.png"
+      ],
+      "assetResponses": 45
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-storm",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-storm",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-storm",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 45
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-alpine-cliff",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · alpine-cliff",
+        "assetPackId": "alpine-gouache-v1",
+        "themeId": "alpine-cliff",
+        "dimensions": {
+          "width": 32,
+          "height": 64,
+          "tileSize": 32
+        },
+        "alpineBackground": "mountain-modules-v1"
+      },
+      "assetResponses": 45
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-round-door-pastoral",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export.",
+        "Rendered palette union, required markers and excluded-mechanism searches passed.",
+        "Round Door terrain was painted through the canvas UI and its scene art loaded and rendered in the actual editor canvas."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-pastoral",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-pastoral",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "artwork": {
+        "roundDoorImageDraws": 5637,
+        "drawnImagePaths": [
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png",
+          "/art/round-door/terrain-props-v1.png"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-round-door-pastoral.png"
+      ],
+      "assetResponses": 33
+    },
+    {
+      "browser": "chromium",
+      "scenario": "create-round-door-volcanic",
+      "status": "passed",
+      "checks": [
+        "Exact project-form Theme and Scene selections persisted in an actual JSON export."
+      ],
+      "exportedDocument": {
+        "title": "Theme check · round-door-volcanic",
+        "assetPackId": "round-door-gouache-v1",
+        "themeId": "round-door-volcanic",
+        "dimensions": {
+          "width": 32,
+          "height": 18,
+          "tileSize": 32
+        },
+        "alpineBackground": null
+      },
+      "assetResponses": 33
+    },
+    {
+      "browser": "chromium",
+      "scenario": "retained-theme-conversion-cancel-apply-undo",
+      "status": "passed",
+      "checks": [
+        "Actual import changes only two retained moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.",
+        "Theme conversion cancel preserves the exact current editable copy.",
+        "Apply changes only theme metadata in one undoable edit; one Undo restores the exact current editable copy."
+      ],
+      "exports": {
+        "editableCopy": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/retained-theme-conversion-cancel-apply-undo/editable-copy.v2.json",
+          "sha256": "fec827a42e81ae3dfe086eb4e7190eb4c43c5c16bd8ed7247a2e6b5190d0803f",
+          "canonicalSha256": "827be362ed82871e2102dbb82bfa1e1abbabf8e8aae9e2a82c29c823d5f1f038"
+        },
+        "importUndo": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/retained-theme-conversion-cancel-apply-undo/import-upgrade-undo.v2.json",
+          "sha256": "e29f9bb9153e0cd4fe8d8dbc4d6f377f4587680ad8447e4f559f915f0598fca1",
+          "canonicalSha256": "0d2749a854d7902205b0a1589bea9d31724a52b2ce44eaf8e3f2a81dc069c9df"
+        },
+        "importRedo": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/retained-theme-conversion-cancel-apply-undo/import-upgrade-redo.v2.json",
+          "sha256": "fec827a42e81ae3dfe086eb4e7190eb4c43c5c16bd8ed7247a2e6b5190d0803f",
+          "canonicalSha256": "827be362ed82871e2102dbb82bfa1e1abbabf8e8aae9e2a82c29c823d5f1f038"
+        },
+        "themeCancel": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/retained-theme-conversion-cancel-apply-undo/theme-cancel.v2.json",
+          "sha256": "fec827a42e81ae3dfe086eb4e7190eb4c43c5c16bd8ed7247a2e6b5190d0803f",
+          "canonicalSha256": "827be362ed82871e2102dbb82bfa1e1abbabf8e8aae9e2a82c29c823d5f1f038"
+        },
+        "themeApply": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/retained-theme-conversion-cancel-apply-undo/theme-apply.v2.json",
+          "sha256": "8ec288dab31793a2bfe5ddaaf6dd85515e76701413ffd4c7050c18d74307a482",
+          "canonicalSha256": "47e5cd203ff0ab4581464af3227d681c9a3f3766e9355f483905870c4800b513"
+        },
+        "themeUndo": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/retained-theme-conversion-cancel-apply-undo/theme-undo.v2.json",
+          "sha256": "fec827a42e81ae3dfe086eb4e7190eb4c43c5c16bd8ed7247a2e6b5190d0803f",
+          "canonicalSha256": "827be362ed82871e2102dbb82bfa1e1abbabf8e8aae9e2a82c29c823d5f1f038"
+        }
+      },
+      "importHistory": {
+        "sourceCanonicalSha256": "0d2749a854d7902205b0a1589bea9d31724a52b2ce44eaf8e3f2a81dc069c9df",
+        "editableCanonicalSha256": "827be362ed82871e2102dbb82bfa1e1abbabf8e8aae9e2a82c29c823d5f1f038",
+        "undoCanonicalSha256": "0d2749a854d7902205b0a1589bea9d31724a52b2ce44eaf8e3f2a81dc069c9df",
+        "redoCanonicalSha256": "827be362ed82871e2102dbb82bfa1e1abbabf8e8aae9e2a82c29c823d5f1f038",
+        "upgradedKinds": [
+          "railPlatform",
+          "tiltElevator"
+        ],
+        "untouchedLegacyKinds": [
+          "windField",
+          "stabilityBridge"
+        ],
+        "preservedLinkCount": 1
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-theme-conversion-preview.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "legacy-alpine-adoption",
+      "status": "passed",
+      "checks": [
+        "Actual import changes only two retained moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.",
+        "Legacy Alpine retains 64×18 dimensions and no background after import, upgrade Undo/Redo and adoption Cancel. Explicit Apply adopts fixed 32×18 modules, preserves all in-bounds content, and one Undo restores the exact pre-adoption editable copy."
+      ],
+      "exports": {
+        "editableCopy": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/legacy-alpine-adoption/editable-copy.v2.json",
+          "sha256": "f14a7367537a2b750d9a63a38576a8f2910fe21497f156a301f3091f4db4edac",
+          "canonicalSha256": "35cb585bd2bf91a381f897fd5a6d9c8033e2312bd9b74153fcad1be28e6f4777"
+        },
+        "importUndo": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/legacy-alpine-adoption/import-upgrade-undo.v2.json",
+          "sha256": "195f459753e0ffef1500a9eea5df605356549c0c611150f72ea1db1f34b59407",
+          "canonicalSha256": "0d85c2a78c627a64eb887db7ab7fc3a4d245534ec2a8af29bcb4914a821ae084"
+        },
+        "importRedo": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/legacy-alpine-adoption/import-upgrade-redo.v2.json",
+          "sha256": "f14a7367537a2b750d9a63a38576a8f2910fe21497f156a301f3091f4db4edac",
+          "canonicalSha256": "35cb585bd2bf91a381f897fd5a6d9c8033e2312bd9b74153fcad1be28e6f4777"
+        },
+        "adoptionCancel": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/legacy-alpine-adoption/adoption-cancel.v2.json",
+          "sha256": "f14a7367537a2b750d9a63a38576a8f2910fe21497f156a301f3091f4db4edac",
+          "canonicalSha256": "35cb585bd2bf91a381f897fd5a6d9c8033e2312bd9b74153fcad1be28e6f4777"
+        },
+        "adoptionApply": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/legacy-alpine-adoption/adoption-apply.v2.json",
+          "sha256": "cf17a9c06cfbd8a920a4b103a7a2fc1e57bba3ffc3261c6e550220982715e1b1",
+          "canonicalSha256": "32ec8a8c9fc4194c7598d7dc27b9db5dae4f29fca8062947ce22df0d6c42d0d8"
+        },
+        "adoptionUndo": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/legacy-alpine-adoption/adoption-undo.v2.json",
+          "sha256": "f14a7367537a2b750d9a63a38576a8f2910fe21497f156a301f3091f4db4edac",
+          "canonicalSha256": "35cb585bd2bf91a381f897fd5a6d9c8033e2312bd9b74153fcad1be28e6f4777"
+        }
+      },
+      "importHistory": {
+        "sourceCanonicalSha256": "0d85c2a78c627a64eb887db7ab7fc3a4d245534ec2a8af29bcb4914a821ae084",
+        "editableCanonicalSha256": "35cb585bd2bf91a381f897fd5a6d9c8033e2312bd9b74153fcad1be28e6f4777",
+        "undoCanonicalSha256": "0d85c2a78c627a64eb887db7ab7fc3a4d245534ec2a8af29bcb4914a821ae084",
+        "redoCanonicalSha256": "35cb585bd2bf91a381f897fd5a6d9c8033e2312bd9b74153fcad1be28e6f4777",
+        "upgradedKinds": [
+          "railPlatform",
+          "tiltElevator"
+        ],
+        "untouchedLegacyKinds": [
+          "windField",
+          "stabilityBridge"
+        ],
+        "preservedLinkCount": 1
+      },
+      "imported": {
+        "dimensions": {
+          "width": 64,
+          "height": 18,
+          "tileSize": 32
+        },
+        "themeId": "alpine-storm",
+        "alpineBackground": null,
+        "entityKinds": [
+          "playerSpawn",
+          "goal",
+          "railPlatform",
+          "tiltElevator",
+          "windField",
+          "stabilityBridge"
+        ]
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-legacy-alpine-adoption-preview.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "scenario": "shared-mechanisms-glowworm-cave",
+      "status": "failed",
+      "checks": [
+        "All six components searched with scene icons, placed at current versions, dragged, configured, copied/pasted and undone through actual editor UI; both typed gate links authored."
+      ],
+      "components": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "exports": {
+        "authored": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-cave/authored-and-wired.v2.json",
+          "sha256": "30954f4f0b3de98095211a213f2655ffb213def7e98a07401b0a5aa3296fef6d",
+          "canonicalSha256": "87984ad8019076c136705f1503ddd16b6bd221fbcc2be0f047f4c22113d52b41"
+        },
+        "playable": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-cave/imported-playable.v2.json",
+          "sha256": "d1c6009357358e570244f50fe38e70d3d51bc9631e6a9b2acdeec2e32648834d",
+          "canonicalSha256": "4030e360b86c1938ad1145fffe8321ae573002417517f4bb65f197c5fdecf4b5"
+        }
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-cave-editor.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-cave-playable-editor.png"
+      ],
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'On this computer', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"primary-button\">On this computer</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-cave-failure.png",
+      "failureObservation": {
+        "camera": {
+          "x": 318.8515647336444,
+          "y": -391.29686692397183,
+          "scale": 0.4456024127413911
+        },
+        "canvasCaption": "THE STAGE32 × 64 tiles · 32 px",
+        "alerts": []
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "shared-mechanisms-glowworm-outdoor",
+      "status": "failed",
+      "checks": [
+        "All six components searched with scene icons, placed at current versions, dragged, configured, copied/pasted and undone through actual editor UI; both typed gate links authored."
+      ],
+      "components": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "exports": {
+        "authored": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-outdoor/authored-and-wired.v2.json",
+          "sha256": "6b3164b1d721f6a7bc8d8c51d42c5c88c3c657783d91cd10a63e5ffac92762d1",
+          "canonicalSha256": "a580a9cdffe68b6dee74bdacfcc8eede305730bd82e571987347c77fc569e9e3"
+        },
+        "playable": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-glowworm-outdoor/imported-playable.v2.json",
+          "sha256": "7593075ee25fec22beeb2bc7cc6222c68e8d38c1e3bac51d8c738945d56f84c5",
+          "canonicalSha256": "bbad299b5fa07187cc7a1689c0370ecd03e3cbf8843b6e916ebd889bccd3723e"
+        }
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-outdoor-editor.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-outdoor-playable-editor.png"
+      ],
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'On this computer', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"primary-button\">On this computer</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    28 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-outdoor-failure.png",
+      "failureObservation": {
+        "camera": {
+          "x": 318.8515647336444,
+          "y": -391.29686692397183,
+          "scale": 0.4456024127413911
+        },
+        "canvasCaption": "THE STAGE32 × 64 tiles · 32 px",
+        "alerts": []
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "shared-mechanisms-alpine-rain",
+      "status": "failed",
+      "checks": [
+        "All six components searched with scene icons, placed at current versions, dragged, configured, copied/pasted and undone through actual editor UI; both typed gate links authored."
+      ],
+      "components": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "exports": {
+        "authored": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-rain/authored-and-wired.v2.json",
+          "sha256": "e6fcdbecd6a668aa9017d3e1eaff1b4a50f4d2ac69fa3c601db47bec389ff3f3",
+          "canonicalSha256": "465b855ceb7a215cbf911fd28769eb4c36f4b31ba62b81e55d86375a7e2dfa1a"
+        },
+        "playable": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-rain/imported-playable.v2.json",
+          "sha256": "da4088eb720939dec6d0206044fa4adf11f252e5b926f9f2b318ff75b59bc308",
+          "canonicalSha256": "4423a8834966dbe4a285373ce7ca1b0a1c096644bbf562f9d846848d4692f0d6"
+        }
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-rain-editor.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-rain-playable-editor.png"
+      ],
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'On this computer', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"primary-button\">On this computer</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-rain-failure.png",
+      "failureObservation": {
+        "camera": {
+          "x": 318.8515647336444,
+          "y": -391.29686692397183,
+          "scale": 0.4456024127413911
+        },
+        "canvasCaption": "THE STAGE32 × 64 tiles · 32 px",
+        "alerts": []
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "shared-mechanisms-alpine-snow",
+      "status": "failed",
+      "checks": [
+        "All six components searched with scene icons, placed at current versions, dragged, configured, copied/pasted and undone through actual editor UI; both typed gate links authored."
+      ],
+      "components": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "exports": {
+        "authored": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-snow/authored-and-wired.v2.json",
+          "sha256": "0bf811081d3262813d41178edbb0f1613a3d3a2a25247f27ca2a318a1328d60f",
+          "canonicalSha256": "c4ee5a521c1b43f21b698464e4959f675d82240c49479b0984d081868bf0b459"
+        },
+        "playable": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-snow/imported-playable.v2.json",
+          "sha256": "6e50b52c76b915788f69b3ded3bee01fbe6df0e4561973d3debfa4bb63311b27",
+          "canonicalSha256": "6f889ed3bc98d0d6df5e1aa2e9edf2d2308bf122a9c643ff2d07a9b862399923"
+        }
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-snow-editor.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-snow-playable-editor.png"
+      ],
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'On this computer', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"primary-button\">On this computer</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-snow-failure.png",
+      "failureObservation": {
+        "camera": {
+          "x": 318.8515647336444,
+          "y": -391.29686692397183,
+          "scale": 0.4456024127413911
+        },
+        "canvasCaption": "THE STAGE32 × 64 tiles · 32 px",
+        "alerts": []
+      }
+    },
+    {
+      "browser": "chromium",
+      "scenario": "shared-mechanisms-alpine-storm",
+      "status": "failed",
+      "checks": [
+        "All six components searched with scene icons, placed at current versions, dragged, configured, copied/pasted and undone through actual editor UI; both typed gate links authored."
+      ],
+      "components": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "exports": {
+        "authored": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-storm/authored-and-wired.v2.json",
+          "sha256": "9f7f29711e433e5a148566766c393df9c9d38843ffe4047cdbee1772f745114f",
+          "canonicalSha256": "e3ddd87e8a570d796375f534eda862edb3bd793b6488d9ee4b24f1eb10f97766"
+        },
+        "playable": {
+          "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/compatibility/chromium/shared-mechanisms-alpine-storm/imported-playable.v2.json",
+          "sha256": "6f2bf921eb379b1ecbe4104177e92aac0be018297f50c6a5d32c91fd79bc13cd",
+          "canonicalSha256": "2be2f6476c17ef4a993b70e304385ca70e1ec7d285f51f6657b284d8275f371f"
+        }
+      },
+      "screenshots": [
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-storm-editor.png",
+        "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-storm-playable-editor.png"
+      ],
+      "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'On this computer', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"primary-button\">On this computer</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <button class=\"workshop-export\">Export JSON</button> from <details open=\"\" class=\"editor-action-group editor-action-file\">…</details> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "pageErrors": [],
+      "blockedRequests": [],
+      "failureScreenshot": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-storm-failure.png",
+      "failureObservation": {
+        "camera": {
+          "x": 318.8515647336444,
+          "y": -391.29686692397183,
+          "scale": 0.4456024127413911
+        },
+        "canvasCaption": "THE STAGE32 × 64 tiles · 32 px",
+        "alerts": []
+      }
+    }
+  ],
+  "sourceSha256": {
+    "apps/web/scripts/theme-authoring-browser-check.mjs": "f8ca998d35b660d6d0fe627889ee9db05b51dbab8a21997b56ecd1a8bad13c3b",
+    "apps/web/scripts/account-browser-fixture.mjs": "9ec433bcc2df0175f7898d7d13cb3259b53efa096db071acb3001e4ef1ab970f",
+    "apps/web/scripts/theme-preview-browser-checks.mjs": "0e99abda919bc1f994831e86dd88f6804763359f06f57bdd14ed5b7572ccbf31",
+    "apps/web/scripts/preview-browser-fixture.mjs": "ec05ac0ca681ceb38f8294354ef404c0ce4262ada7c4570829cfa9a1920e105a",
+    "apps/web/src/editor/Workshop.tsx": "8660b566a270b06f8d811d78053650b7b632015dcec963447a50cb5f3fb58098",
+    "apps/web/src/editor/authoring-policy.ts": "e4d4fda5aefb5ece974b14441a43ff37ca6715238eb3f14b47af70c70e37e0d6",
+    "apps/web/src/editor/core/editor-model.ts": "9e020c0fc1dabca5791ecde3dc8285f25d71aa4a817d76dc7d39a3e4eea67d0e",
+    "apps/web/src/editor/view/browser-draft.ts": "4123c86a4d5870e0f7f662f5d857ff2bc092d4368f8527ccbd8ffa611361f2ed",
+    "apps/web/src/editor/view/ThemeChangeDialog.tsx": "589b708423f7e83009cc4c58bc9410ee290b5a642b029edf77b0b0085256370c",
+    "apps/web/src/editor/view/ThemeFields.tsx": "41d0fa4fd46e4ab44d1a829fdedb3e4ffd3d06e120771613db7d0d0e178c7a47",
+    "apps/web/src/editor/view/MapThumbnail.tsx": "7018fe408c86babcaaafa7691044c495ccf9adadd81101029fc911bb4f98a107",
+    "apps/web/src/editor/view/static-map-preview.ts": "2a241e3d86594a3756f371b0cccb0809cfa013651b410cc6ef6a1aa80a028221",
+    "apps/web/src/editor/view/static-alpine-preview.ts": "b4d75589debf7d92c34ad8d0a080291bb24b95eb56a5c2d3c8d077e7a0196111",
+    "apps/web/src/editor/view/map-preview.css": "71819959fa8768fb4dc9584851b2441e7561cb56498cf66f1241ced80dc6f284",
+    "apps/web/src/editor/palette-usability.css": "2c07267b52bc5b46e24f1e0981c438b9d7ece09b1c2ef627789fda73fb8c5fa2",
+    "apps/web/src/projects/ProjectLibrary.tsx": "a1231c6030774a3c895d4c7e74b41a8e8127d17116ff878fda396f72d5639054",
+    "apps/web/src/projects/StageCard.tsx": "6c722f5b1fe3afc55b67ca1062bc20e7cb8efc3bc0b5287006f81f62e6ed1b26",
+    "apps/web/src/projects/saved-preview-cache.ts": "775fc09c82102b07d2477952b312c5a015efcb9d614f880d8c3635ad497e052a",
+    "apps/web/src/projects/library-previews.css": "e0ab4eabce4732c53270de3a830ce68a6d90ecd132cb4762adece0463cd6e96d",
+    "apps/web/src/editor/view/MapCanvas.tsx": "0e50429ee7fc6359f849d6da1865225b6c729d7fee76e3da6b024626a9ac3fe5",
+    "apps/web/src/editor/view/map-renderer.ts": "85aab65f0770c5efd189aef0b163d15321f234a763f5d7ab81f3b4a2089a7f1d",
+    "apps/web/src/editor/view/material-icons.tsx": "5562a2699ef764d7ff2a7257f2068f046e98e64c8e90fc73a10c5541c97d89a8",
+    "apps/web/src/art/themed-mechanisms.ts": "afe714558e5afccab70c92ffac9dda9082a736aae64be71263a60f1e2f579b95",
+    "apps/web/src/art/themed-mechanism-assets.ts": "3c7cafc5363ab44637b0e1207b144e03ac1346988112b7b139de7a9776411660",
+    "apps/web/src/art/gouache-pack.ts": "b72bef578e9d17ef9a1b694099084a69bf8d7997438cd0cdb87e9dbaeb09045d",
+    "apps/web/src/art/alpine-pack.ts": "2deaa3c8219b748b9adfe9cb7f95e9455e3ab9335fad67e3635b90e120c74746",
+    "apps/web/src/art/round-door-pack.ts": "6f2777c4ef8c417f455ebb4c891e93ce3479f1b6272abd03f027f9d3cadb3216",
+    "apps/web/src/desktop-playtest/gouache-renderer.ts": "ceae1494dc96b450aa7fce365999084b66d210421c8f139873b666436c1236d8",
+    "apps/web/src/desktop-playtest/alpine-renderer.ts": "b91504321f4adb97e617b5db9e0229fb51a3ec6b90d5e6c63338b34dc32de198",
+    "apps/web/src/desktop-playtest/round-door-renderer.ts": "199d6ab8c7baaa025d8b803055aac7244365e993f10432f38faa0ec2ba1c15f7",
+    "apps/web/src/desktop-playtest/desktop-playtest.css": "6468ace4066181fb8ba41d940d6200f3f3c82984b05df7f6e839d9c1aa1a6b1a",
+    "apps/web/public/desktop-playtest/runtime.js": "d386563412398ddff182f9d6a3a802c5f121849de6c08f11bb172c6daa737a5e",
+    "apps/web/public/art/glowworm/shared-mechanisms-v1.png": "1af3338e579c18bc7f5e47571da34ca3453096ddd755092511d7ef2b269deb6c",
+    "apps/web/public/art/glowworm/manifest.json": "dbad701f7483299e43c756692e7c32f465301b87999c247d8acb4930c45b21f8",
+    "apps/web/public/art/alpine/shared-mechanisms-v1.png": "14da5d47ba38c4023c2a0b30363535c3a97ffc3b2f38f6f6333960c7e665dd3c",
+    "apps/web/public/art/alpine/manifest.json": "eaeace508bdf9adb8cba9826ebdc0a310d701fbc2787c3e6ad42b616d43d0005",
+    "apps/web/public/art/round-door/shared-mechanisms-v1.png": "7e43770fd59939083c690a7bfffd27101efe65ab4e768482b98fcf821ceaaf2b",
+    "apps/web/public/art/round-door/manifest.json": "40a6ae9fb5850a95781bdabd1b042d2aeeea1016640cf3c159938ce0b49500c1",
+    "packages/contracts/fixtures/v2/theme-shared-mechanisms.json": "e47eb0c66702866fbe7724d68e6065dcb1cc6802083f0361d34f6eac5c01ce52",
+    "apps/web/src/art/alpine-modules.ts": "4eee627f0110bf222d5ecec3097d575f765ad51d2de9126be19fa7ad05ea1580",
+    "apps/web/src/art/cave-scene.ts": "44c2a4209b0bd507f673cbd5a228b1f0bdf7d2fa2e3e9fa579f3b7f6de2e310b",
+    "packages/contracts/src/level-v2.ts": "6457e1d934113ca6aceddcba139cc96a4e99994812ff5d3cc8d21ce921e09326",
+    "packages/contracts/src/catalogue.ts": "46f48a216a87d7757c571ac0ecee8845aebe5615d020b02189e57a5b1ca68687",
+    "packages/contracts/src/themes.ts": "39dcb9683f1059d9a8ab608be8ed848563500beb7eb9df87b0f5a479eb882e2c",
+    "packages/contracts/src/alpine-background.ts": "6c53c7f4f7c79677491c4ef1eb71358babbedd95969770a79050bf9026cf046d",
+    "packages/contracts/dist/level-v2.js": "aa07d4e11561e22b8eab9820f48a4664452c216390aaa40ef0e381aaf8b9e2b4",
+    "packages/contracts/dist/catalogue.js": "5d86adfcc0095726afa56c56f22912dfd325f89bcd9786396feca09a63e72a96",
+    "packages/contracts/dist/themes.js": "b0d24490c2688a0ba08c28ae1fc11912caa4de0a986663dd8d37a2497f02b366",
+    "packages/contracts/dist/alpine-background.js": "d372fa37f0b891b75ddf105368bba667f18d14bdcf1b6a77546352dcdbf8abed",
+    "docs/evidence/2026-09-08-editor/authored-map.v2.json": "4b02885afbf1dfa670d614f85d8b3729f976045c95bd6525a5a49003fc59ff06",
+    "apps/web/public/art/glowworm/hero-atlas-v1.png": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+    "apps/web/public/art/glowworm/npc-atlas-v2.png": "86e1cbe486dece70cecbfe63327bef33c7c70c1d726b0ea232ecd1cab7e19513",
+    "apps/web/public/art/glowworm/boat-atlas-v1.png": "64402c83118d5baf209b70dc273e6ede7e4179d21c7ae74bd0f7f0537d526399",
+    "apps/web/public/art/glowworm/terrain-atlas-v1.png": "c74f7232fd9fc824b5a594071c34602273a26d750c63aa17fb163c88d9333a54",
+    "apps/web/public/art/glowworm/mechanisms-atlas-v1.png": "3973554208d55d9104b13e679d8873e0579e4a6172b8662ee432dd3e1be29056",
+    "apps/web/public/art/glowworm/cave-props-atlas-v2.png": "95a1bfd5fb9f88b4d7b5b22aa5868d1ed0f4a12a7806828f51ad57fbc53e0f69",
+    "apps/web/public/art/glowworm/pasture-background-v1.png": "edb42aeb0419a1874ba3c354894decaa70c2f70908c44dd3e338057fb03c5a0d",
+    "apps/web/public/art/glowworm/cave-background-v1.png": "b1ef7f9f8fe38d2936a64bed406aaa4171b6a232fde08f25792e0fe733035766",
+    "apps/web/public/art/glowworm/hall-background-v1.png": "14fc713312a96b458921c29ce5828d54cbe754e14eb330fb818cce1bc4ca21ac",
+    "apps/web/public/art/glowworm/corridor-background-v1.png": "92358af9d07d2ff90587cf03ea32ff34b298bc5336c437ce416f5a9a9e0f93ca",
+    "apps/web/public/art/glowworm/exit-background-v1.png": "524bea43a6943897f04c7cc17a944233ba9e74462f4821b59b39c78cbedf035f",
+    "apps/web/public/art/glowworm/hero-walk-v2.png": "4f75d5a1327a3fb3b4a58c5c60c56a3e8f895863d35ba181a1616c282bbb912b",
+    "apps/web/public/art/glowworm/npc-motion-v3.png": "78e245c9edb1bc7195289ee57413d3a2ebbe425618bb0ace6f6fdf0a95d89945",
+    "apps/web/public/art/glowworm/npc-row-v3.png": "74895043fa26b4bf49a834209b1bd0cbd8ad1cf812b2423eb2ddcc89631f9a83",
+    "apps/web/public/art/glowworm/boat-v2.png": "4b0ce81a1760ea551c71f8de4f595e873b1efaf4b6f4e1ceca7aebc8b8f452c0",
+    "apps/web/public/art/glowworm/ceiling-pendant-v1.png": "7efa5974e69ea9dcbd9438c9111faa2d3bfb1a63a3c0c8c0c46dae59857c13c3",
+    "apps/web/public/art/glowworm/hero-walk-v4.png": "dd068ed0e39203086071a152a8cf000895fcab83df12b44b6e833ae95626ed2d",
+    "apps/web/public/art/glowworm/river-cove-v2.png": "ad5b290add965b27eb6379650d7974027a72a06d969812c13843eeb4a7e958de",
+    "apps/web/public/art/glowworm/ceiling-variants-v1.png": "1d1a71a825e2e1ab2bfc6eb7cd3d564f490d5be7baacf979c219651147f2f1cb",
+    "apps/web/public/art/glowworm/grass-surfaces-v3.png": "5d4cd29002d442b104a907c12e5bc6432340a727a617def99dece212f0a11d10",
+    "apps/web/public/art/glowworm/universal-components-v1.png": "b1de10248a05eb73a7c5ad1b3d77b7dd7fc1462858116a50d20ccbc67d9190f3",
+    "apps/web/public/art/glowworm/universal-flames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "apps/web/public/art/alpine/rain-mountains-v1.png": "8d314189fe658a360750002d0c9db81f40e69a532873548b2acac46669a91f18",
+    "apps/web/public/art/alpine/snow-mountains-v1.png": "299f0593247168aa013f12993397b0186ff383c7749be4bed1693135c4dca789",
+    "apps/web/public/art/alpine/alpine-rock-fill-v1.png": "17803fc9b47767526c2b2a4018e32e2eb98b8cf8920c4f6ce8bde461a10a2c3a",
+    "apps/web/public/art/alpine/rain-surfaces-v1.png": "620f454edcc8f064a45a00f02a4edaaebcf6b441cb2410374305901badbb583f",
+    "apps/web/public/art/alpine/snow-surfaces-v1.png": "1e0bbb3e240a9f22439d172e19edc637b0fd16030ea120380a6d9dadfa271318",
+    "apps/web/public/art/alpine/alpine-hazard-rock-v1.png": "d6e5c847992c699ae3498560fd0130ec9a371cf7b2612e5c242c3d9d57c0e8b3",
+    "apps/web/public/art/alpine/traveller-storm-birds-v1.png": "a1770bf133f9b92010d5a6ecda65df39d6e5ee43ceb70886a7e32bf953bfb39d",
+    "apps/web/public/art/alpine/traveller-ground-v3.png": "b1a0c32fd1e037217458c7f8516cd1720f5996aca795e1a0f171c340d8394784",
+    "apps/web/public/art/alpine/snow-slope-v1.png": "2bb56e85b3735d5fe016214c29d21a831f5a1e0d2d30318ecdb889ed3a6f22f5",
+    "apps/web/public/art/alpine/alpine-props-v2.png": "8d12d7ca30dd39dba78e3d57740d96737517d0eb5ea742bca928c7691f032555",
+    "apps/web/public/art/alpine/rain-props-v2.png": "ca12979208d6e89ff364d356f336a8c19de80f1a3cd0da14f174f7e8d12efd2e",
+    "apps/web/public/art/alpine/alpine-footholds-v2.png": "0628150747ba54ea0298c9102f65c434af30d748ef1bbbbc0c12c1e39c259c88",
+    "apps/web/public/art/alpine/alpine-boardwalk-v1.png": "08adce0c312197fb7752c3d566f8155a6e1204ab82017d21d74d353b3d58384b",
+    "apps/web/public/art/alpine/alpine-loose-rocks-v2.png": "124abb823b0a2ae93f2576366689f3c1df3a26be61a6e4ccd6fd9a27cfe42947",
+    "apps/web/public/art/alpine/alpine-crumble-frames-v1.png": "2244a982419097ae38b3abec09b991ddccbd7f4c2fe713a1cd9c659dcde33a5e",
+    "apps/web/public/art/alpine/alpine-snowball-v1.png": "d84bc31ab9110fbf5abd8eec80af89185d8f4dedf51526bf96c429bbb10d3867",
+    "apps/web/public/art/alpine/traveller-alpine-v1.png": "26b5cef7512bfe879832e0c4c640775a2936af873713995513495f52efcaf76a",
+    "apps/web/public/art/alpine/universal-components-v2.png": "b0c4051ae7e37665f8e44153a11f7a84082e6f0de4eb111e181204265bf4cc73",
+    "apps/web/public/art/alpine/universal-flames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "apps/web/public/art/round-door/hero-bare-v1.png": "d8d8bfbb6a5674ef7e752f95c99e6589e96907b575e6df6e23ae5aa20e47d7bc",
+    "apps/web/public/art/round-door/hero-cloak-v1.png": "15e176a42de0f1a2f5327e1debba7c8214707242c346f9b99567867dd06b8288",
+    "apps/web/public/art/round-door/mordor-distance-v1.png": "813976bc2986d13fe669d4b7c88248228ffc29688d5c76d46f933313c34ed294",
+    "apps/web/public/art/round-door/terrain-props-v1.png": "efefbaab94136e2bd9ad683ac209474570ea14672707e670899cbf83fa415748",
+    "apps/web/public/art/round-door/flame-frames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c",
+    "apps/web/public/art/round-door/hero-motion-v2.png": "b86cbe5a6cd7507b522bb8b00746c47d8583f3c0bb24644ca53201921e1d8885",
+    "apps/web/public/art/round-door/basalt-crumble-v2.png": "9bafc4e643fc4b5aa993562f41d32b76f2ffc9ce14d96cf60451d71d1f27f6f4",
+    "apps/web/public/art/round-door/volcanic-props-v2.png": "7f97191c598e45d35b409b655604de2b13e2cb3dac354bb11c6effd0be22dcac",
+    "apps/web/public/art/round-door/village-props-v2.png": "174f3d234632a6269cc60bae8416c687d891c5d7feeeea893d39af9e873394ee",
+    "apps/web/public/art/round-door/meadow-village-day-v2.png": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712",
+    "apps/web/public/art/round-door/orchard-fittings-v1.png": "5b968e231faed7b97909aa99f7d8f367abf14ed64f37a8f051ec51d6ca546efa",
+    "apps/web/public/art/round-door/rescue-gate-v1.png": "833c6a14739ffcb9d59d0856853ab59db07942e165f89980e2bbae5cea5269c9",
+    "apps/web/public/art/round-door/volcanic-spikes-v1.png": "504e6df02a137d0d8fe777335c51ec0823c6d13e16b34e09a5af2d6edca3c83b",
+    "apps/web/public/art/round-door/universal-components-v1.png": "23bbbb78835227fe6642980eec3b44d53747f4296d58122886fa581ea671e5a6",
+    "apps/web/public/art/round-door/universal-flames-v1.png": "d0fecfe3ca330a93b999cc326edfe10c794d30c418d82062c4519ce43e4c604c"
+  },
+  "fixtures": {
+    "retained": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/legacy-mechanisms.v2.json",
+      "sha256": "29da7e1c7c970e8151e622926b48561d0f1f37350f330744e51c0cf207b607ec",
+      "canonicalSha256": "0d2749a854d7902205b0a1589bea9d31724a52b2ce44eaf8e3f2a81dc069c9df",
+      "dimensions": {
+        "height": 18,
+        "tileSize": 32,
+        "width": 32
+      }
+    },
+    "alpine": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/legacy-alpine.v2.json",
+      "sha256": "39aaca61561cb9e880b4e3a89a5cc2e08c8e1758ca6f6e1f00d504c81dbd3b41",
+      "canonicalSha256": "0d85c2a78c627a64eb887db7ab7fc3a4d245534ec2a8af29bcb4914a821ae084",
+      "dimensions": {
+        "width": 64,
+        "height": 18,
+        "tileSize": 32
+      }
+    },
+    "glowworm-outdoor": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/glowworm-outdoor.v2.json",
+      "sha256": "7593075ee25fec22beeb2bc7cc6222c68e8d38c1e3bac51d8c738945d56f84c5",
+      "canonicalSha256": "bbad299b5fa07187cc7a1689c0370ecd03e3cbf8843b6e916ebd889bccd3723e",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "glowworm-cave": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/glowworm-cave.v2.json",
+      "sha256": "d1c6009357358e570244f50fe38e70d3d51bc9631e6a9b2acdeec2e32648834d",
+      "canonicalSha256": "4030e360b86c1938ad1145fffe8321ae573002417517f4bb65f197c5fdecf4b5",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "round-door-pastoral": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/round-door-pastoral.v2.json",
+      "sha256": "abd6a646141893537b3bd613e5c235c393f194862428da9e23608d6da0d8eef3",
+      "canonicalSha256": "e5b66b58c3344384346d8802bb86fd43f569be42d1f185b2a0847e548784bb54",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "round-door-volcanic": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/round-door-volcanic.v2.json",
+      "sha256": "25b199a565760308ab4f119b54ff2b45ea98808a61dd74e3844c10a923912335",
+      "canonicalSha256": "3216db898b49ace187d8cdd80c6ca0c80c0ef31516f10e4e02bda27991914a41",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-rain": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/alpine-rain.v2.json",
+      "sha256": "da4088eb720939dec6d0206044fa4adf11f252e5b926f9f2b318ff75b59bc308",
+      "canonicalSha256": "4423a8834966dbe4a285373ce7ca1b0a1c096644bbf562f9d846848d4692f0d6",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-snow": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/alpine-snow.v2.json",
+      "sha256": "6e50b52c76b915788f69b3ded3bee01fbe6df0e4561973d3debfa4bb63311b27",
+      "canonicalSha256": "6f889ed3bc98d0d6df5e1aa2e9edf2d2308bf122a9c643ff2d07a9b862399923",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-storm": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/alpine-storm.v2.json",
+      "sha256": "6f2bf921eb379b1ecbe4104177e92aac0be018297f50c6a5d32c91fd79bc13cd",
+      "canonicalSha256": "2be2f6476c17ef4a993b70e304385ca70e1ec7d285f51f6657b284d8275f371f",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    },
+    "alpine-cliff": {
+      "path": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/fixtures/alpine-cliff.v2.json",
+      "sha256": "038dea28065c6135e52eb5b8bcf4b884f0394ae6c19361cfe934309b00bb5596",
+      "canonicalSha256": "e4ef1ddbf6abcbbffb92e0fb55a0c1a65a22ebc35e7e7a75c8aba4dcf224731f",
+      "dimensions": {
+        "width": 32,
+        "height": 64,
+        "tileSize": 32
+      }
+    }
+  },
+  "viteOrigin": "http://127.0.0.1:60606",
+  "updatedAt": "2026-10-04T06:47:49.640Z",
+  "browsers": {
+    "chromium": {
+      "paletteCounts": {
+        "glowworm-gouache-v1": {
+          "count": 27,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Sound headlamp reach",
+            "Guiding light colony",
+            "Cave safety lamp",
+            "Tilt slide reach",
+            "Glowworm feeding thread",
+            "Cracking limestone ledge",
+            "Low limestone arch",
+            "Flame vent",
+            "Dangerous fall reach",
+            "Upward spikes",
+            "Downward spikes",
+            "Leftward spikes",
+            "Rightward spikes",
+            "Folding bridge",
+            "Prism bridge",
+            "Paper gate",
+            "Tilt rail",
+            "Folded wind",
+            "Steady light bridge",
+            "Compass bridge",
+            "Tilt elevator",
+            "Resonance stone",
+            "Rhythm lock"
+          ]
+        },
+        "alpine-gouache-v1": {
+          "count": 28,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Limestone slope",
+            "Sound headlamp reach",
+            "Climbable rock wall",
+            "Tilt slide reach",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Avalanche chute",
+            "Voice against the blizzard",
+            "Flame vent",
+            "Dangerous fall reach",
+            "Upward spikes",
+            "Downward spikes",
+            "Leftward spikes",
+            "Rightward spikes",
+            "Voice-set safety piton",
+            "Folding bridge",
+            "Prism bridge",
+            "Paper gate",
+            "Tilt rail",
+            "Folded wind",
+            "Steady light bridge",
+            "Compass bridge",
+            "Tilt elevator",
+            "Resonance stone",
+            "Rhythm lock"
+          ]
+        },
+        "round-door-gouache-v1": {
+          "count": 22,
+          "markers": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern"
+          ],
+          "excludedSearches": [
+            "Compass windmill",
+            "Quiet crystal"
+          ],
+          "names": [
+            "Traveller start",
+            "Exit light",
+            "Rest lantern",
+            "Tilt slide reach",
+            "Cracking limestone ledge",
+            "Falling rock reach",
+            "Flame vent",
+            "Dangerous fall reach",
+            "Upward spikes",
+            "Downward spikes",
+            "Leftward spikes",
+            "Rightward spikes",
+            "Paper gate",
+            "Folding bridge",
+            "Prism bridge",
+            "Tilt rail",
+            "Folded wind",
+            "Steady light bridge",
+            "Compass bridge",
+            "Tilt elevator",
+            "Resonance stone",
+            "Rhythm lock"
+          ]
+        }
+      },
+      "caveOutdoorPixelSamples": {
+        "cave": {
+          "camera": {
+            "x": 128.52777777777777,
+            "y": 32,
+            "scale": 0.8231879340277778
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              12,
+              26,
+              36
+            ],
+            [
+              5,
+              15,
+              22
+            ],
+            [
+              18,
+              40,
+              62
+            ],
+            [
+              9,
+              23,
+              37
+            ],
+            [
+              13,
+              31,
+              48
+            ]
+          ]
+        },
+        "outdoor": {
+          "camera": {
+            "x": 128.52777777777777,
+            "y": 32,
+            "scale": 0.8231879340277778
+          },
+          "ratio": 1,
+          "samples": [
+            [
+              245,
+              210,
+              152
+            ],
+            [
+              252,
+              230,
+              188
+            ],
+            [
+              160,
+              190,
+              213
+            ],
+            [
+              87,
+              108,
+              124
+            ],
+            [
+              243,
+              227,
+              206
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

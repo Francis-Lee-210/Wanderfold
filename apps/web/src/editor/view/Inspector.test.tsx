@@ -194,7 +194,7 @@ it('cancels with Escape from the picker and retains source focus, document and h
 })
 
 it('shows loop rejection before confirmation and invalidates pending picks after undo', () => {
-  const model = new EditorModel(blankSheet()), first = model.place('prismWheel', { x: 3, y: 6 }), second = model.place('prismWheel', { x: 9, y: 6 })
+  const model = new EditorModel(blankSheet()), first = model.place('rhythmLock', { x: 3, y: 6 }), second = model.place('rhythmLock', { x: 9, y: 6 })
   model.connect({ from: first, output: 'active', to: second, input: 'enabled' }); model.select([second])
   connectedInspector(model)
   fireEvent.click(screen.getByRole('button', { name: 'Connect to…' }))

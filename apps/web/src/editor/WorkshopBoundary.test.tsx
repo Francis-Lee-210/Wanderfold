@@ -6,6 +6,7 @@ import { BrowserDraft, blankSheet } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
 import { fitViewport, TILE } from './view/viewport'
 import { denseBoundaryMap } from './core/boundary-resize.fixtures'
+import { importLegacyPaint } from './core/web-test-documents'
 
 vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: () => null }))
 function open(document = blankSheet()) {
@@ -99,8 +100,8 @@ describe('staged boundary editing', () => {
     const model = open()
     act(() => {
       model.paint([{ x: 0, y: 0 }], { layer: 'terrain', value: 'solid' })
-      model.paint([{ x: 31, y: 17 }], { layer: 'back', value: 'cloud' })
-      model.paint([{ x: 1, y: 17 }], { layer: 'front', value: 'star' })
+      importLegacyPaint(model, [{ x: 31, y: 17 }], { layer: 'back', value: 'cloud' })
+      importLegacyPaint(model, [{ x: 1, y: 17 }], { layer: 'front', value: 'star' })
     })
     field('Boundary left', 2); field('Boundary top', 2); field('Map columns', 16); field('Map rows', 12)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
@@ -120,7 +121,9 @@ describe('staged boundary editing', () => {
   // The near-512 KiB fixture exercises full validation and rendering under parallel CI load.
   // Keep its byte-limit assertions intact while allowing more than the default five seconds.
   it('reports a stale preview that exceeds the byte budget after later content edits', () => {
-    const model = open(denseBoundaryMap(1236)); act(() => { model.undo() }) // Preserve the legacy byte-ceiling fixture by undoing its explicit authoring upgrade.
+    const dense = denseBoundaryMap(1236)
+    const model = open({ ...dense, assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-outdoor' })
+    act(() => { model.undo() }) // Preserve the byte-ceiling fixture by undoing its explicit moving-mechanism upgrade.
     field('Map columns', 1365)
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
     expect(screen.getByRole('button', { name: 'Apply resize' })).toBeEnabled()

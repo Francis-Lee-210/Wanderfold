@@ -51,8 +51,6 @@ export function gouacheEntity(ctx: CanvasRenderingContext2D, e: Pick<LevelEntity
     case 'playerSpawn':return gouacheSprite(ctx,'hero-0',x,y-10,30,42)
     case 'glowThread':
       ctx.strokeStyle='#68cec6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+16,y+Number(p.inset??0));ctx.lineTo(x+16,y+h-Number(p.clearance??0));ctx.stroke();return true
-    case 'sideCurrent':
-      gouacheSprite(ctx,'rock-mouth',x-30,y-25,45,70);gouacheSprite(ctx,'current',x,y,w,h);return true
     case 'crumblingLedge':return gouacheSprite(ctx,'cracked',x,y,w,28)
     case 'lowArch':return gouacheSprite(ctx,'cave-fill',x,y,w,h-20)
     case 'lightSwarm':return gouacheSprite(ctx,'larvae',x,y,36,28)

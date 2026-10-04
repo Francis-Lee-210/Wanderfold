@@ -32,7 +32,7 @@ export class SavedVersionsApi {
   private readonly api: Pick<LocalApi, 'request' | 'create' | 'get'>
   constructor(api: Pick<LocalApi, 'request' | 'create' | 'get'>) { this.api = api }
   async list(draftId: string, cursor?: string) {
-    const result = object(await this.api.request(`${path(draftId)}?limit=10${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`))
+    const result = object(await this.api.request(`${path(draftId)}?limit=10&excludeAssetPack=paper-theatre-v1${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`))
     if (!Array.isArray(result.versions) || result.versions.length > 10 || !(result.nextCursor === null || uuid(result.nextCursor))) throw new Error('Invalid Saved Versions page.')
     const versions = result.versions.map(row => summary(row, draftId))
     if (new Set(versions.map(row => row.id)).size !== versions.length || (result.nextCursor !== null && versions.at(-1)?.id !== result.nextCursor)) throw new Error('Invalid Saved Versions page identity.')

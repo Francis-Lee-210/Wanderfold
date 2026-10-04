@@ -1,13 +1,23 @@
 import { describe, expect, it, vi } from 'vitest'
-import { ALPINE_BACKGROUND, COMPONENT_KINDS, THEME_AUTHORING_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS, canonicalJson, parseLevelV2 } from '@journalocracy/contracts'
+import { ALPINE_BACKGROUND, CHANNELS, COMPONENTS, THEME_AUTHORING_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS, canonicalJson, componentDefaults, createLevelV2, parseLevelV2 } from '@journalocracy/contracts'
+import type { LevelEntity } from '@journalocracy/contracts'
 import { authoringComponents, blankThemeSheet, defaultThemeProfile } from '../authoring-policy'
 import { EditorModel } from './editor-model'
 import { analyzeResize, fitMapContent } from './resize-analysis'
 
+function legacyDocument(kind: 'quietCrystal' | 'rhythmLock' | 'lowArch') {
+  const document = blankThemeSheet(), definition = COMPONENTS[kind], source = definition.sources[0]
+  const entity: LevelEntity = { id: 'legacy-component', kind, definitionVersion: definition.version, x: 8, y: 8, width: definition.width[2], height: definition.height[2], rotation: 0, parameters: componentDefaults(kind), binding: source ? 'legacy-source' : null, activation: source ? { x: 6, y: 7, width: 3, height: 2 } : null, track: [] }
+  const back = [...document.decorations.back]; back[33] = 'star'
+  return parseLevelV2({ ...document, entities: [entity], channels: source ? [{ id: 'legacy-source', source, fallback: CHANNELS[source].fallback }] : [], decorations: { ...document.decorations, back } })
+}
+
 describe('theme authoring policy', () => {
-  it('uses one union per pack and leaves the Paper palette unchanged', () => {
+  it('uses one union per surviving pack and offers no Paper or Pixel placement', () => {
     expect(Object.values(THEME_AUTHORING_COMPONENTS).map(kinds => kinds.length)).toEqual([28, 29, 23])
-    expect(authoringComponents('paper-theatre-v1')).toEqual(COMPONENT_KINDS.filter(kind => !['compassBeacon', 'colourLens', 'shadowGate'].includes(kind)))
+    expect(authoringComponents('paper-theatre-v1')).toEqual([])
+    expect(authoringComponents('pixel-ruins-v1')).toEqual([])
+    expect(blankThemeSheet().assetPackId).toBe('glowworm-gouache-v1')
     for (const pack of Object.keys(THEME_AUTHORING_COMPONENTS) as (keyof typeof THEME_AUTHORING_COMPONENTS)[]) {
       const editor = new EditorModel(blankThemeSheet('Union', defaultThemeProfile(pack), { width: 32, height: 64, tileSize: 32 }))
       editor.paint([{ x: 8, y: 63 }], { layer: 'terrain', value: 'solid' })
@@ -31,9 +41,9 @@ describe('theme authoring policy', () => {
   })
 
   it('rejects mixed clipboard entities and old decorations atomically before allocating IDs', () => {
-    const source = new EditorModel(blankThemeSheet())
-    source.place('checkpoint', { x: 2, y: 8 }); source.place('quietCrystal', { x: 8, y: 8 })
-    source.paint([{ x: 1, y: 1 }], { layer: 'back', value: 'star' })
+    // Read historical data directly; the retired component cannot be placed.
+    const legacy = legacyDocument('quietCrystal')
+    const source = new EditorModel({ ...legacy, entities: [...legacy.entities, { id: 'legacy-checkpoint', kind: 'checkpoint', definitionVersion: 1, x: 2, y: 8, width: 1, height: 1, rotation: 0, parameters: {}, binding: null, activation: null, track: [] }] })
     const ids = vi.fn(() => 'allocated')
     const target = new EditorModel(blankThemeSheet('Cave', defaultThemeProfile('glowworm-gouache-v1')), ids)
     target.setTitle('Has redo'); target.undo()
@@ -45,36 +55,44 @@ describe('theme authoring policy', () => {
   })
 
   it('blocks every decoration painting entry while allowing old content to be edited and cleared', () => {
-    const source = new EditorModel(blankThemeSheet())
-    const id = source.place('quietCrystal', { x: 8, y: 8 })
-    source.paint([{ x: 1, y: 1 }], { layer: 'front', value: 'gear' })
-    const legacy = parseLevelV2({ ...source.getSnapshot().document, assetPackId: 'round-door-gouache-v1', themeId: 'round-door-pastoral' })
+    const document = legacyDocument('rhythmLock'), id = document.entities[0].id
+    const front = [...document.decorations.front]; front[33] = 'gear'
+    const legacy = parseLevelV2({ ...document, assetPackId: 'round-door-gouache-v1', themeId: 'round-door-pastoral', decorations: { ...document.decorations, front } })
     const target = new EditorModel(legacy)
     const before = target.getSnapshot()
     expect(() => target.paint([{ x: 0, y: 0 }], { layer: 'back', value: 'cloud' })).toThrow(/no new Paper decorations/)
     expect(() => target.paintRectangle({ x: 0, y: 0, width: 2, height: 2 }, { layer: 'front', value: 'gear' })).toThrow(/no new Paper decorations/)
     expect(() => target.fill({ x: 0, y: 0 }, { layer: 'back', value: 'star' })).toThrow(/no new Paper decorations/)
     expect(target.getSnapshot()).toBe(before)
-    target.move([id], 1, 0); target.parameters(id, { threshold: 30 }); target.undo(); target.undo()
+    target.move([id], 1, 0); target.parameters(id, { beats: 4 }); target.undo(); target.undo()
     expect(target.getSnapshot().document).toEqual(legacy)
     target.fill({ x: 1, y: 1 }, { layer: 'front', value: 'none' })
     expect(target.getSnapshot().document.decorations.front[33]).toBe('none')
     target.undo(); target.remove([id]); target.undo()
     expect(target.getSnapshot().document).toEqual(legacy)
   })
+
+  it('rejects Paper imports and unavailable non-Paper documents without changing history or redo', () => {
+    const editor = new EditorModel(blankThemeSheet())
+    editor.setTitle('Redo'); editor.undo(); const before = editor.getSnapshot()
+    expect(() => editor.replace(createLevelV2())).toThrow(/available only on Mobile/)
+    expect(() => editor.replace(legacyDocument('quietCrystal'))).toThrow(/components available only on Mobile/)
+    expect(() => editor.setAssetPack('paper-theatre-v1')).toThrow(/available only on Mobile/)
+    expect(() => editor.previewThemeChange({ assetPackId: 'paper-theatre-v1' })).toThrow(/available only on Mobile/)
+    expect(editor.getSnapshot()).toBe(before); expect(editor.redo()).toBe(true)
+  })
 })
 
 describe('atomic theme conversion and Alpine compatibility', () => {
   it('previews retained components and paint loss without changes, then applies as one undo', () => {
-    const editor = new EditorModel(blankThemeSheet())
-    editor.resize(64, 18); editor.place('quietCrystal', { x: 8, y: 8 })
+    const editor = new EditorModel(legacyDocument('lowArch'))
+    editor.resize(64, 18)
     editor.paint([{ x: 40, y: 1 }], { layer: 'terrain', value: 'solid' })
-    editor.paint([{ x: 1, y: 1 }], { layer: 'back', value: 'star' })
     const before = editor.getSnapshot()
     const preview = editor.previewThemeChange(defaultThemeProfile('alpine-gouache-v1'))
     expect(editor.getSnapshot()).toBe(before)
     expect(preview.resize).toMatchObject({ width: 32, height: 18, cropped: { terrain: 1, back: 0, front: 0 }, blockerCount: 0 })
-    expect(preview.retainedComponents.map(entity => entity.kind)).toEqual(['quietCrystal'])
+    expect(preview.retainedComponents.map(entity => entity.kind)).toEqual(['lowArch'])
     expect(preview.retainedDecorationCells).toBe(1)
     editor.applyThemeChange(preview)
     expect(editor.getSnapshot().revision).toBe(before.revision + 1)
@@ -100,7 +118,7 @@ describe('atomic theme conversion and Alpine compatibility', () => {
   })
 
   it.each([[false, 1], [true, 1], [false, 2], [true, 2]] as const)('rebases a newly supported legacy spike during theme conversion (embedded=%s, version=%s) in one Undo edit', (embedded, definitionVersion) => {
-    const original = blankThemeSheet('Legacy spike', defaultThemeProfile('paper-theatre-v1'), { width: 64, height: 24, tileSize: 32 })
+    const original = blankThemeSheet('Legacy spike', defaultThemeProfile('glowworm-gouache-v1'), { width: 64, height: 24, tileSize: 32 })
     const terrain = [...original.terrain]
     if (embedded) terrain[10 * 64 + 12] = 'solid'
     const editor = new EditorModel({ ...original, terrain, entities: [{ id: 'legacy-spike', kind: 'spikeUp', definitionVersion, x: 12, y: 10, width: 1, height: 1, rotation: 0, parameters: {}, binding: null, activation: null, track: [] }] })

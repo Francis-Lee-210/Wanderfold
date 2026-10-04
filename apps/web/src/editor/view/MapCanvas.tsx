@@ -12,8 +12,10 @@ import type { ResizeAnalysis, ResizeTarget } from '../core/resize-analysis'
 import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
 import { fitViewport, gridPoint, zoomViewport, OVERVIEW_ZOOM } from './viewport'
 import type { SurfaceSize, Viewport } from './viewport'
-import { renderPaperMap } from './paper-renderer'
-import type { ConnectionOverlay } from './paper-renderer'
+import { renderMap } from './map-renderer'
+import { drawUnavailableAppearance } from '../../art/unavailable-art'
+import './map-artwork-feedback.css'
+import type { ConnectionOverlay } from './map-renderer'
 import { BoundaryHandles } from './BoundaryHandles'
 import { EntityHandles } from './EntityHandles'
 import { loadGouachePack } from '../../art/gouache-pack'
@@ -55,18 +57,23 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
   const [geometryPreview, setGeometryPreview] = useState<EntityGeometryPreview | null>(null)
   const selectedEntity = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0]) : undefined
   const [artRevision, setArtRevision] = useState(0)
+  const [artAttempt, setArtAttempt] = useState(0)
+  const [failedArtworkKey, setFailedArtworkKey] = useState<string | null>(null)
   const artworkKey = sharedMechanismRoles(snapshot.document, false, [
     ...(tool === 'place' ? [component] : []), ...(paletteDrag ? [paletteDrag.kind] : []),
     ...(tool === 'paste' && clipboard ? clipboard.entities.map(entity => entity.kind) : []),
   ]).join('|')
+  const loadKey = `${snapshot.document.assetPackId}:${artworkKey}`
+  const artworkFailed = failedArtworkKey === loadKey
   useEffect(() => subscribeAlpineModules(error => { if (error) report(error.message); else setArtRevision(value => value + 1) }), [report])
   useEffect(() => {
+    if (!canvas.current?.getContext('2d')) return
     if (!['glowworm-gouache-v1','alpine-gouache-v1','round-door-gouache-v1'].includes(snapshot.document.assetPackId)) return
     let alive = true
     const roles = artworkKey ? artworkKey.split('|') : []
-    void (snapshot.document.assetPackId === 'round-door-gouache-v1' ? loadRoundDoorPack(roles) : snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack(roles) : loadGouachePack(roles)).then(() => { if (alive) setArtRevision(v => v + 1) }).catch(() => { if (alive) report('Gouache artwork could not load. Reload to retry.') })
+    void (snapshot.document.assetPackId === 'round-door-gouache-v1' ? loadRoundDoorPack(roles) : snapshot.document.assetPackId === 'alpine-gouache-v1' ? loadAlpinePack(roles) : loadGouachePack(roles)).then(() => { if (alive) { setFailedArtworkKey(null); setArtRevision(v => v + 1) } }).catch(() => { if (alive) setFailedArtworkKey(loadKey) })
     return () => { alive = false }
-  }, [snapshot.document.assetPackId, artworkKey, report])
+  }, [snapshot.document.assetPackId, artworkKey, loadKey, artAttempt])
   const dragRef = useRef(paletteDrag)
   useEffect(() => { dragRef.current = paletteDrag }, [paletteDrag])
   const view = manualView ?? fitViewport(size, snapshot.document.dimensions.width, snapshot.document.dimensions.height)
@@ -146,7 +153,8 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
     if (gesture?.tool === 'line') points = gridLine(gesture.start, gesture.last)
     if (gesture?.tool === 'rectangle') points = rectangleCells(gridRectangle(gesture.start, gesture.last))
     const activation = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0])?.activation : null
-    renderPaperMap(ctx, size, view, snapshot.document, { ...layers, selectedIds: snapshot.selectedIds, hover: paletteDrag ? null : hover, region: selected,
+    if (artworkFailed) drawUnavailableAppearance(ctx, size, 'Artwork unavailable · use Retry artwork')
+    else renderMap(ctx, size, view, snapshot.document, { ...layers, selectedIds: snapshot.selectedIds, hover: paletteDrag ? null : hover, region: selected,
       points, connection, placement: dragPreview?.entity ? { entity: dragPreview.entity, valid: dragPreview.valid } : clickPreview?.entity ? { entity: clickPreview.entity, valid: clickPreview.valid } : null,
       activationPlacement: tool === 'activation' && hover && activation ? { ...activation, ...hover } : null,
       move: geometryPreview?.entity && selectedEntity ? { ids: [selectedEntity.id], dx: 0, dy: 0, entities: [geometryPreview.entity], valid: geometryPreview.valid } : gesture?.moveIds.length && movePreview ? { ids: gesture.moveIds, dx: gesture.last.x - gesture.start.x, dy: gesture.last.y - gesture.start.y, entities: movePreview.valid ? movePreview.entities : undefined, valid: movePreview.valid } : undefined })
@@ -184,7 +192,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
       }
       ctx.restore()
     }
-  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview, movePreview, artRevision, geometryPreview, selectedEntity, connection])
+  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview, movePreview, artRevision, artworkFailed, geometryPreview, selectedEntity, connection])
   useEffect(() => {
     const node = canvas.current
     if (!node) return
@@ -281,6 +289,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
       onPointerDown={down} onPointerMove={move} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)} onPointerLeave={() => { if (!active.current) setHover(null) }} />
     {boundaryEditing && onResizeTarget && onCancelResize && <BoundaryHandles target={resizePreview ?? { originX: 0, originY: 0, ...snapshot.document.dimensions }} view={view} hasPreview={!!resizePreview} revision={snapshot.revision} onTarget={onResizeTarget} onCancel={onCancelResize} onApply={onApplyResize} onActive={freezeGeometryView} fixedWidth={!!snapshot.document.alpineBackground} />}
     {!connection && !boundaryEditing && !paletteDrag && !gesture && tool === 'select' && selectedEntity && <EntityHandles key={selectedEntity.id} entity={selectedEntity} revision={snapshot.revision} view={view} model={model} onPreview={setGeometryPreview} onActive={freezeGeometryView} report={report} />}
+    {artworkFailed && <div className="map-artwork-feedback" role="alert"><span>Artwork unavailable.</span><button type="button" onClick={() => setArtAttempt(value => value + 1)}>Retry artwork</button></div>}
     <div className="canvas-caption"><span>THE STAGE</span><span>{snapshot.document.dimensions.width} × {snapshot.document.dimensions.height} tiles · 32 px</span></div>
     {connection && <div className="connection-canvas-caption" role="status">{connection.valid === false ? 'Connection blocked · review the reason in Details.' : connection.targetId ? 'Destination selected · confirm the connection in Details.' : 'Choose a dashed destination on the map or in Details. Escape cancels.'}</div>}
     {boundaryEditing && <div className="resize-canvas-actions" aria-label="Map resize preview"><span>{resizePreview ? `${resizePreview.width} × ${resizePreview.height} tiles${resizePreview.blockerCount ? ` · ${resizePreview.blockerCount} blocked` : ''}` : 'Drag an edge or corner to change map size'}</span><button className="primary-button" disabled={!resizePreview || (!!resizePreview.blockerCount && (resizePreview.sourceRevision === undefined || resizePreview.sourceRevision === snapshot.revision))} onClick={onApplyResize}>Apply</button><button onClick={onCancelResize}>Cancel</button>{resizeError && <span role="alert">{resizeError}</span>}{!!resizePreview?.blockers.length && <span role="alert">{resizePreview.blockers[0].label} at ({resizePreview.blockers[0].location.x}, {resizePreview.blockers[0].location.y}): {resizePreview.blockers[0].reason}</span>}</div>}

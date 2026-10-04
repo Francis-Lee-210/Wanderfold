@@ -1,0 +1,690 @@
+{
+  "capturedAt": "2026-10-04T09:19:52.212381+00:00",
+  "boundary": "Raw local screenshots from the first core phase on fca6c22; these do not prove final3ee278f avatar integration. Current-source smoke belongs to the parent. The retirement attempt was incomplete and interrupted.",
+  "count": 67,
+  "bytes": 19818137,
+  "shortlist": [
+    {
+      "path": "retirement/chromium-paper-editor.png",
+      "caption": "Historical fca6c22: direct Paper map link is blocked before map UI mounts; original map and Saved Versions preserved.",
+      "visuallyInspected": true
+    },
+    {
+      "path": "ui-polish/after-desktop-playtest-chromium.png",
+      "caption": "Historical fca6c22: retained Glowworm outdoor desktop player renders through the compiled shared Dart runtime. Paused player state is visible.",
+      "visuallyInspected": true
+    }
+  ],
+  "captures": [
+    {
+      "path": "retirement/chromium-alpine-rain-failed.png",
+      "sha256": "83c88316eadc9728bff8366b74395f1076493715f2ae993ba481efc1aa33a295",
+      "bytes": 678402,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-alpine-snow-failed.png",
+      "sha256": "8bc9e2fcae534944b095adbf053abe363e46a47c802aaf696a3f3925764990ea",
+      "bytes": 700123,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-glowworm-cave-failed.png",
+      "sha256": "b72d6a2f7844fe4a1bd8e9c54340534aac9e085b6df4a206d756e33c6bc35b51",
+      "bytes": 598193,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-glowworm-outdoor-failed.png",
+      "sha256": "ddbaea30cffffcba2c7004a6b6b49029e10d5fd09619739066eee159121cb0d7",
+      "bytes": 729565,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-missing-art-retry-failed.png",
+      "sha256": "064af3f1cebf8bd4199fa4db8133ceb7d7f02400e716af840851a0c1121f23e2",
+      "bytes": 123972,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-paper-admin.png",
+      "sha256": "95afbed421342ba4f6e2ef08d9ece0ee37651391ab07741922af6654d61f91b1",
+      "bytes": 58183,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-paper-editor.png",
+      "sha256": "55e7ed306fef8bcae88615d03cd3c9bfda39a886fb7916145ee98944042b247c",
+      "bytes": 47909,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": true
+    },
+    {
+      "path": "retirement/chromium-paper-import-and-recovery-failed.png",
+      "sha256": "5bcd5d3d7a5b72be3752796347c4cf45478865852a4a89390ea4b155e262960c",
+      "bytes": 986086,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-paper-public.png",
+      "sha256": "98cc1f3d5f4812c1a4ba890fb15cdcd8f7701e12033aec9c22d14139b2e208bb",
+      "bytes": 58183,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-round-door-pastoral-failed.png",
+      "sha256": "8468d207b2f1b150b15b167a9ef5992d18c8ed86ef1b5ce48c021d0715972f4a",
+      "bytes": 789091,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-round-door-volcanic-failed.png",
+      "sha256": "c1644776748995971fbfc757b081b0ff8dacc2c9b5a221d8aadfc44e6b6eed5a",
+      "bytes": 664999,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "retirement/chromium-saved-paper-preview-restore-block-failed.png",
+      "sha256": "968321576e23f194f629c08ee03282d161cec9eaa1b038a9d6864cc97ad94abb",
+      "bytes": 986095,
+      "width": 1440,
+      "height": 1000,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Interrupted retirement diagnostic",
+      "shortlisted": false
+    },
+    {
+      "path": "routing/chromium-community.png",
+      "sha256": "b0fce3156c86192685756fe54bfcce6bab14757862fbe5fbf5c29ca471640406",
+      "bytes": 85600,
+      "width": 1440,
+      "height": 1150,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "routing/chromium-late-sign-out.png",
+      "sha256": "cd1c7164606084e81ce43e1fa9e072b79c6c86d748a6c6fecfd0c3fd06db77ea",
+      "bytes": 310539,
+      "width": 1440,
+      "height": 2405,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "routing/chromium-public-profile.png",
+      "sha256": "27bdf413a0ebb9a1a7f14fcd93b4f742ee8d9bdca162a2fbc7efa79be31cd2ad",
+      "bytes": 84638,
+      "width": 1440,
+      "height": 1104,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "routing/webkit-community.png",
+      "sha256": "e77d15d6b472a73afc401bd7c287ee684ddde9372faf507db2ab8cd8df71d52f",
+      "bytes": 117922,
+      "width": 1440,
+      "height": 1152,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "routing/webkit-late-sign-out.png",
+      "sha256": "e67e2df1d1b06342f94bdab492cc2f1745ca6fba5bae853b618cf1e98efe947a",
+      "bytes": 380112,
+      "width": 1440,
+      "height": 2405,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "routing/webkit-public-profile.png",
+      "sha256": "874a1726db06eacb7d9837205a708fcb39d81bf91bcb70a36fc32a2fb69d67a7",
+      "bytes": 114820,
+      "width": 1440,
+      "height": 1106,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "project-navigation/authoring-checks-with-selection-chromium.png",
+      "sha256": "f86be187935968ae56e4b1a0e300f22df1e6efd439e01a51a658fe0f9eae34a4",
+      "bytes": 779405,
+      "width": 1440,
+      "height": 900,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "project-navigation/guarded-navigation-chromium.png",
+      "sha256": "2921224ab95140612c887191128d458357ab0ccc562f5b448dd7dd2bea180d19",
+      "bytes": 774659,
+      "width": 1440,
+      "height": 900,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "project-navigation/project-link-chromium.png",
+      "sha256": "31467cd512d8ae9aa9fef9e786dcb99bedf28f9ff4892419976ff28b1b5ea775",
+      "bytes": 782618,
+      "width": 1440,
+      "height": 900,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "project-navigation/title-check-chromium.png",
+      "sha256": "14fdaf06c084828c550306bc09a887d8a8e5efa9ef764a359195f2accac2cbd5",
+      "bytes": 781048,
+      "width": 1440,
+      "height": 900,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-account-chromium.png",
+      "sha256": "62b5930068d172746690ce098564541a47af655c0966f488ba799f74615635de",
+      "bytes": 79520,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-account-webkit.png",
+      "sha256": "4af85dc84ec684ae494a80007f1bae3e7fa1456e763d5578e333cdd2def0c39f",
+      "bytes": 97282,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-community-chromium.png",
+      "sha256": "225d0e3148732829a6c13e9bf961cca986ffe9510f9b349ab42110705645df6a",
+      "bytes": 65788,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-community-webkit.png",
+      "sha256": "8bbc84eb9c2445d3d79b20508fae1819630ce874d232a26b2e626f53dbfc2a4b",
+      "bytes": 85028,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-desktop-playtest-chromium.png",
+      "sha256": "54433ca4a542d5bdcd8f9c85fa73311f5ca076e075f744e0d9a0a00b862d03ea",
+      "bytes": 882927,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": true
+    },
+    {
+      "path": "ui-polish/after-desktop-playtest-webkit.png",
+      "sha256": "ea0effafc934c7d0ed9213acbe72101d63a107092f30e9cf39cc3a0a67aba1de",
+      "bytes": 1122103,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-1024x768.png",
+      "sha256": "076a1d6f4b079c2c70ea2586c47af6e72ef810a3d7f9052765e44edb33de896f",
+      "bytes": 414487,
+      "width": 1024,
+      "height": 768,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-1099x768.png",
+      "sha256": "6a08a61e0ed9081d0f8f31612febbda52ebd216ff706b1473cf9dc4bd1d2bedf",
+      "bytes": 416930,
+      "width": 1099,
+      "height": 768,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-1100x768.png",
+      "sha256": "5210529af8b8641ce1c4e92c356ddc27da5bee813be308ac9dbac8c7f8c5af7f",
+      "bytes": 417022,
+      "width": 1100,
+      "height": 768,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-1280x720.png",
+      "sha256": "efe9f20b28f8b879e3471a519c215a5933a709d1c17236f90bfb11bcae78a323",
+      "bytes": 362809,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-1440x900.png",
+      "sha256": "d154b35f6fa6539357deb5e623f3c7802ec43321befdf0ee33e3820b9b7c5792",
+      "bytes": 766549,
+      "width": 1440,
+      "height": 900,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-360x780.png",
+      "sha256": "a2f78324c02e4e85a639f070caae34b3763ce13b8832f74cbe16a7d226b2a113",
+      "bytes": 54450,
+      "width": 360,
+      "height": 780,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-390x844.png",
+      "sha256": "e58aec99d2a0cf7e134558dd02c98b050411b13d6ca1e1a6c18b391649938cea",
+      "bytes": 53489,
+      "width": 390,
+      "height": 844,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-899x600.png",
+      "sha256": "fc16078066a9745a6d493a0bb8fc0198ae9397c5dc4397ad65f4ce47864ea862",
+      "bytes": 61628,
+      "width": 899,
+      "height": 600,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-900x600.png",
+      "sha256": "59e4cd6c09852071397cf65e27267da260001a9f6f00245fc2444bd2c19e79d2",
+      "bytes": 146177,
+      "width": 900,
+      "height": 600,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-chromium.png",
+      "sha256": "2e1aea73154a3d46365d3358ea5f1e1fbd4dd9165bf88961f9ff811de320c13d",
+      "bytes": 112446,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-editor-webkit.png",
+      "sha256": "b3ce7e8ed7aca4ded648ec559ad6c7e8e9861f04dee199ede2810aeae0c4deb2",
+      "bytes": 139301,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-learn-mobile-chromium.png",
+      "sha256": "f2cf2cf16b10f438d753377f7f167d6e2b2fdd1165c927cc939cda36e6c6b253",
+      "bytes": 56286,
+      "width": 390,
+      "height": 844,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-learn-mobile-webkit.png",
+      "sha256": "08d6b86d12d6c51bcb8b87a4a9e9e2076785d6c082c2770d8c898ea03ab0c37e",
+      "bytes": 66953,
+      "width": 390,
+      "height": 844,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-library-chromium.png",
+      "sha256": "cca3a75cb9196eb753c92dfd80856d6a6999fecfa4899db8f1cc49149871efce",
+      "bytes": 73609,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-library-webkit.png",
+      "sha256": "1484e23ed904c44a4198fe9e0735830357105e2651c672688af06b8db126959d",
+      "bytes": 90384,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-moderation-chromium.png",
+      "sha256": "b0c61221d6125b3cd99338600139bd19f2dd616559e6f4670697b8edde55e30c",
+      "bytes": 68705,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-moderation-webkit.png",
+      "sha256": "4bbf145390c2c0daaae631d6c525790e5198ad47c5c80a7f1edec5dc1c2e8729",
+      "bytes": 85727,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-phone-chromium.png",
+      "sha256": "0f0270632fe3498503f0fe6de18effeca50a0ec63752f178ab12190e4652e756",
+      "bytes": 201972,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-phone-result-chromium.png",
+      "sha256": "6f2cc7c3b9b64e8d65583a4a09f92e472a646b8bdd96c3f82d1e04412f60942b",
+      "bytes": 124747,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-phone-result-webkit.png",
+      "sha256": "6637921d0da4e666c684d348c2e061f9c82e3c94ee1d3804b0e193efa53e27ef",
+      "bytes": 156628,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-phone-save-and-continue-chromium.png",
+      "sha256": "ac59059827f906ede32b6d2fb19f4fe8f571be6dfb440da4af8f9970b86ed158",
+      "bytes": 74727,
+      "width": 900,
+      "height": 600,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-phone-save-and-continue-webkit.png",
+      "sha256": "f7da81c1a80340f64d1b164adf3704003ad8e6eec3a8aa013a928a2da9fadd9c",
+      "bytes": 92131,
+      "width": 900,
+      "height": 600,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-phone-webkit.png",
+      "sha256": "af09fdea3fd253ff90ad303afd359dbddd1953c51f581a53441775557f79ce49",
+      "bytes": 250220,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-publish-chromium.png",
+      "sha256": "24206be1e96df14c76fa265fac61957951b5e7f2410f12182c55df25ccfd864f",
+      "bytes": 100547,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-publish-prerequisite-chromium.png",
+      "sha256": "1b09e6704cef56022b103e8ce7f2381cf04b8bf37b981763f6d398da31e36342",
+      "bytes": 55354,
+      "width": 900,
+      "height": 600,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-publish-prerequisite-webkit.png",
+      "sha256": "7b55421d867b95b304435f55abf6dc9e1e2e6fa5142805b1a470d1d1b32b5cf8",
+      "bytes": 71173,
+      "width": 900,
+      "height": 600,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-publish-webkit.png",
+      "sha256": "36c5f9a90babd0e65c71e1e8b12adce27df50b3cd10df596d013af6ec0a456db",
+      "bytes": 129252,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-review-chromium.png",
+      "sha256": "d1d0e2ce53fc7b9b569e546778f4e6036396e6acba8fabbeb5ff9293b6676aaf",
+      "bytes": 56523,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-review-webkit.png",
+      "sha256": "4e68055e82d31e7ccbf14a59032e9c59bd7d6db5370c2b8ff3b82af8fd591b51",
+      "bytes": 74069,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-signin-desktop-chromium.png",
+      "sha256": "d12123e53d5a84fe9f199c5df20d0090c0763aaf28acce7103378fb5e89354fb",
+      "bytes": 150267,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-signin-desktop-webkit.png",
+      "sha256": "f3db2f99aa3cc1ac36596096b9cba8ddd7de841995d8ee4fa4c880226788cd98",
+      "bytes": 188334,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-signin-mobile-chromium.png",
+      "sha256": "1576015b06d76bc7fbea17e4410c3e34a6d1dcbcc9ab2e5d85de457dc6049785",
+      "bytes": 56292,
+      "width": 360,
+      "height": 780,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-signin-mobile-webkit.png",
+      "sha256": "62759df7c0c2936865fa865819c0a04ec5cedf217de36e7c4c8fae029832548d",
+      "bytes": 65369,
+      "width": 360,
+      "height": 780,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-stage-detail-chromium.png",
+      "sha256": "c066058dcdfa19989bd228c677aa109e39d03c550a9e815fd38e35000e0fd744",
+      "bytes": 53333,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-stage-detail-webkit.png",
+      "sha256": "c9309df0a74f4e8e898452e7dcc8c6be09026b9036b8a5f7e577d6b8f6f37211",
+      "bytes": 72241,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-versions-chromium.png",
+      "sha256": "bbd3a98feb42310ea1f29f7f3c74c1b708ee5f397a4aef49f4ddcdf1c063272d",
+      "bytes": 455212,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-versions-webkit.png",
+      "sha256": "981a67b3f82951df830dd420e1a821248b96686b4fb103b2299bb64b42e4ba3f",
+      "bytes": 575494,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-zoom-125-chromium.png",
+      "sha256": "462e09c2e28abcf893c7e51ba7559d65689d2676d57fa5bdd605d7a9d33b5b71",
+      "bytes": 86031,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    },
+    {
+      "path": "ui-polish/after-zoom-125-webkit.png",
+      "sha256": "f9421d4f93af7707ae2745c1bb2edbd60ab7300f26536dbde50d26a083a7a1fc",
+      "bytes": 376459,
+      "width": 1280,
+      "height": 720,
+      "sourceCommit": "fca6c2253d2d9971c0b738940776495e60c29998",
+      "evidenceState": "Completed first core phase",
+      "shortlisted": false
+    }
+  ]
+}

@@ -221,7 +221,7 @@ export function spikeScenarios() {
 if (isMain(import.meta.url)) {
   const report = await runSuite('spike-attachment', spikeScenarios(), [
     'apps/web/src/editor/core/editor-model.ts', 'apps/web/src/editor/core/spike-attachment.ts',
-    'apps/web/src/editor/view/MapCanvas.tsx', 'apps/web/src/editor/view/paper-renderer.ts',
+    'apps/web/src/editor/view/MapCanvas.tsx', 'apps/web/src/editor/view/map-renderer.ts',
     'apps/web/src/editor/view/map-overview.ts',
     'apps/web/scripts/spike-attachment-browser-check.mjs',
   ])

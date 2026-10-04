@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Ref, RefObject } from 'react'
 import { parseLevelV2 } from '@journalocracy/contracts'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
+import { assertWebAvailable } from '../editor/web-availability'
 
 import PlaytestDialog from './PlaytestDialog'
 
@@ -29,6 +30,7 @@ export function DesktopPlaytest({ readDocument, readRevision, buttonRef, onProgr
     if (document) return
     try {
       const source = readDocument()
+      assertWebAvailable(source)
       const revision = readRevision?.() ?? 0
       const snapshot = parseLevelV2(JSON.parse(JSON.stringify(source)), 'playable')
       const selected = readFocusedEntityId?.() ?? null

@@ -11,7 +11,7 @@ const snapshotId = 'feea8265-6788-4a91-9015-aa35fe5dab23'
 const author = { id: '792d3b52-dea7-403b-bb87-3e79166cefe1', displayName: 'Paper author', bio: 'One fold at a time.' }
 const managed = { id, draftId, revision: 2, currentVersionId: versionId, hiddenAt: null, blockedAt: null, blockedReason: null, author }
 async function fixture() {
-  const document = upgradeV1ToV2(createEmptyLevelV1(), 'First folded stage')
+  const document = { ...upgradeV1ToV2(createEmptyLevelV1(), 'First folded stage'), assetPackId: 'glowworm-gouache-v1' as const, themeId: 'glowworm-outdoor' as const }
   const snapshot = { id: snapshotId, title: document.title, contentHash: await canonicalHash(document), schemaVersion: 2, rulesVersion: document.rulesVersion, assetPackId: document.assetPackId }
   const version = { id: versionId, number: 1, description: 'Cross the folded stage.', difficulty: 'gentle', sources: [], approvedAt: '2026-09-09T00:00:00.000Z', snapshot }
   const submission = { id: versionId, number: 1, description: version.description, difficulty: 'gentle', sources: [], status: 'pending', createdAt: '2026-09-09T00:00:00.000Z', reviewedAt: null, reviewReason: null, snapshot: { ...snapshot, draftRevision: 1 } }
@@ -88,6 +88,7 @@ describe('community browser transport and fixed identities', () => {
     const client = new CommunityApi(new LocalApi(transport).forAccount('author-session-id'))
     expect((await client.playResults(id, submission, versionId)).items).toEqual([row])
     expect(String(transport.mock.calls[0][0])).toContain(`/api/v1/author/publications/${id}/play-results?version=1&cursor=${versionId}`)
+    expect(String(transport.mock.calls[0][0])).toContain('excludeAssetPack=paper-theatre-v1')
     expect(transport.mock.calls[0][1]).toMatchObject({ credentials: 'include', headers: { 'X-Swaybound-Account': 'author-session-id' } })
     for (const change of [{ publicationId: draftId }, { versionId: snapshotId }, { versionNumber: 2 }, { clientClaimed: false }, { grantId: author.id }, { token: 'must-not-display' }, { completion: { ...row.completion, snapshotId: author.id } }, { completion: { ...row.completion, contentHash: '0'.repeat(64) } }, { completion: { ...row.completion, rulesVersion: 'legacy-1' } }, { completion: { ...row.completion, inputUsage: { movement: [], world: [{ source: 'pressure', origins: ['native'] }] } } }]) {
       await expect(api({ items: [{ ...row, ...change }], nextCursor: null }).playResults(id, submission)).rejects.toThrow('inconsistent')
@@ -116,8 +117,9 @@ it('opts into portraits and validates the public avatar catalogue without accept
   request.mockResolvedValue({ items: [{ id, author: response.author, version: value.version }], nextCursor: null })
   const query = new URLSearchParams('q=paper')
   expect((await client.browse(query)).items[0].author.avatarId).toBe('52-summit')
-  expect(request).toHaveBeenLastCalledWith('/api/v1/community/publications?q=paper&avatars=1')
+  expect(request).toHaveBeenLastCalledWith('/api/v1/community/publications?q=paper&avatars=1&excludeAssetPack=paper-theatre-v1')
   expect(query.has('avatars')).toBe(false)
+  expect(query.has('excludeAssetPack')).toBe(false)
   for (const avatarId of ['https://external.invalid/avatar.png', 'missing', null]) {
     await expect(api({ ...response, author: { ...author, avatarId } }).publicDetail(id)).rejects.toThrow('inconsistent')
   }

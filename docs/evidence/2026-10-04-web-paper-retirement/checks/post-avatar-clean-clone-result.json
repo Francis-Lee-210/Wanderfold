@@ -1,0 +1,165 @@
+{
+  "commit": "3ee278ff27c40c6432f08a46e26f0e1f6245d36b",
+  "base": "9e450a3",
+  "temporaryClone": "/private/tmp/pr137-clean-clone-ppyayae9/project-implementation-journalocracy",
+  "trackedFileCount": 7160,
+  "tree": "b26ea696b9d28a5f526545a97789b6d7b50db842",
+  "trackedTreeManifestSha256": "675fefa683e3827ee5c40a288c0115e384252bb356e7175c12051d3908376a43",
+  "runtimeDartSourceCount": 223,
+  "runtimeDartSourceSha256": "2c81f2bd5f47998d6e1032d25ef337c4050bb46c9bee7b1a946fe6bbe6aa5f31",
+  "npmCi": {
+    "command": [
+      "bash",
+      "scripts/node-tool.sh",
+      "npm",
+      "ci",
+      "--offline"
+    ],
+    "cwd": "/private/tmp/pr137-clean-clone-ppyayae9/project-implementation-journalocracy",
+    "exitCode": 0,
+    "durationSeconds": 37.4,
+    "removedInheritedEnvironmentKeys": [],
+    "explicitEnvironment": {
+      "SWAYBOUND_NODE_BIN": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
+      "SWAYBOUND_FLUTTER_SDK": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
+    }
+  },
+  "lockfilesBefore": {
+    "package-lock.json": "e2e85b6e3d4ede4661563cfff6a85876de2896a1dc563f067d601767b93edd2c",
+    "apps/mobile/pubspec.lock": "7758bd0dd500422c4b642af15a09c11a0f5aacdad67bebed957c820f487155fb"
+  },
+  "lockfilesAfterNpmCi": {
+    "package-lock.json": "e2e85b6e3d4ede4661563cfff6a85876de2896a1dc563f067d601767b93edd2c",
+    "apps/mobile/pubspec.lock": "7758bd0dd500422c4b642af15a09c11a0f5aacdad67bebed957c820f487155fb"
+  },
+  "lockfilesUnchanged": true,
+  "gitStatusAfterNpmCi": "",
+  "gitDiffExitCode": 0,
+  "gitObjectsAlternatesPresent": false,
+  "sdkCacheMetadata": {
+    "frameworkVersion": "3.47.2",
+    "dartSdkVersion": "3.13.2",
+    "channel": "[user-branch]"
+  },
+  "deletedWebPaths": [
+    {
+      "path": "apps/web/public/paper-art-preview.svg",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/scripts/paper-hazards-browser-check.mjs",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/scripts/paper-journey-browser-check.mjs",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/scripts/paper-light-materials-browser-check.mjs",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/scripts/paper-slope-browser-check.mjs",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/decoration-visibility.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/decoration-visibility.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/flame-vent.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-atlas.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-authoring-marks.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-hazards.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-hazards.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-journey.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-journey.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-light-materials.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-light-materials.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-pack.generated.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-terrain.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/art/paper-terrain.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/desktop-playtest/paper-prefabs.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/desktop-playtest/paper-prefabs.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/editor/view/paper-renderer.test.ts",
+      "presentInClone": false
+    },
+    {
+      "path": "apps/web/src/editor/view/paper-renderer.ts",
+      "presentInClone": false
+    }
+  ],
+  "flutterPubGet": {
+    "command": [
+      "bash",
+      "scripts/flutter-tool.sh",
+      "pub",
+      "get",
+      "--offline"
+    ],
+    "status": "not-run",
+    "reason": "Owner asked to avoid repeating checks for untouched functionality before SDK release."
+  },
+  "npmBuild": {
+    "command": [
+      "bash",
+      "scripts/node-tool.sh",
+      "npm",
+      "run",
+      "build"
+    ],
+    "status": "not-run",
+    "reason": "User narrowed verification before build started."
+  },
+  "runtimeOutput": {
+    "present": false,
+    "hash": null,
+    "comparisonStatus": "unverified because clean-clone build was not run"
+  }
+}

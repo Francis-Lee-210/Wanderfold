@@ -1,0 +1,3502 @@
+{
+  "status": "passed",
+  "kinds": [
+    "gate",
+    "railPlatform",
+    "windField",
+    "stabilityBridge",
+    "resonanceSwitch",
+    "rhythmLock",
+    "flameVent",
+    "slideZone",
+    "compassBridge",
+    "fallZone",
+    "tiltElevator",
+    "spikeUp",
+    "spikeDown",
+    "spikeLeft",
+    "spikeRight"
+  ],
+  "scenes": [
+    "glowworm-outdoor",
+    "glowworm-cave",
+    "alpine-rain",
+    "alpine-snow",
+    "alpine-storm",
+    "alpine-cliff",
+    "round-door-pastoral",
+    "round-door-volcanic"
+  ],
+  "browsers": [
+    "chromium",
+    "webkit"
+  ],
+  "caseCount": 240,
+  "sharedCaseCount": 96,
+  "traversalCaseCount": 144,
+  "configurationBoundary": "All six shared kinds and five parameterized traversal kinds were numerically or boolean configured then exactly undone. Four fixed spike kinds expose no numeric Behaviour configuration.",
+  "reports": {
+    "retirement": "docs/evidence/2026-10-04-web-paper-retirement/browser/browser-results.json",
+    "sharedSix": "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/browser-results.json",
+    "traversalNine": "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/browser-results.json"
+  },
+  "sourceIdentity": "source-identity.json",
+  "coverage": [
+    {
+      "browser": "chromium",
+      "scene": "glowworm-outdoor",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1394,
+        "playerSharedDraws": 156
+      },
+      "traversalPlayerDraws": 5961,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "glowworm-cave",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1391,
+        "playerSharedDraws": 130
+      },
+      "traversalPlayerDraws": 20303,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "alpine-rain",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1154,
+        "playerSharedDraws": 150
+      },
+      "traversalPlayerDraws": 10312,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "alpine-snow",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1154,
+        "playerSharedDraws": 137
+      },
+      "traversalPlayerDraws": 5334,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "alpine-storm",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1154,
+        "playerSharedDraws": 137
+      },
+      "traversalPlayerDraws": 5256,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "alpine-cliff",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1154,
+        "playerSharedDraws": 137
+      },
+      "traversalPlayerDraws": 5095,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "round-door-pastoral",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 862,
+        "playerSharedDraws": 100
+      },
+      "traversalPlayerDraws": 35144,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "glowworm-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "scene": "round-door-volcanic",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 872,
+        "playerSharedDraws": 105
+      },
+      "traversalPlayerDraws": 19443,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "glowworm-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "glowworm-outdoor",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1473,
+        "playerSharedDraws": 177
+      },
+      "traversalPlayerDraws": 7178,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "glowworm-cave",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1492,
+        "playerSharedDraws": 207
+      },
+      "traversalPlayerDraws": 22837,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "alpine-rain",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1201,
+        "playerSharedDraws": 178
+      },
+      "traversalPlayerDraws": 10801,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "alpine-snow",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1232,
+        "playerSharedDraws": 207
+      },
+      "traversalPlayerDraws": 6355,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "alpine-storm",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1254,
+        "playerSharedDraws": 207
+      },
+      "traversalPlayerDraws": 10447,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "alpine-cliff",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 1233,
+        "playerSharedDraws": 200
+      },
+      "traversalPlayerDraws": 6448,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "round-door-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "round-door-pastoral",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 914,
+        "playerSharedDraws": 125
+      },
+      "traversalPlayerDraws": 39268,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "glowworm-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "scene": "round-door-volcanic",
+      "sharedSix": [
+        {
+          "kind": "gate",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "railPlatform",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "windField",
+          "definitionVersion": 2,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "stabilityBridge",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "resonanceSwitch",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        },
+        {
+          "kind": "rhythmLock",
+          "definitionVersion": 1,
+          "searched": true,
+          "placed": true,
+          "dragged": true,
+          "configured": true,
+          "copied": true,
+          "undone": true
+        }
+      ],
+      "traversalNine": [
+        {
+          "kind": "flameVent",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "slideZone",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "compassBridge",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "fallZone",
+          "version": 1,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "tiltElevator",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": true,
+          "configuration": "numeric Behaviour edit and exact Undo",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeUp",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeDown",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeLeft",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        },
+        {
+          "kind": "spikeRight",
+          "version": 2,
+          "searched": true,
+          "placed": true,
+          "detailsIcon": true,
+          "configured": false,
+          "configuration": "no numeric Behaviour field exposed for this fixed kind",
+          "dragged": true,
+          "copied": true,
+          "exactUndo": true
+        }
+      ],
+      "sharedRendering": {
+        "editorSharedDraws": 940,
+        "playerSharedDraws": 115
+      },
+      "traversalPlayerDraws": 24871,
+      "sharedGateOperation": true,
+      "slideDirections": [
+        "-1",
+        "1"
+      ],
+      "flamePhases": [
+        "active",
+        "cooling",
+        "dormant",
+        "warning"
+      ],
+      "themeSwitch": {
+        "target": "glowworm-gouache-v1",
+        "componentsPreserved": true,
+        "exactUndo": true
+      }
+    }
+  ],
+  "screenshots": {
+    "retirement": [
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-cliff-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-cliff-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-rain-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-rain-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-snow-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-snow-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-storm-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-alpine-storm-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-artwork-retried.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-glowworm-cave-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-glowworm-cave-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-glowworm-outdoor-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-glowworm-outdoor-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-admin.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-import-rejected.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-paper-public.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-round-door-pastoral-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-round-door-pastoral-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-round-door-volcanic-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/chromium-round-door-volcanic-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-cliff-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-cliff-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-rain-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-rain-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-snow-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-snow-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-storm-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-alpine-storm-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-artwork-retried.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-glowworm-cave-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-glowworm-cave-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-glowworm-outdoor-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-glowworm-outdoor-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-admin.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-import-rejected.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-paper-public.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-round-door-pastoral-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-round-door-pastoral-play.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-round-door-volcanic-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/webkit-round-door-volcanic-play.png"
+    ],
+    "sharedSix": [
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-alpine-low-zoom.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-alpine-normal-zoom.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-artwork-preview-failure.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-artwork-preview-recovered.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-cave-no-headlamp.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-cliff.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-rain.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-snow.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-alpine-storm.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-glowworm-cave.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-glowworm-outdoor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-round-door-pastoral.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-create-preview-round-door-volcanic.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-legacy-alpine-adoption-preview.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-outdoor-with-headlamp.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-round-door-pastoral.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-alpine-snapshots-idle.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-cliff-5.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-rain-2.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-snow-3.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-alpine-storm-4.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-failure-11.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-failure-12.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-cave-0.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-cave-11.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-cave-8.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-glowworm-outdoor-1.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-pastoral-6.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-pastoral-9.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-volcanic-10.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-volcanic-12.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-saved-preview-round-door-volcanic-7.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-cliff-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-cliff-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-cliff-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-rain-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-rain-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-rain-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-snow-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-snow-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-snow-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-storm-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-storm-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-alpine-storm-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-cave-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-cave-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-cave-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-outdoor-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-outdoor-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-glowworm-outdoor-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-round-door-pastoral-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-round-door-pastoral-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-round-door-pastoral-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-round-door-volcanic-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-round-door-volcanic-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-shared-round-door-volcanic-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/chromium-theme-conversion-preview.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-alpine-low-zoom.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-alpine-normal-zoom.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-artwork-preview-failure.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-artwork-preview-recovered.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-cave-no-headlamp.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-alpine-cliff.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-alpine-rain.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-alpine-snow.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-alpine-storm.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-glowworm-cave.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-glowworm-outdoor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-round-door-pastoral.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-create-preview-round-door-volcanic.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-legacy-alpine-adoption-preview.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-outdoor-with-headlamp.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-round-door-pastoral.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-alpine-snapshots-idle.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-alpine-cliff-5.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-alpine-rain-2.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-alpine-snow-3.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-alpine-storm-4.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-failure-11.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-failure-12.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-glowworm-cave-0.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-glowworm-cave-11.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-glowworm-cave-8.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-glowworm-outdoor-1.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-round-door-pastoral-6.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-round-door-pastoral-9.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-round-door-volcanic-10.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-round-door-volcanic-12.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-saved-preview-round-door-volcanic-7.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-cliff-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-cliff-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-cliff-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-rain-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-rain-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-rain-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-snow-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-snow-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-snow-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-storm-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-storm-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-alpine-storm-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-glowworm-cave-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-glowworm-cave-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-glowworm-cave-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-glowworm-outdoor-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-glowworm-outdoor-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-glowworm-outdoor-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-round-door-pastoral-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-round-door-pastoral-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-round-door-pastoral-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-round-door-volcanic-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-round-door-volcanic-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-shared-round-door-volcanic-playable-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/theme-authoring/webkit-theme-conversion-preview.png"
+    ],
+    "traversalNine": [
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-cliff-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-compass.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-elevator.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-rain-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-snow-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-alpine-storm-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-compass.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-elevator.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-cave-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-glowworm-outdoor-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-compass.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-elevator.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-pastoral-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/chromium-round-door-volcanic-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-cliff-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-compass.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-elevator.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-rain-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-snow-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-alpine-storm-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-compass.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-elevator.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-cave-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-glowworm-outdoor-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-compass.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-elevator.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-pastoral-slide-right.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-desktop.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-editor.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-flame-active.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-flame-cooling.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-flame-dormant.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-flame-warning.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-slide-left.png",
+      "docs/evidence/2026-10-04-web-paper-retirement/browser/universal-components/webkit-round-door-volcanic-slide-right.png"
+    ]
+  }
+}

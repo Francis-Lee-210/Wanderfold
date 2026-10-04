@@ -8,6 +8,7 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { createServer } from 'vite'
+import { retainedFixtureDocument } from './retained-browser-fixture.mjs'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 import { canonicalJson, COMPONENTS, SHARED_THEME_COMPONENTS, parseLevelV2 } from '../../../packages/contracts/dist/index.js'
 import { waitForPlayableRuntime } from './issue50-browser-utils.mjs'
@@ -18,12 +19,17 @@ const webRoot = fileURLToPath(new URL('..', import.meta.url))
 const previewsOnly = process.env.THEME_AUTHORING_PREVIEWS_ONLY === '1'
 const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, previewsOnly ? 'docs/evidence/2026-10-04-web-authoring-usability/previews' : 'docs/evidence/2026-10-03-theme-editor')
 const resultsPath = join(evidence, 'browser-results.json')
+const resumePath = process.env.THEME_AUTHORING_RESUME_REPORT
+const prior = resumePath ? JSON.parse(await readFile(resumePath, 'utf8')) : null
+const alreadyPassed = (browser, scenario) => prior?.results.some(result => result.browser === browser && result.scenario === scenario && result.status === 'passed') ?? false
 const apiOrigin = 'http://127.0.0.1:39997'
 const templatePath = join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json')
-const mutableMovingKinds = ['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator']
+const mutableMovingKinds = ['railPlatform', 'tiltElevator']
 const sourcePaths = [
   'apps/web/scripts/theme-authoring-browser-check.mjs',
   'apps/web/scripts/account-browser-fixture.mjs',
+  'apps/web/scripts/retained-browser-fixture.mjs',
+  'apps/web/scripts/paper-select-helper.mjs',
   'apps/web/scripts/theme-preview-browser-checks.mjs',
   'apps/web/scripts/preview-browser-fixture.mjs',
   'apps/web/src/editor/Workshop.tsx',
@@ -42,7 +48,7 @@ const sourcePaths = [
   'apps/web/src/projects/saved-preview-cache.ts',
   'apps/web/src/projects/library-previews.css',
   'apps/web/src/editor/view/MapCanvas.tsx',
-  'apps/web/src/editor/view/paper-renderer.ts',
+  'apps/web/src/editor/view/map-renderer.ts',
   'apps/web/src/editor/view/material-icons.tsx',
   'apps/web/src/art/themed-mechanisms.ts',
   'apps/web/src/art/themed-mechanism-assets.ts',
@@ -93,9 +99,9 @@ const selectedScenes = process.env.THEME_AUTHORING_SCENE
 assert.ok(selectedScenes.length, 'THEME_AUTHORING_SCENE must name a registered scene.')
 const sharedOnly = process.env.THEME_AUTHORING_SHARED_ONLY === '1'
 const expectedPaletteCounts = {
-  'glowworm-gouache-v1': 27,
-  'alpine-gouache-v1': 28,
-  'round-door-gouache-v1': 22,
+  'glowworm-gouache-v1': 28,
+  'alpine-gouache-v1': 29,
+  'round-door-gouache-v1': 23,
 }
 const report = {
   suite: 'theme-authoring-browser-check',
@@ -109,8 +115,8 @@ const report = {
     externalTraffic: 'Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.',
     nativeAcceptance: 'This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.',
     alpineArtwork: 'Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.',
-    oldImport: previewsOnly ? 'Not exercised in previews-only mode; compatibility inputs are retained for the regular theme harness.' : 'Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
-    mutableImport: previewsOnly ? 'Not exercised in previews-only mode.' : 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.',
+    oldImport: previewsOnly ? 'Not exercised in previews-only mode; compatibility inputs are retained for the regular theme harness.' : 'Two synthetic retained-theme V2 compatibility files are derived from the unchanged checked-in authored-map fixture; Paper-exclusive synthetic entities are omitted, without modifying any production map and imported through the actual file input. Each covers both retained v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
+    mutableImport: previewsOnly ? 'Not exercised in previews-only mode.' : 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.',
     savedPreviews: 'Owner-bound summaries and GETs use separate fictional transport data. Failures and newer revisions are injected only at the fixture HTTP boundary; no browser recovery or application state is altered.',
   },
   requestedBrowsers: ['chromium', 'webkit'],
@@ -119,7 +125,9 @@ const report = {
   selectedScenes: selectedScenes.map(scene => scene.id),
   includesLegacyScenarios: !sharedOnly && !previewsOnly,
   includesPreviewScenarios: previewsOnly || !sharedOnly,
-  results: [],
+  results: prior?.results.filter(result => result.status === 'passed') ?? [],
+  resumedFrom: resumePath ? relative(root, resumePath) : undefined,
+  priorPassedCount: prior?.results.filter(result => result.status === 'passed').length ?? 0,
 }
 
 const originalApiOrigin = process.env.VITE_API_ORIGIN
@@ -134,7 +142,11 @@ async function saveReport() {
 function sha256(value) { return createHash('sha256').update(value).digest('hex') }
 function documentHash(value) { return sha256(canonicalJson(value)) }
 async function sourceHashes() {
-  return Object.fromEntries(await Promise.all(sourcePaths.map(async path => [path, sha256(await readFile(join(root, path)))])))
+  const artwork = (await Promise.all(['glowworm', 'alpine', 'round-door'].map(async pack => {
+    const manifest = JSON.parse(await readFile(join(root, `apps/web/public/art/${pack}/manifest.json`), 'utf8'))
+    return Object.values(manifest.files).map(asset => `apps/web/public/art/${pack}/${asset.file}`)
+  }))).flat()
+  return Object.fromEntries(await Promise.all([...new Set([...sourcePaths, ...artwork])].map(async path => [path, sha256(await readFile(join(root, path)))])))
 }
 
 async function archiveDocument(browserName, scenario, state, document) {
@@ -158,12 +170,13 @@ async function frames(page, count = 2) {
 
 async function exportDocument(page) {
   const button = page.getByRole('button', { name: /^Export JSON/ })
-  if (!await button.isVisible()) await page.getByText('File', { selector: 'summary', exact: true }).click()
+  await button.waitFor({ state: 'visible' })
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     button.click(),
   ])
-  return JSON.parse(await readFile(await download.path(), 'utf8'))
+  const document = JSON.parse(await readFile(await download.path(), 'utf8'))
+  return document
 }
 
 async function observeEditor(page) {
@@ -378,6 +391,7 @@ async function paintMapRow(page, firstX, lastX, y) {
 }
 
 async function runScene(browserName, browser, scene, paletteCounts, visualSamples) {
+  if (alreadyPassed(browserName, 'create-' + scene.id)) return
   const result = { browser: browserName, scenario: 'create-' + scene.id, status: 'running', checks: [] }
   let session
   try {
@@ -523,7 +537,7 @@ async function pageFailureScreenshot(page, filename, result) {
 }
 
 function compatibilityFixture(source) {
-  const value = structuredClone(source)
+  const value = retainedFixtureDocument(structuredClone(source))
   value.title = 'Legacy mechanisms · theme compatibility'
   const rail = value.entities.find(entity => entity.kind === 'railPlatform')
   assert.equal(rail?.definitionVersion, 1, 'The unchanged historical fixture contains a legacy rail.')
@@ -538,8 +552,6 @@ function compatibilityFixture(source) {
     rotation: 0, parameters, binding, activation, track,
   })
   value.entities.push(
-    entity('ferryPlatform', 4, 12, 3, 1, { speed: 112 }, tiltX, { x: 4, y: 11, width: 3, height: 1 }, [{ x: 4, y: 12 }, { x: 9, y: 12 }]),
-    entity('pressureLift', 11, 14, 2, 1, { ballast: 125, speed: 80 }, 'compat-pressure', { x: 11, y: 15, width: 2, height: 2 }, [{ x: 11, y: 14 }, { x: 11, y: 9 }]),
     entity('tiltElevator', 27, 14, 3, 1, { speed: 96 }, 'compat-tilt-y', { x: 27, y: 13, width: 3, height: 1 }, [{ x: 27, y: 14 }, { x: 27, y: 8 }]),
     entity('windField', 2, 4, 4, 3, { force: 625, axis: 'horizontal' }, 'compat-tilt-y', { x: 2, y: 14, width: 3, height: 2 }),
     entity('stabilityBridge', 8, 4, 4, 1, { threshold: 700, chargeMs: 1600, graceMs: 250, holdMs: 7000 }, 'compat-stability', { x: 8, y: 14, width: 3, height: 2 }),
@@ -564,14 +576,14 @@ function expectedEditableCopy(source) {
 
 async function importAndVerifyHistory(page, browserName, result, path, source) {
   const expected = expectedEditableCopy(source)
-  assert.deepEqual(source.entities.filter(entity => mutableMovingKinds.includes(entity.kind)).map(entity => entity.kind).sort(), [...mutableMovingKinds].sort(), 'The fixture exercises each of the four moving kinds exactly once.')
+  assert.deepEqual(source.entities.filter(entity => mutableMovingKinds.includes(entity.kind)).map(entity => entity.kind).sort(), [...mutableMovingKinds].sort(), 'The fixture exercises each retained moving kind exactly once.')
   assert.equal(source.entities.find(entity => entity.kind === 'windField').definitionVersion, 1, 'Legacy wind proves unrelated v1 components remain v1.')
   assert.ok(source.links.length > 0, 'The fixture includes an actual signal link.')
   await page.getByLabel('Import level JSON', { exact: true }).setInputFiles(path)
   await page.getByText(/Imported as an editable V2 document/).waitFor()
   const editable = await exportDocument(page)
   result.exports = { editableCopy: await archiveDocument(browserName, result.scenario, 'editable-copy', editable) }
-  assert.deepEqual(editable, expected, 'Actual DOM export changes only the four moving kinds from v1 to v2 with activation:null; every other field is preserved.')
+  assert.deepEqual(editable, expected, 'Actual DOM export changes only the two retained moving kinds from v1 to v2 with activation:null; every other field is preserved.')
   await page.locator('.history-tools').getByRole('button', { name: /Undo/ }).click()
   const undone = await exportDocument(page)
   result.exports.importUndo = await archiveDocument(browserName, result.scenario, 'import-upgrade-undo', undone)
@@ -590,23 +602,23 @@ async function importAndVerifyHistory(page, browserName, result, path, source) {
     untouchedLegacyKinds: ['windField', 'stabilityBridge'],
     preservedLinkCount: source.links.length,
   }
-  result.checks.push('Actual import changes only four moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.')
+  result.checks.push('Actual import changes only two retained moving kinds to v2/activation:null; one Undo recovers the exact raw V2 and one Redo recovers the exact editable copy. Legacy wind, geometry, parameters, layers, channels and nonempty links are preserved.')
   return editable
 }
 
-async function runPaperConversion(browserName, browser, importPath, imported) {
-  const result = { browser: browserName, scenario: 'paper-conversion-cancel-apply-undo', status: 'running', checks: [] }
+async function runRetainedConversion(browserName, browser, importPath, imported) {
+  if (alreadyPassed(browserName, 'retained-theme-conversion-cancel-apply-undo')) return
+  const result = { browser: browserName, scenario: 'retained-theme-conversion-cancel-apply-undo', status: 'running', checks: [] }
   let session
   try {
     session = await openLibrary(browser)
     const { page } = session
-    await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Theme conversion base')
+    await createStage(page, { id: 'glowworm-outdoor', pack: 'glowworm-gouache-v1' }, 'Theme conversion base')
     const editable = await importAndVerifyHistory(page, browserName, result, importPath, imported)
     await expandThemeSettings(page)
     await selectPaperOption(page.getByLabel('Theme', { exact: true }), 'alpine-gouache-v1')
     const firstDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await firstDialog.waitFor()
-    assert.match(await firstDialog.innerText(), /3 existing components outside the new palette will be retained/)
     result.screenshots = [await screenshot(page, browserName + '-theme-conversion-preview.png')]
     await firstDialog.getByRole('button', { name: 'Keep map', exact: true }).click()
     await firstDialog.waitFor({ state: 'detached' })
@@ -664,12 +676,13 @@ function widenLegacyAlpine(source) {
 }
 
 async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocument) {
+  if (alreadyPassed(browserName, 'legacy-alpine-adoption')) return
   const result = { browser: browserName, scenario: 'legacy-alpine-adoption', status: 'running', checks: [] }
   let session
   try {
     session = await openLibrary(browser)
     const { page } = session
-    await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Legacy Alpine import host')
+    await createStage(page, { id: 'glowworm-outdoor', pack: 'glowworm-gouache-v1' }, 'Legacy Alpine import host')
     const before = await importAndVerifyHistory(page, browserName, result, legacyPath, legacyDocument)
     assert.equal(before.dimensions.width, 64)
     assert.equal(before.dimensions.height, 18)
@@ -765,6 +778,7 @@ async function installSharedRuntimeObserver(page) {
 }
 
 async function runSharedMechanisms(browserName, browser, scene, fixturePath, fixture) {
+  if (alreadyPassed(browserName, 'shared-mechanisms-' + scene.id)) return
   const result = { browser: browserName, scenario: 'shared-mechanisms-' + scene.id, status: 'running', checks: [], components: [] }
   let session
   try {
@@ -911,7 +925,7 @@ async function runBrowser(browserName, browserType, importPath, imported, legacy
   let browser
   try {
     browser = await browserType.launch({ headless: true })
-    if (previewsOnly || !sharedOnly) await runPreviewScenarios({ browserName, browser, origin, apiOrigin, scenes, source: sharedFixtures[0].document, evidence, root, onResult: async result => {
+    if (previewsOnly || !sharedOnly) await runPreviewScenarios({ browserName, browser, origin, apiOrigin, scenes, source: sharedFixtures[0].document, evidence, root, shouldSkip: scenario => alreadyPassed(browserName, scenario), onResult: async result => {
       report.results.push(result); await saveReport()
       console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
     } })
@@ -921,7 +935,7 @@ async function runBrowser(browserName, browserType, importPath, imported, legacy
     report.browsers ??= {}
     report.browsers[browserName] = { paletteCounts, caveOutdoorPixelSamples: visualSamples }
     if (!sharedOnly) {
-      await runPaperConversion(browserName, browser, importPath, imported)
+      await runRetainedConversion(browserName, browser, importPath, imported)
       await runLegacyAdoption(browserName, browser, legacyPath, legacyDocument)
     }
     for (const scene of selectedScenes) {
@@ -937,9 +951,15 @@ async function runBrowser(browserName, browserType, importPath, imported, legacy
 const sharedFixtures = JSON.parse(await readFile(join(root, 'packages/contracts/fixtures/v2/theme-shared-mechanisms.json'), 'utf8'))
 
 try {
-  await removePriorBrowserOutputs()
+  if (!prior) await removePriorBrowserOutputs()
   temporaryDirectory = await mkdtemp(join(tmpdir(), 'theme-authoring-browser-'))
   report.sourceSha256 = await sourceHashes()
+  if (prior) {
+    const allowed = ['apps/web/scripts/theme-authoring-browser-check.mjs', 'apps/web/scripts/theme-preview-browser-checks.mjs']
+    const differences = Object.keys(prior.sourceSha256).filter(path => !allowed.includes(path) && prior.sourceSha256[path] !== report.sourceSha256[path])
+    assert.deepEqual(differences, [], 'Prior theme evidence matches current production, runtime, assets and fixture bytes')
+    report.priorSourceIntegrity = { comparedPaths: Object.keys(prior.sourceSha256).filter(path => !allowed.includes(path)).length, changedPaths: differences, harnessOnlyChanges: allowed }
+  }
   const source = parseLevelV2(JSON.parse(await readFile(templatePath, 'utf8')))
   const imported = compatibilityFixture(source)
   const legacyAlpine = widenLegacyAlpine(imported)
@@ -948,7 +968,7 @@ try {
   const importPath = join(fixtureDirectory, 'legacy-mechanisms.v2.json')
   const legacyPath = join(fixtureDirectory, 'legacy-alpine.v2.json')
   report.fixtures = {}
-  for (const [name, path, document] of [['paper', importPath, imported], ['alpine', legacyPath, legacyAlpine]]) {
+  for (const [name, path, document] of [['retained', importPath, imported], ['alpine', legacyPath, legacyAlpine]]) {
     const text = JSON.stringify(document, null, 2) + '\n'
     await writeFile(path, text)
     report.fixtures[name] = { path: relative(root, path), sha256: sha256(text), canonicalSha256: documentHash(document), dimensions: document.dimensions }
@@ -967,7 +987,7 @@ try {
     logLevel: 'error',
     define: { 'import.meta.env.VITE_API_ORIGIN': JSON.stringify(apiOrigin) },
     cacheDir: join(temporaryDirectory, '.vite-cache'),
-    server: { host: '127.0.0.1', port: 0 },
+    server: { host: '127.0.0.1', port: 0, watch: null },
   })
   await server.listen()
   const address = server.httpServer.address()

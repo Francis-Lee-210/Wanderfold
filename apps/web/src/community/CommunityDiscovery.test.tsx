@@ -12,7 +12,7 @@ const alice = { id: 'alice', name: 'Alice', email: null, emailVerified: false, r
 const map = (number: number) => ({
   id: id(number), author: { id: id(100), displayName: 'Paper author', bio: '' },
   version: { id: id(1000 + number), number: 2, description: 'A fixed stage.', difficulty: 'gentle', sources: [], approvedAt: createdAt,
-    snapshot: { id: id(2000 + number), title: `Stage ${number}`, contentHash: 'a'.repeat(64), schemaVersion: 2, rulesVersion: 'swaybound-1', assetPackId: 'paper-theatre-v1' } },
+    snapshot: { id: id(2000 + number), title: `Stage ${number}`, contentHash: 'a'.repeat(64), schemaVersion: 2, rulesVersion: 'swaybound-1', assetPackId: 'glowworm-gouache-v1' } },
 })
 afterEach(() => { cleanup(); vi.restoreAllMocks(); history.replaceState(null, '', '/') })
 
@@ -68,6 +68,6 @@ it('keeps forum filters in the URL, combines them with paging and restarts new s
   fireEvent.click(screen.getByRole('button', { name: 'Search forum' }))
   await screen.findByRole('link', { name: 'Filtered paper discussion' })
   const last = new URL(String(transport.mock.calls.filter(([input]) => String(input).includes('/forum/posts')).at(-1)?.[0]))
-  expect(Object.fromEntries(last.searchParams)).toEqual({ q: 'paper', author: 'Paper author', publication: id(1) })
+  expect(Object.fromEntries(last.searchParams)).toEqual({ q: 'paper', author: 'Paper author', publication: id(1), excludeAssetPack: 'paper-theatre-v1' })
   expect(Object.fromEntries(new URLSearchParams(window.location.search))).toEqual({ q: 'paper', author: 'Paper author', publication: id(1) })
 })

@@ -15,6 +15,7 @@ import { GuideSidebar } from '../learn/GuideSidebar'
 import '../community/community.css'
 import '../ui/dialog-layout.css'
 import './saved-versions.css'
+import { assertWebAvailable, getWebAvailability } from '../editor/web-availability'
 
 function verifyCapturedHash(saved: SavedVersion, contentHash?: string) {
   if (contentHash && saved.contentHash !== contentHash) throw new Error('The Saved Version does not match the acknowledged saved map. The original request is preserved; retry to confirm its fixed content.')
@@ -75,14 +76,18 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     // from these hash-checked fixed documents and cached for preview/play.
     const fixed = await Promise.all(page.versions.map(row => api.get(remote.id, row.id)))
     if (!current()) return
-    setItems(previous => next ? [...previous, ...page.versions.filter(row => !previous.some(item => item.id === row.id))] : page.versions)
-    setDocuments(previous => ({ ...previous, ...Object.fromEntries(fixed.map(row => [row.id, row])) }))
+    const visible = fixed.filter(row => getWebAvailability(row.document).reason !== 'mobile-only-theme')
+    const visibleIds = new Set(visible.map(row => row.id))
+    const summaries = page.versions.filter(row => visibleIds.has(row.id))
+    setItems(previous => next ? [...previous, ...summaries.filter(row => !previous.some(item => item.id === row.id))] : summaries)
+    setDocuments(previous => ({ ...previous, ...Object.fromEntries(visible.map(row => [row.id, row])) }))
     setCursor(page.nextCursor); setLoaded(true)
     if (attempts.value && attempts.value.kind !== 'capture') {
       const versionId = attempts.value.versionId
       const saved = fixed.find(row => row.id === versionId) ?? await api.get(remote.id, versionId)
+      assertWebAvailable(saved.document)
       if (current()) { setSelected(saved); setConfirm(attempts.value?.kind === 'restore') }
-    } else setSelected(previous => previous ?? fixed[0] ?? null)
+    } else setSelected(previous => previous && getWebAvailability(previous.document).reason !== 'mobile-only-theme' ? previous : visible[0] ?? null)
   }
   useEffect(() => {
     alive.current = true
@@ -94,6 +99,7 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const pending = attempts.value
+  const selectedAvailability = selected ? getWebAvailability(selected.document) : null
   const blocked = !sessionValid || accessLost || busy || !loaded
   const recovery = remote.draft.getSnapshot()
   const mayCaptureSaved = !blocked && (pending?.kind === 'capture' || (!pending && sync.kind === 'ready' && recovery.kind !== 'conflict' && name.trim().length > 0))
@@ -133,6 +139,7 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
   }
   async function restore(current: () => boolean, saveFirst: boolean) {
     if (!selected) return
+    assertWebAvailable(selected.document)
     if (!await remote.draft.flush() || remote.draft.getSnapshot().kind === 'conflict') throw new Error('Browser recovery could not safely preserve your edits. Keep editing, export JSON, and resolve the storage conflict before restoring.')
     if (!current()) return
     if (saveFirst) {
@@ -187,6 +194,7 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     if (!selected || blocked || (pending && pending.kind !== 'duplicate')) return
     const saved = selected
     void run(async current => {
+      assertWebAvailable(saved.document)
       const attempt = attempts.keep({ kind: 'duplicate', versionId: saved.id, requestId: crypto.randomUUID() })
       if (attempt.kind !== 'duplicate' || attempt.versionId !== saved.id) throw new Error('Resolve the pending request first.')
       const copy = await api.duplicate(saved, attempt.requestId)
@@ -214,7 +222,7 @@ export function SavedVersionsPanel({ remote, sync, sessionValid, onClose, onRest
     </div>
     {help && <GuideSidebar topicId={help} onTopic={setHelp} onClose={() => setHelp(null)} />}
     </div>
-    {selected && <footer className="saved-versions-footer" role="region" aria-label="Saved Version actions">
+    {selected && selectedAvailability?.available && <footer className="saved-versions-footer" role="region" aria-label="Saved Version actions">
       <p className="saved-version-target">Selected version<strong>{selected.name}</strong></p>
       <div className="saved-version-actions" hidden={confirm}>
         <div className="saved-version-playtest" inert={busy || !sessionValid || accessLost}><DesktopPlaytest sourceLabel="Saved Version" readDocument={() => selected.document.schemaVersion === 2 ? selected.document : upgradeV1ToV2(selected.document, selected.draftTitle)} /></div>

@@ -1,4 +1,6 @@
 // Pure authored mechanism fixtures; validation is separate from browser/runtime evidence.
+import { retainedFixtureDocument } from './retained-browser-fixture.mjs'
+
 export function buildSensorFixtures({ COMPONENTS, CHANNELS, componentDefaults, createLevelV2, parseLevelV2 }, northGarden) {
   function entity(id, kind, x, y, extra = {}) {
     const definition = COMPONENTS[kind]
@@ -59,5 +61,5 @@ export function buildSensorFixtures({ COMPONENTS, CHANNELS, componentDefaults, c
       activation: { x: 20, y: 15, width: 6, height: 2 }, track: [{ x: 20, y: 11 }, { x: 25, y: 11 }] }),
   )
   return Object.fromEntries(Object.entries({ compass, tilt, pulse, transport })
-    .map(([name, document]) => [name, parseLevelV2(document, 'playable')]))
+    .map(([name, document]) => [name, parseLevelV2(retainedFixtureDocument(document), 'playable')]))
 }

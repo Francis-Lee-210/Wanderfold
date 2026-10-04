@@ -8,11 +8,21 @@ import { BrowserDraft, starterSheet } from '../editor/view/browser-draft'
 import { RecoveryStore } from '../editor/core/recovery'
 import { DesktopPlaytest } from './index'
 import { loadDesktopRuntime } from './runtime'
+import PlaytestDialog from './PlaytestDialog'
+import { createLevelV2 } from '@journalocracy/contracts'
 import { renderDesktopPlaytest } from './renderer'
 import type { DesktopCommand, DesktopState, RuntimeFactory } from './types'
 
 vi.mock('./runtime', () => ({ loadDesktopRuntime: vi.fn() }))
 vi.mock('./renderer', () => ({ renderDesktopPlaytest: vi.fn() }))
+
+it('blocks a direct Paper player before loading runtime or mounting its canvas', () => {
+  render(<PlaytestDialog document={createLevelV2('Mobile-only stage')} onClose={() => {}} />)
+  expect(screen.getByRole('alert')).toHaveTextContent('This theme is available only on Mobile.')
+  expect(loadDesktopRuntime).not.toHaveBeenCalled()
+  expect(screen.queryByLabelText(/^Playable level/)).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Retry loading' })).not.toBeInTheDocument()
+})
 
 const frames = new Map<number, FrameRequestCallback>()
 let nextFrame = 1
@@ -160,8 +170,8 @@ describe('desktop playtest workshop integration', () => {
   it('offers one live author panel and keeps optional paused previews separate from the E shortcut', async () => {
     const { model } = openWorkshop()
     let id = ''
-    act(() => { id = model.place('prismWheel', { x: 6, y: 10 }) })
-    const player = runtime({ nearbyStations: [id], inputs: [{ source: 'relativeRotation', enabled: true, value: 0 }] })
+    act(() => { id = model.place('rhythmLock', { x: 6, y: 10 }) })
+    const player = runtime({ nearbyStations: [id], inputs: [{ source: 'audioPulse', enabled: true, value: 0 }] })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
     const panel = screen.getByRole('complementary', { name: 'Sensor controls' })
@@ -174,50 +184,50 @@ describe('desktop playtest workshop integration', () => {
     expect(panel).toHaveFocus()
     expect(player.invoke.mock.calls.some(([command]) => command.type === 'station')).toBe(false)
     fireEvent.click(within(panel).getByRole('button', { name: 'Stop all sensor input' }))
-    expect(player.invoke).toHaveBeenCalledWith({ type: 'input', source: 'relativeRotation', enabled: false, value: 0 })
+    expect(player.invoke).toHaveBeenCalledWith({ type: 'input', source: 'audioPulse', enabled: false })
     fireEvent.click(within(panel).getByText('Advanced tools'))
     expect(advanced.open).toBe(true)
-    fireEvent.click(within(panel).getByRole('button', { name: 'Inspect Prism wheel (6, 10)' }))
+    fireEvent.click(within(panel).getByRole('button', { name: 'Inspect Rhythm lock (6, 10)' }))
     expect(player.invoke).toHaveBeenCalledWith({ type: 'station', id })
   })
 
   it('shows aboard live controls without presenting a vehicle as a sensor station', async () => {
     const { model } = openWorkshop()
     let id = ''
-    act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
+    act(() => { id = model.place('tiltElevator', { x: 6, y: 10 }) })
     act(() => { const document = model.getSnapshot().document; model.replace({ ...document, entities: document.entities.map(entity => entity.id === id ? { ...entity, definitionVersion: 1, activation: { x: 6, y: 8, width: 3, height: 2 } } : entity) }) })
-    const player = runtime({ riddenTransport: { id, kind: 'ferryPlatform', source: 'tiltX', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })
+    const player = runtime({ riddenTransport: { id, kind: 'tiltElevator', source: 'tiltY', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
-    expect(screen.getByRole('group', { name: 'Aboard the ferry' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Open Sway ferry' })).not.toBeInTheDocument()
-    expect(screen.queryByLabelText('Enable Left/right tilt')).not.toBeInTheDocument()
-    const direction = screen.getByRole('button', { name: /Tilt right/ })
+    expect(screen.getByRole('group', { name: 'Aboard the elevator' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Open Tilt elevator' })).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Enable Forward/back tilt')).not.toBeInTheDocument()
+    const direction = screen.getByRole('button', { name: /Tilt forward/ })
     fireEvent.keyDown(direction, { code: 'Enter' }); fireEvent.keyUp(direction, { code: 'Enter' })
     expect(player.invoke).toHaveBeenCalledWith({ type: 'transport', id, value: 700 })
     expect(player.invoke).toHaveBeenCalledWith({ type: 'transport', id, value: 0 })
     fireEvent(window, new Event('blur'))
     expect(player.invoke).toHaveBeenLastCalledWith({ type: 'pause', paused: true })
-    expect(screen.getByRole('button', { name: /Tilt right/ })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Tilt forward/ })).toBeDisabled()
   })
 
-  it('keeps automatic ferry controls live while the traveller jumps inside the moving area', async () => {
+  it('keeps automatic elevator controls live while the traveller jumps inside the moving area', async () => {
     const { model } = openWorkshop()
     let id = ''
-    act(() => { id = model.place('ferryPlatform', { x: 6, y: 10 }) })
-    const ferry = { id, kind: 'ferryPlatform' as const, source: 'tiltX' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 700 }
-    const player = runtime({ controlledTransport: ferry, eligibleMovingIds: [id], needsFreshInputIds: [], inputs: [{ source: 'tiltX', enabled: true, value: 700 }], player: { x: 220, y: 230, velocityX: 0, velocityY: -100, grounded: false } })
+    act(() => { id = model.place('tiltElevator', { x: 6, y: 10 }) })
+    const ferry = { id, kind: 'tiltElevator' as const, source: 'tiltY' as const, docked: false, departureReady: true, reboardRequired: false, enabled: true, value: 700 }
+    const player = runtime({ controlledTransport: ferry, eligibleMovingIds: [id], needsFreshInputIds: [], inputs: [{ source: 'tiltY', enabled: true, value: 700 }], player: { x: 220, y: 230, velocityX: 0, velocityY: -100, grounded: false } })
     vi.mocked(loadDesktopRuntime).mockResolvedValue(() => player)
     await launch()
-    expect(screen.queryByRole('group', { name: 'Aboard the ferry' })).not.toBeInTheDocument()
-    const channel = screen.getByRole('group', { name: 'Left/right tilt' })
-    const right = within(channel).getByRole('button', { name: /Tilt right/ })
+    expect(screen.queryByRole('group', { name: 'Aboard the elevator' })).not.toBeInTheDocument()
+    const channel = screen.getByRole('group', { name: 'Forward/back tilt' })
+    const right = within(channel).getByRole('button', { name: /Tilt forward/ })
     expect(right).toBeEnabled()
     fireEvent.keyDown(right, { code: 'Enter' })
-    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 700 })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltY', enabled: true, value: 700 })
     expect(screen.getByText('Marked shore reached')).toBeInTheDocument()
     fireEvent.keyUp(right, { code: 'Enter' })
-    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 0 })
+    expect(player.invoke).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltY', enabled: true, value: 0 })
   })
 
   it('keeps held movement while sensor buttons consume their own Space without jumping or pausing', async () => {

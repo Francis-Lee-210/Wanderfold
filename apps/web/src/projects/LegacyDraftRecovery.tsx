@@ -5,6 +5,7 @@ import type { Account, ServerDraft } from './api'
 import { importLegacyDraft, legacyExport, legacyImportReceipt, LEGACY_IMPORT_PREFIX, readLegacyDraft } from './legacy-draft'
 import type { LegacyDraft, LegacyImportLock } from './legacy-draft'
 import './legacy-draft.css'
+import { getWebAvailability } from '../editor/web-availability'
 
 function read(): LegacyDraft {
   try { return readLegacyDraft(window.localStorage) } catch { return { kind: 'unavailable' } }
@@ -22,6 +23,7 @@ export function LegacyDraftRecovery({ account, accessAvailable = false, onOpen }
     allowed.current = !!account && accessAvailable
   }, [account, accessAvailable])
   const imported = !!account && 'fingerprint' in source && receipt?.owner === account.id && receipt.fingerprint === source.fingerprint
+  const availability = 'record' in source && source.record ? getWebAvailability(source.record.document) : null
   useEffect(() => {
     const changed = (event: StorageEvent) => {
       if (event.key === null || event.key.startsWith(DRAFT_STORAGE_PREFIX) || event.key.startsWith(LEGACY_IMPORT_PREFIX)) {
@@ -69,11 +71,12 @@ export function LegacyDraftRecovery({ account, accessAvailable = false, onOpen }
       {source.record ? <p>“{source.record.document.title || 'Untitled fold'}” is stored in this browser. {source.damagedSlots > 0 && 'A damaged copy was skipped; the newest valid copy is available. '}Its original recovery files will stay unchanged.</p> : <p>The previous recovery files are damaged. Export the raw copies for recovery; they cannot be imported as a stage.</p>}
       <button className="legacy-options-toggle" type="button" aria-expanded={expanded} aria-controls="legacy-recovery-options" onClick={() => setExpanded(value => !value)}>{expanded ? 'Hide recovery options' : 'Show recovery options'}</button>
       <div id="legacy-recovery-options" hidden={!expanded}><div className="legacy-draft-actions"><button disabled={busy} onClick={exportCopy}>{source.record ? 'Export previous draft JSON' : 'Export recovery files'}</button>
-        {account && source.record && <button disabled={busy || !accessAvailable} onClick={() => { setConfirming(true); setError('') }}>{imported ? 'Open imported stage' : 'Import into this account'}</button>}
+        {account && source.record && availability?.available && <button disabled={busy || !accessAvailable} onClick={() => { setConfirming(true); setError('') }}>{imported ? 'Open imported stage' : 'Import into this account'}</button>}
       </div>
-      {!account && source.record && <p>Sign in to import this copy into an owned stage.</p>}
+      {availability && !availability.available && <p role="status">{availability.message} The original browser recovery is retained for export.</p>}
+      {!account && source.record && availability?.available && <p>Sign in to import this copy into an owned stage.</p>}
       {imported && <p>This copy has already been imported into this account. Its browser original is retained for export.</p>}
-      {confirming && account && <div className="legacy-import-confirmation" role="group" aria-label="Confirm browser draft import">
+      {confirming && account && availability?.available && <div className="legacy-import-confirmation" role="group" aria-label="Confirm browser draft import">
         <p>{imported ? 'Open the previously imported stage' : 'Save a separate stage'} for {account.name} ({account.username || account.email || 'your account'}). {imported ? 'No new stage will be created.' : 'No existing account stage will be replaced.'}</p>
         <button disabled={busy} onClick={() => setConfirming(false)}>Cancel import</button><button className="primary-button" disabled={busy || !accessAvailable} onClick={() => { void importCopy() }}>{busy ? 'Importing…' : imported ? 'Confirm open' : 'Confirm import'}</button>
       </div>}

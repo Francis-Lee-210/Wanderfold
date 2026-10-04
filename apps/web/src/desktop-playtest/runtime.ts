@@ -1,4 +1,5 @@
 import type { RuntimeFactory } from './types'
+import { assertWebAvailable } from '../editor/web-availability'
 
 type BridgeFactory = (documentJson: string) => (commandJson: string) => string
 declare global { interface Window { swayboundDesktopCreate?: BridgeFactory } }
@@ -14,6 +15,7 @@ export function loadDesktopRuntime(): Promise<RuntimeFactory> {
       if (!create) { fail(); return }
       clearTimeout(timeout)
       resolve(document => {
+        assertWebAvailable(document)
         const invoke = create(JSON.stringify(document))
         return { invoke(command) {
           const result = JSON.parse(invoke(JSON.stringify(command)))

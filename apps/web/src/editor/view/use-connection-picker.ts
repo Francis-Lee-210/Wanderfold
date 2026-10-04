@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { COMPONENTS } from '@journalocracy/contracts'
 import type { SignalLink } from '@journalocracy/contracts'
 import type { ConnectionPreview, EditorModel, EditorSnapshot } from '../core/editor-model'
-import type { ConnectionOverlay } from './paper-renderer'
+import type { ConnectionOverlay } from './map-renderer'
 
 interface Selection { from: string; output: string; to: string; input: string; revision: number }
 export interface ConnectionTarget { id: string; input: string; label: string }

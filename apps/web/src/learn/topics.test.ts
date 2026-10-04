@@ -1,17 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import { COMPONENT_KINDS } from '@journalocracy/contracts'
+import { MOBILE_ONLY_COMPONENTS } from '../editor/web-availability'
 import { GUIDE_CATEGORIES, GUIDE_TOPICS, MECHANISM_TOPICS, findTopic, searchTopics, topicForComponent, topicFromHash, topicHref } from './topics'
 
 describe('learning catalogue and routing', () => {
-  it('has unique stable topics in all three guides and covers every implemented catalogue kind', () => {
+  it('has unique stable topics in all three guides and covers every Web-enabled catalogue kind', () => {
     expect(new Set(GUIDE_TOPICS.map(topic => topic.id)).size).toBe(GUIDE_TOPICS.length)
     expect(new Set(GUIDE_TOPICS.map(topic => topic.category))).toEqual(new Set(GUIDE_CATEGORIES))
-    expect(MECHANISM_TOPICS).toHaveLength(COMPONENT_KINDS.length)
-    for (const kind of COMPONENT_KINDS) {
+    const webKinds = COMPONENT_KINDS.filter(kind => !MOBILE_ONLY_COMPONENTS.includes(kind))
+    expect(MECHANISM_TOPICS).toHaveLength(webKinds.length)
+    for (const kind of webKinds) {
       const topic = findTopic(topicForComponent(kind))
       expect(topic.id).toBe(`mechanism-${kind}`)
       expect(topic.sections.map(section => section.title)).toEqual(['Effect', 'Steps', 'Physical phone input', 'Desktop equivalent', 'Placement and configuration', 'Common failure'])
       for (const section of topic.sections) expect(section.paragraphs.every(text => text.length > 15)).toBe(true)
+    }
+    for (const kind of MOBILE_ONLY_COMPONENTS) {
+      expect(GUIDE_TOPICS.some(topic => topic.id === `mechanism-${kind}`)).toBe(false)
+      expect(topicFromHash(`#mechanism-${kind}`).id).toBe('first-level')
     }
   })
   it('searches effect and input words, with an optional category', () => {

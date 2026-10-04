@@ -6,6 +6,14 @@ them with [the local backend guide](SWAYBOUND_LOCAL_BACKEND.md), then open
 cookies and draft recovery. This is local validation; no remote publication or
 deployment is performed by these controls.
 
+Paper Theatre and implicit-Paper V1 are Mobile-only. Web lists, author pages,
+rankings and administrator review/report/blocked queues hide their fixed
+versions. Direct links show a Mobile-only notice without drawing or computer
+play. Filtering follows each actual fixed version, even after its author edits
+the draft's theme. Mobile and default API access remain available; nothing is
+deleted or converted. Non-Paper maps containing retired Paper-only components
+remain listed with an unavailable explanation. See [retirement checks](evidence/2026-10-04-web-paper-retirement/README.md).
+
 ## Submit and revise a stage
 
 1. Sign in at the workshop, open an account-owned map and save it to the database.

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { render } from '../test/router'
 import { LocalApi } from '../projects/api'
@@ -24,8 +24,9 @@ it('previews accepted evidence and replenishes the queue after resolving a full 
   expect(screen.getAllByText('Edited current text.')).toHaveLength(20)
   expect(view.container.querySelector('pre')).toBeNull()
   for (let count = 20; count > 0; count--) {
-    fireEvent.change(screen.getAllByLabelText('Decision note')[0], { target: { value: 'Inspected and dismissed.' } })
-    fireEvent.click(screen.getAllByRole('button', { name: 'Dismiss report' })[0])
+    const note = screen.getAllByLabelText('Decision note')[0]
+    fireEvent.change(note, { target: { value: 'Inspected and dismissed.' } })
+    fireEvent.click(within(note.closest('article')!).getByRole('button', { name: 'Dismiss report' }))
     if (count > 1) await waitFor(() => expect(screen.getAllByLabelText('Decision note')).toHaveLength(count - 1))
   }
   await screen.findByText('A queued report 21.')

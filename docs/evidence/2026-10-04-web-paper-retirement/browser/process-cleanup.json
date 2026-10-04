@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-10-04T07:05:52.542582+00:00",
+  "ownedHarnessProcesses": [],
+  "ownedEphemeralOrigins": {
+    "60288": {
+      "alive": false,
+      "report": "browser-results.json"
+    },
+    "61775": {
+      "alive": false,
+      "report": "universal-components/browser-results.json"
+    },
+    "61306": {
+      "alive": false,
+      "report": "theme-authoring/browser-results.json"
+    },
+    "60606": {
+      "alive": false,
+      "report": "theme-authoring/first-attempt/browser-results.json"
+    },
+    "55190": {
+      "alive": false,
+      "report": "first-attempt/partial-relaunch-results.json"
+    },
+    "55473": {
+      "alive": false,
+      "report": "observer-fixed-attempt/browser-results.json"
+    },
+    "56111": {
+      "alive": false,
+      "report": "interrupted-attempt/browser-results.json"
+    }
+  },
+  "parentPreviewPort": 5218,
+  "parentPreviewAlive": true,
+  "parentPreviewChanged": false
+}

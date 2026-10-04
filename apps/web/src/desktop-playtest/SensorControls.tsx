@@ -119,7 +119,7 @@ function SensorChannel({ source, level, state, disabled, send, onHelp, expanded,
   const addressed = targetId ? { targetId, fresh: true } : {}
   const riddenEntity = level.entities.find(entity => entity.id === state.riddenTransport?.id)
   const aboard = !state.station && state.riddenTransport?.source === source && !!riddenEntity && !isMovingMarkedShore(riddenEntity)
-  const directControl = targets.some(entity => !isWindFieldControl(entity) && (isMovingMarkedShore(entity) || (entity.kind !== 'ferryPlatform' && entity.kind !== 'tiltElevator')))
+  const directControl = targets.some(entity => !isWindFieldControl(entity) && (isMovingMarkedShore(entity) || entity.kind !== 'tiltElevator'))
   const canOperate = !disabled && !aboard && (!!targetId || directControl || !!state.station)
   function setValue(next: number) { send({ type: 'input', source, ...addressed, enabled: true, value: next }) }
   const degrees = Math.round(value * .36) % 360

@@ -5,6 +5,7 @@ import type { Database } from '../database.js'
 import { Prisma, type PlaytestResult, type PlaytestSession, type PlaytestSnapshot } from '../generated/prisma/client.js'
 import { ApiError } from '../http/errors.js'
 import { credentialHash, newPlaytestPin, newPlaytestToken, pinLookup } from './credentials.js'
+import { snapshotListFilter, type ExcludedAssetPack } from '../snapshots/list-filter.js'
 import { savedSnapshot } from '../snapshots/store.js'
 import { LOCAL_PLAYTEST_RUNTIME } from './runtime.js'
 import { checkSnapshotReport } from '../snapshots/report.js'
@@ -71,10 +72,11 @@ export class PlaytestStore {
     throw new ApiError(503, 'PLAYTEST_ALLOCATION_FAILED', 'Could not allocate a playtest code. The previous playtest was preserved.')
   }
 
-  async list(ownerId: string, draftId: string, cursor?: string) {
+  async list(ownerId: string, draftId: string, cursor?: string, excludeAssetPack?: ExcludedAssetPack) {
     if (!await this.database.draft.findFirst({ where: { id: draftId, ownerId }, select: { id: true } })) throw new ApiError(404, 'DRAFT_NOT_FOUND', 'Map not found')
-    if (cursor && !await this.database.playtestSession.findFirst({ where: { id: cursor, draftId }, select: { id: true } })) throw new ApiError(400, 'INVALID_CURSOR', 'Invalid playtest list cursor')
-    const rows = await this.database.playtestSession.findMany({ where: { draftId }, include: { snapshot: { select: snapshotFields } }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 21, ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}) })
+    const where = { draftId, ...(excludeAssetPack ? { snapshot: snapshotListFilter(excludeAssetPack) } : {}) }
+    if (cursor && !await this.database.playtestSession.findFirst({ where: { id: cursor, ...where }, select: { id: true } })) throw new ApiError(400, 'INVALID_CURSOR', 'Invalid playtest list cursor')
+    const rows = await this.database.playtestSession.findMany({ where, include: { snapshot: { select: snapshotFields } }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: 21, ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}) })
     const now = this.clock()
     return { sessions: rows.slice(0, 20).map(row => sessionSummary(row, now)), nextCursor: rows.length > 20 ? rows[19].id : null }
   }

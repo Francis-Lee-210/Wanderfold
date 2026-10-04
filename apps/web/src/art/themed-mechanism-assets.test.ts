@@ -93,14 +93,13 @@ it('decodes only requested role sheets and can extend an already warm request', 
   expect(paths).toEqual(['/art/example/old.png', '/art/example/traversal.png', '/art/example/flames.png'])
 })
 
-it('loads Paper flame pixels without acquiring the Round Door map or story assets', async () => {
-  const paths: string[] = [], metadata = { files: { 'flame-frames-v1': { file: 'flames.png' }, 'hero-bare-v1': { file: 'hero.png' }, 'terrain-props-v1': { file: 'terrain.png' } },
-    sprites: { 'flame-1': { asset: 'flame-frames-v1', rect: [0, 0, 32, 32] } }, terrainThemes: {}, inkBounds: {}, anchors: {} }
-  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => metadata })))
-  vi.stubGlobal('Image', class { onload: (() => void) | null = null; set src(path: string) { paths.push(path); queueMicrotask(() => this.onload?.()) } })
-  const { loadRoundDoorFlames } = await import('./round-door-pack')
-  await Promise.all([loadRoundDoorFlames(), loadRoundDoorFlames()])
-  expect(paths).toEqual(['/art/round-door/flames.png'])
+it.each(packs)('retries a failed %s manifest request rather than caching the rejection', async name => {
+  const t = transport(), load = await loader(name)
+  t.fetch.mockRejectedValueOnce(new Error('offline'))
+  await expect(load()).rejects.toThrow('offline')
+  await load()
+  expect(t.fetch).toHaveBeenCalledTimes(2)
+  expect(t.paths).toEqual([`/art/${name}/base.png`])
 })
 
 it.each(packs)('loads only the actual %s ferry sheet after warming the base pack', async name => {

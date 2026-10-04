@@ -1,5 +1,6 @@
 import { CHANNELS, COMMUNITY_REPORT_CATEGORIES, PUBLICATION_DIFFICULTIES } from '@journalocracy/contracts'
 import type { ChannelSource } from '@journalocracy/contracts'
+import { excludedAssetPack } from '../snapshots/list-filter.js'
 import { ApiError, exactBody, revision, uuid } from '../http/errors.js'
 
 export function versionNumber(value: string) {
@@ -31,13 +32,14 @@ export function reportInput(value: unknown) {
 export function listInput(value: unknown, allowed: readonly string[] = []) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new ApiError(400, 'INVALID_QUERY', 'Invalid list query')
   const query = value as Record<string, unknown>
-  if (Object.keys(query).some(key => !['cursor', ...allowed].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
-  return { query, cursor: query.cursor === undefined ? undefined : uuid(query.cursor) }
+  if (Object.keys(query).some(key => !['cursor', 'excludeAssetPack', ...allowed].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected list query')
+  return { query, cursor: query.cursor === undefined ? undefined : uuid(query.cursor), excludeAssetPack: excludedAssetPack(query.excludeAssetPack) }
 }
 export function browseInput(value: unknown) {
-  const { query, cursor } = listInput(value, ['q', 'difficulty', 'source', 'author', 'avatars'])
+  const { query, cursor, excludeAssetPack } = listInput(value, ['q', 'difficulty', 'source', 'author', 'avatars'])
   return {
     cursor,
+    excludeAssetPack,
     avatars: avatarProjection(query.avatars),
     search: query.q === undefined ? undefined : textField(query.q, 'Search', 0, 80),
     difficulty: query.difficulty === undefined ? undefined : choice(query.difficulty, PUBLICATION_DIFFICULTIES),

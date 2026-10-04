@@ -49,7 +49,7 @@ export class PlaytestApi {
   private api: Pick<LocalApi, 'request'>
   constructor(api: Pick<LocalApi, 'request'>) { this.api = api }
   async list(draftId: string, cursor?: string): Promise<SessionPage> {
-    const value = playtestObject(await this.api.request(`/api/v1/drafts/${playtestId(draftId)}/playtest-sessions${cursor ? `?cursor=${playtestId(cursor)}` : ''}`), ['sessions', 'nextCursor'])
+    const value = playtestObject(await this.api.request(`/api/v1/drafts/${playtestId(draftId)}/playtest-sessions?excludeAssetPack=paper-theatre-v1${cursor ? `&cursor=${playtestId(cursor)}` : ''}`), ['sessions', 'nextCursor'])
     if (!Array.isArray(value.sessions) || value.sessions.length > 20) return invalid()
     const sessions = value.sessions.map(readSession)
     if (sessions.some(session => session.draftId !== draftId) || new Set(sessions.map(session => session.id)).size !== sessions.length) return invalid()

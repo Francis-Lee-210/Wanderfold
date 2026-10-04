@@ -1,0 +1,27 @@
+Command: bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- vitest run test/web-paper-list-filter.test.ts test/community-input.test.ts --maxWorkers=1
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/api
+
+ ❯ test/web-paper-list-filter.test.ts (8 tests | 1 failed) 327ms
+     × filters ranking candidates before counts and pagination, binds cursors and hides internal markers 170ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/web-paper-list-filter.test.ts > optional Paper list filter > filters ranking candidates before counts and pagination, binds cursors and hides internal markers
+TypeError: Cannot read properties of undefined (reading 'user')
+ ❯ src/community/store.ts:320:93
+
+ ❯ CommunityStore.rankings src/community/store.ts:320:41
+ ❯ test/web-paper-list-filter.test.ts:124:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 24 passed (25)
+   Start at  22:06:06
+   Duration  7.14s (transform 2.51s, setup 0ms, import 3.25s, tests 884ms, environment 1ms)
+
+
+Exit code: 1

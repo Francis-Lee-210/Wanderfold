@@ -1,4 +1,4 @@
-import { canonicalHash } from '@journalocracy/contracts'
+import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 import { describe, expect, it, vi } from 'vitest'
 import { RecoveryStore } from '../editor/core/recovery'
 import type { KeyValueStorage } from '../editor/core/recovery'
@@ -31,6 +31,14 @@ async function fixture() {
 function originals(storage: KeyValueStorage) { return [storage.getItem(`${DRAFT_STORAGE_PREFIX}0`), storage.getItem(`${DRAFT_STORAGE_PREFIX}1`)] }
 
 describe('Previous browser draft preservation', () => {
+  it('rejects Paper before sending an import or writing a receipt, preserving both recovery slots', async () => {
+    const { storage, recovery, api } = await fixture()
+    recovery.save(createLevelV2('Paper original'), null, 300)
+    const selected = source(storage), before = new Map(storage.values)
+    await expect(importLegacyDraft({ storage, source: selected, api, owner: 'alice', lock, canOpen: () => true, onOpen: () => true })).rejects.toThrow(/only on Mobile/)
+    expect(api.create).not.toHaveBeenCalled()
+    expect(storage.values).toEqual(before)
+  })
   it('does not seed or write a draft when no anonymous copies exist', () => {
     const storage = new MemoryStorage()
     expect(readLegacyDraft(storage)).toEqual({ kind: 'absent' })

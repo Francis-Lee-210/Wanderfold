@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { COMPONENT_KINDS, DECORATION_KINDS, TERRAIN_KINDS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
+import { THEME_AUTHORING_COMPONENTS, TERRAIN_KINDS, LEVEL_THEMES, SHARED_THEME_COMPONENTS, UNIVERSAL_TRAVERSAL_COMPONENTS } from '@journalocracy/contracts'
 import { MATERIAL_ICON_IDS, MaterialIcon, type MaterialIconId } from './material-icons'
 
 function svg(id: MaterialIconId) {
@@ -27,17 +27,23 @@ describe('shared material palette icons', () => {
     const theme = { assetPackId: 'alpine-gouache-v1' as const, themeId: 'alpine-snow' as const }
     expect(renderToStaticMarkup(<MaterialIcon id="component:goal" theme={theme} />)).toBe(svg('component:goal').markup)
   })
-  it('covers the entire catalogue, including the import-only compass and both clearing choices', () => {
+  it('exports only retained-theme and clearing symbols', () => {
     const expected = [
-      ...COMPONENT_KINDS.map(kind => `component:${kind}`),
+      ...[...new Set(Object.entries(THEME_AUTHORING_COMPONENTS).filter(([pack]) => pack !== 'paper-theatre-v1').flatMap(([, kinds]) => kinds))].map(kind => `component:${kind}`),
       ...TERRAIN_KINDS.map(kind => `terrain:${kind}`),
-      ...DECORATION_KINDS.map(kind => `decoration:${kind}`),
+      'decoration:none',
     ]
     expect([...MATERIAL_ICON_IDS].sort()).toEqual(expected.sort())
-    expect(new Set(MATERIAL_ICON_IDS).size).toBe(54)
-    expect(MATERIAL_ICON_IDS).toContain('component:compassBeacon')
+    expect(new Set(MATERIAL_ICON_IDS).size).toBe(37)
+    expect(MATERIAL_ICON_IDS).not.toContain('component:compassBeacon')
+    expect(MATERIAL_ICON_IDS).toContain('component:ferryPlatform')
     expect(MATERIAL_ICON_IDS).toContain('terrain:empty')
     expect(MATERIAL_ICON_IDS).toContain('decoration:none')
+  })
+
+  it.each(['component:compassBeacon', 'component:quietCrystal', 'decoration:grass', 'decoration:star'] as const)('keeps %s neutral when inspecting legacy identifiers', id => {
+    expect(svg(id).root.querySelector('rect[stroke-dasharray="4 4"]')).not.toBeNull()
+    expect(svg(id).root.querySelectorAll('path')).toHaveLength(1)
   })
 
   it('serializes every icon as a complete decorative SVG without fonts, images or external references', () => {

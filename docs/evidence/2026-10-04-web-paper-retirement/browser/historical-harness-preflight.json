@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Syntax/fixture membership and lint only. These historical standalone browser journeys were not fully rerun.",
+  "fixtureCount": 6,
+  "fixtureFunctions": [
+    "blankMap",
+    "farEdgeMap(64,48)",
+    "denseByteMap",
+    "boundaryMap",
+    "foldingMap",
+    "paintedCropMap"
+  ],
+  "appearance": "glowworm-gouache-v1 / glowworm-outdoor",
+  "syntaxScriptCount": 11,
+  "scopedLintExitCode": 0,
+  "sha256": {
+    "apps/web/scripts/map-browser-fixtures.mjs": "3f03fd459ed8d6d1e6f0609bb2934082b54c28657c9d83ba4e5dbedc28c8c04f",
+    "apps/web/scripts/map-browser-utils.mjs": "9806cb34b075d4dcf65773f7737b2b3539b23471494fcb4f12def8a6e27bd164",
+    "apps/web/scripts/map-boundary-browser-check.mjs": "e6839eaee388e45eb01566a29228abcfdb45604846c9b64b81fc1a517d1fbaff",
+    "apps/web/scripts/editor-material-browser-check.mjs": "72255fe5e2d30235f10f3876d692d61817f8fd2a955d60eeaf3f9fe67ee4fdd7",
+    "apps/web/scripts/editor-material-playhere-check.mjs": "3f1541757d2067816005cdd59fed65a458886e9343d2978ff4f013b4fafedfec"
+  }
+}

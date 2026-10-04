@@ -5,6 +5,7 @@ import { openScopedDraft } from '../editor/view/browser-draft'
 import type { BrowserDraft } from '../editor/view/browser-draft'
 import { ACCESS_CHANGED_EVENT, errorMessage, RequestError } from './api'
 import type { LocalApi, ServerDraft } from './api'
+import { assertWebAvailable } from '../editor/web-availability'
 
 export interface SyncState { kind: 'ready' | 'saving' | 'conflict' | 'error'; text: string; dirty: boolean; revision: number }
 export interface SavedDraftRevision { revision: number; contentHash: string }
@@ -25,6 +26,7 @@ export class RemoteDraft {
   private copying: Promise<ServerDraft> | null = null
   private copyAttempt: { document: LevelDocumentV2; requestId: string } | null = null
   constructor(owner: string, record: ServerDraft, api: Pick<LocalApi, 'save' | 'create'>, draft?: BrowserDraft) {
+    assertWebAvailable(record.document)
     this.owner = owner; this.record = record; this.api = api
     const document = editable(record)
     this.draft = draft ?? openScopedDraft(owner, record.id, { document, baseRevision: record.revision })

@@ -1,15 +1,14 @@
+import { drawUnavailableAppearance, drawUnavailableEntity, hasThemeArtwork } from '../art/unavailable-art'
 import { paintFlameVents } from './flame-renderer'
 import { paintMovingMarkedShores } from './moving-shore'
 import { alpineWeather } from '../art/alpine-weather'
-import { drawPaperSprite } from '../art/paper-atlas'
-import { decorationVisibility } from '../art/decoration-visibility'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from './types'
 import { alpineHero, alpineEntity, alpineSprite, drawAlpineTerrain, loadAlpinePack } from '../art/alpine-pack'
 import { drawAlpineModules } from '../art/alpine-modules'
 import { drawThemedMechanism, sharedMechanismRoles } from '../art/themed-mechanisms'
 let artworkKey: string | null = null
-export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState,visible:{x:number;y:number;width:number;height:number}) => void) {
+export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:number;height:number},level:LevelDocumentV2,state:DesktopState, fallback: (e:LevelEntity,m:MechanismState | undefined,visible:{x:number;y:number;width:number;height:number}) => void) {
   const roles=sharedMechanismRoles(level,true),key=roles.join('|')
   if(artworkKey!==key){artworkKey=key;void loadAlpinePack(roles).catch(()=>{artworkKey=null})}
   const width=720,scale=size.width/width,height=size.height/scale,p=state.player
@@ -19,16 +18,11 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
   ctx.save();ctx.clearRect(0,0,size.width,size.height);ctx.scale(scale,scale)
   ctx.fillStyle='#788c9c';ctx.fillRect(0,0,width,height)
   if (!level.alpineBackground) {
-    alpineSprite(ctx,rain?'rain-background':'snow-background',0,-32-y/(level.dimensions.height*32)*40,width,Math.max(height+80,width*2/3))
+    if(alpineSprite(ctx,rain?'rain-background':'snow-background',0,-32-y/(level.dimensions.height*32)*40,width,Math.max(height+80,width*2/3))===false){ctx.restore();drawUnavailableAppearance(ctx,size,'Artwork unavailable · retrying');return}
     ctx.fillStyle='#7f97a825';ctx.fillRect(0,0,width,height)
   }
   ctx.translate(-x,-y)
   if (level.alpineBackground) drawAlpineModules(ctx,level,{top:y,bottom:y+height})
-  const decorationPolicy=decorationVisibility(level)
-  const decorations=(layer:'back'|'front')=>{
-    for(let row=Math.max(0,Math.floor(y/32));row<Math.min(level.dimensions.height,Math.ceil((y+height)/32));row++)for(let col=Math.max(0,Math.floor(x/32));col<Math.min(level.dimensions.width,Math.ceil((x+width)/32));col++){const i=row*level.dimensions.width+col,kind=level.decorations[layer][i];if(kind!=='none'&&!decorationPolicy.hiddenReason(kind,i))drawPaperSprite(ctx,kind,col*32,row*32)}
-  }
-  decorations('back')
   for(const e of level.entities) {
     if(e.kind==='crumblingLedge'&&(state.cavern?.cracks[e.id]??0)<1)
       alpineEntity(ctx,e,state.mechanisms.find(m=>m.id===e.id),a,rain,state.cavern?.cracks[e.id]??0)
@@ -61,12 +55,12 @@ export function renderAlpineRuntime(ctx:CanvasRenderingContext2D,size:{width:num
     }
   }
   drawAlpineTerrain(ctx,level,{left:x,top:y,right:x+width,bottom:y+height})
-  decorations('front')
   for(const e of level.entities) {
+    if(!hasThemeArtwork(level,e)){drawUnavailableEntity(ctx,e,'Mobile-only component');continue}
     if(e.kind==='playerSpawn'||e.kind==='slope'||e.kind==='crumblingLedge')continue
     const m=state.mechanisms.find(m=>m.id===e.id)
     if(!drawThemedMechanism(ctx,level,e,{mechanism:m,runtime:state,elapsedSeconds:t,view:{left:x,top:y,right:x+width,bottom:y+height}})
-      &&!alpineEntity(ctx,e,m,a,rain,state.cavern?.cracks[e.id]??0)&&m)fallback(e,m,{x,y,width,height})
+      &&!alpineEntity(ctx,e,m,a,rain,state.cavern?.cracks[e.id]??0) )fallback(e,m,{x,y,width,height})
   }
   if(a?.anchor){ctx.strokeStyle='#d6a859';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.anchor.x,a.anchor.y);ctx.quadraticCurveTo((a.anchor.x+p.x)/2-8,(a.anchor.y+p.y)/2+(a.ropeTaut?0:12),p.x,p.y+4);ctx.stroke()}
   const torch=!rain&&!!state.cavern,walking=p.grounded&&Math.abs(p.velocityX)>8

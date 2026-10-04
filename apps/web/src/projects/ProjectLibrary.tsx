@@ -9,6 +9,7 @@ import type { Account, DraftSummary, ServerDraft } from './api'
 import { StageCard } from './StageCard'
 import { SavedPreviewCache } from './saved-preview-cache'
 import './library-previews.css'
+import { getWebAvailability } from '../editor/web-availability'
 
 export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }: { account: Account; accessAvailable: boolean; onOpen: (record: ServerDraft) => boolean; onSignOut: () => Promise<void> }) {
   const [api] = useState(() => localApi.forAccount(account.id))
@@ -17,7 +18,7 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }: 
   const [cursor, setCursor] = useState<string | null>(null); const [busy, setBusy] = useState(true); const [error, setError] = useState('')
   const [activity, setActivity] = useState<{ kind: 'loading' | 'creating' | 'opening' | 'archiving' | 'restoring' | 'signout'; id?: string } | null>({ kind: 'loading' })
   const [title, setTitle] = useState(''); const [refresh, setRefresh] = useState(0); const [retryCreate, setRetryCreate] = useState(false)
-  const [profile, setProfile] = useState(() => defaultThemeProfile('paper-theatre-v1'))
+  const [profile, setProfile] = useState(() => defaultThemeProfile('glowworm-gouache-v1'))
   const lifetime = useRef(0); const creation = useRef<{ requestId: string; document: LevelDocumentV2 } | null>(null)
   useEffect(() => {
     if (!accessAvailable) previews.clear()
@@ -28,6 +29,7 @@ export function ProjectLibrary({ account, accessAvailable, onOpen, onSignOut }: 
     setRows(previous => {
       const current = previous.find(row => row.id === summary.id)
       if (!current || current.revision !== summary.revision || current.contentHash !== summary.contentHash) return previous
+      if (getWebAvailability(record.document).reason === 'mobile-only-theme') return previous.filter(row => row.id !== record.id)
       if (Boolean(record.archivedAt) !== archived) return previous.filter(row => row.id !== record.id)
       if (record.revision === current.revision) return previous
       // A save in another tab may land between list and GET. Update text and image

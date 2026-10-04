@@ -33,6 +33,8 @@ import { Brand } from '../ui/Brand'
 import { topicForComponent } from '../learn/topics'
 import './editor-layout.css'
 import './palette-usability.css'
+import { assertWebAvailable, getWebAvailability } from './web-availability'
+import { WebUnavailableNotice } from './WebUnavailableNotice'
 
 const TOOLS: readonly { id: EditorTool; label: string; symbol: string }[] = [
   { id: 'select', label: 'Select', symbol: '↖' }, { id: 'brush', label: 'Brush', symbol: '✎' },
@@ -77,7 +79,13 @@ interface WorkshopProps {
   saveState?: FirstLevelSaveState; onSave?: () => void
 }
 
-export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveState, onSave, primaryActions, fileActions, shareActions, playActions }: WorkshopProps) {
+export function Workshop(props: WorkshopProps) {
+  const [draft] = useState(() => props.draft ?? openBrowserDraft())
+  const snapshot = useSyncExternalStore(draft.model.subscribe, draft.model.getSnapshot)
+  const availability = getWebAvailability(snapshot.document)
+  return availability.available ? <AvailableWorkshop {...props} draft={draft} /> : <WebUnavailableNotice availability={availability} />
+}
+function AvailableWorkshop({ draft: suppliedDraft, navigation, syncStatus, saveState, onSave, primaryActions, fileActions, shareActions, playActions }: WorkshopProps) {
   const [draft] = useState(() => suppliedDraft ?? openBrowserDraft()); const model = draft.model
   const snapshot = useSyncExternalStore(model.subscribe, model.getSnapshot)
   const recovery = useSyncExternalStore(draft.subscribe, draft.getSnapshot)
@@ -274,6 +282,14 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     reportStatus('JSON export requested. Keep the downloaded file as a portable copy.')
   }
+  function exportUnavailableRecovery() {
+    const original = draft.unavailableRecovery?.document
+    if (!original) return
+    const url = URL.createObjectURL(new Blob([JSON.stringify(original, null, 2) + '\n'], { type: 'application/json' }))
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'wanderfold-mobile-only-recovery.v2.json'; anchor.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    reportStatus('Original unavailable recovery export requested. Your open draft and browser recovery copies are unchanged.')
+  }
   async function importFile(file: File | undefined) {
     connection.cancel()
     if (!file || importing.current) return
@@ -283,6 +299,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       if (file.size > V2_LIMITS.bytes * 4) throw new Error('Choose a JSON file smaller than 2 MiB. The validated map is limited to 512 KiB.')
       const value: unknown = JSON.parse(await file.text())
       const document = typeof value === 'object' && value !== null && 'schemaVersion' in value && value.schemaVersion === 1 ? upgradeV1ToV2(value, file.name.replace(/\.json$/i, '')) : parseLevelV2(value)
+      assertWebAvailable(document)
       if (revision !== model.getSnapshot().revision) throw new Error('The map changed while the file was loading. Import again to replace it.')
       model.replace(document); model.upgradeMovingMechanisms(); model.select([]); setRegion(null); reportStatus('Imported as an editable V2 document. Moving mechanisms use automatic Marked shores; each update is undoable.')
     } catch (error) { reportError(error instanceof Error ? error.message : 'Could not import this file.') }
@@ -339,7 +356,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
     {navigation}
     <header className="workshop-header">
       <Link className="workshop-brand-link" to="#workshop" aria-label="Wanderfold · Workshop"><Brand compact /></Link>
-      <div className="document-heading"><label><span className="sr-only">Level title</span><input ref={titleInput} key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'Working Draft' : 'Browser sketchbook'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : snapshot.document.assetPackId === 'glowworm-gouache-v1' ? 'Glowworm gouache' : snapshot.document.assetPackId === 'pixel-ruins-v1' ? 'Retired theme' : 'Paper theatre'}</span></div>
+      <div className="document-heading"><label><span className="sr-only">Level title</span><input ref={titleInput} key={snapshot.document.title} defaultValue={snapshot.document.title} maxLength={80} placeholder="Name your fold" onBlur={event => run(() => model.setTitle(event.target.value))} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') { event.currentTarget.value = snapshot.document.title; event.currentTarget.blur() } }} /></label><span className="document-location">{syncStatus ? 'Working Draft' : 'Browser sketchbook'} <span> / </span> {snapshot.document.themeId ? LEVEL_THEMES[snapshot.document.themeId].label : packLabel(snapshot.document.assetPackId)}</span></div>
       <div className="header-actions">
         {primaryActions}<ActionGroup label="Play" summaryRef={playSummary}><DesktopPlaytest buttonRef={playtestButton} launcherLabel="On this computer" returnFocusRef={playSummary} readFocusedEntityId={() => model.getSnapshot().selectedIds.length === 1 ? model.getSnapshot().selectedIds[0] : null} onLaunch={() => { connection.cancel(); if (playSummary.current?.parentElement?.hasAttribute('open')) playSummary.current.click() }} readDocument={() => { draft.commitPendingInputs(); return model.getSnapshot().document }} readRevision={() => model.getSnapshot().revision} onProgress={event => { const current = model.getSnapshot(); setPlaytestEvidence(previous => acceptFirstLevelPlaytest(current.document, current.revision, previous, event)) }} />{playActions}</ActionGroup>
         <span className="editor-file-actions">
@@ -382,6 +399,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
             }}>Open horizontal example · undoable</button>}
           </section>
           {outsideTheme.length > 0 && <p className="palette-compatibility" role="status">{outsideTheme.length} existing components outside this palette · still editable</p>}
+          {getWebAvailability(snapshot.document).legacyDecorations && <p className="palette-compatibility" role="status">This map retains old decorations that display only on Mobile. Their saved data is preserved.</p>}
         <label className="palette-search"><span className="sr-only">Search palette</span><input type="search" placeholder="Search palette…" value={search} onChange={event => setSearch(event.target.value)} /></label>
         {search && <button className="palette-clear" onClick={() => setSearch('')}>Clear search</button>}
         <div className="palette-tabs" role="tablist" aria-label="Palette categories">{availableCategories.map(([id, label]) => <button key={id} id={`palette-tab-${id}`} ref={node => { categoryTabs.current[id] = node }} role="tab" aria-selected={currentCategory === id} aria-controls="palette-panel" tabIndex={currentFocusedCategory === id ? 0 : -1} onFocus={() => setFocusedCategory(id)} onKeyDown={event => handleCategoryKey(event, id)} onClick={() => chooseCategory(id)}>{label}</button>)}</div>
@@ -412,7 +430,7 @@ export function Workshop({ draft: suppliedDraft, navigation, syncStatus, saveSta
       </section>
       <Inspector connection={connection} inert={viewport === 'narrow'} onHelp={setHelp} onFocusTitle={() => titleInput.current?.focus()} model={model} snapshot={snapshot} run={run} placingShore={tool === 'activation'} onPlaceShore={() => { setLayers(previous => ({ ...previous, activation: true })); chooseTool(tool === 'activation' ? 'select' : 'activation') }} resize={{ originX: resizeOriginX, originY: resizeOriginY, width: resizeWidth, height: resizeHeight, margin: resizeMargin, space: resizeSpace, boundaryEditing, revision: snapshot.revision, preview: visibleResizePreview, error: resizeDraftCurrent ? resizeError : '', onWidth: value => editResize('width', value), onHeight: value => editResize('height', value), onOriginX: value => editResize('originX', value), onOriginY: value => editResize('originY', value), onMargin: setResizeMargin, onSpace: setResizeSpace, onFit: fitContent, onAddSpace: addSpace, onBoundary: () => boundaryEditing ? cancelResize() : stageResize({ originX: 0, originY: 0, width: dimensions.width, height: dimensions.height }), onPreview: previewResize, onCancel: cancelResize, onApply: () => applyResize(), onFocus: id => { connection.cancel(); model.select([id]) } }} />
     </div>
-    <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>Browser recovery · {recovery.text}{recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
+    <footer className="workshop-status"><div className={`recovery-status is-${recovery.kind}`} role="status"><span aria-hidden="true">●</span>Browser recovery · {recovery.text}{draft.unavailableRecovery ? <button type="button" onClick={exportUnavailableRecovery}>Export unavailable recovery JSON</button> : recovery.kind === 'error' && <button type="button" onClick={() => { void draft.flush() }}>Retry browser recovery</button>}</div><span>{syncStatus ?? 'Browser sketchbook · no database sync'}</span></footer>
     {notice && <div className={`notice notice-${noticeRole}`} role={noticeRole}><span>{notice}</span><button aria-label="Dismiss message" onClick={() => setNotice('')}>×</button></div>}
     {themeChange && <ThemeChangeDialog model={model} profile={themeChange} revision={snapshot.revision} onCancel={() => setThemeChange(null)} onApply={preview => run(() => { model.applyThemeChange(preview); setThemeChange(null); chooseTool('brush'); setBrush({ layer: 'terrain', value: 'solid' }); setPaletteDrag(null); cancelResize() })} />}
     {resizeConfirmationOpen && visibleResizePreview && <div className="decision-backdrop"><section role="dialog" aria-modal="true" aria-labelledby="resize-confirm-title" {...resizeDialog}><h2 id="resize-confirm-title">Remove painted cells?</h2><p>Applying {visibleResizePreview.width} × {visibleResizePreview.height} at origin ({visibleResizePreview.originX}, {visibleResizePreview.originY}) will remove nonempty cells outside the proposed boundary.</p><ul><li>Terrain cells removed: {visibleResizePreview.cropped.terrain}</li><li>Rear decoration cells removed: {visibleResizePreview.cropped.back}</li><li>Front decoration cells removed: {visibleResizePreview.cropped.front}</li></ul><button onClick={() => setConfirmResize(false)}>Keep map</button><button className="primary-button" onClick={() => applyResize(true)}>Confirm resize</button></section></div>}

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { parseLevelV2 } from '@journalocracy/contracts'
+import { createLevelV2, parseLevelV2 } from '@journalocracy/contracts'
 import { EditorModel } from '../core/editor-model'
 import { RecoveryStore } from '../core/recovery'
 import { BrowserDraft, blankSheet } from './browser-draft'
@@ -18,6 +18,27 @@ function storage() {
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
 describe('Browser draft lifecycle', () => {
+  it('rejects Paper recovery without replacing the server seed or rewriting either browser slot', async () => {
+    const adapter = storage(), store = new RecoveryStore(adapter, 'alice', 'retired')
+    store.save(createLevelV2('Older Paper copy'), 3)
+    store.save(createLevelV2('Newest Paper copy'), 4)
+    const before = store.load().record
+    const seed = blankSheet('Current Glowworm draft')
+    const draft = new BrowserDraft(store, async action => action(), { document: seed, baseRevision: 9 })
+    const stop = draft.start()
+    expect(draft.model.getSnapshot().document).toEqual(seed)
+    expect(draft.recovered).toBeNull()
+    expect(draft.unavailableRecovery).toEqual(before)
+    expect(draft.recoveryBlocked).toBe(true)
+    expect(draft.getSnapshot()).toMatchObject({ kind: 'error', text: expect.stringContaining('only on Mobile') })
+    draft.model.setTitle('Keep current edits')
+    await vi.advanceTimersByTimeAsync(250)
+    expect(await draft.flush()).toBe(false)
+    expect(await draft.clearForReload()).toBe(false)
+    expect(store.load().record).toEqual(before)
+    expect(draft.model.getSnapshot().document.title).toBe('Keep current edits')
+    stop()
+  })
   it('upgrades an editable seed once, preserves its original undo state and writes recovery without an extra edit', async () => {
     const original = legacyMovingSheet()
     const store = new RecoveryStore(storage(), 'alice', 'moving')

@@ -18,11 +18,6 @@ function metadata(): Promise<Pack> {
     const p = await r.json() as Pack; pack = p; return p
   }).catch(error => { metadataPending = null; throw error })
 }
-/** Paper fire borrows only the original flame sheet, without loading the village. */
-export function loadRoundDoorFlames(): Promise<void> {
-  if (typeof Image === 'undefined') return Promise.resolve()
-  return metadata().then(p => loadSharedMechanismImages(p, images, '/art/round-door', ['flame-1', 'flame-2', 'flame-3', 'flame-4']))
-}
 export function loadRoundDoorPack(includeSharedMechanisms: SharedArtworkRequest = false): Promise<void> {
   if (typeof Image === 'undefined') return Promise.resolve()
   const base = pending ??= metadata().then(async p => {

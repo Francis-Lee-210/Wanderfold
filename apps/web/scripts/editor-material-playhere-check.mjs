@@ -7,9 +7,9 @@ const root=resolve(process.env.MAP_REPOSITORY_ROOT ?? fileURLToPath(new URL('../
 const {runSuite,twoFrames,inspector,exportMap}=await import(pathToFileURL(root+'/apps/web/scripts/map-browser-utils.mjs'))
 const {blankMap,component}=await import(pathToFileURL(root+'/apps/web/scripts/map-browser-fixtures.mjs'))
 const kinds=['rockfall','blizzard','climbWall','piton','fallZone']
-const scenarios=['paper-theatre-v1','pixel-ruins-v1','glowworm-gouache-v1'].map(theme=>({
+const scenarios=['alpine-rain','alpine-snow','alpine-storm','alpine-cliff'].map(theme=>({
   name:theme+'-selected-and-playhere',fixture(contracts){
-    const map=blankMap(contracts,32,18,'Five confirmed material fixture');map.assetPackId=theme
+    const map=blankMap(contracts,32,18,'Five confirmed material fixture');map.assetPackId='alpine-gouache-v1';map.themeId=theme
     for(let x=0;x<32;x++)map.terrain[16*32+x]='solid'
     map.entities=[component(contracts,'playerSpawn','start',2,15),component(contracts,'goal','goal',29,15)]
     for(const [i,kind]of kinds.entries()){
@@ -24,7 +24,7 @@ const scenarios=['paper-theatre-v1','pixel-ruins-v1','glowworm-gouache-v1'].map(
     if(!await list.evaluate(node=>node.open))await list.locator('summary').click()
     for(const kind of kinds){await list.getByRole('button',{name:new RegExp(contracts.COMPONENTS[kind].label)}).click();await inspector(page).getByRole('heading',{name:contracts.COMPONENTS[kind].label,exact:true}).waitFor();await twoFrames(page)}
     result.selectedKinds=kinds
-    await page.getByRole('button',{name:'Play here',exact:true}).click()
+    const play=page.getByRole('button',{name:'On this computer',exact:true});if(!await play.isVisible())await page.getByText('Play',{selector:'summary',exact:true}).click();await play.click()
     const dialog=page.getByRole('dialog',{name:source.title,exact:true});await dialog.locator('canvas[aria-label^="Playable level."]').waitFor()
     await page.waitForFunction(()=>window.__mapBridge?.last!=null);await twoFrames(page)
     result.runtime=await page.evaluate(()=>({starts:window.__mapBridge.starts,last:window.__mapBridge.last}))
@@ -32,12 +32,12 @@ const scenarios=['paper-theatre-v1','pixel-ruins-v1','glowworm-gouache-v1'].map(
     await dialog.screenshot({path:ctx.path('playhere-loaded.png')})
     await dialog.getByRole('button',{name:/^Return to editor/}).click();await twoFrames(page)
     assert.deepEqual(await exportMap(page),source)
-    result.scope='Selected all five in actual Workshop, then rendered them together in Play here with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.'
+    result.scope='Selected all five in actual Workshop, then rendered them together on this computer with production compiled Dart state. This confirms no same missing-sign crash; it does not verify gameplay of these mechanisms.'
   }
 }))
 process.env.MAP_REPOSITORY_ROOT=root
 process.env.MAP_EVIDENCE_DIRECTORY ??= root+'/docs/evidence/2026-10-01-issue87/materials/playhere'
-const report=await runSuite('editor-materials-playhere',scenarios,['apps/web/src/editor/view/paper-renderer.ts','apps/web/src/art/paper-authoring-marks.ts','apps/web/src/desktop-playtest/renderer.ts','apps/web/src/desktop-playtest/alpine-fallback.ts'])
+const report=await runSuite('editor-materials-playhere',scenarios,['apps/web/src/editor/view/map-renderer.ts','apps/web/src/desktop-playtest/renderer.ts','apps/web/src/desktop-playtest/alpine-fallback.ts'])
 // runSuite closes its owned Vite server before returning. Its transient cache
 // is generated test machinery and does not belong in the archived evidence.
 await rm(resolve(process.env.MAP_EVIDENCE_DIRECTORY,'.vite-cache'),{recursive:true,force:true})
@@ -45,7 +45,7 @@ if(report.status==='passed'){
   // Keep the complete JSON matrix and three representative runtime images.
   // Each runSuite case also generates a final editor shot; these are redundant.
   const evidence=process.env.MAP_EVIDENCE_DIRECTORY
-  for(const [browser,theme]of [['chromium','paper-theatre-v1'],['chromium','glowworm-gouache-v1'],['webkit','pixel-ruins-v1']]){
+  for(const [browser,theme]of [['chromium','alpine-rain'],['chromium','alpine-snow'],['webkit','alpine-storm']]){
     await copyFile(`${evidence}/${browser}/${theme}-selected-and-playhere/playhere-loaded.png`,`${evidence}/${browser}-${theme}.png`)
   }
   for(const browser of ['chromium','webkit'])for(const scenario of scenarios)for(const image of ['final.png','playhere-loaded.png']){

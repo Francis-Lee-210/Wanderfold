@@ -1,0 +1,58 @@
+$ env WEB_PAPER_RETIREMENT_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/retirement' bash scripts/node-tool.sh node apps/web/scripts/web-paper-retirement-browser-check.mjs
+
+chromium paper-direct-editor: passed
+chromium paper-direct-public: passed
+chromium paper-direct-admin: passed
+chromium implicit-v1-editor: passed
+chromium paper-hidden-lists: passed
+chromium paper-import-and-recovery: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium paper-preview-cache: passed
+chromium saved-paper-preview-restore-block: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium missing-art-retry: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium glowworm-outdoor: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium glowworm-cave: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium round-door-pastoral: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium round-door-volcanic: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium alpine-rain: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+chromium alpine-snow: failed · locator.click: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for getByText('File', { exact: true })[22m
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Target page, context or browser has been closed
+    at async run (/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:62:13)
+    at async checkBrowser (/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:145:36)
+    at async file:///Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:199:78 {
+  log: []
+}
+
+Node.js v24.20.0
+
+Exit code: 1

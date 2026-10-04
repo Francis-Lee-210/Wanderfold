@@ -1,0 +1,4 @@
+Command: bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- eslint src/community/store.ts src/public-play/store.ts src/publishing/input.ts src/publishing/routes.ts src/publishing/store.ts src/http/routes.ts test/web-paper-list-filter.test.ts
+
+
+Exit code: 0

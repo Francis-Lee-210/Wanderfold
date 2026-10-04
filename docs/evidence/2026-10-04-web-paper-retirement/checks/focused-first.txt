@@ -1,0 +1,1354 @@
+
+> @journalocracy/web@0.0.0 pretest
+> npm run build --workspace @journalocracy/contracts
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+
+> @journalocracy/web@0.0.0 test
+> vitest run src/editor/web-availability.test.ts src/editor/view/browser-draft.test.ts src/projects src/versions src/playtests src/App.test.tsx
+
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+
+ ❯ src/playtests/playtests.test.ts (19 tests | 7 failed) 688ms
+     × waits for owner metadata before exposing access and suppresses it on failed verification 58ms
+     × removes the visible credential at the exact local expiry boundary between polls 53ms
+     × retries an uncertain creation with the original key/revision across remount, without silently replacing a lost code 106ms
+     × holds the request lifetime across saving and prevents polling or a second create 51ms
+     × retries the original saved identity without resolving a newer revision 104ms
+     × withholds access if the created snapshot differs from the acknowledged saved hash 56ms
+     × clears definite rejected create attempts, isolates historical results and revokes access 54ms
+ ❯ src/projects/ProjectEditor.actions.test.tsx (3 tests | 2 failed) 753ms
+     × announces the copied project link as success and retains the project editor 232ms
+     × announces a duplicate as success and preserves the existing editor document 138ms
+ ❯ src/playtests/PlaytestPanel.test.tsx (12 tests | 6 failed) 5437ms
+   × blocks new playtests with unsaved edits and creates a QR/PIN only for the saved revision 1135ms
+   × shows the fixed version and input provenance, restores tab access, and removes it on revocation 1006ms
+   × shows failed browser recovery while keeping saved playtest history available 36ms
+   × requires an explicit replacement decision and keeps keyboard focus inside the panel 1008ms
+   × waits for the confirmed save before creating once in the same phone panel 1037ms
+   × explicitly creates the saved server revision while preserving current edits 1028ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/playtests/PlaytestPanel.test.tsx > blocks new playtests with unsaved edits and creates a QR/PIN only for the saved revision
+TestingLibraryElementError: Unable to find a label with the text of: Playtest PIN
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mThe pending request keeps saved revision 2. Retry it to confirm the original playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mRetry creation · revision 2[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"account-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mThis theme is available only on Mobile. Its access has not been shared.[0m
+            [0m [0m
+            [36m<button>[39m
+              [0mRefresh playtests[0m
+            [36m</button>[39m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mThe pending request keeps saved revision 2. Retry it to confirm the original playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mRetry creation · revision 2[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"account-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mThis theme is available only on Mobile. Its access has not been shared.[0m
+            [0m [0m
+            [36m<button>[39m
+              [0mRefresh playtests[0m
+            [36m</button>[39m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/playtests/PlaytestPanel.test.tsx:31:23
+     29|   view.rerender(<PlaytestPanel owner="alice" draftId={draftId} sync={s…
+     30|   fireEvent.click(screen.getByRole('button', { name: 'Create playtest'…
+     31|   expect(await screen.findByLabelText('Playtest PIN')).toHaveTextConte…
+       |                       ^
+     32|   expect(screen.getByRole('img', { name: 'Playtest QR code' })).toBeIn…
+     33|   const create = fetcher.mock.calls.find(([url, options]) => String(ur…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/playtests/PlaytestPanel.test.tsx > shows the fixed version and input provenance, restores tab access, and removes it on revocation
+TestingLibraryElementError: Unable to find a label with the text of: Playtest PIN
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m3[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mCreate a fixed snapshot of this saved revision for the mobile app.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mCreate playtest[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m3[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mCreate a fixed snapshot of this saved revision for the mobile app.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mCreate playtest[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/playtests/PlaytestPanel.test.tsx:79:23
+     77|   transport(); new AccessVault('alice', draftId).store(session, access)
+     78|   render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...syn…
+     79|   expect(await screen.findByLabelText('Playtest PIN')).toHaveTextConte…
+       |                       ^
+     80|   expect(screen.getByText(/A newer saved draft exists/)).toBeInTheDocu…
+     81|   expect(screen.getByText(/Working Draft · saved revision 3/)).toBeInT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/playtests/PlaytestPanel.test.tsx > shows failed browser recovery while keeping saved playtest history available
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "Results for revision 2"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Phone playtest & results":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"playtest-heading"[39m
+    [33maria-modal[39m=[32m"true"[39m
+    [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+    [33mrole[39m=[32m"dialog"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"eyebrow"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Phone playtest & results":
+  [36m<h2[39m
+    [33mid[39m=[32m"playtest-heading"[39m
+  [36m/>[39m
+
+  Name "No phone playtests yet":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "Close playtest":
+  [36m<button[39m
+    [33maria-label[39m=[32m"Close playtest"[39m
+  [36m/>[39m
+
+  Name "Return to editor to save":
+  [36m<button />[39m
+
+  Name "Create playtest":
+  [36m<button[39m
+    [33mclass[39m=[32m"primary-button"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  alert:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"playtest-warning"[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "No phone playtests":
+  [36m<section[39m
+    [33maria-label[39m=[32m"No phone playtests"[39m
+    [33mclass[39m=[32m"playtest-empty"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"playtest-warning"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mLocal recovery failed. Your current edits may not survive closing this tab. Close this panel and export JSON or retry browser recovery. Previously saved playtests remain available below.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mUnsaved edits are in the editor. Save draft first to include them in a new phone playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button>[39m
+                [0mReturn to editor to save[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+                [33mdisabled[39m=[32m""[39m
+              [36m>[39m
+                [0mCreate playtest[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError ../../node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/playtests/PlaytestPanel.test.tsx:98:17
+     96|   render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...syn…
+     97|   expect(await screen.findByRole('alert')).toHaveTextContent('Local re…
+     98|   expect(screen.getByRole('heading', { name: 'Results for revision 2' …
+       |                 ^
+     99|   expect(screen.getByRole('button', { name: 'Create replacement' })).t…
+    100| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/playtests/PlaytestPanel.test.tsx > requires an explicit replacement decision and keeps keyboard focus inside the panel
+TestingLibraryElementError: Unable to find role="button" and name "Create replacement"
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mCreate a fixed snapshot of this saved revision for the mobile app.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mCreate playtest[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mCreate a fixed snapshot of this saved revision for the mobile app.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mCreate playtest[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/playtests/PlaytestPanel.test.tsx:112:31
+    110|   const view = render(<PlaytestPanel owner="alice" draftId={draftId} s…
+    111|   expect(document.body.style.overflow).toBe('hidden')
+    112|   const create = await screen.findByRole('button', { name: 'Create rep…
+       |                               ^
+    113|   await waitFor(() => expect(create).toBeEnabled())
+    114|   fireEvent.click(create)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/playtests/PlaytestPanel.test.tsx > waits for the confirmed save before creating once in the same phone panel
+TestingLibraryElementError: Unable to find a label with the text of: Playtest PIN
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m1[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mThe pending request keeps saved revision 2. Retry it to confirm the original playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mRetry creation · revision 2[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"account-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mThis theme is available only on Mobile. Its access has not been shared.[0m
+            [0m [0m
+            [36m<button>[39m
+              [0mRefresh playtests[0m
+            [36m</button>[39m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m1[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mThe pending request keeps saved revision 2. Retry it to confirm the original playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mRetry creation · revision 2[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"account-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mThis theme is available only on Mobile. Its access has not been shared.[0m
+            [0m [0m
+            [36m<button>[39m
+              [0mRefresh playtests[0m
+            [36m</button>[39m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/playtests/PlaytestPanel.test.tsx:137:23
+    135|   const confirmed = { revision: 2, contentHash: session.snapshot.conte…
+    136|   await act(async () => { pending.resolve(confirmed) })
+    137|   expect(await screen.findByLabelText('Playtest PIN')).toHaveTextConte…
+       |                       ^
+    138|   const posts = fetcher.mock.calls.filter(([, options]) => options?.me…
+    139|   expect(posts).toHaveLength(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/playtests/PlaytestPanel.test.tsx > explicitly creates the saved server revision while preserving current edits
+TestingLibraryElementError: Unable to find a label with the text of: Playtest PIN
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mThe pending request keeps saved revision 2. Retry it to confirm the original playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mRetry creation · revision 2[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"account-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mThis theme is available only on Mobile. Its access has not been shared.[0m
+            [0m [0m
+            [36m<button>[39m
+              [0mRefresh playtests[0m
+            [36m</button>[39m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m"overflow: hidden;"[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"playtest-backdrop"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"playtest-heading"[39m
+        [33maria-modal[39m=[32m"true"[39m
+        [33mclass[39m=[32m"playtest-panel paper-dialog"[39m
+        [33mrole[39m=[32m"dialog"[39m
+        [33mtabindex[39m=[32m"-1"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"playtest-heading paper-dialog__header"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mSaved revision[0m
+            [36m</p>[39m
+            [36m<h2[39m
+              [33mid[39m=[32m"playtest-heading"[39m
+            [36m>[39m
+              [0mPhone playtest & results[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close playtest"[39m
+          [36m>[39m
+            [0mClose ×[0m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"paper-dialog__body playtest-content"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"playtest-create"[39m
+          [36m>[39m
+            [36m<p>[39m
+              [36m<strong>[39m
+                [0mWorking Draft · saved revision [0m
+                [0m2[0m
+              [36m</strong>[39m
+              [36m<span>[39m
+                [0mThe pending request keeps saved revision 2. Retry it to confirm the original playtest.[0m
+              [36m</span>[39m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"playtest-create-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"primary-button"[39m
+              [36m>[39m
+                [0mRetry creation · revision 2[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"account-error"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [0mThis theme is available only on Mobile. Its access has not been shared.[0m
+            [0m [0m
+            [36m<button>[39m
+              [0mRefresh playtests[0m
+            [36m</button>[39m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"No phone playtests"[39m
+            [33mclass[39m=[32m"playtest-empty"[39m
+          [36m>[39m
+            [36m<h3>[39m
+              [0mNo phone playtests yet[0m
+            [36m</h3>[39m
+            [36m<p>[39m
+              [0mSave a map with a starting point and an exit, then choose Create playtest. Its QR code, PIN and results will appear here.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper ../../node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ ../../node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/playtests/PlaytestPanel.test.tsx:163:16
+    161|   await screen.findByRole('heading', { name: 'No phone playtests yet' …
+    162|   fireEvent.click(screen.getByRole('button', { name: 'Use saved revisi…
+    163|   await screen.findByLabelText('Playtest PIN')
+       |                ^
+    164|   expect(save).not.toHaveBeenCalled()
+    165|   expect(matches).toHaveBeenCalledWith(confirmed, false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > waits for owner metadata before exposing access and suppresses it on failed verification
+AssertionError: expected null to deeply equal { …(3) }
+
+- Expected:
+{
+  "pin": "001234",
+  "qrUrl": "swaybound://play/session?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+}
+
++ Received:
+null
+
+ ❯ src/playtests/playtests.test.ts:78:40
+     76|     const { model, api } = open()
+     77|     expect(model.getSnapshot().access).toBeNull(); await ready(model)
+     78|     expect(model.getSnapshot().access).toEqual(access)
+       |                                        ^
+     79|     api.get.mockRejectedValue(new RequestError(409, 'SESSION_CHANGED',…
+     80|     await model.refresh(); expect(model.getSnapshot().access).toBeNull…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > removes the visible credential at the exact local expiry boundary between polls
+AssertionError: expected null to deeply equal { …(3) }
+
+- Expected:
+{
+  "pin": "001234",
+  "qrUrl": "swaybound://play/session?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+}
+
++ Received:
+null
+
+ ❯ src/playtests/playtests.test.ts:85:40
+     83|     let time = clock; new AccessVault('alice', draftId).store(session,…
+     84|     const { model } = open(() => time); await ready(model)
+     85|     expect(model.getSnapshot().access).toEqual(access)
+       |                                        ^
+     86|     time = Date.parse(session.expiresAt); model.tick()
+     87|     expect(model.getSnapshot().access).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > retries an uncertain creation with the original key/revision across remount, without silently replacing a lost code
+AssertionError: expected { busy: false, loaded: true, …(8) } to match object { pendingRevision: null, access: null }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "access": null,
+-   "pendingRevision": null,
++   "pendingRevision": 2,
+  }
+
+ ❯ src/playtests/playtests.test.ts:100:40
+     98|     second.api.create.mockResolvedValue({ session, access: null }); aw…
+     99|     expect(second.api.create.mock.calls[0]).toEqual(args)
+    100|     expect(second.model.getSnapshot()).toMatchObject({ pendingRevision…
+       |                                        ^
+    101|     expect(second.model.getSnapshot().notice).toContain('were not rece…
+    102|     expect(second.api.create).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > holds the request lifetime across saving and prevents polling or a second create
+AssertionError: expected null to deeply equal { …(3) }
+
+- Expected:
+{
+  "pin": "001234",
+  "qrUrl": "swaybound://play/session?token=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "token": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+}
+
++ Received:
+null
+
+ ❯ src/playtests/playtests.test.ts:125:40
+    123|     expect(api.create).toHaveBeenCalledOnce()
+    124|     expect(api.create).toHaveBeenCalledWith(draftId, 2, expect.any(Str…
+    125|     expect(model.getSnapshot().access).toEqual(access)
+       |                                        ^
+    126|   })
+    127|   it('does not retain a request key when saving fails or the panel lif…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > retries the original saved identity without resolving a newer revision
+AssertionError: expected { revision: 2, …(2) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requestId": "bb1c53fc-c7b9-4f79-93d7-6799c929e548",
+  "revision": 2,
+}
+
+ ❯ src/playtests/playtests.test.ts:152:34
+    150|     expect(newer).not.toHaveBeenCalled()
+    151|     expect(second.api.create.mock.calls[0]).toEqual(args)
+    152|     expect(second.vault.attempt).toBeNull()
+       |                                  ^
+    153|   })
+    154|   it('withholds access if the created snapshot differs from the acknow…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > withholds access if the created snapshot differs from the acknowledged saved hash
+AssertionError: expected 'This theme is available only on Mobil…' to contain 'does not match the acknowledged saved…'
+
+Expected: "does not match the acknowledged saved map"
+Received: "This theme is available only on Mobile. Its access has not been shared."
+
+ ❯ src/playtests/playtests.test.ts:158:39
+    156|     api.create.mockResolvedValue({ session: { ...session, snapshot: { …
+    157|     await model.create(async () => ({ revision: 2, contentHash: sessio…
+    158|     expect(model.getSnapshot().error).toContain('does not match the ac…
+       |                                       ^
+    159|     expect(model.getSnapshot().access).toBeNull()
+    160|     expect(vault.confirmed(session, clock)).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/playtests/playtests.test.ts > Playtest owner boundary and temporary access > clears definite rejected create attempts, isolates historical results and revokes access
+AssertionError: expected undefined to be 3 // Object.is equality
+
+- Expected:
+3
+
++ Received:
+undefined
+
+ ❯ src/playtests/playtests.test.ts:168:62
+    166|     await model.create(2); expect(model.getSnapshot().pendingRevision)…
+    167|     await model.create(2)
+    168|     expect(model.getSnapshot().detail?.currentDraftRevision).toBe(3)
+       |                                                              ^
+    169|     expect(model.getSnapshot().detail?.results[0].snapshotId).toBe(ses…
+    170|     expect(model.getSnapshot().access).toEqual(access)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/projects/ProjectEditor.actions.test.tsx > grouped project actions > announces the copied project link as success and retains the project editor
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <div
+  class="notice notice-alert"
+  role="alert"
+>
+  <span>
+    Gouache artwork could not load. Reload to retry.
+  </span>
+  <button
+    aria-label="Dismiss message"
+  >
+    ×
+  </button>
+</div> instead
+ ❯ src/projects/ProjectEditor.actions.test.tsx:46:45
+     44|     expect(writeText).toHaveBeenCalledWith(`${location.origin}/project…
+     45|     expect(screen.getByText(/Project link copied/).closest('[role]')).…
+     46|     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+       |                                             ^
+     47|     expect(screen.getByLabelText('Level map canvas')).toBe(canvas)
+     48|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/projects/ProjectEditor.actions.test.tsx > grouped project actions > announces a duplicate as success and preserves the existing editor document
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <div
+  class="notice notice-alert"
+  role="alert"
+>
+  <span>
+    Gouache artwork could not load. Reload to retry.
+  </span>
+  <button
+    aria-label="Dismiss message"
+  >
+    ×
+  </button>
+</div> instead
+ ❯ src/projects/ProjectEditor.actions.test.tsx:55:45
+     53|     expect(saveCopy).toHaveBeenCalledOnce()
+     54|     expect(screen.getByText(/A separate database copy was saved as/).c…
+     55|     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+       |                                             ^
+     56|     expect(screen.getByLabelText('Level map canvas')).toBe(canvas)
+     57|     expect(screen.getByLabelText('Level title')).toHaveValue('Action m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  3 failed | 19 passed (22)
+      Tests  15 failed | 179 passed (194)
+   Start at  18:41:58
+   Duration  6.87s (transform 3.13s, setup 1.68s, import 5.64s, tests 18.03s, environment 14.54s)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error workspace @journalocracy/web@0.0.0
+npm error location /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error command failed
+npm error command sh -c vitest run src/editor/web-availability.test.ts src/editor/view/browser-draft.test.ts src/projects src/versions src/playtests src/App.test.tsx

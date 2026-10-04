@@ -1,6 +1,7 @@
 import { errorMessage, RequestError } from '../projects/api'
 import { AccessVault } from './access-vault'
 import type { Access, PlaytestApi, Session, SessionDetail } from './api'
+import { WEB_EXCLUDED_ASSET_PACK } from '../editor/web-availability'
 
 interface PanelState {
   busy: boolean; loaded: boolean; sessions: Session[]; nextCursor: string | null
@@ -47,18 +48,20 @@ export class PlaytestPanelModel {
     await this.run(async valid => {
       const page = await this.api.list(this.draftId)
       if (!valid()) return
-      this.vault.prune(page.sessions, this.now())
-      const selectedId = this.state.detail?.session.id ?? page.sessions[0]?.id
+      const sessions = page.sessions.filter(session => session.snapshot.assetPackId !== WEB_EXCLUDED_ASSET_PACK)
+      this.vault.prune(sessions, this.now())
+      const selectedId = sessions.some(session => session.id === this.state.detail?.session.id) ? this.state.detail?.session.id : sessions[0]?.id
       const detail = selectedId ? await this.api.get(selectedId) : null
       if (!valid()) return
       this.accept(detail)
       // Preserve already-loaded history pages, updating the newest page in place.
-      const older = this.state.sessions.filter(session => !page.sessions.some(row => row.id === session.id))
-      this.update({ loaded: true, sessions: [...page.sessions, ...older], nextCursor: older.length ? this.state.nextCursor : page.nextCursor })
+      const older = this.state.sessions.filter(session => session.snapshot.assetPackId !== WEB_EXCLUDED_ASSET_PACK && !page.sessions.some(row => row.id === session.id))
+      this.update({ loaded: true, sessions: [...sessions, ...older], nextCursor: older.length ? this.state.nextCursor : page.nextCursor })
     })
   }
   private accept(detail: SessionDetail | null) {
     if (detail && detail.session.draftId !== this.draftId) throw new Error('This playtest belongs to a different map.')
+    if (detail?.session.snapshot.assetPackId === WEB_EXCLUDED_ASSET_PACK) throw new Error('This theme is available only on Mobile.')
     this.update({ detail, access: detail ? this.vault.confirmed(detail.session, this.now()) : null })
   }
   async select(id: string) { await this.run(async valid => { const detail = await this.api.get(id); if (valid()) { this.accept(detail); this.update({ notice: '' }) } }) }
@@ -67,7 +70,7 @@ export class PlaytestPanelModel {
     if (!cursor) return
     await this.run(async valid => {
       const page = await this.api.list(this.draftId, cursor)
-      if (valid()) this.update({ sessions: [...this.state.sessions, ...page.sessions.filter(session => !this.state.sessions.some(row => row.id === session.id))], nextCursor: page.nextCursor })
+      if (valid()) this.update({ sessions: [...this.state.sessions, ...page.sessions.filter(session => session.snapshot.assetPackId !== WEB_EXCLUDED_ASSET_PACK && !this.state.sessions.some(row => row.id === session.id))], nextCursor: page.nextCursor })
     })
   }
   async create(revision: CreateRevision) {
@@ -89,13 +92,19 @@ export class PlaytestPanelModel {
       }
       if (!valid()) return
       if (attempt.contentHash && created.session.snapshot.contentHash !== attempt.contentHash) throw new Error('The phone playtest does not match the acknowledged saved map. Its access has not been shared; refresh before continuing.')
+      if (created.session.snapshot.assetPackId === WEB_EXCLUDED_ASSET_PACK) {
+        // A confirmed old retry is complete, even when its fixed theme is now
+        // unavailable on Web. The next explicit create must use the current draft.
+        this.vault.setAttempt(null)
+        throw new Error('The earlier playtest belongs to a theme available only on Mobile. Its access has not been shared. Create a new playtest to use the current saved revision.')
+      }
       this.vault.store(created.session, created.access)
       this.update({ notice: created.access ? 'This playtest is ready. Later edits will not change its saved version.' : 'The earlier request created this playtest, but its PIN and QR code were not received. Create a replacement to get new access; it will revoke the earlier session.' })
       const detail = await this.api.get(created.session.id)
       if (!valid()) return
       this.accept(detail)
       const page = await this.api.list(this.draftId)
-      if (valid()) this.update({ loaded: true, sessions: page.sessions, nextCursor: page.nextCursor })
+      if (valid()) this.update({ loaded: true, sessions: page.sessions.filter(session => session.snapshot.assetPackId !== WEB_EXCLUDED_ASSET_PACK), nextCursor: page.nextCursor })
     })
   }
   async revoke() {

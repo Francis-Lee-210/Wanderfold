@@ -1,7 +1,7 @@
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { DesktopState, MechanismState } from '../desktop-playtest/types'
-import { paperCompassPose } from '../desktop-playtest/paper-prefabs'
-import { spikeHasSolidBacking } from './paper-atlas'
+import { compassPose } from './compass-pose'
+import { spikeHasSolidBacking } from './spike-backing'
 import { alpineInkSprite, alpineSprite } from './alpine-pack'
 import { gouacheInkSprite, gouacheSprite } from './gouache-pack'
 import { roundInkSprite, roundSprite } from './round-door-pack'
@@ -90,7 +90,7 @@ function elevator(c: CanvasRenderingContext2D, e: LevelEntity, m: MechanismState
 }
 function compass(c: CanvasRenderingContext2D, e: LevelEntity, m: MechanismState | undefined, material: ReturnType<typeof traversalMaterial>) {
   const x = e.x * 32, y = e.y * 32, w = e.width * 32, h = e.height * 32, cx = x + w / 2, cy = y + h / 2 + 6
-  c.save(); c.globalAlpha *= !m || !m.materialized ? .55 : 1; c.translate(cx, cy); c.rotate(m ? paperCompassPose(e, m).deck : -Math.PI / 3)
+  c.save(); c.globalAlpha *= !m || !m.materialized ? .55 : 1; c.translate(cx, cy); c.rotate(m ? compassPose(e, m).deck : -Math.PI / 3)
   material.sprite(c, 'deck', -w / 2, -6, w, 18); c.restore()
   material.sprite(c, 'compass-ring', x, y, w, h)
   if (!m) {
@@ -108,7 +108,7 @@ export function drawThemedTraversalFeedback(c: CanvasRenderingContext2D, level: 
   if (view && !overlaps({ left: x - 20, top: y - 34, right: x + w + 20, bottom: y + h + 36 }, view)) return
   c.save(); c.setLineDash([]); if (!m.enabled) c.globalAlpha *= .55
   if (e.kind === 'compassBridge') {
-    const cx = x + w / 2, cy = y + h / 2 + 6, radius = Math.min(w, h) / 2 - 7, pose = paperCompassPose(e, m)
+    const cx = x + w / 2, cy = y + h / 2 + 6, radius = Math.min(w, h) / 2 - 7, pose = compassPose(e, m)
     const tolerance = Number(e.parameters.toleranceDegrees ?? 30) * Math.PI / 180, target = pose.target * Math.PI / 500 - Math.PI / 2
     arc(c, cx, cy, radius, target - tolerance, target + tolerance, material.gold, 4)
     arc(c, cx, cy, radius * .72, -Math.PI / 2, -Math.PI / 2 + clamp(m.progress) * Math.PI * 2, material.light, 3)

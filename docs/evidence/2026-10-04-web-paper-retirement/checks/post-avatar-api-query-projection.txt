@@ -1,0 +1,27 @@
+Command: bash scripts/node-tool.sh node --import tsx --input-type=module
+
+Input program:
+import assert from 'node:assert/strict';
+import { browseInput, avatarQuery, listInput } from './apps/api/src/publishing/input.ts';
+import { legacyPublicAuthor, publicAuthor } from './apps/api/src/publishing/views.ts';
+const paper = 'paper-theatre-v1';
+assert.equal(browseInput({ excludeAssetPack: paper, avatars: '1' }).excludeAssetPack, paper);
+assert.equal(browseInput({ excludeAssetPack: paper, avatars: '1' }).avatars, true);
+assert.equal(browseInput({}).avatars, false);
+assert.equal(browseInput({}).excludeAssetPack, undefined);
+assert.equal(listInput({ excludeAssetPack: paper }).excludeAssetPack, paper);
+assert.equal(avatarQuery({ avatars: '1' }), true);
+assert.equal(avatarQuery({}), false);
+assert.throws(() => avatarQuery({ excludeAssetPack: paper }), error => error.code === 'INVALID_QUERY');
+assert.throws(() => listInput({ excludeAssetPack: paper, avatars: '1' }), error => error.code === 'INVALID_QUERY');
+for (const avatars of ['0', false, 1, ['1']]) assert.throws(() => browseInput({ excludeAssetPack: paper, avatars }), error => error.code === 'INVALID_QUERY');
+for (const excludeAssetPack of ['unsupported', false, ['paper-theatre-v1']]) assert.throws(() => browseInput({ excludeAssetPack, avatars: '1' }), error => error.code === 'INVALID_QUERY');
+const author = { id: 'fixture-author', displayName: 'Fixture', bio: '', user: { image: '/avatars/v1/53-tekapo.webp' } };
+assert.deepEqual(legacyPublicAuthor(author), { id: 'fixture-author', displayName: 'Fixture', bio: '' });
+assert.deepEqual(publicAuthor(author), { id: 'fixture-author', displayName: 'Fixture', bio: '', avatarId: '53-tekapo' });
+console.log('Combined avatar/filter browse query accepted; invalid independent values rejected; direct query and legacy/portrait author projections preserved.');
+
+Output:
+Combined avatar/filter browse query accepted; invalid independent values rejected; direct query and legacy/portrait author projections preserved.
+
+Exit code: 0

@@ -86,7 +86,7 @@ export class LocalApi {
     } catch (error) { if (error instanceof RequestError && error.status === 401) return null; throw error }
   }
   async list(archived = false, cursor?: string) {
-    const result = object(await this.request(`/api/v1/drafts?state=${archived ? 'archived' : 'active'}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`))
+    const result = object(await this.request(`/api/v1/drafts?state=${archived ? 'archived' : 'active'}&excludeAssetPack=paper-theatre-v1${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`))
     if (!Array.isArray(result.drafts) || !(result.nextCursor === null || typeof result.nextCursor === 'string')) throw new Error('Invalid project list response.')
     return { drafts: result.drafts.map(summary), nextCursor: result.nextCursor as string | null }
   }

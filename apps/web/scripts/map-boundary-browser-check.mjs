@@ -37,7 +37,7 @@ export function boundaryScenarios() {
       name: 'left-top-atomic-translation', fixture: boundaryMap,
       async run(ctx) {
         const { page, source, result } = ctx
-        await selectSceneEntity(page, 'Sway ferry')
+        await selectSceneEntity(page, 'Tilt rail')
         await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
         const box = await page.getByLabel('Level map canvas', { exact: true }).boundingBox()
         await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.wheel(-27, 19); await twoFrames(page)
@@ -53,7 +53,7 @@ export function boundaryScenarios() {
         await page.screenshot({ path: ctx.path('left-top-preview.png'), fullPage: true })
         const expected = expectedWindow(source, target)
         await timed(result, 'apply', () => applyWindow(page))
-        await inspector(page).getByRole('heading', { name: 'Sway ferry', exact: true }).waitFor()
+        await inspector(page).getByRole('heading', { name: 'Tilt rail', exact: true }).waitFor()
         assert.equal(await page.getByLabel('Column', { exact: true }).inputValue(), '14')
         assert.equal(await page.getByLabel('Row', { exact: true }).inputValue(), '13')
         await singleUndoRedo(ctx, source, expected)

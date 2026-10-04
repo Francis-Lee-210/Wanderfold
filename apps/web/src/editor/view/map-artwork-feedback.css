@@ -1,0 +1,2 @@
+.map-artwork-feedback { position: absolute; z-index: 3; top: 64px; left: 16px; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 10px 12px; background: #e7e8e3; color: #223c42; border: 1px solid #526864; border-radius: 4px; }
+.map-artwork-feedback button { min-height: 36px; padding: 6px 10px; }

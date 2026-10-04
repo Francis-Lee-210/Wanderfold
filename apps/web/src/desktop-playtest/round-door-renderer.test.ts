@@ -1,15 +1,15 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import { componentDefaults, createLevelV2 } from '@journalocracy/contracts'
-import { drawPaperSprite } from '../art/paper-atlas'
 import { renderRoundDoorRuntime } from './round-door-renderer'
 import { renderGouacheRuntime } from './gouache-renderer'
+import { roundSprite } from '../art/round-door-pack'
+import { gouacheSprite } from '../art/gouache-pack'
 import type { DesktopState } from './types'
 
 vi.mock('../art/round-door-pack', () => ({
   loadRoundDoorPack: async () => ({}), roundActor: vi.fn(), roundEntity: () => true,
   roundSprite: vi.fn(), roundTerrain: vi.fn(),
 }))
-vi.mock('../art/paper-atlas', () => ({ drawPaperSprite: vi.fn() }))
 vi.mock('./flame-renderer', () => ({ paintFlameVents: vi.fn() }))
 vi.mock('../art/gouache-pack', () => ({ loadGouachePack: async () => ({}), gouacheSprite: vi.fn(), gouacheEntity: () => true }))
 vi.mock('../art/gouache-terrain', () => ({ drawGouacheTerrain: vi.fn() }))
@@ -29,19 +29,19 @@ function runtimeState(): DesktopState {
     checkpoints: [], mechanisms: [], nearbyStations: [], riddenTransport: null, station: null, inputs: [],
   }
 }
-it.each(['round-door', 'cave'] as const)('keeps visible legacy decorations and their ground/viewport rules in ordinary %s play', theme => {
+it.each(['round-door', 'cave'] as const)('suppresses historical decoration art without rewriting stored arrays in ordinary %s play', theme => {
   const original = createLevelV2()
   const level = { ...original, decorations:{back:[...original.decorations.back],front:[...original.decorations.front]}, ...(theme==='round-door'?{assetPackId:'round-door-gouache-v1' as const,themeId:'round-door-pastoral' as const}:{assetPackId:'glowworm-gouache-v1' as const,themeId:'glowworm-outdoor' as const}) }
   level.decorations.back[12 * 32 + 8] = 'star'
   level.decorations.front[12 * 32 + 9] = 'cloud'
   level.decorations.front[30] = 'star' // outside the current camera
   level.decorations.front[11 * 32 + 10] = 'grass' // no ground below it
-  const canvas = context(), state = runtimeState()
+  const canvas = context(), state = runtimeState(), before = JSON.stringify(level)
   if(theme==='round-door')renderRoundDoorRuntime(canvas, { width: 800, height: 432 }, level, state, vi.fn())
   else renderGouacheRuntime(canvas,{width:800,height:432},level,state)
-  expect(vi.mocked(drawPaperSprite).mock.calls.map(([, kind, x, y]) => [kind, x, y])).toEqual([
-    ['star', 256, 384], ['cloud', 288, 384],
-  ])
+  const sprite = theme === 'round-door' ? roundSprite : gouacheSprite
+  expect(vi.mocked(sprite).mock.calls.some(([, role]) => ['star', 'cloud', 'grass', 'gear', 'fan'].includes(role))).toBe(false)
+  expect(JSON.stringify(level)).toBe(before)
 })
 it('draws the active physical rockfall body in ordinary Round Door play', () => {
   const original = createLevelV2()

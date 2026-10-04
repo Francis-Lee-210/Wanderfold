@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { PLAYTEST_LIMITS, playtestToken, PlaytestValidationError } from '@journalocracy/contracts'
 import type { Services } from '../services.js'
+import { excludedAssetPack } from '../snapshots/list-filter.js'
 import { ApiError, exactBody, revision, uuid } from '../http/errors.js'
 
 type Owner = (request: FastifyRequest) => Promise<{ id: string }>
@@ -17,8 +18,8 @@ export async function playtestRoutes(app: FastifyInstance, services: Services, o
   app.get<{ Params: { id: string } }>('/api/v1/drafts/:id/playtest-sessions', async request => {
     const current = await owner(request)
     const query = request.query as Record<string, unknown>
-    if (Object.keys(query).some(key => key !== 'cursor')) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected playtest list query')
-    return playtests.list(current.id, uuid(request.params.id), query.cursor === undefined ? undefined : uuid(query.cursor))
+    if (Object.keys(query).some(key => !['cursor', 'excludeAssetPack'].includes(key))) throw new ApiError(400, 'INVALID_QUERY', 'Unexpected playtest list query')
+    return playtests.list(current.id, uuid(request.params.id), query.cursor === undefined ? undefined : uuid(query.cursor), excludedAssetPack(query.excludeAssetPack))
   })
   app.get<{ Params: { id: string } }>('/api/v1/playtest-sessions/:id', async request => playtests.get((await owner(request)).id, uuid(request.params.id)))
   app.post<{ Params: { id: string } }>('/api/v1/playtest-sessions/:id/revoke', { bodyLimit: 128 }, async request => {

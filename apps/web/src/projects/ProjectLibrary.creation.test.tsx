@@ -29,7 +29,6 @@ function collection(retry = false) {
 
 describe('stage creation profile', () => {
   it.each([
-    ['paper-theatre-v1', null, 18],
     ['glowworm-gouache-v1', 'glowworm-cave', 18],
     ['alpine-gouache-v1', 'alpine-cliff', 64],
     ['round-door-gouache-v1', 'round-door-volcanic', 18],
@@ -38,6 +37,7 @@ describe('stage creation profile', () => {
     const create = await screen.findByRole('button', { name: /Create stage/ })
     await waitFor(() => expect(create).toBeEnabled())
     expect(requests).toHaveLength(0)
+    expect(screen.queryByRole('option', { name: /Paper theatre/i })).not.toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Name a new stage'), { target: { value: '  Chosen stage  ' } })
     selectPaperOption(screen.getByLabelText('Theme'), pack)
     if (scene) selectPaperOption(screen.getByLabelText('Scene'), scene)

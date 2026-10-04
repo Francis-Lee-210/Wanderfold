@@ -1,5 +1,6 @@
+import { webLevelV2 } from './web-test-documents'
 import { describe, expect, it } from 'vitest'
-import { COMPONENTS, COMPONENT_KINDS, componentDefaults, createLevelV2, markedShoreBounds } from '@journalocracy/contracts'
+import { COMPONENTS, COMPONENT_KINDS, componentDefaults, markedShoreBounds } from '@journalocracy/contracts'
 import type { ComponentKind, LevelEntity } from '@journalocracy/contracts'
 import { EditorModel } from './editor-model'
 import { entityResizeEdges, moveTrackPoint, resizeEntity, spaceGeometryHandles } from './entity-geometry'
@@ -30,7 +31,7 @@ describe('catalogue geometry handles', () => {
   })
 })
 describe('atomic component geometry', () => {
-  it.each(['railPlatform', 'ferryPlatform', 'tiltElevator', 'pressureLift'] as const)('syncs %s start and perpendicular coordinates while preserving later world travel points', kind => {
+  it.each(['railPlatform', 'tiltElevator'] as const)('syncs %s start and perpendicular coordinates while preserving later world travel points', kind => {
     const model = new EditorModel(blankSheet()), id = model.place(kind, { x: 8, y: 8 })
     const old = model.getSnapshot().document.entities[0], axis = COMPONENTS[kind].track, travel = axis === 'horizontal' ? 'x' : 'y', across = axis === 'horizontal' ? 'y' : 'x'
     const patch = { x: 7, y: 7, width: 4 }
@@ -81,9 +82,9 @@ describe('atomic component geometry', () => {
     expect(analyzeResize(model.getSnapshot().document, { originX: 0, originY: 0, width: 16, height: 12 }).blockers).toEqual([])
     expect(fitMapContent(model.getSnapshot().document, 0).originY).toBe(0)
   })
-  it('upgrades all four legacy kinds once, preserves original data in Undo, and never upgrades parsing', () => {
+  it('upgrades both Web-supported legacy kinds once, preserves original data in Undo, and never upgrades parsing', () => {
     const model = new EditorModel(blankSheet())
-    for (const [index, kind] of (['railPlatform', 'pressureLift', 'ferryPlatform', 'tiltElevator'] as const).entries()) model.place(kind, { x: index * 7 + 2, y: 8 })
+    for (const [index, kind] of (['railPlatform', 'tiltElevator'] as const).entries()) model.place(kind, { x: index * 7 + 2, y: 8 })
     const original = { ...model.getSnapshot().document, entities: model.getSnapshot().document.entities.map(item => ({ ...item, definitionVersion: 1 as const, activation: { x: item.x, y: item.y - 2, width: item.width, height: 2 } })) }
     const reopened = new EditorModel(original), before = reopened.getSnapshot()
     expect(reopened.getSnapshot().document).toEqual(original)
@@ -93,6 +94,6 @@ describe('atomic component geometry', () => {
     const upgraded = reopened.getSnapshot(); expect(reopened.upgradeMovingMechanisms()).toBe(false); expect(reopened.getSnapshot()).toBe(upgraded)
     reopened.undo(); expect(reopened.getSnapshot().document).toEqual(before.document)
     reopened.redo(); expect(reopened.getSnapshot().document).toEqual(upgraded.document)
-    expect(createLevelV2().schemaVersion).toBe(2)
+    expect(webLevelV2().schemaVersion).toBe(2)
   })
 })

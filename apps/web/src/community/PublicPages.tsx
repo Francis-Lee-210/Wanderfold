@@ -13,6 +13,7 @@ import { date, downloadMap, stageUrl } from './presentation'
 import { useTask, useLoadTask } from './async-state'
 import { MapFeedbackPanel, MapVoteCardButton } from './CommunityFeedback'
 import { useCommunitySignIn } from './signin-return'
+import { getWebAvailability } from '../editor/web-availability'
 
 export function BrowsePage({ api, authorId, account, accountApi, sessionValid }: { api: CommunityApi; authorId?: string; account?: Account | null; accountApi?: CommunityApi | null; sessionValid?: boolean }) {
   const navigate = useNavigate()
@@ -43,13 +44,17 @@ function ReportForm({ api, detail, disabled }: { api: CommunityApi; detail: Publ
 export function StagePage({ api, accountApi, id, number, account, sessionValid }: { api: CommunityApi; accountApi: CommunityApi | null; id: string; number?: number; account: Account | null | undefined; sessionValid: boolean }) {
   const signIn = useCommunitySignIn()
   const [detail, setDetail] = useState<PublicDetail | null>(null); const [versions, setVersions] = useState<PublicVersion[]>([]); const [cursor, setCursor] = useState<string | null>(null)
-  const load = async () => ({ detail: await api.publicDetail(id, number), history: await api.publicHistory(id) })
+  const load = async () => {
+    const detail = await api.publicDetail(id, number)
+    return { detail, history: getWebAvailability(detail.document).available ? await api.publicHistory(id) : { items: [], nextCursor: null } }
+  }
   const accept = (value: Awaited<ReturnType<typeof load>>) => { setDetail(value.detail); setVersions(value.history.items); setCursor(value.history.nextCursor) }
   const task = useLoadTask(load, accept, api, `${id}:${number ?? "current"}`)
   async function copy() {
     if (!detail) return
     await task.run(() => navigator.clipboard.writeText(`${location.origin}${stageUrl(id, detail.version.number)}`), () => task.setNotice('Fixed version link copied.'))
   }
+  if (detail && !getWebAvailability(detail.document).available) return <article className="community-detail"><header><Link to="/community">← Published stages</Link><h1 data-page-focus tabIndex={-1}>Stage unavailable on Web</h1></header><p role="status" className="community-warning">{getWebAvailability(detail.document).message}</p></article>
   return <article className="community-detail"><header><Link to="/community">← Published stages</Link></header><Feedback {...task} />{!detail && !task.error && <p role="status">Checking this fixed map…</p>}{task.error && <button disabled={task.busy} onClick={() => { void task.run(load, accept) }}>Retry stage</button>}{detail && <>
     <header><p className="eyebrow">Approved version {detail.version.number} · {communityLabel(detail.version.difficulty)}</p><h1 data-page-focus tabIndex={-1}>{detail.version.snapshot.title}</h1><p>By <Link to={`/community/authors/${detail.author.id}`}><AvatarName name={detail.author.displayName} avatarId={detail.author.avatarId} /></Link> · Reviewed {date(detail.version.approvedAt)}</p></header><p className="community-detail-description">{detail.version.description}</p><Sources sources={detail.version.sources} /><MapPreview key={detail.version.id} document={detail.document} title={detail.version.snapshot.title} />
     <div className="community-share"><button className="primary-button" onClick={() => downloadMap(detail.document, `wanderfold-${id}-v${detail.version.number}.json`)}>Download stage JSON</button><button disabled={task.busy} onClick={() => { void copy() }}>Copy version link</button><input aria-label="Fixed public version link" readOnly value={`${location.origin}${stageUrl(id, detail.version.number)}`} onFocus={event => event.target.select()} /></div><VersionIdentity {...detail.version.snapshot} />

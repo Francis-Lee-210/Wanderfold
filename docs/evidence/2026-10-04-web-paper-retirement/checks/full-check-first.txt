@@ -1,0 +1,111 @@
+
+> @journalocracy/root@0.0.0 check
+> npm run test:local-services && npm run check:art && npm run check:alpine && npm run check:round-door && npm run check:chapter-audio && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> @journalocracy/root@0.0.0 test:local-services
+> node --test scripts/local-services.test.mjs
+
+✔ starter lock accepts matching process identity without service environment markers (12.141375ms)
+✔ a second acquire rejects a live startup lock without deleting or replacing it (7.48275ms)
+✔ a stale lock fails closed without unlinking or replacing the observed file (1.664916ms)
+✔ stale, foreign-checkout, and lookalike starter identities are rejected (2.0325ms)
+✔ ordinary service identity still requires matching run and kind markers (2.274334ms)
+✔ stopped prior state remains recoverable under the current starter lock; running state is reusable (2.897875ms)
+✔ start rechecks state after acquiring the lock and releases the lock on the reuse path (6.966375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.581667
+
+> @journalocracy/root@0.0.0 check:art
+> node scripts/generate-paper-art.mjs --check && node scripts/generate-brand.mjs --check && python3 scripts/generate-wanderfold-mobile-art.py --check && node scripts/check-chapter-cue-art.mjs && node scripts/glowworm/build-art.mjs --check
+
+Verified 78 Mobile/shared sprites, 80 files; pack SHA-256 a8734d091c92ef77fa1044135859457ad4c2470f4ed3a96fc89c54e74a6d94cf
+Verified 21 brand files; legacy light-cradle, Web wanderfold-open-book.
+Verified 22 Wanderfold Mobile exports and three source masters.
+Verified 3 original gouache masters and 32 bounded sprite frames.
+Checked 23 gouache images and 99 sprite rectangles to both clients.
+
+> @journalocracy/root@0.0.0 check:alpine
+> npm run build --workspace @journalocracy/contracts && node scripts/alpine/build-art.mjs --check && node scripts/alpine/build-mountain-modules.mjs --check && node scripts/alpine/build-level.mjs --check && python3 scripts/alpine/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/alpine/: 99 masters / 123 frames
+apps/web/public/art/alpine/: 20 masters / 97 frames
+Checked 109 alpine masters and 123 source frames; only current assets and composition inputs are retained.
+Checked 20 frozen mountain modules; opaque seams and decoded budgets verified.
+Checked six bounded alpine regions and Chapter 5-2.
+Checked original alpine ambience.
+
+> @journalocracy/root@0.0.0 check:round-door
+> npm run build --workspace @journalocracy/contracts && node scripts/round-door/build-art.mjs --check && node scripts/round-door/build-level.mjs --check && python3 scripts/round-door/build-audio.py --check
+
+
+> @journalocracy/contracts@0.0.0 build
+> tsc -p tsconfig.json
+
+apps/mobile/assets/art/round-door/: 31 masters / 143 sprites
+apps/web/public/art/round-door/: 16 masters / 88 sprites
+Checked seven bounded round-door regions, two workshop examples and Chapter 5-4.
+Verified two original 12-second mono PCM loops.
+Verified original two-second echo answer.
+
+> @journalocracy/root@0.0.0 check:chapter-audio
+> python3 scripts/chapter5-feedback/build-audio.py --check && python3 scripts/scenic/build-audio.py --check && node art/glowworm-cavern/p2-audio/generate.mjs --check && python3 scripts/chapter5-feedback/balance-backgrounds.py --check
+
+Verified 41 original PCM assets, 28 scene routes, 17 checkpoint melodies and 12 distinct interaction melodies.
+Verified 9 regional loops, 3 effects and the unchanged original accordion/guitar duet.
+PASS: peaceful cave music/droplets, manifest, loop boundary and transient budget
+Verified 29 background assets across 30 routes; target -46.0 LUFS, First Snow trim -2 dB.
+
+> @journalocracy/root@0.0.0 lint
+> npm run lint --workspaces --if-present
+
+
+> @journalocracy/web@0.0.0 lint
+> eslint .
+
+
+/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/desktop-playtest/PlaytestDialog.tsx
+  42:57  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/desktop-playtest/PlaytestDialog.tsx:42:57
+  40 |     let cancelled = false
+  41 |     let current: DesktopSession | undefined
+> 42 |     try { assertWebAvailable(level) } catch (failure) { setError(failure instanceof Error ? failure.message : 'This map is unavailable on Web.'); return }
+     |                                                         ^^^^^^^^ Avoid calling setState() directly within an effect
+  43 |     void loadDesktopRuntime().then(create => {
+  44 |       if (cancelled) return
+  45 |       current = new DesktopSession(create(level)); setSession(current)  react-hooks/set-state-in-effect
+
+/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/editor/authoring-policy.ts
+  19:38  error  '_pack' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+
+npm error Lifecycle script `lint` failed with error:
+npm error code 1
+npm error path /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error workspace @journalocracy/web@0.0.0
+npm error location /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error command failed
+npm error command sh -c eslint .
+
+
+> @journalocracy/api@0.0.0 lint
+> eslint .
+

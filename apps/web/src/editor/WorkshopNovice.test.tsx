@@ -117,25 +117,23 @@ describe('novice authoring integration', () => {
     expect(screen.getByRole('region', { name: 'Authoring checks' })).toBeInTheDocument()
   })
 
-  it('shows each reviewed theme palette and excludes components outside that theme', () => {
+  it.each([
+    ['glowworm-cave', 'glowworm-gouache-v1', 'avalanche'],
+    ['alpine-snow', 'alpine-gouache-v1', 'quietCrystal'],
+    ['round-door-volcanic', 'round-door-gouache-v1', 'headlamp'],
+  ] as const)('shows the reviewed %s palette and excludes components outside that theme', (scene, pack, excluded) => {
     const model = open()
-    const cases = [
-      ['glowworm-cave', 'glowworm-gouache-v1', 'avalanche'],
-      ['alpine-snow', 'alpine-gouache-v1', 'quietCrystal'],
-      ['round-door-volcanic', 'round-door-gouache-v1', 'headlamp'],
-    ] as const
-    const search = screen.getByRole('searchbox', { name: 'Search palette' })
-    for (const [scene, pack, excluded] of cases) {
-      act(() => { model.setTheme(scene) })
-      expect(screen.getByText(themeAuthoringGuidance(pack), { selector: '.theme-guidance' })).toBeInTheDocument()
-      for (const allowed of ['ferryPlatform', ...UNIVERSAL_TRAVERSAL_COMPONENTS] as const) {
-        fireEvent.change(search, { target: { value: COMPONENTS[allowed].label } })
-        expect(screen.getByRole('button', { name: new RegExp(`^${COMPONENTS[allowed].label}`) })).toBeInTheDocument()
-      }
-      fireEvent.change(search, { target: { value: COMPONENTS[excluded].label } })
-      expect(screen.queryByRole('button', { name: new RegExp(`^${COMPONENTS[excluded].label}`) })).not.toBeInTheDocument()
-      expect(screen.getByText(/No palette items match/)).toBeInTheDocument()
+    act(() => { model.setTheme(scene) })
+    expect(screen.getByText(themeAuthoringGuidance(pack), { selector: '.theme-guidance' })).toBeInTheDocument()
+    const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
+    const search = palette.getByRole('searchbox', { name: 'Search palette' })
+    for (const allowed of ['ferryPlatform', ...UNIVERSAL_TRAVERSAL_COMPONENTS] as const) {
+      fireEvent.change(search, { target: { value: COMPONENTS[allowed].label } })
+      expect(palette.getByRole('button', { name: new RegExp(`^${COMPONENTS[allowed].label}`) })).toBeInTheDocument()
     }
+    fireEvent.change(search, { target: { value: COMPONENTS[excluded].label } })
+    expect(palette.queryByRole('button', { name: new RegExp(`^${COMPONENTS[excluded].label}`) })).not.toBeInTheDocument()
+    expect(palette.getByText(/No palette items match/)).toBeInTheDocument()
   })
 
   it('opens the teaching example explicitly and restores the previous sheet with one Undo', () => {

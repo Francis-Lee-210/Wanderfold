@@ -1,8 +1,10 @@
 // Deterministic browser acceptance against an isolated HTTP fixture, never the application database.
 // Run: bash scripts/node-tool.sh node apps/web/scripts/community-recovery-browser-check.mjs
 // Override screenshot destination with COMMUNITY_RECOVERY_EVIDENCE_DIR (or EVIDENCE_DIR).
+// COMMUNITY_RECOVERY_SCENARIO_FILTER optionally selects scenario names for a focused local rerun; CI defaults to all.
 import assert from 'node:assert/strict'
 import { paperOptions, paperOptionValues, selectPaperOption } from './paper-select-helper.mjs'
+import { retainedFixtureDocument } from './retained-browser-fixture.mjs'
 import { createServer as createHttpServer } from 'node:http'
 import { mkdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
@@ -13,6 +15,7 @@ import { canonicalHash, createLevelV2 } from '@journalocracy/contracts'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const evidence = resolve(process.env.COMMUNITY_RECOVERY_EVIDENCE_DIR ?? process.env.EVIDENCE_DIR ?? join(root, 'docs/evidence/2026-10-04-community-reliability'))
+const scenarioFilter = process.env.COMMUNITY_RECOVERY_SCENARIO_FILTER ? new RegExp(process.env.COMMUNITY_RECOVERY_SCENARIO_FILTER) : null
 const id = number => `00000000-0000-4000-8000-${number.toString(16).padStart(12, '0')}`
 const alice = { id: id(1), name: 'Recovery Alice', username: 'recovery_alice', email: null, emailVerified: false, role: 'author' }
 const bob = { ...alice, id: id(2), name: 'Recovery Bob', username: 'recovery_bob' }
@@ -20,7 +23,7 @@ const admin = { ...alice, id: id(3), name: 'Recovery moderator', role: 'admin' }
 const timestamp = '2026-10-04T00:00:00.000Z'
 const author = { id: id(4), displayName: 'Fixture map author', bio: 'Fictional browser fixture.' }
 const maps = await Promise.all(Array.from({ length: 21 }, async (_, index) => {
-  const number = index + 1, document = createLevelV2(`Recovery stage ${number}`)
+  const number = index + 1, document = retainedFixtureDocument(createLevelV2(`Recovery stage ${number}`))
   const version = { id: id(1000 + number), number: 1, description: `Fixed approved stage ${number}.`, difficulty: 'gentle', sources: [], approvedAt: timestamp, snapshot: { id: id(2000 + number), title: document.title, contentHash: await canonicalHash(document), schemaVersion: 2, rulesVersion: document.rulesVersion, assetPackId: document.assetPackId } }
   return { id: id(100 + number), author, version, document }
 }))
@@ -63,7 +66,7 @@ const apiServer = createHttpServer(async (request, response) => {
     if (path === '/api/v1/author/publications' || path === '/api/v1/community/my-reports') return send(response, 200, { items: [], nextCursor: null })
     if (path === '/api/v1/community/publications') {
       const items = url.searchParams.get('q') ? maps.slice(0, 1) : url.searchParams.has('cursor') ? maps.slice(20) : maps.slice(0, 20)
-      return send(response, 200, { items: items.map(({ document, ...item }) => item), nextCursor: !url.searchParams.get('q') && !url.searchParams.has('cursor') ? maps[19].id : null })
+      return send(response, 200, { items: items.map(({ id, author, version }) => ({ id, author, version })), nextCursor: !url.searchParams.get('q') && !url.searchParams.has('cursor') ? maps[19].id : null })
     }
     const publication = maps.find(item => path.startsWith(`/api/v1/community/publications/${item.id}`))
     if (publication) {
@@ -135,6 +138,7 @@ async function guard(page) { const dialog = page.getByRole('dialog', { name: 'Di
 async function keep(page) { const dialog = await guard(page); await dialog.getByRole('button', { name: 'Keep editing' }).press('Enter'); await dialog.waitFor({ state: 'hidden' }) }
 async function discard(page) { const dialog = await guard(page); await dialog.getByRole('button', { name: 'Discard changes and leave' }).press('Enter'); await dialog.waitFor({ state: 'hidden' }) }
 async function scenario(browser, name, run, account = alice) {
+  if (scenarioFilter && !scenarioFilter.test(name)) return
   fixture = makeFixture(); fixture.account = account
   const state = fixture, context = await browser.newContext({ viewport: { width: 1440, height: 900 } }), page = await context.newPage(), errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -307,7 +311,10 @@ try {
         assert.equal((await paperOptionValues(picker)).length, 21)
         await page.getByRole('button', { name: 'Load more maps', exact: true }).click()
         await (await paperOptions(picker)).filter({ hasText: 'Recovery stage 21 · version 1' }).waitFor()
-        await selectPaperOption(picker, `${maps[20].id}:1`)
+        // Select the newly appended last option through the combobox's keyboard
+        // controls; pointer auto-scrolling can close this long floating popup.
+        await picker.press('End'); await picker.press('Enter')
+        await checkValue(picker, `${maps[20].id}:1`)
         await page.getByLabel('Search public maps').fill('Recovery stage 1')
         await page.getByRole('button', { name: 'Search maps', exact: true }).click()
         await enabled(page.getByRole('button', { name: 'Search maps', exact: true }))
@@ -363,7 +370,8 @@ try {
       }, admin)
     } finally { await browser.close() }
   }
-  console.log(JSON.stringify({ evidence: 'Controlled HTTP fixtures in independent browser contexts; no application database writes.', checks: results, screenshots }, null, 2))
+  assert.ok(results.length + failures.length, 'The scenario filter must select at least one check')
+  console.log(JSON.stringify({ evidence: 'Controlled HTTP fixtures in independent browser contexts; no application database writes.', scope: scenarioFilter?.source ?? 'all scenarios', checks: results, screenshots }, null, 2))
   if (failures.length) throw new AggregateError(failures, `${failures.length} Community browser scenario(s) failed.`)
 } finally {
   await vite.close()

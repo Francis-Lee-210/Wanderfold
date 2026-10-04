@@ -5,6 +5,7 @@ import { ACCESS_CHANGED_EVENT, LocalApi, localApi, RequestError } from './projec
 import type { Account, ServerDraft } from './projects/api'
 import { blankSheet } from './editor/view/browser-draft'
 import { RecoveryStore } from './editor/core/recovery'
+import { createEmptyLevelV1, createLevelV2 } from '@journalocracy/contracts'
 
 const alice: Account = { id: 'alice', name: 'Alice', email: 'alice@swaybound.test', emailVerified: true, role: 'author' }
 const bob: Account = { ...alice, id: 'bob', name: 'Bob', email: 'bob@swaybound.test' }
@@ -15,6 +16,18 @@ vi.mock('./projects/ProjectEditor', () => ({ ProjectEditor: ({ record }: { recor
 beforeEach(() => { history.replaceState(null, '', '/projects') })
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); vi.unstubAllGlobals(); lateOpen = null; history.replaceState(null, '', '/') })
 describe('Workshop account lifetime', () => {
+  it.each([createEmptyLevelV1(), createLevelV2('Mobile-only map')])('blocks a direct Paper V%s project before mounting the editor', async document => {
+    history.replaceState(null, '', `/projects/${fixture.id}`)
+    vi.spyOn(localApi, 'me').mockResolvedValue(alice)
+    vi.spyOn(LocalApi.prototype, 'get').mockResolvedValue({ ...fixture, document, schemaVersion: document.schemaVersion })
+    renderApp()
+    await screen.findByRole('heading', { name: 'Map unavailable on Web' })
+    expect(screen.getByRole('status')).toHaveTextContent('This theme is available only on Mobile.')
+    expect(screen.queryByLabelText('Level title')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Level map canvas')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Editor action' })).not.toBeInTheDocument()
+    expect(localStorage.length).toBe(0)
+  })
   it('keeps signed-out authoring behind account access without seeding a browser editor', async () => {
     history.replaceState(null, '', '/?local=1')
     vi.spyOn(localApi, 'me').mockResolvedValue(null)

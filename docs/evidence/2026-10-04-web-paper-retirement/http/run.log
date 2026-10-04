@@ -1,0 +1,14 @@
+glowworm-outdoor: passed
+glowworm-cave: passed
+round-door-pastoral: passed
+round-door-volcanic: respecting local rate limit (10s)
+round-door-volcanic: passed
+alpine-rain: passed
+alpine-snow: passed
+alpine-storm: respecting local rate limit (57s)
+alpine-storm: passed
+alpine-cliff: passed
+paper-v2: passed
+paper-v1: passed
+mixed-list-filters: passed
+{"status":"passed","supportedScenes":8,"paperVersions":2,"requests":295,"cleanup":true}

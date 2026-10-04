@@ -35,6 +35,27 @@ result correlation and existing database constraints remain unchanged. Matching
 clients/art must precede production capability enablement; synthetic test
 receipts do not establish physical-device completion.
 
+## Web-only Paper retirement (4 October 2026)
+
+Paper Theatre remains a supported Mobile/API pack. Shared V1/V2 parsing,
+`ASSET_PACKS` order, fixed hashes, runtime profiles, QR/PIN payloads, public
+grants and result receipts are unchanged. Web rejects Paper/V1 before mounting
+its editor, preview or computer player; no document is rewritten or migrated.
+
+Owner phone-session lists accept optional
+`excludeAssetPack=paper-theatre-v1`. This hides sessions by their immutable
+snapshot, including V1's implicit Paper identity, before pagination. Web sends
+it; callers that omit it retain the original results. Direct session reads,
+create/revoke, resolution and reporting retain their original authorization and
+behavior. A hidden session may still be active, so Web confirms every fresh
+creation before replacing any existing session. Retries use the original
+request ID/revision. An acknowledged unavailable result clears only that
+completed pending attempt and does not store its access credentials.
+
+See [retirement checks](evidence/2026-10-04-web-paper-retirement/README.md) for
+software compatibility evidence. Native phone sensors remain a separate
+acceptance step.
+
 ## Theme integration handoff
 
 Phone QR/network connectivity and hosted transport are being implemented by

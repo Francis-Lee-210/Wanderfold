@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  18:50:13
+   Duration  11.12s (transform 1.38s, setup 3.17s, import 1.98s, tests 2.14s, environment 13.75s)
+

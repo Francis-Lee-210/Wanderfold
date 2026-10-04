@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "syntaxChecked": true,
+  "supportedScenes": 8,
+  "paperSchemas": [
+    1,
+    2
+  ],
+  "universalComponentsPerV2Fixture": 9,
+  "databaseConnected": false,
+  "httpExecuted": false
+}

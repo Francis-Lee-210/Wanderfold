@@ -1,7 +1,9 @@
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
+import { getWebAvailability } from '../editor/web-availability'
 
 /** Geometry from the fixed document, never a decoration or a current draft. */
 export function TileThumbnail({ document, title }: { document: LevelDocumentV1 | LevelDocumentV2; title: string }) {
+  if (!getWebAvailability(document).available) return null
   const { width, height } = document.dimensions
   const terrain = (kind: string) => document.terrain.map((cell, i) => cell === kind ? `M${i % width},${Math.floor(i / width)}h1v${kind === 'oneWay' ? '.3' : '1'}h-1z` : '').join('')
   const objects = document.schemaVersion === 1 ? document.objects : document.entities

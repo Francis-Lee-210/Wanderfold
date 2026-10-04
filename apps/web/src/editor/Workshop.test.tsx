@@ -11,7 +11,7 @@ import { ProjectEditor } from '../projects/ProjectEditor'
 import { RemoteDraft } from '../projects/remote-draft'
 import type { ServerDraft } from '../projects/api'
 import type { LevelDocumentV2 } from '@journalocracy/contracts'
-import { ALPINE_BACKGROUND } from '@journalocracy/contracts'
+import { ALPINE_BACKGROUND, COMPONENTS, CHANNELS, componentDefaults, createLevelV2, parseLevelV2 } from '@journalocracy/contracts'
 import { blankThemeSheet } from './authoring-policy'
 import { markedShoreBounds } from '@journalocracy/contracts'
 import { fitViewport, MIN_ZOOM, zoomViewport } from './view/viewport'
@@ -72,7 +72,8 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.use
 for (const [kind, label] of [['colourLens', 'Colour lens'], ['shadowGate', 'Shadow gate']] as const) {
   it(`hides ${label} while preserving removal and undo in an older draft`, () => {
     const legacy = new EditorModel(blankSheet('Legacy camera draft'))
-    const id = legacy.place(kind, { x: 5, y: 10 })
+    const definition = COMPONENTS[kind], id = 'old-camera'
+    legacy.replace(parseLevelV2({ ...legacy.getSnapshot().document, channels: [{ id: 'camera', source: definition.sources[0], fallback: CHANNELS[definition.sources[0]].fallback }], entities: [{ id, kind, definitionVersion: definition.version, x: 5, y: 10, width: definition.width[2], height: definition.height[2], rotation: 0, parameters: componentDefaults(kind), binding: 'camera', activation: { x: 4, y: 9, width: 3, height: 2 }, track: [] }] }))
     const original = legacy.getSnapshot().document
     const { model } = open(original)
     expect(model.getSnapshot().document).toEqual(original)
@@ -135,7 +136,8 @@ describe('Workshop responsive fallback', () => {
 
 describe('Workshop input and persistence integration', () => {
   it('preserves a retired-theme draft until an explicit undoable theme change', () => {
-    const original = { ...blankSheet('Legacy theme draft'), assetPackId: 'pixel-ruins-v1' as const }
+    const base = blankSheet('Legacy theme draft'); delete (base as { themeId?: string }).themeId
+    const original = { ...base, assetPackId: 'pixel-ruins-v1' as const }
     const { model } = open(original)
     const theme = screen.getByRole('combobox', { name: 'Theme' })
     expect(theme).toHaveValue('pixel-ruins-v1')
@@ -146,15 +148,15 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().revision).toBe(0)
     expect(model.getSnapshot().undoLabel).toBeNull()
 
-    selectPaperOption(theme, 'paper-theatre-v1')
+    selectPaperOption(theme, 'glowworm-gouache-v1')
     expect(model.getSnapshot().document).toEqual(original)
     fireEvent.click(screen.getByRole('button', { name: 'Keep map' }))
     expect(model.getSnapshot().revision).toBe(0)
-    selectPaperOption(theme, 'paper-theatre-v1')
+    selectPaperOption(theme, 'glowworm-gouache-v1')
     fireEvent.click(screen.getByRole('button', { name: 'Apply theme change' }))
-    const current = { ...original, assetPackId: 'paper-theatre-v1' }
+    const current = { ...original, assetPackId: 'glowworm-gouache-v1', themeId: 'glowworm-outdoor' }
     expect(model.getSnapshot().document).toEqual(current)
-    expect(theme).toHaveValue('paper-theatre-v1')
+    expect(theme).toHaveValue('glowworm-gouache-v1')
     expect(theme.querySelector('option[value="pixel-ruins-v1"]')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: /Undo/ }))
@@ -163,7 +165,7 @@ describe('Workshop input and persistence integration', () => {
     expect(theme).toHaveTextContent('Retired · choose a theme')
     fireEvent.click(screen.getByRole('button', { name: /Redo/ }))
     expect(model.getSnapshot().document).toEqual(current)
-    expect(theme).toHaveValue('paper-theatre-v1')
+    expect(theme).toHaveValue('glowworm-gouache-v1')
   })
 
   it.each([
@@ -305,10 +307,10 @@ describe('Workshop input and persistence integration', () => {
     const { model } = open(blankSheet())
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
     fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
-    const button = palette.getByRole('button', { name: /^Sway ferry/ })
+    const button = palette.getByRole('button', { name: /^Tilt elevator/ })
     fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
     fireEvent.pointerMove(window, { ...point(7, 9), pointerId: 7 })
-    expect(screen.getByText(/Track 7, 9 to 13, 9.*Marked shore 3 × 5/)).toBeInTheDocument()
+    expect(screen.getByText(/Track 7, 9 to 7, 3.*Marked shore 3 × 5/)).toBeInTheDocument()
     expect(model.getSnapshot().revision).toBe(0)
     act(() => model.paint([{ x: 7, y: 9 }], { layer: 'terrain', value: 'solid' }))
     fireEvent.pointerUp(window, { ...point(7, 9), pointerId: 7 })
@@ -382,7 +384,7 @@ describe('Workshop input and persistence integration', () => {
   it('rejects an invalid drop with text and revalidates against an intervening map edit', () => {
     const { model } = open(blankSheet())
     const before = model.getSnapshot()
-    dragComponent('Sway ferry', point(31, 0))
+    dragComponent('Tilt elevator', point(31, 0))
     expect(screen.getByRole('alert')).toHaveTextContent(/track cell/i)
     expect(model.getSnapshot()).toBe(before)
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
@@ -413,15 +415,15 @@ describe('Workshop input and persistence integration', () => {
     const { model } = open(blankSheet())
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
     fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
-    const button = palette.getByRole('button', { name: /^Sway ferry/ })
+    const button = palette.getByRole('button', { name: /^Tilt elevator/ })
     fireEvent.pointerDown(button, { clientX: 40, clientY: 40, pointerId: 7, button: 0 })
     fireEvent.pointerMove(window, { ...point(7, 9), pointerId: 7 })
-    expect(screen.getByText(/Track 7, 9 to 13, 9.*Marked shore 3 × 5/)).toBeInTheDocument()
+    expect(screen.getByText(/Track 7, 9 to 7, 3.*Marked shore 3 × 5/)).toBeInTheDocument()
     expect(model.getSnapshot().revision).toBe(0)
     fireEvent.pointerUp(window, { ...point(7, 9), pointerId: 7 })
-    const ferry = model.getSnapshot().document.entities.find(item => item.kind === 'ferryPlatform')!
-    expect(ferry.track).toEqual([{ x: 7, y: 9 }, { x: 13, y: 9 }])
-    expect(ferry.activation).toBeNull(); expect(markedShoreBounds(ferry)).toEqual({ x: 7, y: 5, width: 3, height: 5 })
+    const elevator = model.getSnapshot().document.entities.find(item => item.kind === 'tiltElevator')!
+    expect(elevator.track).toEqual([{ x: 7, y: 9 }, { x: 7, y: 3 }])
+    expect(elevator.activation).toBeNull(); expect(markedShoreBounds(elevator)).toEqual({ x: 7, y: 5, width: 3, height: 5 })
   })
 
 
@@ -530,8 +532,9 @@ describe('Workshop input and persistence integration', () => {
     const { model } = open(blankSheet())
     act(() => {
       model.paint([{ x: 20, y: 9 }], { layer: 'terrain', value: 'solid' })
-      model.paint([{ x: 21, y: 8 }], { layer: 'back', value: 'cloud' })
-      model.paint([{ x: 22, y: 7 }], { layer: 'front', value: 'star' })
+      const decorated = model.getSnapshot().document, back = [...decorated.decorations.back], front = [...decorated.decorations.front]
+      back[8 * 32 + 21] = 'cloud'; front[7 * 32 + 22] = 'star'
+      model.replace({ ...decorated, decorations: { back, front } })
     })
     const before = model.getSnapshot()
     setMapSize(16, 12)
@@ -592,7 +595,7 @@ describe('Workshop input and persistence integration', () => {
     const before = model.getSnapshot()
     const saved = store.load().record?.generation
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
-    const labels = ['Building blocks / decor', 'Journey', 'Hazards', 'Moving mechanisms', 'Sensor stations', 'Device experiments']
+    const labels = ['Building blocks / decor', 'Journey', 'Hazards', 'Moving mechanisms', 'Sensor stations']
     expect(palette.getAllByRole('tab').map(tab => tab.textContent)).toEqual(labels)
     fireEvent.click(palette.getByRole('button', { name: 'In front' }))
     expect(palette.getByRole('button', { name: 'In front' })).toHaveAttribute('aria-pressed', 'true')
@@ -618,18 +621,17 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.click(palette.getByRole('tab', { name: 'Hazards' }))
     const before = model.getSnapshot()
     const search = palette.getByRole('searchbox', { name: 'Search palette' })
-    fireEvent.change(search, { target: { value: 'Prism' } })
-    expect(palette.getByRole('button', { name: /^Prism wheel/ })).toBeInTheDocument()
-    expect(palette.getByRole('button', { name: /^Prism bridge/ })).toBeInTheDocument()
+    fireEvent.change(search, { target: { value: 'Rhythm' } })
+    expect(palette.getByRole('button', { name: /^Rhythm lock/ })).toBeInTheDocument()
     expect(palette.getByText(/Sensor stations · 1 × 1/)).toBeInTheDocument()
-    fireEvent.click(palette.getByRole('button', { name: /^Prism wheel/ }))
-    expect(screen.getByText('Prism wheel', { selector: '.stage-guidance strong' })).toBeInTheDocument()
+    fireEvent.click(palette.getByRole('button', { name: /^Rhythm lock/ }))
+    expect(screen.getByText('Rhythm lock', { selector: '.stage-guidance strong' })).toBeInTheDocument()
     fireEvent.change(search, { target: { value: 'Earth' } })
     expect(palette.getByRole('button', { name: /Earth/ })).toBeInTheDocument()
     fireEvent.click(palette.getByRole('button', { name: /Earth/ }))
     expect(screen.getByRole('button', { name: 'Brush tool' })).toHaveAttribute('aria-pressed', 'true')
     fireEvent.change(search, { target: { value: 'Grass' } })
-    expect(palette.getByRole('button', { name: /Grass/ })).toBeInTheDocument()
+    expect(palette.queryByRole('button', { name: /Grass/ })).not.toBeInTheDocument()
     fireEvent.change(search, { target: { value: 'railPlatform' } })
     expect(palette.getByText(/No palette items match/)).toBeInTheDocument()
     fireEvent.change(search, { target: { value: 'Compass windmill' } })
@@ -659,7 +661,7 @@ describe('Workshop input and persistence integration', () => {
     fireEvent.keyDown(journey, { key: 'Enter' })
     expect(journey).toHaveAttribute('aria-selected', 'true')
     fireEvent.keyDown(journey, { key: 'End' })
-    const device = palette.getByRole('tab', { name: 'Device experiments' })
+    const device = palette.getByRole('tab', { name: 'Sensor stations' })
     expect(device).toHaveFocus()
     fireEvent.keyDown(device, { key: ' ' })
     expect(device).toHaveAttribute('aria-selected', 'true')
@@ -758,6 +760,43 @@ describe('Workshop input and persistence integration', () => {
     expect(filename).toBe('A-freshly-named-stage.v2.json')
   })
 
+  it('exports a rejected Paper recovery separately while preserving the current draft and both original slots', () => {
+    const storage = new Map<string, string>()
+    const store = new RecoveryStore({ getItem: key => storage.get(key) ?? null, setItem: (key, value) => { storage.set(key, value) }, removeItem: key => { storage.delete(key) } }, 'alice', 'map')
+    store.save(createLevelV2('Older Mobile map'), 3)
+    const original = store.save(createLevelV2('Newest Mobile map'), 4)
+    const savedSlots = [...storage.entries()]
+    const current = blankSheet('Open Glowworm draft')
+    const draft = new BrowserDraft(store, async action => action(), { document: current, baseRevision: 9 })
+    render(<Workshop draft={draft} />)
+    let exported = '', filename = ''
+    vi.stubGlobal('Blob', class extends Blob {
+      constructor(parts?: BlobPart[], options?: BlobPropertyBag) { super(parts, options); exported = String(parts?.[0]) }
+    })
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL() { return 'blob:mobile-recovery' }
+      static revokeObjectURL() {}
+    })
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) { filename = this.download })
+    fireEvent.click(screen.getByRole('button', { name: 'Export unavailable recovery JSON' }))
+    expect(JSON.parse(exported)).toEqual(original.document)
+    expect(filename).toBe('wanderfold-mobile-only-recovery.v2.json')
+    expect(draft.model.getSnapshot().document).toEqual(current)
+    expect([...storage.entries()]).toEqual(savedSlots)
+  })
+
+  it('rejects a Paper import without replacing the selected draft or its undo history', async () => {
+    const { model } = open()
+    act(() => { const id = model.place('checkpoint', { x: 6, y: 10 }); model.select([id]) })
+    const before = model.getSnapshot()
+    const text = JSON.stringify(createLevelV2('Mobile only import'))
+    const file = new File([text], 'paper.json', { type: 'application/json' })
+    Object.defineProperty(file, 'text', { value: async () => text })
+    await act(async () => { fireEvent.change(screen.getByLabelText('Import level JSON'), { target: { files: [file] } }) })
+    expect(model.getSnapshot()).toBe(before)
+    expect(screen.getByRole('alert')).toHaveTextContent(/only on Mobile/)
+  })
+
   it('places a visible Marked shore on the map without moving its mechanism and undoes the whole edit', () => {
     const { model } = open()
     chooseComponent('Folding bridge'); clickCell(8, 10)
@@ -780,7 +819,7 @@ describe('Workshop input and persistence integration', () => {
   it('rejects an out-of-map shore, allows a retry, and preserves a custom imported size until reset', () => {
     const { model } = open()
     let id = ''
-    act(() => { id = model.place('prismWheel', { x: 6, y: 10 }); model.editEntity(id, { activation: { x: 2, y: 11, width: 5, height: 4 } }) })
+    act(() => { id = model.place('rhythmLock', { x: 6, y: 10 }); model.editEntity(id, { activation: { x: 2, y: 11, width: 5, height: 4 } }) })
     const before = model.getSnapshot().document
     fireEvent.click(screen.getByRole('button', { name: 'Place Marked shore on map' }))
     clickCell(31, 15)
@@ -795,7 +834,7 @@ describe('Workshop input and persistence integration', () => {
 
   it('uses automatic moving shores without exposing manual placement fields', () => {
     const { model } = open()
-    chooseComponent('Sway ferry'); clickCell(6, 10)
+    chooseComponent('Tilt elevator'); clickCell(6, 10)
     const before = model.getSnapshot().document
     expect(screen.queryByRole('button', { name: 'Use standard 3 × 2 size' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Place Marked shore on map' })).not.toBeInTheDocument()
@@ -828,11 +867,10 @@ describe('Workshop input and persistence integration', () => {
     const { model } = open()
     const palette = within(screen.getByRole('complementary', { name: 'Tile palette' }))
     fireEvent.click(palette.getByRole('tab', { name: 'Moving mechanisms' }))
-    expect(palette.getByRole('button', { name: /^Sway ferry/ })).toBeInTheDocument()
+    expect(palette.getByRole('button', { name: /^Tilt rail/ })).toBeInTheDocument()
     expect(palette.getByRole('button', { name: /^Tilt elevator/ })).toBeInTheDocument()
-    expect(palette.getByRole('button', { name: /^Prism bridge/ })).toBeInTheDocument()
     expect(palette.queryByRole('button', { name: /^Compass windmill/ })).not.toBeInTheDocument()
-    act(() => { model.place('compassBeacon', { x: 7, y: 8 }) })
+    act(() => { model.replace(parseLevelV2({ ...model.getSnapshot().document, channels: [{ id: 'heading', source: 'heading', fallback: CHANNELS.heading.fallback }], entities: [{ id: 'old-compass', kind: 'compassBeacon', definitionVersion: 1, x: 7, y: 8, width: 1, height: 1, rotation: 0, parameters: componentDefaults('compassBeacon'), binding: 'heading', activation: { x: 6, y: 7, width: 3, height: 2 }, track: [] }] })); model.select(['old-compass']) })
     expect(screen.getByRole('heading', { name: 'Compass windmill' })).toBeInTheDocument()
     expect(screen.getByText(/Legacy compass beacon/)).toBeInTheDocument()
     const target = screen.getByLabelText(/Heading target/)
@@ -843,17 +881,17 @@ describe('Workshop input and persistence integration', () => {
     expect(model.getSnapshot().document.entities.find(entity => entity.kind === 'compassBeacon')?.parameters.target).toBe(500)
   })
 
-  it('moves the ferry and boarding area when its first track point is edited in the inspector', () => {
+  it('moves the elevator and boarding area when its first track point is edited in the inspector', () => {
     const { model } = open()
-    chooseComponent('Sway ferry'); clickCell(6, 10)
-    expect(screen.getByText(/Board, centre briefly, then tilt toward the next shore/)).toBeInTheDocument()
+    chooseComponent('Tilt elevator'); clickCell(6, 10)
+    expect(screen.getByText(/Board and centre, tilt forward to rise or back to descend/)).toBeInTheDocument()
     fireEvent.click(document.querySelector('.inspector-advanced > summary')!)
-    const pointOne = screen.getByLabelText('Point 1 column')
+    const pointOne = screen.getByLabelText('Point 1 row')
     fireEvent.change(pointOne, { target: { value: '7' } }); fireEvent.blur(pointOne)
-    const ferry = model.getSnapshot().document.entities.find(entity => entity.kind === 'ferryPlatform')!
-    expect(ferry.x).toBe(7); expect(ferry.track).toEqual([{ x: 7, y: 10 }, { x: 12, y: 10 }])
-    expect(ferry.activation).toBeNull(); expect(markedShoreBounds(ferry)).toEqual({ x: 7, y: 6, width: 3, height: 5 })
-    expect(screen.getByLabelText('Column')).toHaveValue(7)
+    const elevator = model.getSnapshot().document.entities.find(entity => entity.kind === 'tiltElevator')!
+    expect(elevator.y).toBe(7); expect(elevator.track).toEqual([{ x: 6, y: 7 }, { x: 6, y: 4 }])
+    expect(elevator.activation).toBeNull(); expect(markedShoreBounds(elevator)).toEqual({ x: 6, y: 3, width: 3, height: 5 })
+    expect(screen.getByLabelText('Row')).toHaveValue(7)
   })
 
   it('commits a still-focused title before a session/navigation flush and prompts on an unflushed closing edit', async () => {
@@ -937,10 +975,10 @@ describe('Workshop input and persistence integration', () => {
   })
   it('connects compatible signal ports and removes the connection with its component', () => {
     const { model } = open()
-    chooseComponent('Prism wheel'); clickCell(5, 10)
+    chooseComponent('Rhythm lock'); clickCell(5, 10)
     chooseComponent('Paper gate'); clickCell(20, 10)
     const select = screen.getByLabelText('open signal source')
-    const source = model.getSnapshot().document.entities.find(item => item.kind === 'prismWheel')!
+    const source = model.getSnapshot().document.entities.find(item => item.kind === 'rhythmLock')!
     selectPaperOption(select, `${source.id}/active`)
     expect(model.getSnapshot().document.links).toHaveLength(1)
     expect(paperOptionLabels(select)).toHaveLength(2)
@@ -975,10 +1013,10 @@ describe('Workshop input and persistence integration', () => {
 describe('alpine theme workflow', () => {
   it('clears a prior vertical placement tool when switching to an alpine theme', () => {
     const {model}=open()
-    chooseComponent('Climbable rock wall')
+    chooseComponent('Tilt elevator')
     chooseTheme('alpine-gouache-v1', 'alpine-snow')
     clickCell(8,10)
-    expect(model.getSnapshot().document.entities.some(e=>e.kind==='climbWall')).toBe(false)
+    expect(model.getSnapshot().document.entities.some(e=>e.kind==='tiltElevator')).toBe(false)
     expect(model.getSnapshot().document.terrain[10*32+8]).toBe('solid')
   })
   it('offers the full Alpine union across scenes while hiding unused devices and narrative actors', () => {
@@ -1000,7 +1038,7 @@ describe('alpine theme workflow', () => {
     fireEvent.click(screen.getByRole('button',{name:/Undo/}))
     expect(model.getSnapshot().document.themeId).toBe('alpine-rain')
     fireEvent.click(screen.getByRole('button',{name:/Undo/}))
-    expect(model.getSnapshot().document).not.toHaveProperty('themeId')
+    expect(model.getSnapshot().document.themeId).toBe('glowworm-outdoor')
   })
   it('discards a delayed example response when the working map changed', async () => {
     const {model}=open(), template=blankSheet()
@@ -1020,7 +1058,8 @@ describe('alpine theme workflow', () => {
 describe('theme and scene authoring', () => {
   it('keeps the pack palette consistent across scenes and offers only clearing for old Paper decoration', () => {
     const source = new EditorModel(blankSheet())
-    source.paint([{ x: 1, y: 1 }], { layer: 'back', value: 'star' })
+    const decorated = source.getSnapshot().document, back = [...decorated.decorations.back]; back[33] = 'star'
+    source.replace({ ...decorated, decorations: { ...decorated.decorations, back } })
     const { model } = open(source.getSnapshot().document)
     chooseTheme('glowworm-gouache-v1', 'glowworm-cave')
     expect(model.getSnapshot().document.themeId).toBe('glowworm-cave')
@@ -1046,7 +1085,7 @@ describe('theme and scene authoring', () => {
   it('previews blockers and paint removal and commits a conversion with one undo', () => {
     const source = new EditorModel(blankSheet())
     source.resize(64, 18)
-    source.place('quietCrystal', { x: 8, y: 8 })
+    source.place('lightSwarm', { x: 8, y: 8 })
     const outside = source.place('checkpoint', { x: 40, y: 8 })
     source.paint([{ x: 50, y: 1 }], { layer: 'terrain', value: 'solid' })
     const { model } = open(source.getSnapshot().document)

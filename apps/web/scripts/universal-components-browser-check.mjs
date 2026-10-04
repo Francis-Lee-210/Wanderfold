@@ -20,7 +20,8 @@ const apiOrigin = 'http://127.0.0.1:39996', fixtures = JSON.parse(await readFile
 const transports = JSON.parse(await readFile(join(root, 'packages/contracts/fixtures/v2/universal-transports.json'), 'utf8')).document
 const sceneDocument = (source, scene) => parseLevelV2({ ...structuredClone(source), assetPackId: scene.assetPackId, ...(scene.themeId ? { themeId: scene.themeId } : {}) })
 const sceneName = d => d.themeId ?? 'paper-theatre'
-const selected = process.env.UNIVERSAL_COMPONENTS_SCENE ? fixtures.filter(f => sceneName(f.document) === process.env.UNIVERSAL_COMPONENTS_SCENE) : fixtures
+const retained = fixtures.filter(f => f.document.assetPackId !== 'paper-theatre-v1')
+const selected = process.env.UNIVERSAL_COMPONENTS_SCENE ? retained.filter(f => sceneName(f.document) === process.env.UNIVERSAL_COMPONENTS_SCENE) : retained
 assert.ok(selected.length, 'UNIVERSAL_COMPONENTS_SCENE names a fixture scene.')
 const ferryRoles = Object.fromEntries((await Promise.all(['glowworm', 'alpine', 'round-door'].map(async pack => {
   const manifest = JSON.parse(await readFile(join(root, `apps/web/public/art/${pack}/manifest.json`), 'utf8'))
@@ -31,9 +32,9 @@ const report = { scope, suite: 'universal-components-browser-check', startedAt: 
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
   boundary: 'Real editor, Canvas art and compiled shared Dart runtime. Fictional intercepted account/draft APIs only; no database, mail, publication, deployment or phone acceptance. Observers forward all original Canvas and runtime arguments and results unchanged.',
   requestedBrowsers: ['chromium', 'webkit'], results: [] }
-const sourcePaths = ['apps/web/scripts/universal-components-browser-check.mjs', 'apps/web/src/art/reach-traces.ts', 'packages/contracts/fixtures/v2/universal-transports.json', 'packages/contracts/src/themes.ts', 'apps/web/src/art/themed-traversal.ts', 'apps/web/src/art/themed-mechanisms.ts', 'apps/web/src/art/themed-mechanism-assets.ts', 'apps/web/src/art/gouache-pack.ts', 'apps/web/src/art/alpine-pack.ts', 'apps/web/src/art/round-door-pack.ts', 'apps/web/src/art/paper-journey.ts', 'apps/web/src/art/paper-hazards.ts', 'apps/web/src/art/flame-vent.ts', 'apps/web/src/editor/view/paper-renderer.ts', 'apps/web/src/editor/view/material-icons.tsx', 'apps/web/src/editor/view/MapCanvas.tsx', 'apps/web/src/editor/view/static-map-preview.ts', 'apps/web/src/desktop-playtest/renderer.ts', 'apps/web/src/desktop-playtest/gouache-renderer.ts', 'apps/web/src/desktop-playtest/alpine-renderer.ts', 'apps/web/src/desktop-playtest/round-door-renderer.ts', 'apps/web/src/desktop-playtest/flame-renderer.ts', 'apps/web/src/desktop-playtest/sensor-feedback.ts', 'apps/web/public/desktop-playtest/runtime.js', 'packages/contracts/fixtures/v2/theme-universal-components.json', ...['glowworm', 'alpine', 'round-door'].map(pack => `apps/web/public/art/${pack}/manifest.json`)]
+const sourcePaths = ['apps/web/src/art/reach-traces.ts', 'packages/contracts/fixtures/v2/universal-transports.json', 'apps/web/scripts/universal-components-browser-check.mjs', 'apps/web/scripts/account-browser-fixture.mjs', 'apps/web/scripts/retained-browser-fixture.mjs', 'apps/web/scripts/issue50-browser-utils.mjs', 'apps/web/src/art/themed-traversal.ts', 'apps/web/src/art/themed-mechanisms.ts', 'apps/web/src/art/themed-mechanism-assets.ts', 'apps/web/src/art/gouache-pack.ts', 'apps/web/src/art/alpine-pack.ts', 'apps/web/src/art/round-door-pack.ts', 'apps/web/src/editor/view/map-renderer.ts', 'apps/web/src/editor/view/material-icons.tsx', 'apps/web/src/editor/view/MapCanvas.tsx', 'apps/web/src/editor/view/static-map-preview.ts', 'apps/web/src/desktop-playtest/renderer.ts', 'apps/web/src/desktop-playtest/gouache-renderer.ts', 'apps/web/src/desktop-playtest/alpine-renderer.ts', 'apps/web/src/desktop-playtest/round-door-renderer.ts', 'apps/web/src/desktop-playtest/flame-renderer.ts', 'apps/web/src/desktop-playtest/sensor-feedback.ts', 'apps/web/public/desktop-playtest/runtime.js', 'packages/contracts/fixtures/v2/theme-universal-components.json', ...['glowworm', 'alpine', 'round-door'].map(pack => `apps/web/public/art/${pack}/manifest.json`)]
 const hashes = async () => {
-  const guidance = ['apps/web/scripts/paper-select-helper.mjs', 'apps/web/src/learn/topics.ts', 'apps/web/src/editor/authoring-guidance.ts', 'apps/web/src/desktop-playtest/paper-prefabs.ts']
+  const guidance = ['apps/web/scripts/paper-select-helper.mjs', 'apps/web/src/learn/topics.ts', 'apps/web/src/editor/authoring-guidance.ts']
   const artwork = (await Promise.all(['glowworm', 'alpine', 'round-door'].map(async pack => {
     const manifest = JSON.parse(await readFile(join(root, `apps/web/public/art/${pack}/manifest.json`), 'utf8'))
     return Object.values(manifest.files).map(asset => `apps/web/public/art/${pack}/${asset.file}`)
@@ -47,7 +48,7 @@ async function screenshot(page, name) { const path = join(evidence, name + '.png
 async function playerScreenshot(page, name) { const path = join(evidence, name + '.png'); await page.locator('dialog[open] canvas[aria-label^="Playable level."]').screenshot({ path }); return relative(root, path) }
 async function archive(name, document) { const path = join(evidence, 'fixtures', name + '.v2.json'), text = JSON.stringify(document, null, 2) + '\n'; await mkdir(join(evidence, 'fixtures'), { recursive: true }); await writeFile(path, text); return { path, sha256: sha(canonicalJson(document)) } }
 async function exportDocument(page) {
-  const button = page.getByRole('button', { name: /^Export JSON/ }); if (!await button.isVisible()) await page.getByText('File', { selector: 'summary', exact: true }).click()
+  const button = page.getByRole('button', { name: /^Export JSON/ }); await button.waitFor({ state: 'visible' })
   const [download] = await Promise.all([page.waitForEvent('download'), button.click()]); const document = JSON.parse(await readFile(await download.path(), 'utf8'))
   return document
 }
@@ -242,7 +243,7 @@ async function transportReachChecks(page, d, result) {
   }
   await search.fill(''); result.screenshots.push(await screenshot(page, `${prefix}-transport-reaches-editor`))
   const themeToggle = page.getByRole('button', { name: /^Theme and scene/ }); if (await themeToggle.getAttribute('aria-expanded') === 'false') await themeToggle.click()
-  const target = d.assetPackId === 'paper-theatre-v1' ? 'round-door-gouache-v1' : 'paper-theatre-v1'
+  const target = d.assetPackId === 'round-door-gouache-v1' ? 'glowworm-gouache-v1' : 'round-door-gouache-v1'
   await selectPaperOption(palette.getByLabel('Theme', { exact: true }), target); await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
   assert.deepEqual((await exportDocument(page)).entities, d.entities)
   await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), d)
@@ -392,6 +393,7 @@ async function runScene(browserName, browser, entry) {
       assert.ok(e, 'Palette placement creates ' + kind); assert.equal(e.definitionVersion, COMPONENTS[kind].version)
       if (kind === 'slideZone') assert.deepEqual(e.parameters, { speed: 360 })
       await selectEntity(page, e); if (d.themeId) assert.equal(await page.locator('.inspector-title svg').getAttribute('data-theme-icon'), d.themeId)
+      let configured = false
       if (kind === 'slideZone') {
         assert.equal(await page.getByRole('combobox', { name: 'Slide direction', exact: true }).count(), 0)
         assert.equal(await page.getByRole('button', { name: 'Upgrade slide controls', exact: true }).count(), 0)
@@ -402,7 +404,7 @@ async function runScene(browserName, browser, entry) {
       const number = page.locator('.selected-properties .inspector-section').filter({ has: page.getByRole('heading', { name: 'Behaviour', exact: true }) }).locator('input[type="number"]').first()
       if (await number.count()) {
         const value = Number(await number.inputValue()), next = value < Number(await number.getAttribute('max')) ? value + 1 : value - 1
-        await number.fill(String(next)); await number.press('Enter'); assert.notDeepEqual((await exportDocument(page)).entities.find(item => item.id === e.id).parameters, e.parameters)
+        await number.fill(String(next)); await number.press('Enter'); configured = true; assert.notDeepEqual((await exportDocument(page)).entities.find(item => item.id === e.id).parameters, e.parameters)
         await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), placed)
       }
       const sideways = kind === 'spikeLeft' || kind === 'spikeRight', dx = sideways ? 0 : 1, dy = sideways ? -1 : 0
@@ -418,11 +420,11 @@ async function runScene(browserName, browser, entry) {
       const clone = copied.entities.find(item => item.kind === kind && item.id !== e.id); assert.deepEqual(clone.parameters, e.parameters)
       await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), placed)
       await history.getByRole('button', { name: /Undo/ }).click(); await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), before)
-      await page.keyboard.press('Escape'); result.components.push({ kind, version: e.definitionVersion, searched: true, placed: true, detailsIcon: true, dragged: true, copied: true, exactUndo: true })
+      await page.keyboard.press('Escape'); result.components.push({ kind, version: e.definitionVersion, searched: true, placed: true, detailsIcon: true, configured, configuration: configured ? 'numeric Behaviour edit and exact Undo' : 'no numeric Behaviour field exposed for this fixed kind', dragged: true, copied: true, exactUndo: true })
     }
     await search.fill(''); await selectEntity(page, d.entities.find(e => e.kind === 'compassBridge')); result.screenshots.push(await screenshot(page, `${browserName}-${scene}-editor`))
     const themeToggle = page.getByRole('button', { name: /^Theme and scene/ }); if (await themeToggle.getAttribute('aria-expanded') === 'false') await themeToggle.click()
-    const target = d.assetPackId === 'paper-theatre-v1' ? 'round-door-gouache-v1' : 'paper-theatre-v1'
+    const target = d.assetPackId === 'round-door-gouache-v1' ? 'glowworm-gouache-v1' : 'round-door-gouache-v1'
     await selectPaperOption(palette.getByLabel('Theme', { exact: true }), target); await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
     const converted = await exportDocument(page); assert.deepEqual(converted.entities, d.entities); assert.deepEqual(converted.channels, d.channels)
     await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), d); result.themeSwitch = { target, componentsPreserved: true, exactUndo: true }
@@ -458,12 +460,13 @@ async function runScene(browserName, browser, entry) {
     result.rendering = await page.evaluate(() => window.__universalObservation)
     assert.ok(result.rendering.playerDraws); assert.deepEqual(errors, []); assert.deepEqual(blocked, []); assert.deepEqual(assetFailures, [])
     result.layoutWarnings = layoutWarnings; result.status = 'passed'
-  } catch (error) { result.status = 'failed'; result.error = error.message; result.errorStack = error.stack; result.errors = errors; result.layoutWarnings = layoutWarnings; result.blockedRequests = blocked; result.assetFailures = assetFailures; try { result.observedRuntime = await page.evaluate(() => window.__universalRuntime?.rooms); result.screenshots.push(await screenshot(page, `${browserName}-${scene}-failure`)) } catch {} }
+  } catch (error) { result.status = 'failed'; result.error = error.message; result.errorStack = error.stack; result.errors = errors; result.layoutWarnings = layoutWarnings; result.blockedRequests = blocked; result.assetFailures = assetFailures; try { result.observedRuntime = await page.evaluate(() => window.__universalRuntime?.rooms); result.screenshots.push(await screenshot(page, `${browserName}-${scene}-failure`)) } catch { /* Keep the original failure if diagnostic capture is also unavailable. */ } }
   finally { await context.close(); report.results.push(result); await save(); console.log(`${browserName} ${scene}: ${result.status}${result.error ? ' · ' + result.error : ''}`) }
 }
 try {
   await mkdir(evidence, { recursive: true }); report.sourceSha256 = await hashes(); temporaryDirectory = await mkdtemp(join(tmpdir(), 'universal-components-browser-'))
-  const baseline = scope === 'transport-reaches' ? await prepareReachBaseline(temporaryDirectory) : null
+  const baseline = scope === 'transport-reaches' && selected.some(entry => entry.document.assetPackId === 'paper-theatre-v1') ? await prepareReachBaseline(temporaryDirectory) : null
+  if (scope === 'transport-reaches' && !baseline) report.reachComparison = { status: 'not-applicable', reason: 'Historical Paper painter comparison is retained in earlier evidence; this Web matrix contains only available retained themes.' }
   server = await createServer({ root: webRoot, configLoader: 'runner', envDir: false, logLevel: 'error', define: { 'import.meta.env.VITE_API_ORIGIN': JSON.stringify(apiOrigin) }, cacheDir: join(temporaryDirectory, '.vite-cache'), plugins: baseline ? [{ name: 'isolated-reach-comparison', configureServer(vite) { vite.middlewares.use((request, response, next) => { if (request.url?.split('?')[0] !== '/__reach-comparison.html') return next(); response.setHeader('Content-Type', 'text/html'); response.end(baseline.html) }) } }] : [], server: { host: '127.0.0.1', port: 0, watch: null, fs: { allow: [root, temporaryDirectory] } } })
   await server.listen(); origin = 'http://127.0.0.1:' + server.httpServer.address().port; report.viteOrigin = origin; await save()
   for (const [name, type] of [['chromium', chromium], ['webkit', webkit]]) {

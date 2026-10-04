@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { Services } from '../services.js'
 import { ApiError, exactBody, revision, uuid } from '../http/errors.js'
+import { excludedAssetPack } from '../snapshots/list-filter.js'
 import { versionNumber } from '../publishing/input.js'
 
 type IdParams = { Params: { id: string } }
@@ -22,8 +23,8 @@ export async function communityRoutes(app: FastifyInstance, services: Services, 
     const result = await community.createPost(await write(request, 'post', 5), request.body)
     return reply.code(result.created ? 201 : 200).send(result)
   })
-  app.get<IdParams>('/api/v1/community/forum/posts/:id', async request => { await read(request); return community.getPost(uuid(request.params.id)) })
-  app.get<IdParams>('/api/v1/community/forum/posts/:id/mine', async request => community.getPost(uuid(request.params.id), await write(request, 'forum-private-read', 180, 60)))
+  app.get<IdParams>('/api/v1/community/forum/posts/:id', async request => { await read(request); return community.getPost(uuid(request.params.id), undefined, excludedAssetPack((request.query as Record<string, unknown>).excludeAssetPack)) })
+  app.get<IdParams>('/api/v1/community/forum/posts/:id/mine', async request => community.getPost(uuid(request.params.id), await write(request, 'forum-private-read', 180, 60), excludedAssetPack((request.query as Record<string, unknown>).excludeAssetPack)))
   app.patch<IdParams>('/api/v1/community/forum/posts/:id', { bodyLimit: 65536 }, async request => community.editPost(await write(request, 'post-edit'), uuid(request.params.id), request.body))
   app.delete<IdParams>('/api/v1/community/forum/posts/:id', async request => {
     const body = exactBody(request.body, ['expectedRevision'])
