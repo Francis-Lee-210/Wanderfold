@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { chromium } from 'playwright'
-import { measure, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
+import { measure, preparePlayAction, waitForPlayableRuntime } from './issue50-browser-utils.mjs'
 
 let browser
 before(async () => {
@@ -13,6 +13,31 @@ async function usingPage(action) {
   const page = await browser.newPage()
   try { await action(page) } finally { await page.close() }
 }
+
+test('preparing either Play destination opens the menu without launching or closing an open menu', async () => {
+  await usingPage(async page => {
+    await page.setContent('<details class="editor-action-play"><summary>Play</summary><button>On this computer</button><button>On phone</button></details>')
+    await page.evaluate(() => {
+      window.launches = []
+      document.querySelectorAll('button').forEach(button => button.addEventListener('click', () => window.launches.push(button.textContent)))
+    })
+    const computer = await preparePlayAction(page)
+    const phone = await preparePlayAction(page, 'phone')
+    assert.deepEqual(await page.evaluate(() => window.launches), [])
+    assert.equal(await computer.isVisible(), true)
+    assert.equal(await phone.isVisible(), true)
+    await computer.click(); await phone.click()
+    assert.deepEqual(await page.evaluate(() => window.launches), ['On this computer', 'On phone'])
+  })
+})
+
+test('the historical baseline still launches through its direct play controls', async () => {
+  await usingPage(async page => {
+    await page.setContent('<button>Play here</button><button>Phone playtest &amp; results</button>')
+    assert.equal(await (await preparePlayAction(page)).innerText(), 'Play here')
+    assert.equal(await (await preparePlayAction(page, 'phone')).innerText(), 'Phone playtest & results')
+  })
+})
 
 async function installFrameClock(page) {
   await page.evaluate(() => {

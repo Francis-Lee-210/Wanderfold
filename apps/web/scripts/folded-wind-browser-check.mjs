@@ -1,3 +1,4 @@
+import { selectPaperOption } from './paper-select-helper.mjs'
 // Account transport is isolated in-memory. UI commands and physics use the
 // actual compiled Dart desktop runtime, without replacing its clock or state.
 import assert from 'node:assert/strict'
@@ -82,7 +83,7 @@ async function checkEditor(page, document) {
   await panel.getByText(/The entire wind field accepts input/).waitFor()
   assert.equal(await panel.getByRole('button', { name: 'Place Marked shore on map', exact: true }).count(), 0)
   const direction = panel.getByLabel('Direction')
-  await direction.selectOption('vertical')
+  await selectPaperOption(direction, 'vertical')
   const vertical = await exportMap(page), changed = vertical.entities.find(e => e.id === 'wind-a')
   assert.equal(changed.parameters.axis, 'vertical')
   assert.equal(vertical.channels.find(c => c.id === changed.binding).source, 'tiltY')
@@ -162,7 +163,7 @@ try {
         try {
         await installAccountBrowserFixture(page, origin, { document, apiOrigin })
         await observeMapCamera(page)
-        await page.goto(origin)
+        await page.goto(origin + '/projects')
         await page.getByRole('button', { name: /^Open stage/ }).click()
         await page.getByRole('textbox', { name: 'Level title', exact: true }).waitFor()
         if (source === 'tiltX') await checkEditor(page, document)
@@ -173,7 +174,7 @@ try {
         const controls = dialog.getByRole('complementary', { name: 'Sensor controls', exact: true })
         const canvas = dialog.locator('canvas[aria-label^="Playable level."]')
         const selector = controls.getByRole('combobox', { name: 'Wind field to control', exact: true })
-        await selector.selectOption('wind-a')
+        await selectPaperOption(selector, 'wind-a')
         await page.waitForFunction(() => window.__windProbe.rooms.at(-1)?.last?.controlledWindId === 'wind-a')
         const slider = controls.getByRole('slider', { name: `${contracts.CHANNELS[source].label} value`, exact: true })
         const positive = axis === 'horizontal' ? 'right' : 'up'
@@ -207,7 +208,7 @@ try {
         assert.ok(snapshot.eligibleWindIds.includes('wind-a'), 'Airborne body remains eligible')
         assert.equal(snapshot.mechanisms.find(m => m.id === 'wind-a').active, true)
         await page.screenshot({ path: join(evidence, `${name}-${source}-${axis}-airborne.png`) })
-        await selector.selectOption('wind-b')
+        await selectPaperOption(selector, 'wind-b')
         await page.waitForFunction(() => window.__windProbe.rooms.at(-1)?.last?.controlledWindId === 'wind-b')
         assert.equal((await state(page)).inputs.find(i => i.source === source).enabled, false, 'Switch clears old capture')
         await slider.focus(); await page.keyboard.press('Home'); await page.keyboard.press('End')
@@ -218,7 +219,7 @@ try {
         await dialog.getByRole('button', { name: 'Pause', exact: true }).click()
         assert.ok((await state(page)).inputs.every(i => !i.enabled && i.value === 0))
         await dialog.getByRole('button', { name: 'Resume', exact: true }).click()
-        await selector.selectOption('wind-b')
+        await selectPaperOption(selector, 'wind-b')
         await slider.focus(); await page.keyboard.press('Home'); await page.keyboard.press('End')
         await page.evaluate(() => window.dispatchEvent(new Event('blur')))
         await page.waitForFunction(() => window.__windProbe.rooms.at(-1)?.last?.paused)

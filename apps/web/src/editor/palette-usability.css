@@ -14,3 +14,13 @@
 .paper-editor .palette-theme-settings > button { margin-top: 8px; max-width: 100%; font-size: 12px; }
 .paper-editor .palette-theme-settings .static-map-preview { width: 100%; }
 .paper-editor .palette-scroll .palette-footnote { margin-bottom: 0; }
+
+/* Keep the material list reachable when the spacious header wraps. Categories
+   can scroll sideways without consuming the whole short editor viewport. */
+.paper-editor .palette-controls { min-height: 0; max-height: calc(100% - 150px); overflow-y: auto; }
+@media (max-height: 800px) {
+  .paper-editor .palette-theme-summary { margin-top: 6px; padding-block: 4px; gap: 2px; }
+  .paper-editor .palette-search { padding-top: 8px; }
+  .paper-editor .palette-tabs { display: flex; overflow-x: auto; padding-top: 6px; padding-bottom: 8px; }
+  .paper-editor .palette-tabs button { flex: 0 0 auto; white-space: nowrap; min-height: 34px; }
+}

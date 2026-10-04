@@ -1,0 +1,213 @@
+{
+  "main": "44d3d2cf3246f15b941a03441b3b69964577dc47",
+  "branchHead": "839bb57e6d51c95a8d8fd1787f7fd5c0fb2d8e87",
+  "scope": "Static comparison of modified tracked production TS/TSX files; not runtime acceptance.",
+  "files": [
+    {
+      "path": "apps/web/src/App.tsx",
+      "oldHandlersAndConstraints": 11,
+      "newHandlersAndConstraints": 12,
+      "removed": [],
+      "added": [
+        "onSignOut={signOut}"
+      ],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/RouteLayout.tsx",
+      "oldHandlersAndConstraints": 0,
+      "newHandlersAndConstraints": 0,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/account/AuthGate.tsx",
+      "oldHandlersAndConstraints": 27,
+      "newHandlersAndConstraints": 27,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/app-navigation.ts",
+      "oldHandlersAndConstraints": 0,
+      "newHandlersAndConstraints": 0,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/community/AuthorPage.tsx",
+      "oldHandlersAndConstraints": 5,
+      "newHandlersAndConstraints": 5,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/community/CommunityApp.tsx",
+      "oldHandlersAndConstraints": 3,
+      "newHandlersAndConstraints": 3,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/community/CommunityFeedback.tsx",
+      "oldHandlersAndConstraints": 36,
+      "newHandlersAndConstraints": 36,
+      "removed": [],
+      "added": [],
+      "originalSelects": 2,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/community/CommunityForum.tsx",
+      "oldHandlersAndConstraints": 80,
+      "newHandlersAndConstraints": 80,
+      "removed": [],
+      "added": [],
+      "originalSelects": 2,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/community/PublicPages.tsx",
+      "oldHandlersAndConstraints": 30,
+      "newHandlersAndConstraints": 30,
+      "removed": [],
+      "added": [],
+      "originalSelects": 3,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/community/PublicationPanel.tsx",
+      "oldHandlersAndConstraints": 16,
+      "newHandlersAndConstraints": 16,
+      "removed": [],
+      "added": [],
+      "originalSelects": 1,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/desktop-playtest/SensorControls.tsx",
+      "oldHandlersAndConstraints": 25,
+      "newHandlersAndConstraints": 25,
+      "removed": [],
+      "added": [],
+      "originalSelects": 1,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/editor/Workshop.tsx",
+      "oldHandlersAndConstraints": 77,
+      "newHandlersAndConstraints": 72,
+      "removed": [
+        "onKeyDown={event => { if (event.key === 'Escape' && !alwaysOpen) { event.preventDefault(); event.stopPropagation(); setExpanded(false); event.currentTarget.querySelector('summary')?.focus() } }}",
+        "onClick={event => { event.preventDefault(); setExpanded(previous => !previous) }}",
+        "onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); event.stopPropagation(); const next = event.key === 'Home' ? 'palette' : event.key === 'End' ? 'details' : activeSidePanel === 'palette' ? 'details' : 'palette'; setSidePanel({ panel: next, selection }); event.currentTarget.querySelector<HTMLButtonElement>(`[data-panel=\"${next}\"]`)?.focus() } }}",
+        "onClick={() => setSidePanel({ panel, selection })}",
+        "onPointerUp={event => { // A click on an already selected entity keeps the same selection IDs. // Resolve the mounted sidebar after the canvas completes that gesture. if (viewport !== 'combined' || tool !== 'select' || !(event.target instanceof HTMLCanvasElement)) return const selected = model.getSnapshot().selectedIds if (selected.length) setSidePanel({ panel: 'details', selection: selected.join(',') }) }}"
+      ],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/editor/view/Inspector.tsx",
+      "oldHandlersAndConstraints": 76,
+      "newHandlersAndConstraints": 76,
+      "removed": [],
+      "added": [],
+      "originalSelects": 3,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/editor/view/ThemeFields.tsx",
+      "oldHandlersAndConstraints": 8,
+      "newHandlersAndConstraints": 8,
+      "removed": [],
+      "added": [],
+      "originalSelects": 2,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/learn/GuideSidebar.tsx",
+      "oldHandlersAndConstraints": 5,
+      "newHandlersAndConstraints": 5,
+      "removed": [],
+      "added": [],
+      "originalSelects": 1,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/learn/LearnPage.tsx",
+      "oldHandlersAndConstraints": 4,
+      "newHandlersAndConstraints": 4,
+      "removed": [],
+      "added": [],
+      "originalSelects": 1,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/projects/ProjectEditor.tsx",
+      "oldHandlersAndConstraints": 28,
+      "newHandlersAndConstraints": 28,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/projects/ProjectLibrary.tsx",
+      "oldHandlersAndConstraints": 22,
+      "newHandlersAndConstraints": 22,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/router.tsx",
+      "oldHandlersAndConstraints": 0,
+      "newHandlersAndConstraints": 0,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/ui/Brand.tsx",
+      "oldHandlersAndConstraints": 0,
+      "newHandlersAndConstraints": 0,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/ui/SiteHeader.tsx",
+      "oldHandlersAndConstraints": 2,
+      "newHandlersAndConstraints": 2,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    },
+    {
+      "path": "apps/web/src/versions/SavedVersionsPanel.tsx",
+      "oldHandlersAndConstraints": 35,
+      "newHandlersAndConstraints": 35,
+      "removed": [],
+      "added": [],
+      "originalSelects": 0,
+      "equivalentSelectOptionsAndBindings": true
+    }
+  ]
+}

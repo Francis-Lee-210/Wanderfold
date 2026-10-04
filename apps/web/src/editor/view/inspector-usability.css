@@ -23,7 +23,7 @@
 .paper-editor .connection-output li small { display: block; overflow-wrap: anywhere; }
 .paper-editor .connection-output li small { color: var(--paper-muted, #526864); font-size: 12px; }
 .paper-editor .connection-output > button { min-height: 36px; }
-.paper-editor .connection-picker { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 12px; }
+.paper-editor .connection-picker { border: 1px solid var(--line); border-radius: 3px; padding: 12px; margin-top: 12px; }
 .paper-editor .connection-picker h4 { margin-top: 0; }
 .paper-editor .connection-picker-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .paper-editor .connection-picker-actions button { min-height: 36px; }
@@ -40,7 +40,7 @@
   max-width: 540px;
   padding: 8px 12px;
   border: 1px solid var(--paper-green, #5c8b7a);
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--paper-surface, #fff9ed);
   color: var(--paper-ink, #223c42);
   font-size: 12px;

@@ -1,3 +1,4 @@
+import { PaperSelect } from '../ui/PaperSelect'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { ChannelSource, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
@@ -50,15 +51,15 @@ export function SensorControls({ level, state, disabled, send, onHelp, initialFo
   }
   return <>
     {!state.station && !!sources.length && <div className="sensor-context-options">
-      <label><span>Focus mechanism</span><select aria-label="Focus mechanism" value={boundEntities.some(entity => entity.id === focusedId) ? focusedId : ''} onChange={event => setFocusedId(event.target.value)}>
+      <label><span>Focus mechanism</span><PaperSelect aria-label="Focus mechanism" value={boundEntities.some(entity => entity.id === focusedId) ? focusedId : ''} onChange={event => setFocusedId(event.target.value)}>
         <option value="">Nearby controls first</option>{boundEntities.map(entity => <option key={entity.id} value={entity.id}>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</option>)}
-      </select></label>
+      </PaperSelect></label>
       <label className="sensor-show-all"><input type="checkbox" checked={showAll} onChange={event => setShowAll(event.target.checked)} />Show all controls</label>
       <p>Nearby controls open first. Pin a control to keep it open; running inputs stay visible.</p>
     </div>}
     {!state.station && level.entities.some(isWindFieldControl) && <fieldset className="sensor-wind-target" disabled={disabled || aboardPlatform}>
       <legend>Wind field controls</legend>
-      <label><span>Wind field to control</span><select aria-label="Wind field to control" value={controlledWind?.id ?? ''} onChange={event => chooseWind(event.target.value || null)}><option value="">No wind selected</option>{winds.map(entity => <option key={entity.id} value={entity.id}>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</option>)}</select></label>
+      <label><span>Wind field to control</span><PaperSelect aria-label="Wind field to control" value={controlledWind?.id ?? ''} onChange={event => chooseWind(event.target.value || null)}><option value="">No wind selected</option>{winds.map(entity => <option key={entity.id} value={entity.id}>{COMPONENTS[entity.kind].label} ({entity.x}, {entity.y})</option>)}</PaperSelect></label>
       <p>{aboardPlatform ? 'The platform beneath you owns live control. Leave its deck to choose a wind field.' : controlledWind ? 'Controls address this wind only. Release to neutral, or choose another field.' : winds.length ? 'Choose a wind field, then use its input.' : 'Move into a wind field. Its entire rectangle accepts input, including while jumping.'}</p>
     </fieldset>}
     {!state.station && !!sources.length && <div className="desktop-playtest-live-status">

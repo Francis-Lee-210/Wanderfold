@@ -1,0 +1,24 @@
+✔ preparing either Play destination opens the menu without launching or closing an open menu (1058.600709ms)
+✔ the historical baseline still launches through its direct play controls (109.469833ms)
+✔ consecutive measurements record only their own five intervals, even with late callbacks (115.017375ms)
+✔ a failing action cancels its sampler without contaminating the next measurement (79.518958ms)
+✔ an action with no animation interval returns null frame statistics and cancels the callback (74.386334ms)
+✔ the unconditional dialog shell is not a playable runtime (371.345042ms)
+✔ session markup and a CSS background do not substitute for a rendered frame (315.17125ms)
+✔ a rendered session frame satisfies readiness (136.55725ms)
+✔ a caught runtime-loading error fails readiness without a pageerror event (79.008042ms)
+✔ an error alongside a painted canvas still fails readiness (80.748833ms)
+✔ reports the actual per-run medians, including the reviewed paint discrepancy (2.648792ms)
+✔ refuses the superseded sampler data (0.974291ms)
+✔ refuses mixed measurement harnesses or environments (2.468042ms)
+✔ refuses missing, duplicate or non-finite samples (0.758542ms)
+✔ refuses mixed source revisions and fixture sizes (0.978042ms)
+✔ records separate dependency locks and refuses drift within a repeated revision (1.232417ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7123.493833

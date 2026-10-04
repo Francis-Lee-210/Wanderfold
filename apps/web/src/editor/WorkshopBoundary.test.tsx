@@ -14,7 +14,7 @@ function open(document = blankSheet()) {
   const draft = new BrowserDraft(store, async action => action(), { document, baseRevision: null })
   render(<Workshop draft={draft} />)
   fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
-  fireEvent.click(screen.getByText('File', { selector: 'summary' }))
+
   return draft.model
 }
 function field(name: string, value: number) { fireEvent.change(screen.getByLabelText(name), { target: { value: String(value) } }) }

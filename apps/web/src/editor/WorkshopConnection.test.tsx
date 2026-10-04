@@ -1,3 +1,4 @@
+import { selectPaperOption, openPaperSelect } from '../test/paper-select'
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { render } from '../test/router'
@@ -71,8 +72,8 @@ it('offers an explicit replacement and supports the complete destination flow th
   act(() => model.select([source]))
   fireEvent.click(screen.getByRole('button', { name: 'Connect to…' }))
   const destination = screen.getByRole('combobox', { name: 'Connection destination' })
-  expect(within(destination).getAllByRole('option').map(option => (option as HTMLOptionElement).value)).toEqual(['', gate])
-  fireEvent.change(destination, { target: { value: gate } })
+  expect(within(openPaperSelect(destination)).getAllByRole('option').map(option => option.dataset.value)).toEqual(['', gate])
+  selectPaperOption(destination, gate)
   expect(model.getSnapshot().document.links[0].from).toBe(original)
   expect(screen.getByRole('button', { name: 'Replace connection' })).toBeEnabled()
   const before = model.getSnapshot()

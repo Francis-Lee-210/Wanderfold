@@ -1,3 +1,4 @@
+import { selectPaperOption } from '../test/paper-select'
 import { render } from '../test/router'
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -80,10 +81,10 @@ describe('accessible learning surfaces', () => {
     render(<LearnPage />)
     expect(screen.getByRole('heading', { level: 2, name: 'Prism bridge' })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'compass' } })
-    fireEvent.change(screen.getByLabelText('Guide category'), { target: { value: 'Mechanism Guide' } })
+    selectPaperOption(screen.getByLabelText('Guide category'), 'Mechanism Guide')
     expect(screen.getByRole('link', { name: 'Compass bridge' })).toHaveAttribute('href', '/learn#mechanism-compassBridge')
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } })
-    fireEvent.change(screen.getByLabelText('Guide category'), { target: { value: '' } })
+    selectPaperOption(screen.getByLabelText('Guide category'), '')
     fireEvent.click(screen.getByRole('link', { name: 'Meet the traveller: movement and jump' }))
     expect(screen.getByRole('heading', { name: 'Meet the traveller: movement and jump' })).toBeInTheDocument()
   })

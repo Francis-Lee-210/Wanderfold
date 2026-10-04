@@ -1,3 +1,4 @@
+import { selectPaperOption, paperOptionValues } from './paper-select-helper.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -229,7 +230,7 @@ async function openLibrary(browser) {
   })
   await installAccountBrowserFixture(page, origin, { signedIn: true })
   await observeEditor(page)
-  await page.goto(origin)
+  await page.goto(origin + '/projects')
   await page.getByLabel('Name a new stage', { exact: true }).waitFor()
   await page.waitForFunction(() => {
     const button = document.querySelector('.new-stage button[type="submit"]')
@@ -256,11 +257,11 @@ async function expandThemeSettings(page) {
 
 async function createStage(page, scene, title) {
   await page.getByLabel('Name a new stage', { exact: true }).fill(title)
-  await page.getByLabel('Theme', { exact: true }).selectOption(scene.pack)
+  await selectPaperOption(page.getByLabel('Theme', { exact: true }), scene.pack)
   if (scene.id) {
-    const options = await page.getByLabel('Scene', { exact: true }).locator('option').evaluateAll(nodes => nodes.map(node => node.value).filter(Boolean))
+    const options = await paperOptionValues(page.getByLabel('Scene', { exact: true }))
     assert.deepEqual(options.sort(), [...expectedScenes[scene.pack]].sort(), 'The project form exposes exactly this pack’s reviewed scene choices.')
-    await page.getByLabel('Scene', { exact: true }).selectOption(scene.id)
+    await selectPaperOption(page.getByLabel('Scene', { exact: true }), scene.id)
   }
   await page.locator('.new-stage').getByRole('button', { name: /Create stage/ }).click()
   await page.waitForURL(url => /^\/projects\/[^/]+$/.test(url.pathname), { waitUntil: 'domcontentloaded' })
@@ -602,7 +603,7 @@ async function runPaperConversion(browserName, browser, importPath, imported) {
     await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Theme conversion base')
     const editable = await importAndVerifyHistory(page, browserName, result, importPath, imported)
     await expandThemeSettings(page)
-    await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
+    await selectPaperOption(page.getByLabel('Theme', { exact: true }), 'alpine-gouache-v1')
     const firstDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await firstDialog.waitFor()
     assert.match(await firstDialog.innerText(), /3 existing components outside the new palette will be retained/)
@@ -614,7 +615,7 @@ async function runPaperConversion(browserName, browser, importPath, imported) {
     assert.deepEqual(cancelled, editable, 'Cancel leaves the exact editable copy and theme metadata unchanged.')
     result.checks.push('Theme conversion cancel preserves the exact current editable copy.')
 
-    await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
+    await selectPaperOption(page.getByLabel('Theme', { exact: true }), 'alpine-gouache-v1')
     const secondDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await secondDialog.waitFor()
     await secondDialog.getByRole('button', { name: 'Apply theme change', exact: true }).click()
@@ -839,8 +840,8 @@ async function runSharedMechanisms(browserName, browser, scene, fixturePath, fix
     const resonance = authored.entities.find(entity => entity.kind === 'resonanceSwitch')
     const rhythm = authored.entities.find(entity => entity.kind === 'rhythmLock')
     await select(gate)
-    await page.getByLabel('toggle signal source', { exact: true }).selectOption(resonance.id + '/pulse')
-    await page.getByLabel('open signal source', { exact: true }).selectOption(rhythm.id + '/active')
+    await selectPaperOption(page.getByLabel('toggle signal source', { exact: true }), resonance.id + '/pulse')
+    await selectPaperOption(page.getByLabel('open signal source', { exact: true }), rhythm.id + '/active')
     const wired = await exportDocument(page)
     assert.ok(wired.links.some(link => link.from === resonance.id && link.to === gate.id && link.input === 'toggle'))
     assert.ok(wired.links.some(link => link.from === rhythm.id && link.to === gate.id && link.input === 'open'))

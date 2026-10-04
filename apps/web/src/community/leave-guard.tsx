@@ -42,7 +42,7 @@ function LeaveDialog({ cancel, discard }: { cancel: () => void; discard: () => v
   return <div className="community-backdrop"><section {...modal} role="dialog" aria-modal="true" aria-labelledby={title} aria-describedby={description} className="community-dialog community-leave-dialog">
     <header><h2 id={title}>Discard unsaved changes?</h2></header>
     <p id={description}>Your unsaved Community changes will be lost if you leave or replace this form.</p>
-    <div className="community-form-actions"><button type="button" onClick={cancel}>Keep editing</button><button type="button" className="danger-button" onClick={discard}>Discard changes and leave</button></div>
+    <div className="community-form-actions"><button type="button" className="primary-button" onClick={cancel}>Keep editing</button><button type="button" className="danger-button" onClick={discard}>Discard changes and leave</button></div>
   </section></div>
 }
 

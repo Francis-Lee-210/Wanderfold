@@ -97,6 +97,7 @@ async function captureFigure(page, scope, surface, size, results) {
   results.figures.push(record)
   assert.equal(measurement.viewBox, '0 0 384 192')
   assert.equal(measurement.title, 'Avalanche chute illustration on a 32 pixel tile grid')
+  if (measurement.documentWidth > measurement.viewportWidth + 1) console.log('Overflow diagnostics', await page.evaluate(() => [...document.querySelectorAll('body *')].filter(node => node.checkVisibility() && node.getBoundingClientRect().right > innerWidth + 1).slice(0, 20).map(node => ({tag: node.tagName, classes: node.className, width: node.getBoundingClientRect().width, x: node.getBoundingClientRect().x}))))
   assert.equal(measurement.documentWidth > measurement.viewportWidth + 1, false, `${surface} ${size.width}: horizontal page overflow`)
   assert.equal(measurement.figureOutsideViewport, false, `${surface} ${size.width}: figure extends outside viewport`)
   assert.equal(measurement.texts.some(item => item.clipped), false, `${surface} ${size.width}: clipped diagram text`)
@@ -200,8 +201,8 @@ async function sharedSurfaces(browser, origin, results) {
     await trigger.focus(); await page.keyboard.press('Enter'); await closeGuide(page, trigger, false)
     results.interactions.push({ surface: 'editor-guide', directAvalancheSelection: 'passed', searchAndChapterLink: 'passed', EnterOpenEscapeAndCloseFocusReturn: 'passed', mobile: 'Opened at 1440 then resized; editing intentionally unavailable below 900.' })
 
-    const play = page.getByRole('button', { name: 'Play here', exact: true })
-    await play.focus(); await play.click()
+    const play = page.locator('.editor-action-play > summary')
+    await play.focus(); await play.click(); await page.getByRole('button', { name: 'On this computer', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: fixture.title, exact: true })
     await dialog.locator('canvas').waitFor(); await page.bringToFront()
     await page.waitForFunction(() => window.__avalancheHelpBridge.last != null)
@@ -228,16 +229,10 @@ async function sharedSurfaces(browser, origin, results) {
     await dialog.waitFor({ state: 'detached' })
     await settle(page)
     await page.getByLabel('Level map canvas').waitFor()
-    const returnFocus = await play.evaluate(node => ({ expected: 'Play here button', restoredToPlayHere: node === document.activeElement, activeTag: document.activeElement?.tagName, activeLabel: document.activeElement?.getAttribute('aria-label'), activeText: document.activeElement?.textContent?.trim().slice(0, 80) }))
-    if (phase === 'after') {
-      const baseline = JSON.parse(await readFile(`${evidence}/before-browser-results.json`, 'utf8')).browsers.find(item => item.name === results.name)
-      const previous = baseline.interactions.find(item => item.surface === 'playtest-guide').returnFocus
-      const actual = ({ restoredToPlayHere, activeTag, activeLabel, activeText }) => ({ restoredToPlayHere, activeTag, activeLabel, activeText })
-      assert.deepEqual(actual(returnFocus), actual(previous), 'Return-to-editor focus matches its pre-existing browser baseline')
-      returnFocus.baselineComparison = 'unchanged'
-    }
-    // Return-to-editor focus is outside the changed illustration. Record its
-    // baseline separately; guide Escape/Close focus remains a hard assertion.
+    const returnFocus = await play.evaluate(node => ({ expected: 'Play summary', restoredToPlayHere: node === document.activeElement, activeTag: document.activeElement?.tagName, activeLabel: document.activeElement?.getAttribute('aria-label'), activeText: document.activeElement?.textContent?.trim().slice(0, 80) }))
+    assert.equal(returnFocus.restoredToPlayHere, true, 'Return to editor focuses the visible Play summary.')
+    assert.equal(returnFocus.activeTag, 'SUMMARY')
+    assert.equal(returnFocus.activeText, 'Play')
     results.interactions.push({ surface: 'playtest-guide', compiledDartRuntime: 'passed', searchAndChapterLink: 'passed', openingHelpPauses: 'passed', EscapeAndCloseRetainPause: 'passed', onlyExplicitResumeAdvancesTicks: 'passed', ReturnToEditor: 'passed', returnFocus })
     assert.equal(transport.requests.some(item => item.startsWith('PUT ')), false, 'Help must not alter or save authored data')
     results.fixtureRequests = transport.requests

@@ -40,7 +40,7 @@ async function check(name, browserType, origin) {
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
 
     role = 'author'
-    await page.goto(`${origin}/`)
+    await page.goto(`${origin}/projects`)
     await page.getByText('author@swaybound.test · Verified email · Signed in · Author').waitFor()
     assert.equal(await page.getByRole('link', { name: 'Review table' }).count(), 0)
     await page.screenshot({ path: join(evidence, `${name.toLowerCase()}-author.png`), fullPage: true })

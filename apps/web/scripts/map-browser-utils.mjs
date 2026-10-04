@@ -207,7 +207,7 @@ async function installOwnerFixture(page, origin, apiOrigin, source, contracts) {
 
 export async function openEditor(page, origin, { reload = false } = {}) {
   if (reload) await page.reload()
-  else { await page.goto(origin); await page.getByRole('button', { name: /^Open (?:stage|level)(?:\s|$)/ }).first().click() }
+  else { await page.goto(origin + '/projects'); await page.getByRole('button', { name: /^Open (?:stage|level)(?:\s|$)/ }).first().click() }
   await canvas(page).waitFor(); await viewState(page); await waitRecovery(page)
   await page.getByRole('button', { name: process.env.MAP_SAVE_LABEL ?? 'Save draft', exact: true }).waitFor()
   await withFileMenu(page, scope => scope.getByRole('button', { name: process.env.MAP_DUPLICATE_LABEL ?? 'Duplicate level', exact: true }).waitFor())

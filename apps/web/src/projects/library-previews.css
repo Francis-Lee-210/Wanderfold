@@ -1,14 +1,13 @@
-.saved-preview-placeholder { min-height: 162px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; padding: 12px; border-bottom: 1px solid var(--paper-border, #223c4233); color: var(--paper-muted, #526864); font-size: 12px; }
+.saved-preview-placeholder { min-height: 162px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 18px; border-bottom: 1px solid var(--paper-border); color: var(--paper-muted); font-size: 12px; text-align: center; }
 .library-page .stage-card { overflow: hidden; }
-.library-page .stage-card-content { padding-top: 14px; }
-.library-page .new-stage { align-items: start; max-width: 100%; margin-bottom: 8px; }
-.library-page .collection-toolbar { padding-bottom: 8px; margin-bottom: 8px; }
-.library-page .new-stage > button[type='submit'] { margin-top: 24px; }
-@media (min-width: 701px) {
-  .library-page .new-stage-profile { position: relative; min-height: 100px; padding-right: 144px; }
-  .library-page .new-stage .theme-fields .static-map-preview { position: absolute; grid-column: auto; grid-row: auto; top: 0; right: 0; width: 128px; margin: 0; }
-  .library-page .new-stage .theme-fields .static-map-preview figcaption { padding: 4px 8px; }
-  .library-page .new-stage .map-preview-failure { padding: 4px; gap: 4px; line-height: 1.2; }
-  .library-page .new-stage .map-preview-failure button { min-height: 24px; padding: 3px 4px; white-space: normal; }
+.library-page .stage-card-content { padding: 23px; }
+.library-page .stage-card .static-map-preview canvas { border-radius: 0; }
+.library-page .stage-meta { line-height: 1.6; }
+.library-page .new-stage { align-items: end; }
+.library-page .new-stage .theme-fields .static-map-preview { grid-column: 1 / -1; width: min(100%, 280px); margin-top: 4px; }
+.library-page .new-stage .map-preview-failure button,
+.library-page .saved-preview-placeholder button { white-space: normal; }
+@media (max-width: 700px) {
+  .library-page .new-stage { grid-template-columns: minmax(0, 1fr); }
+  .library-page .new-stage > button[type='submit'] { justify-self: start; }
 }
-@media (max-width: 700px) { .library-page .new-stage > button[type='submit'] { margin-top: 0; } }

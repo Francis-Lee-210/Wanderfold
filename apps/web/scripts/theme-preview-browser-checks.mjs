@@ -1,3 +1,4 @@
+import { selectPaperOption } from './paper-select-helper.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { writeFile } from 'node:fs/promises'
@@ -41,7 +42,7 @@ async function session(browser, origin, apiOrigin, gallery, onSession) {
   })
   const current = { context, page, fixture, errors, blocked, responses }
   onSession(current)
-  await page.goto(origin, { waitUntil: 'domcontentloaded' })
+  await page.goto(origin + '/projects', { waitUntil: 'domcontentloaded' })
   await page.getByLabel('Name a new stage', { exact: true }).waitFor()
   await page.waitForFunction(() => !document.querySelector('.new-stage button[type="submit"]')?.disabled)
   return current
@@ -104,15 +105,15 @@ export async function runPreviewScenarios({ browserName, browser, origin, apiOri
       result.scenes = []
       for (const scene of scenes) {
         const { page } = current, label = LEVEL_THEMES[scene.id].label
-        await page.getByLabel('Theme', { exact: true }).selectOption(scene.pack)
-        await page.getByLabel('Scene', { exact: true }).selectOption(scene.id)
+        await selectPaperOption(page.getByLabel('Theme', { exact: true }), scene.pack)
+        await selectPaperOption(page.getByLabel('Scene', { exact: true }), scene.id)
         const canvas = page.getByRole('img', { name: 'Scene artwork preview: ' + label, exact: true })
         await canvas.waitFor({ state: 'visible' })
         await page.waitForFunction(name => window.__previewImageDraws[name]?.length > 0 || window.__previewMountainDraws[name] > 0, 'Scene artwork preview: ' + label)
         const rendered = await pixels(canvas)
         const imagePaths = await page.evaluate(name => window.__previewImageDraws[name] ?? performance.getEntriesByType('resource').map(resource => new URL(resource.name).pathname).filter(path => path.startsWith('/art/alpine-mountain-modules/')), 'Scene artwork preview: ' + label)
         assert.ok(imagePaths.some(path => path.startsWith('/art/')), 'Selected scene uses existing artwork.')
-        assert.equal(await page.getByLabel('Scene', { exact: true }).inputValue(), scene.id)
+        assert.equal(await page.getByRole('combobox', { name: 'Scene', exact: true }).getAttribute('value'), scene.id)
         result.scenes.push({ scene: scene.id, label, rendered, imagePaths, geometry: await creationPreviewBounds(page) })
         result.screenshots.push(await capture(page.locator('.new-stage'), 'create-preview-' + scene.id))
       }
@@ -187,7 +188,7 @@ export async function runPreviewScenarios({ browserName, browser, origin, apiOri
         if (!failed) { failed = true; await route.fulfill({ status: 503, body: 'Synthetic artwork failure' }) }
         else await route.continue()
       })
-      await current.page.getByLabel('Theme', { exact: true }).selectOption('glowworm-gouache-v1')
+      await selectPaperOption(current.page.getByLabel('Theme', { exact: true }), 'glowworm-gouache-v1')
       const preview = current.page.locator('.new-stage .static-map-preview')
       await preview.getByText('Artwork preview unavailable.', { exact: true }).waitFor()
       assert.equal(await current.page.locator('.new-stage button[type="submit"]').isEnabled(), true, 'Artwork failure does not block creation.')

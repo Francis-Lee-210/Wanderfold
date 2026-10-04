@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { renderApp } from './test/render-app'
 import { ACCESS_CHANGED_EVENT, LocalApi, localApi, RequestError } from './projects/api'
 import type { Account, ServerDraft } from './projects/api'
@@ -12,6 +12,7 @@ const fixture = { id: '7505b2d1-c9a8-4c46-9c7a-6e93d19d8281', document: blankShe
 let lateOpen: (() => void) | null = null
 vi.mock('./projects/ProjectLibrary', () => ({ ProjectLibrary: ({ account, onOpen }: { account: Account; onOpen: (record: ServerDraft) => void }) => <main><h1>{account.name} collection</h1><button onClick={() => { onOpen(fixture); lateOpen = () => onOpen(fixture) }}>Open fixture</button></main> }))
 vi.mock('./projects/ProjectEditor', () => ({ ProjectEditor: ({ record }: { record: ServerDraft }) => <main><h1>Editing {record.title}</h1><div className="document-heading"><input aria-label="Level title" defaultValue={record.title} /></div><button>Editor action</button></main> }))
+beforeEach(() => { history.replaceState(null, '', '/projects') })
 afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); vi.unstubAllGlobals(); lateOpen = null; history.replaceState(null, '', '/') })
 describe('Workshop account lifetime', () => {
   it('keeps signed-out authoring behind account access without seeding a browser editor', async () => {
@@ -149,7 +150,7 @@ describe('Workshop account lifetime', () => {
     await screen.findByRole('heading', { name: 'Editing Alice map' })
     act(() => { history.back() })
     await screen.findByRole('heading', { name: 'Alice collection' })
-    expect(location.pathname).toBe('/')
+    expect(location.pathname).toBe('/projects')
   })
   it('moves focus into an opened view and preserves it during a session refresh', async () => {
     const me = vi.spyOn(localApi, 'me').mockResolvedValue(alice)
@@ -213,19 +214,19 @@ describe('Workshop account lifetime', () => {
     vi.spyOn(localApi, 'me').mockResolvedValue({ ...alice, username: 'alice', email: null, emailVerified: false })
     renderApp()
     await screen.findByRole('heading', { name: 'Account settings' })
-    expect(screen.getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'My stages' })).toHaveAttribute('href', '/projects')
     expect(screen.getByRole('form', { name: 'Update email' })).toBeInTheDocument()
     expect(screen.queryByText('Verified email')).not.toBeInTheDocument()
   })
   it('keeps account settings and the collection in sync with Back and Forward', async () => {
-    history.replaceState({ swayboundApp: true, swayboundIndex: 0 }, '', '/')
+    history.replaceState({ swayboundApp: true, swayboundIndex: 0 }, '', '/projects')
     history.pushState({ swayboundApp: true, swayboundIndex: 1 }, '', '/account')
     vi.spyOn(localApi, 'me').mockResolvedValue(alice)
     renderApp()
     await screen.findByRole('heading', { name: 'Account settings' })
     act(() => { history.back() })
     await screen.findByRole('heading', { name: 'Alice collection' })
-    expect(location.pathname).toBe('/')
+    expect(location.pathname).toBe('/projects')
     act(() => { history.forward() })
     await screen.findByRole('heading', { name: 'Account settings' })
     expect(location.pathname).toBe('/account')

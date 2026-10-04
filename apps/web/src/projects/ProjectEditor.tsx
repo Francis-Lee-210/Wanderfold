@@ -37,12 +37,11 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
   }, [state])
   async function back() {
     if (await draft.flush()) onBack()
-    else { setLeaveFailed(true); setError('The latest changes are not safely stored in browser recovery. Export JSON before leaving, or explicitly leave without those changes.') }
+    else { setLeaveFailed(true); setError('The latest changes are not safely stored in browser recovery. Use a wider window if needed to export JSON before leaving, or explicitly leave without those changes.') }
   }
   async function openPanel(panel: 'playtest' | 'publication' | 'versions', trigger: HTMLElement) {
     if (opening.current || playtest || publication || versions) return
     opening.current = true
-    // Grouped actions close before opening a dialog; return to their visible summary.
     const group = trigger.closest('details.editor-action-group')
     const summary = group?.querySelector<HTMLElement>('summary')
     modalTrigger.current = summary ?? trigger
@@ -95,8 +94,8 @@ export function ProjectEditor({ account, record, onBack, onOpen, leaveGuardRef, 
       saveState={state ? { ...state, sessionValid: sessionValid && account?.id === remote?.owner } : undefined}
       onSave={remote ? saveDraft : undefined}
       syncStatus={state ? `Working Draft · ${state.dirty ? 'unsaved edits · ' : ''}saved revision ${state.revision}${state.kind === 'conflict' ? ' · conflict' : ''}` : undefined}
-      navigation={<div className="project-bar"><button disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span className="project-identity">{remote ? account?.email || account?.name : 'Browser-only sketchbook'}</span></div>}
-      primaryActions={remote && <><div className="editor-save-group editor-save"><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button" data-save-draft onClick={saveDraft}>Save draft</button><div className={`editor-save-state is-${state?.kind}`} role={state?.kind === 'error' || state?.kind === 'conflict' ? 'alert' : 'status'}><span>{saveLabel}</span>{(state?.kind === 'error' || state?.kind === 'conflict') && <details><summary>Save details</summary><div className="editor-save-details"><p>{state.text}</p>{state.kind === 'conflict' && <button disabled={!sessionValid} onClick={event => { modalTrigger.current = event.currentTarget.closest('details')?.querySelector('summary') ?? event.currentTarget; setDiscard(true) }}>Reload database version</button>}</div></details>}</div></div><button className="editor-versions" disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('versions', event.currentTarget) }}>Saved Versions</button></>}
+      navigation={<div className="project-bar"><button className="project-back" disabled={state?.kind === 'saving'} onClick={() => { void back() }}>← {account ? 'My stages' : 'Account access'}</button><span className="project-identity">{remote ? account?.email || account?.name : 'Browser-only sketchbook'}</span>{remote && <div className="editor-save-group editor-save"><button disabled={!sessionValid || state?.kind === 'saving' || state?.kind === 'conflict'} className="primary-button" data-save-draft onClick={saveDraft}>Save draft</button><div className={`editor-save-state is-${state?.kind}`} role={state?.kind === 'error' || state?.kind === 'conflict' ? 'alert' : 'status'}><span>{saveLabel}</span>{(state?.kind === 'error' || state?.kind === 'conflict') && <details><summary>Save details</summary><div className="editor-save-details"><p>{state.text}</p>{state.kind === 'conflict' && <button disabled={!sessionValid} onClick={event => { modalTrigger.current = event.currentTarget.closest('details')?.querySelector('summary') ?? event.currentTarget; setDiscard(true) }}>Reload database version</button>}</div></details>}</div></div>}</div>}
+      primaryActions={remote && <><button className="editor-versions" disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('versions', event.currentTarget) }}>Saved Versions</button></>}
       fileActions={remote && <button disabled={!sessionValid || state?.kind === 'saving'} onClick={() => { void action(copy) }}>Duplicate level</button>}
       playActions={remote ? <button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('playtest', event.currentTarget) }}>On phone</button> : <button onClick={() => setSuccess('Sign in and create a saved stage in My stages to test on a phone.')}>On phone</button>}
       shareActions={remote && <><button disabled={!sessionValid || state?.kind === 'saving'} onClick={event => { void openPanel('publication', event.currentTarget) }}>Publish</button><button disabled={!sessionValid} onClick={() => { void action(copyProjectLink) }}>Copy project link</button></>}
