@@ -1,0 +1,2401 @@
+{
+  "schemaVersion": 1,
+  "captureCommit": "9ac8d076ecbeb7984ad9b322ff40c55318280bb5",
+  "policy": "Retain all nine scene overviews in both browsers; minimum and actual slide-drive frames across four presentation families in both browsers; nine width-8 and wet/volcanic width-2 authoring frames; Paper/Snow/Volcanic lifecycle examples; dark-cave geometry; and actual before/after comparison. Repeated full-page/lifecycle frames are intermediate capture artifacts and are not committed. Complete assertions and source hashes remain in the unmodified report.",
+  "reportSha256": "163cd656a4db99dc949ae7deac80a95fc93ff7de72258e71e5210d7273dfe864",
+  "reportUnmodifiedAfterCapture": true,
+  "capturedImageCount": 398,
+  "retainedImageCount": 70,
+  "retainedImageBytes": 62680032,
+  "allCapturedImageBytes": 487168876,
+  "captures": [
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-elevator-authoring.png",
+      "bytes": 938993,
+      "sha256": "e01ecba9330f2a28f8cc0cce54b1659ab1cdc5ba60f6089090272557ee886d7f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-elevator-v2-docked.png",
+      "bytes": 1369165,
+      "sha256": "0639953bce351ddaf2674a9333d3ba851ac17da8df132d6a2545c2a8ed49928e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-elevator-v2-moving.png",
+      "bytes": 1401689,
+      "sha256": "428ec139e571317943b41d7709cc92a810c1c1fccc26bb01403534dbeb669f0c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-elevator-v2-ready.png",
+      "bytes": 1402797,
+      "sha256": "2a6479475c13fd5d78b23e937353d821b6f0e6f1f7fc855e01466d11b28971ee",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-blocked-blocked.png",
+      "bytes": 1390143,
+      "sha256": "3a908dfbd9c023c032ff7483fd68d9b2ed3dd15dabd2177c6a36c3646bdea835",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-blocked-moving.png",
+      "bytes": 1389480,
+      "sha256": "8919275d456768672500c8b9c7c8ae37ec962b7db45dc9556046ae3e558f4038",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-blocked-ready.png",
+      "bytes": 1389476,
+      "sha256": "c9cf6f2b26d124277aa93bb1a37bacd7fab010cda6b730e9330a6e8bc6d8ff8c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v1-docked.png",
+      "bytes": 1391024,
+      "sha256": "468d0e15283049ea55a2d98853598831069808a3145d6bba619e87a768024ca1",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v1-moving.png",
+      "bytes": 1389479,
+      "sha256": "0a640e92acd6bca8d94f5a8a80ee7ac08ae1c29ac6e863e7a1eeb63aed85956b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v1-ready.png",
+      "bytes": 1389660,
+      "sha256": "472adcf5b29b2af14908ec9b377ead12f97f45b80f0eefb687d832b73a62ce39",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v1-reboard-return.png",
+      "bytes": 1389784,
+      "sha256": "063e38d02e8f5f3fa5ae683e23fc230473b813c0acaa9e164a4c4c5ecd03fb46",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v2-docked.png",
+      "bytes": 1390014,
+      "sha256": "3d3a4bf39b74e637985de810ed8b50adb3d09799b701db6016d2f6076dfe0851",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v2-moving.png",
+      "bytes": 1387918,
+      "sha256": "db5da708e2fa0be5a8f84e11f7afe7f2f8a62727eb24f0a7a7d1b668e1cc126d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v2-ready.png",
+      "bytes": 1388041,
+      "sha256": "483f3d7da79e3a19e4cb143425f2a0b751d865e6545f997b32a053ce0cbe12cb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-v2-reboard-return.png",
+      "bytes": 1388635,
+      "sha256": "9f656eb0130712039560f158c99a576b3e97408b1d7913b51cc23b7ef23da1d3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-width-2.png",
+      "bytes": 948528,
+      "sha256": "8eae284c592655d17a7331cc0dc10f6136a9db6c731a7317afbb566712b2b62a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-ferry-width-8.png",
+      "bytes": 947818,
+      "sha256": "1cd32417e8cc3149b29235f25329316797dc3d4c2352839933fd86f5403956e0",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-large-reach-camera.png",
+      "bytes": 1288347,
+      "sha256": "766edfecfe69b2a804c19056d2d703a3e261827c7f2516c63f8081965d899065",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-large-reach-drive-right.png",
+      "bytes": 1281914,
+      "sha256": "2f6e83036da6d1eb34d8d73f2817855e8593bb76423d6d3b62bf66e80f094a6c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-minimum-reaches-play.png",
+      "bytes": 1276789,
+      "sha256": "40f016791f413ee9178a6640dc00dbec9f0d0e2c3fbf085e78546a95a81e991c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-reach-geometry-editor.png",
+      "bytes": 981253,
+      "sha256": "de0301d44d2679eb1d17ad0735b079203362c460cafcc96c3a1f9f7bd04177b2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-cliff-transport-reaches-editor.png",
+      "bytes": 933024,
+      "sha256": "54e92966295417c7c91162afb88f083a4b2e60b4a8552c020262f62bbdb8f28f",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-elevator-authoring.png",
+      "bytes": 908224,
+      "sha256": "75bf41856d0ac95ce3c2da4f2b150629eea3a84fd96399f7b7bf9e296d69bdd7",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-elevator-v2-docked.png",
+      "bytes": 1302538,
+      "sha256": "328925bac30443c71defeb60f12adf41d0035222eadda749d6cd6bd7ed499c77",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-elevator-v2-moving.png",
+      "bytes": 1327998,
+      "sha256": "a31b99692098b96c1d2657caace6b08196fe8e5bfbabd1e955c0cb2a30e9e4e1",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-elevator-v2-ready.png",
+      "bytes": 1333438,
+      "sha256": "f8a3f034c76f3c796c87df1b9147c4b51f278c98ca37e3fe18c2c6892fb62e11",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-blocked-blocked.png",
+      "bytes": 1330618,
+      "sha256": "60289df5717c877ebdffb3fab0dc0c253a8f3d1a3aafea5411192b0d67addf64",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-blocked-moving.png",
+      "bytes": 1330836,
+      "sha256": "cde13a6bf84a3ac039ae53e853dec5b00156fe2be95fae886526d732e55657e4",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-blocked-ready.png",
+      "bytes": 1330905,
+      "sha256": "1adb3856d92f1af0bd651e73c43e573bb5d6c0c1c6e9dfb0dab53ee0545e5f82",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v1-docked.png",
+      "bytes": 1329879,
+      "sha256": "5cbcfcb46c7512728d7cb3a6b6fcdf21b66d8f8d686ee19d5224c9da3186342e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v1-moving.png",
+      "bytes": 1330566,
+      "sha256": "e2986b136f86e464a440f553ef3a6c9b092bff69f1451488cb28896e07bf2cb9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v1-ready.png",
+      "bytes": 1331120,
+      "sha256": "e0b4637ac0f625ca8177c72180c386d970de3b487d7155dd38394a936cb6113f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v1-reboard-return.png",
+      "bytes": 1331016,
+      "sha256": "1193b4e62a01b6ccf49008874f7b6ad46dafaaef9ce1a561678b1091049fd749",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v2-docked.png",
+      "bytes": 1327835,
+      "sha256": "47bf5807f7440e8730d083b7896b5512bc1c0bcb256795a99385fc720443d3a7",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v2-moving.png",
+      "bytes": 1329083,
+      "sha256": "2fd84787d75709df4043b7d955bd1cb17c2a841c026c0ba23553846c2c1c8eeb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v2-ready.png",
+      "bytes": 1329220,
+      "sha256": "f70cc2e1008ed880cd32865cb58b755a94c902c40f00a207ef4050284b05c05d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-v2-reboard-return.png",
+      "bytes": 1329246,
+      "sha256": "fc19eb8139f3416f2e0af052150906759ddb98ace55b57367880c4d703c8598c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-width-2.png",
+      "bytes": 917137,
+      "sha256": "00e531977a34b997e1c8704332959163f61603ab3db698e9379ed50d9db65180",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-ferry-width-8.png",
+      "bytes": 916871,
+      "sha256": "620ec7ae47c8f02a0e81c17c27ccd3eee573178f12427145c6801b7523df022a",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-large-reach-camera.png",
+      "bytes": 1324625,
+      "sha256": "7056920d910c410fee646d742bf49bc0432059efcb8d7adf56ed7b0b8ffbe5cb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-large-reach-drive-right.png",
+      "bytes": 1336383,
+      "sha256": "410f4048f9d05030c9ba45a323cde88e4ba97405f665970be57cde6b8ba18a85",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-minimum-reaches-play.png",
+      "bytes": 1334682,
+      "sha256": "6a5262564adcad08ea3479e5915515e5c299bc32c43046841f048177a709cb62",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-reach-geometry-editor.png",
+      "bytes": 951187,
+      "sha256": "3bc62e7bad5cb36e57db6392861f6e4cc19a50186d7e6f89104391342ff9cd33",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-rain-transport-reaches-editor.png",
+      "bytes": 899945,
+      "sha256": "eddc126593a64668dccc5d4346a80c52fbe97c805b0b9ea1f9812ae920a85e72",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-elevator-authoring.png",
+      "bytes": 939001,
+      "sha256": "7789a0d10557cdc75f8ec6c873c384faf72be2fdf9662e26da72f7149e791933",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-elevator-v2-docked.png",
+      "bytes": 1368669,
+      "sha256": "10b5f0baa0d0c408d0775167988f45db7f0e13235ebaa4f0a0c7c6dacf9a4c1e",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-elevator-v2-moving.png",
+      "bytes": 1400044,
+      "sha256": "927e07bab423a6e58e37ae1af23f145896e8c9793ddbd0717255489338850ab5",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-elevator-v2-ready.png",
+      "bytes": 1402482,
+      "sha256": "5534a95f1ee980a12ad2c0d6cc040500da1fa2338997edbf770f289261dfea27",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-blocked-blocked.png",
+      "bytes": 1390428,
+      "sha256": "8a61175bd47d5d261a3991da9b22f82fc747d6bcb14d70b99c176b00c2620627",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-blocked-moving.png",
+      "bytes": 1389146,
+      "sha256": "31083d20bc1169552b42bdcbf838881641eabe70299d954bd72e6c8e9e5acd89",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-blocked-ready.png",
+      "bytes": 1389755,
+      "sha256": "d815eb4ee01f72550b9f43d9020c7faddd465d858d4e26c55e29fb487c9ae3e2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v1-docked.png",
+      "bytes": 1391333,
+      "sha256": "7b264bedf664574eee19dfd0580000a50b5a9adb32679fb203b54efe535ecad9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v1-moving.png",
+      "bytes": 1389586,
+      "sha256": "820fb0fe1b5b1c89999c1231b1a10df988f3617e5fefc0235371d854d04d4aec",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v1-ready.png",
+      "bytes": 1389881,
+      "sha256": "3ca0133709c0455151353e9a21a1b8b3cd44bf8ae0f40ddae7c08bf9501c6b61",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v1-reboard-return.png",
+      "bytes": 1390474,
+      "sha256": "c520184a1b2c3e7bab676928331eb72ad6079f0070b3d49bb3e0c3f2e603328c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v2-docked.png",
+      "bytes": 1389645,
+      "sha256": "5a2bb9b3b7f9d07e0d8aefee35accdad0770b158c99589e62df2240d74881a4a",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v2-moving.png",
+      "bytes": 1387860,
+      "sha256": "4989d8b33fe9fa42df0f0181808cd7b5bfdcfcf08982d8896c634387bd057f19",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v2-ready.png",
+      "bytes": 1388020,
+      "sha256": "c59ced153bc4a4466a2f1fd12ad2ca367905611c24016524fcde5ce421a9e570",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-v2-reboard-return.png",
+      "bytes": 1389754,
+      "sha256": "9ec30d4bf681d4d4918a149de52150bd447eb9cb053483d25ded1928e53da786",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-width-2.png",
+      "bytes": 948521,
+      "sha256": "12dc3dbe2f94bb46ee89564c5df472126b6d1a94c3e27ae4460a96b16385d0b7",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-ferry-width-8.png",
+      "bytes": 947688,
+      "sha256": "9ccadd55d5c71f77c4841658fd650e7e2b0f2a207f45d0cd33238dc4daa3b789",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-large-reach-camera.png",
+      "bytes": 1288090,
+      "sha256": "94c3ebcbf139b7c7d2a603bf71de0e5b0eb68c6036bd0d0a0c34989821d269e7",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-large-reach-drive-right.png",
+      "bytes": 1281361,
+      "sha256": "13089128787972b2e2a72a21ae1b2f605e435187063a38d4e5ec99e1005b4399",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-minimum-reaches-play.png",
+      "bytes": 1276585,
+      "sha256": "c10a4a9919566afab485cf2d0590206c7980362881967caa20a1c789807e526e",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-reach-geometry-editor.png",
+      "bytes": 980238,
+      "sha256": "b83d7ac0972bf3e5cbb35ba9c7334a96d3996221bd0634171be96acd0c99ced4",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-snow-transport-reaches-editor.png",
+      "bytes": 932727,
+      "sha256": "c97abed9736bd54fa0e1fea5f5825fe2c07c0a851a787c44f567ae58941fd461",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-elevator-authoring.png",
+      "bytes": 939146,
+      "sha256": "6817f8ea37c36fa0ab104b6c868d7191c6f7cb29a3d6816ae62af73146182ea3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-elevator-v2-docked.png",
+      "bytes": 1368777,
+      "sha256": "71e9dec8039eb84f98bf1cc6638a734b3b92e243f6b372d8b1ae99485afe28e9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-elevator-v2-moving.png",
+      "bytes": 1401939,
+      "sha256": "7d6b0a637ce5c0850db6d82c37385d14f0b853707ff4907dc1e0bdca55bdec2d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-elevator-v2-ready.png",
+      "bytes": 1402797,
+      "sha256": "2a6479475c13fd5d78b23e937353d821b6f0e6f1f7fc855e01466d11b28971ee",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-blocked-blocked.png",
+      "bytes": 1390348,
+      "sha256": "f38587aa540aba9c4c73c36fae5541dd73d89ffde478512dfcb6011a4fd6f6af",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-blocked-moving.png",
+      "bytes": 1389414,
+      "sha256": "4ecc8c70e39959fef3726792e8b736edfa39a6fea0253aba5d8c18659a69cca8",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-blocked-ready.png",
+      "bytes": 1389573,
+      "sha256": "bad30ebb64f82876d94e02bf583937eef45640b4ee7f0d1c9ce4e89dfd82e915",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v1-docked.png",
+      "bytes": 1391164,
+      "sha256": "a603570ac98f657f9416d0eac2bcb6a8ff92cde797c89f3a979fd09e96e5fdd6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v1-moving.png",
+      "bytes": 1389264,
+      "sha256": "9fbcb1562f8120887d8686ddaf5cb45aa9c7a520df0f7ad04911a5fa3a32f11e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v1-ready.png",
+      "bytes": 1389902,
+      "sha256": "e3a19b5d3f98e6b67f4c56bb255b1312d65c6fefcad754a37c0d7d9af9efc2d3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v1-reboard-return.png",
+      "bytes": 1389740,
+      "sha256": "b8ebb539f1c71e206d7dd3a1c23141001d54b9b2e6a2dba5557719c9c187ec6d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v2-docked.png",
+      "bytes": 1389481,
+      "sha256": "b2e3cc81384eda34d8949835f205855d5864b01f514fd5a889bc0ce0ed848410",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v2-moving.png",
+      "bytes": 1387553,
+      "sha256": "174e5b4e74d84bc9f251c9c79dfa9c4ea8724d19be4d30bd6370d59c4aac0dbd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v2-ready.png",
+      "bytes": 1387862,
+      "sha256": "18894c995401c5c5cebd21c946adfe35f0b8d131bfbe17fcd7b80ff20f768b66",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-v2-reboard-return.png",
+      "bytes": 1387819,
+      "sha256": "e959c383bfc3350a0be4984bf05bea6fdd57513ca115d6c6de825132f78fc703",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-width-2.png",
+      "bytes": 948698,
+      "sha256": "237199534510708a3293507013b59d72076dce29a5e3503b4d7ffecd2bd5b47e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-ferry-width-8.png",
+      "bytes": 947991,
+      "sha256": "a5292270d99a04b40f7ff01863b5cf07caac601f1897121b17ea167569680d89",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-large-reach-camera.png",
+      "bytes": 1288080,
+      "sha256": "c524c1e79ae5b7b89ec2bc87ef11c827bafbf2829e0ba8fb0c3c6b1715966c26",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-large-reach-drive-right.png",
+      "bytes": 1281719,
+      "sha256": "200d5e6d494a09470b03587daad0245346e7fecb19a32e2966e85c03581fe57b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-minimum-reaches-play.png",
+      "bytes": 1277049,
+      "sha256": "4a52835c7994349c7f7bb64dbbd8acf3528f39fd96546b2b396ded95959603f3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-reach-geometry-editor.png",
+      "bytes": 981330,
+      "sha256": "fc9306ef85e610abd0d35a7df1d4a2e72b82ae7530e7110d18f68bc5215f6eea",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-alpine-storm-transport-reaches-editor.png",
+      "bytes": 933159,
+      "sha256": "480c99ad7e291722701c935f70e3b7a3ef6edc57d915a797021f8a44a53ca320",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-elevator-authoring.png",
+      "bytes": 802259,
+      "sha256": "8446f20d94b3ac65d157359e5206236cec22148e686c50fc112ea360f18f1cbe",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-elevator-v2-docked.png",
+      "bytes": 955568,
+      "sha256": "167549ab4ee77ded6f387c8b764de2f3565920f0f21871ea8989ce6fa92cdcd1",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-elevator-v2-moving.png",
+      "bytes": 1014998,
+      "sha256": "0a2e40bb644197f07d6fd0a6f3a8024fda20aa38694dc3a70d7948239b4d588d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-elevator-v2-ready.png",
+      "bytes": 1012778,
+      "sha256": "4d1ea16affafc17f259328f553fedf8d6bb12083dd5a005629c3047d9d5343b6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-blocked-blocked.png",
+      "bytes": 1004906,
+      "sha256": "4d0003689f0c9069116f17f3f249077b078bb65934fedfbb588f5baace73bc1e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-blocked-moving.png",
+      "bytes": 1005650,
+      "sha256": "309db03a18d174660879dc68662a86e0d936f891f14c3b0a217f9b2643620df0",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-blocked-ready.png",
+      "bytes": 1006479,
+      "sha256": "759b4a12fed8894f3b61c9a64a316ba3d4f274309d93faf7942c6c674efdefc2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v1-docked.png",
+      "bytes": 1002131,
+      "sha256": "5c1e1fe54a825a283e878c276547a92ea81a58d0ebbd66ae7c48525d06c62c5a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v1-moving.png",
+      "bytes": 1003335,
+      "sha256": "ac41d755c83d820f34baf1337368b60c3a2a762ab06c3e1541f4aab24f2450ef",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v1-ready.png",
+      "bytes": 1004152,
+      "sha256": "799249c971d46ea9325b2b68e1775a054e69d831bb1a06ab41b88bccf1ff1c6f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v1-reboard-return.png",
+      "bytes": 1000085,
+      "sha256": "93126dbdff28437848e423b488b903667c7639b1fefed6d6e0529a32411fae88",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v2-docked.png",
+      "bytes": 1002700,
+      "sha256": "c0e21380760002af358cd4af808dc8d5f0250bada30fece2f0a454be755a2ce7",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v2-moving.png",
+      "bytes": 1004175,
+      "sha256": "6152ff76c1c0cb422f0d9ee5e9bf8e0c1d20a106e546ddeb2175b89bdd41269b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v2-ready.png",
+      "bytes": 1004804,
+      "sha256": "f104d458cccd1019d6933c61b4e0dd409d3307962854951222ee732c6eba9f2d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-v2-reboard-return.png",
+      "bytes": 1001105,
+      "sha256": "2490fe396595f2f0f780f06840a9862a556b6a745fc71424ecde0a5c8c163791",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-width-2.png",
+      "bytes": 811403,
+      "sha256": "228982b127e4a00e9569d5fb1a2e23f4b5979cb66e9511b066949a510afc39d2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-ferry-width-8.png",
+      "bytes": 810888,
+      "sha256": "25b3246f49b0c33c49259274d010b5da77152dff4b68af2a207358a0d761f7a0",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-large-reach-camera.png",
+      "bytes": 240476,
+      "sha256": "2493e808cecf1e7d6146e613ccc48ce2015516de718f13a285cf597c13fd94e0",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-large-reach-drive-right.png",
+      "bytes": 253946,
+      "sha256": "0d614f2123e26b0be8b983742e91757d490a9b4e3a556ab9bb6fc9515cb25a25",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-minimum-reaches-play.png",
+      "bytes": 231700,
+      "sha256": "ee121c02120d61deda9aa7e9ed5e320877153c96f830b2a80b7c80c07c76d967",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-reach-geometry-editor.png",
+      "bytes": 826436,
+      "sha256": "4e259a88aa0e75df2c1ae71a4e00ab85bfec891ba90c9480df9cfbf4dddc54c9",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-cave-transport-reaches-editor.png",
+      "bytes": 794775,
+      "sha256": "f4466696658eb18dcaf031ff4dc9056eb2b15a4dc75dcb520de7cb3871c98e8a",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-elevator-authoring.png",
+      "bytes": 983487,
+      "sha256": "09ac52c57d10703ee1db514f6f032ffc9120425e886374af4c11371f1a3a8051",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-elevator-v2-docked.png",
+      "bytes": 1297904,
+      "sha256": "50f4cd3474dc2798a7d7c0e36d6f047014e6346bb889d077ba46fd0e02c0921f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-elevator-v2-moving.png",
+      "bytes": 1364205,
+      "sha256": "b4aa8522f47636674afe13788e2fac5678e3669dd2039c378d9b82b4ec7f40cc",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-elevator-v2-ready.png",
+      "bytes": 1363067,
+      "sha256": "fbdd5afc91745316662e500a2b2d2e8faae1e57966dd1ae850be0f085b333269",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-blocked-blocked.png",
+      "bytes": 1351056,
+      "sha256": "186e5d6793f22c7c1a6849ab5d47c539bd8f78e7f9e0dc834f1ab64b32582be6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-blocked-moving.png",
+      "bytes": 1351395,
+      "sha256": "79a7a16a43a0858aeaeb029b806aa697a0f975aa2280446a30359f7de8a22b05",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-blocked-ready.png",
+      "bytes": 1351447,
+      "sha256": "bf42ae8f26150e2275bd720a52250231119028c97789beb3d62c9dc4a6418d6f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v1-docked.png",
+      "bytes": 1351477,
+      "sha256": "fa7ac7c59daa9fc53dc78a6e60b87fa4b6acb1747dd1c680145d0b2f99e49f2f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v1-moving.png",
+      "bytes": 1351615,
+      "sha256": "8fbba54d9f371328d34874e28e0e98980562a45ea29ec61cb202756b50b07590",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v1-ready.png",
+      "bytes": 1351994,
+      "sha256": "5cf949d111db42d9ac983186d87d1eb43b2f2f41b52857637c73ad7ef5139567",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v1-reboard-return.png",
+      "bytes": 1351191,
+      "sha256": "aece2de86e6b6e690db95d4345d6d26de8932873effb3556e55f7d8f92fe194c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v2-docked.png",
+      "bytes": 1350313,
+      "sha256": "3abb5ef3e76f312c3013c6f60e87f864679d3132de80e0de1cb8f16ac0c12d90",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v2-moving.png",
+      "bytes": 1350653,
+      "sha256": "701042e20d9ac6d936cedeb38a366fe53e45c39bf72c4e32f026eaceec5f77bb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v2-ready.png",
+      "bytes": 1350772,
+      "sha256": "d1a09942eb4b85bd26aa56f2a169d07e0eb70266e1df52fdd90e0ff4c1e0c369",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-v2-reboard-return.png",
+      "bytes": 1350678,
+      "sha256": "65aa537369055d2641d3c979cfbe22b49a7b0ab4265911bad91cf79800179f2d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-width-2.png",
+      "bytes": 992738,
+      "sha256": "2fc1d5081f49d998e28811ac09ba23a0bb3567b8d3cae2012eee06e6a572975a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-ferry-width-8.png",
+      "bytes": 992049,
+      "sha256": "53ddbca1c75d7eb8171359e5f9a31bad5b254578c5fd27aac164f0b1a5408455",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-large-reach-camera.png",
+      "bytes": 1341000,
+      "sha256": "0249584483b25874bfa0d6bb8775b8454acd5dbb1a6c050147cd5aee7269e558",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-large-reach-drive-right.png",
+      "bytes": 1350239,
+      "sha256": "22d06424dc0324263a566129962deb2b2d53f9e980459cab5f4e73aad10b8b3c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-minimum-reaches-play.png",
+      "bytes": 1350518,
+      "sha256": "ac180084ce0a31bafde3e76ef3281d6c05cc02bb4eb033c83885db6f7d3cadad",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-reach-geometry-editor.png",
+      "bytes": 1025628,
+      "sha256": "0217531b69b52e44521b766ec16959a0c1af42f89c6663b724050ccbc4e9185f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-glowworm-outdoor-transport-reaches-editor.png",
+      "bytes": 975063,
+      "sha256": "16443232feca4cc2ef7498443ab03ae246a7e71e8a87be338760522c570788e9",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-elevator-authoring.png",
+      "bytes": 205333,
+      "sha256": "92e747d8609ec10645e43bcab734ed2e6e57a4f2941599fa32203519d5c428f9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-elevator-v2-docked.png",
+      "bytes": 40635,
+      "sha256": "47a4b77c5049945ad61859e86440b7595b7fe92f4553f50b1b2403bc493c87de",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-elevator-v2-moving.png",
+      "bytes": 58783,
+      "sha256": "7cd83c11f5df7db29d4bb99a13b1ea5b6c82caef49889d83968b8fb4441f7b3f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-elevator-v2-ready.png",
+      "bytes": 58048,
+      "sha256": "04841f5ca83b516182fe15514f68e4374f4727b1ca230fcffc11f9ca7d315cd6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-blocked-blocked.png",
+      "bytes": 55591,
+      "sha256": "29f53fc1020fbc829bdb58fe63ac512bfa9fadc361073a9177c20b2614089f60",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-blocked-moving.png",
+      "bytes": 55417,
+      "sha256": "58359b1061c16d3c5bdaf613745fef0a20e9682352aba95fe8318ea93f317048",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-blocked-ready.png",
+      "bytes": 54293,
+      "sha256": "3a28267c221accd76a2d258a8e724d812b8dd36fe780a447f3f6114251e6fc08",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v1-docked.png",
+      "bytes": 50019,
+      "sha256": "64e275c20c38d5385a41782efc0c86ade01f049347fa552ef67729d8d7054bd5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v1-moving.png",
+      "bytes": 51305,
+      "sha256": "f14217e650e7fff3c9998d504f64860d30029a7e53a1d0d2d802233857fde9d5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v1-ready.png",
+      "bytes": 50063,
+      "sha256": "30360e17949e52cd031e4190624c640e34da9963f50a3d6bcb279f12cd0db637",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v1-reboard-return.png",
+      "bytes": 50550,
+      "sha256": "34a7da0e1c10de548b5baa2761af703dd38ebedba747631c8712bcdfd66e2de4",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v2-docked.png",
+      "bytes": 52144,
+      "sha256": "7e487442d582cf112d9a37611979b1a5079c3ede784e656fd4139359326de34c",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v2-moving.png",
+      "bytes": 53769,
+      "sha256": "3f0af04915b716c1eb20eb8acd74fca7bb83ff12b44d2f7ef8dfbc85ca4f3603",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v2-ready.png",
+      "bytes": 52547,
+      "sha256": "1082321e33695f8081ecbd0fec553762554e7eae02410faec0db8625f50503c6",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-v2-reboard-return.png",
+      "bytes": 52318,
+      "sha256": "83f2af5f7ac084a411a11d436defac225a9d55a89dad18ad0053c3d812524047",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-width-2.png",
+      "bytes": 216913,
+      "sha256": "280479fd75f95658be1a18ff8a42b9b1f68c0691f07795a672c041d0fa30c5b6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-ferry-width-8.png",
+      "bytes": 216729,
+      "sha256": "afe23c71d5b68448b7daaa7665f34c6369b6b48ca8d06b11628d54c064d2bfa0",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-large-reach-camera.png",
+      "bytes": 63323,
+      "sha256": "322767327952c9a6f7ffbcbf9c0329853accd14994899b8e396f4f8edb08820c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-large-reach-drive-right.png",
+      "bytes": 64967,
+      "sha256": "2818939e840497ae01c5a1599a3f03caa5d8cd697ad68eb21870cd891717296d",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-minimum-reaches-play.png",
+      "bytes": 55417,
+      "sha256": "82158f8204a9fe8a0547fc9dbfc4134127d5b20a6dd11347ddbf60b3fa8ebc89",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-reach-geometry-editor.png",
+      "bytes": 216845,
+      "sha256": "612fa964a6be79543ab8fa67292ae2e81e9fddb77c7c0f7a33b88a97eea2b2d1",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-paper-theatre-transport-reaches-editor.png",
+      "bytes": 201296,
+      "sha256": "ad326bc0b5c8a1695e2a643ac5abca6ae278e3e13e245aa1cd0e6e1b205f3622",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-elevator-authoring.png",
+      "bytes": 1085429,
+      "sha256": "18582bfd7380263c8b1acca1c812b24d9fe446fb9d0f164574a5a0913266c12c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-elevator-v2-docked.png",
+      "bytes": 1537784,
+      "sha256": "6523f0e21e1883b2e27f700d3c7e09cac25731f1ffa4f05681682cbeefd1194c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-elevator-v2-moving.png",
+      "bytes": 1589606,
+      "sha256": "a3b3592928de522df7d95cc1e0a15fe9f9b609cdba1bf6069301d1eed055fb24",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-elevator-v2-ready.png",
+      "bytes": 1594054,
+      "sha256": "458d55e97effae80cb6e2e9dd1dfa6145969abaacc09f416d39f708c9e12372b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-blocked-blocked.png",
+      "bytes": 1575941,
+      "sha256": "3fe3c2d1ee3448f349b48e4c93887c7a8d3870cbe3fa01586a956ab7c3a83748",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-blocked-moving.png",
+      "bytes": 1576285,
+      "sha256": "b281713e5088b2e968c8434bd6610f91d200a69437b1f1696bbe7eef762bd9f6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-blocked-ready.png",
+      "bytes": 1576351,
+      "sha256": "0ecbe5134cd2114c667ce43c41742a8133dc7a58d041f48caa337456d04f46c5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v1-docked.png",
+      "bytes": 1578173,
+      "sha256": "a46e7ab0e6cd1ed1f554bb734042b899e8b12d5c2ad37a766c2ac4d8bbe3a497",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v1-moving.png",
+      "bytes": 1576775,
+      "sha256": "4eebed6168c2e0ce29b242b95dd990301e690060422413b8aeede51241671ec6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v1-ready.png",
+      "bytes": 1577068,
+      "sha256": "93c3b5c08ab846a5d9d0466099ff4eaa5cc650d5e11b46a879765bc5c456545d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v1-reboard-return.png",
+      "bytes": 1576152,
+      "sha256": "a0ee5cf2f63b0417aa598df149129f91f69f81e457fc92d18cc3497b20d7bdab",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v2-docked.png",
+      "bytes": 1575947,
+      "sha256": "9a5f3318ac48c713bc05e4240362a100c15e61b2983fe94dd191ca780565327b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v2-moving.png",
+      "bytes": 1574737,
+      "sha256": "238b440a1dbc09a2fe2bf3224a551214eafb7f7a3a1ade9663c209781bd114f9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v2-ready.png",
+      "bytes": 1574627,
+      "sha256": "84bbbb956ef892b4c0ea995d401df73f3665f44658d6b3f0b7a1a371bf44030b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-v2-reboard-return.png",
+      "bytes": 1573818,
+      "sha256": "beacc49917a9de594486193c73a13234fc4bccb72720dbcc5acb8c1d6cafa040",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-width-2.png",
+      "bytes": 1093426,
+      "sha256": "33fceef8bdde17209c2b46878ec1ded3032a534caf855fc644d90fda943e662a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-ferry-width-8.png",
+      "bytes": 1092576,
+      "sha256": "521c80deb0fbc95082a97375d05e6d0590b98cc487afddb1a7483ba3a27c0f7d",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-large-reach-camera.png",
+      "bytes": 1558526,
+      "sha256": "2900c0709500d831af9bf7ff635a658b6c88212cf579f95ad7d9c4ca2a1d40fd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-large-reach-drive-right.png",
+      "bytes": 1563040,
+      "sha256": "0020c78741a411f555c9df233114adec89bcfb60ec83b3cafd9cb9c618426afe",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-minimum-reaches-play.png",
+      "bytes": 1563804,
+      "sha256": "4fc1db936f8f30d504c7a14c5adac07d52370d5b3776ec7f9ba5548b48c1d5ef",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-reach-geometry-editor.png",
+      "bytes": 1128475,
+      "sha256": "a4987b14addd3af8e4075291eef4e32a71668675c2f90c323ea3cce0dcc015f3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-pastoral-transport-reaches-editor.png",
+      "bytes": 1075053,
+      "sha256": "e6ae8f53b7e809450239e6cbd52feb37b5c50a1aff3ce453446c9c5cd11b5cbd",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-elevator-authoring.png",
+      "bytes": 948588,
+      "sha256": "184c9f82aacbbf5a85edbed258d2548c38b59bf063a55153c0c3689e63e09820",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-elevator-v2-docked.png",
+      "bytes": 1250882,
+      "sha256": "53d091ab2329babf0e4264a9748dcf8e708e0395d39d4676746938e47af090f9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-elevator-v2-moving.png",
+      "bytes": 1338280,
+      "sha256": "94543b1194bed29ce6ed763910d63eb29a9c6e65f7871eb83fbb715daa7a61c5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-elevator-v2-ready.png",
+      "bytes": 1346723,
+      "sha256": "b147630039533c61b0350a007ae708e099dd99fa43442d8c40922a17ec03d3b3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-blocked-blocked.png",
+      "bytes": 1322648,
+      "sha256": "9f2998e16ca362342f810908113f7ddd3fd167ab67f88aef44693456b9745696",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-blocked-moving.png",
+      "bytes": 1322798,
+      "sha256": "509e574d4c7040bf2449b6a4f59e2c3411181423dfbe834ac961278f4fa98041",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-blocked-ready.png",
+      "bytes": 1323023,
+      "sha256": "3cd58727ff9e039926220ce74b3a865e1b32617f0c73452e7d9f74fd3f5b68ce",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v1-docked.png",
+      "bytes": 1323225,
+      "sha256": "a1cbe8fc51749e54403291d86bc3bf0464dc28b443e163c8abe0ac44b6ee89ae",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v1-moving.png",
+      "bytes": 1321192,
+      "sha256": "61e65caf464cb7e5ad8821d6eaa88fa77fd9a170d36049127aab39a797544063",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v1-ready.png",
+      "bytes": 1321414,
+      "sha256": "86b48d6264f75257f6a179a1c8b3c4d72d5d7271d27c5a5d1c5b9f595c6cf084",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v1-reboard-return.png",
+      "bytes": 1321632,
+      "sha256": "e530a15b75562e3c313aab22b020688c5969c001884d6b6581fce4dfb3aa69e0",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v2-docked.png",
+      "bytes": 1322003,
+      "sha256": "5abf940f0aaf579e46b2fb4c6173ff32756a8491eae4151370b4c93623bdce83",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v2-moving.png",
+      "bytes": 1319802,
+      "sha256": "a0854e97f810d2de6e3983fc06530d4cd13cfc67ad242ac0c9291509ea258351",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v2-ready.png",
+      "bytes": 1319840,
+      "sha256": "0d872957c1f574e465a29006f0d0159d7fe5bc81e1433b5815a1e902c016fe1e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-v2-reboard-return.png",
+      "bytes": 1319511,
+      "sha256": "e96e71a21c1dcb11fecea6202c1806ede9def989e7db71434a28873437c82146",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-width-2.png",
+      "bytes": 958306,
+      "sha256": "87c0d63d677ac15cd057eab438fe123f59c22017ff66b817aaa85f6c2ba8e766",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-ferry-width-8.png",
+      "bytes": 956971,
+      "sha256": "0668f22917dac7f61934654baba3f370fec97403412d65405f59b8642b0905cc",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-large-reach-camera.png",
+      "bytes": 1305831,
+      "sha256": "a8ab36066a6d2d3ffabd1d0626ab85c7dd9275039560925af4a066ab4348bf4c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-large-reach-drive-right.png",
+      "bytes": 1309452,
+      "sha256": "1b09e7c624c338a0a87607c88707e46a1bfcc6b3b8484edfbc542b8d4bdf0f59",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-minimum-reaches-play.png",
+      "bytes": 1308606,
+      "sha256": "a428185a87f135373842fc661dd5936c7079afd097235b445343b4d548a790f1",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-reach-geometry-editor.png",
+      "bytes": 986183,
+      "sha256": "806e2f9dde25c1817da6193fe8d2381928070d10782c37e1ffe4ca5c5663cbf2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/chromium-round-door-volcanic-transport-reaches-editor.png",
+      "bytes": 944446,
+      "sha256": "ce9fab26755f64e2661c2c853cec4735909ffe0ee083938ad5d175984d18cee7",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/paper-reach-after.png",
+      "bytes": 13064,
+      "sha256": "1607f8a7786e1d20a5a3f4619eec9ea9b45bea256da2d49406c3b8c854bfd532",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/paper-reach-before-a4adbad4.png",
+      "bytes": 19186,
+      "sha256": "eeaf313e12d98658be9e5aa1f81d9a8b4354db3ff485b3c242ad79d2cc39cea5",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-elevator-authoring.png",
+      "bytes": 1117570,
+      "sha256": "c52a340289741197b375fb97547ce0c10eaa84b8c3714c6160870eda8c32d582",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-elevator-v2-docked.png",
+      "bytes": 1648695,
+      "sha256": "8f4374ad196591cb733ff4ddd5c0ed61b9709979db495aa4c513c1fca6edb2c1",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-elevator-v2-moving.png",
+      "bytes": 1687786,
+      "sha256": "7c5f79e9c1bd7c582c22329f3624127a1eafb403a3b7c4236d00a71fb95ddc60",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-elevator-v2-ready.png",
+      "bytes": 1689993,
+      "sha256": "70093bb559b5815ede6dfcd3d0fbda450e2ee4840327628706a1f1248230abcf",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-blocked-blocked.png",
+      "bytes": 1675182,
+      "sha256": "903f219b9fdb7c11d2c4aa4031d0f7d131783096b534bf8f227ad5d66dbafa5d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-blocked-moving.png",
+      "bytes": 1674533,
+      "sha256": "5eeb81bf8f1eff8be84c7921ecccc2d1eeb146aa0a71af77852753a0170769be",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-blocked-ready.png",
+      "bytes": 1674515,
+      "sha256": "f806eb6125a91d31a1fbb734711638c062820f5cd8e78992f77dd3ff074468ec",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v1-docked.png",
+      "bytes": 1672905,
+      "sha256": "893f4c62ed7d7a2a40c4ad2a22e211099a7e77e833855fb1fde453c07284bd12",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v1-moving.png",
+      "bytes": 1671894,
+      "sha256": "1fa2fcf0a0987c8acf9381454a790cac2fd2e7e9b02193415cc0cf479e6d9b15",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v1-ready.png",
+      "bytes": 1672127,
+      "sha256": "0ae83bdc0021ec6e61fcac67c73eb8202b0ba6fb13ec6339f4ab6b6e1d6f6cee",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v1-reboard-return.png",
+      "bytes": 1670890,
+      "sha256": "2f74f1c438cff843903cc50bbcc714d0313752c5c9a01325d7bb032175808f45",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v2-docked.png",
+      "bytes": 1672937,
+      "sha256": "d538f0326742c4e58a250dc3094ccc31e2c6cb4e3272e34b357ffeb788e8970d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v2-moving.png",
+      "bytes": 1672127,
+      "sha256": "90f004b96f519c22665aa367fd2089ff7165ba7fcecc493887deac5d3cc0e5c5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v2-ready.png",
+      "bytes": 1672180,
+      "sha256": "49f7c28f9f13427f4a60f2ece1da685a6898f8ba38c20c461ebf726719db6181",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-v2-reboard-return.png",
+      "bytes": 1671749,
+      "sha256": "d884418e80923828c6978775412fa06abc6d1f4cee94be0f27d283f2440da91f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-width-2.png",
+      "bytes": 1116902,
+      "sha256": "c77deb1e5882e667790688f75d0144bcf93dba2efaf752fc7d84fde230eec24d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-ferry-width-8.png",
+      "bytes": 1116121,
+      "sha256": "5f29f458ddee45c934a7e8764009c7e372f073d89495b6d52cf813d54615ae4f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-large-reach-camera.png",
+      "bytes": 1563314,
+      "sha256": "7f6b3c509c511899eaca62f3f38757ed0125166d7e0e7acdd826c971c70258d8",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-large-reach-drive-right.png",
+      "bytes": 1565961,
+      "sha256": "25ee7cf654f74cd9e96f056abb450f99d72e3c1b2974d2504dfce4f5178ea8c4",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-minimum-reaches-play.png",
+      "bytes": 1561171,
+      "sha256": "f7fbb3ab8d9557b63ed8b6730e704ad98712a53522ec2d190d98d31e270a68db",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-reach-geometry-editor.png",
+      "bytes": 1174965,
+      "sha256": "19eb2cd34d7b533afe2018a19729881d43ab1125900c6eb62bb0fc86a3456a8e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-cliff-transport-reaches-editor.png",
+      "bytes": 1110696,
+      "sha256": "b3358b66819ad81e19f8938b81d8547494cf136bc4f8e9600150bea9f6e4c2a5",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-elevator-authoring.png",
+      "bytes": 1074472,
+      "sha256": "b08b360cbb660cabfb8f360639e214f79bd5c5bf0825ac6e2ba33bd10b3ed6d4",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-elevator-v2-docked.png",
+      "bytes": 1578738,
+      "sha256": "b19f67e015139c3495726093bfc92d7dbda3b6e507bab93caf226775b69cc546",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-elevator-v2-moving.png",
+      "bytes": 1618658,
+      "sha256": "689315468a0b86661681bf439e0e3a7967cb0fc1804175c791ad9fe96becc5b2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-elevator-v2-ready.png",
+      "bytes": 1620008,
+      "sha256": "51dbf4d98673fd866497666c7687f803d7747595f79ad38ff9715c82ab463eb6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-blocked-blocked.png",
+      "bytes": 1614131,
+      "sha256": "396d6fc2eaa52582221355dfacf3d7fe2a7113c4174db7190520dc10fa500a35",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-blocked-moving.png",
+      "bytes": 1614199,
+      "sha256": "85cfd8809acc8c3a47ec0ce8c45984f21892a479a0442341dc5fe49248575533",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-blocked-ready.png",
+      "bytes": 1614274,
+      "sha256": "5da8fe8f8e33f5764582506fc960a2f99970fef1f83431ba223d4e09f9948cb8",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v1-docked.png",
+      "bytes": 1612345,
+      "sha256": "3e382dc6a5486d5d84f5ff8d71c90d1bf9723b9e6939037e1b5e3674fe0b632d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v1-moving.png",
+      "bytes": 1613325,
+      "sha256": "9e3e84cb1e6383260c0ad8a196d1eebfacd7c7c9c2b4ca4351b385ee1f3cea00",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v1-ready.png",
+      "bytes": 1613803,
+      "sha256": "7ab7f3c2259fd54eac0b300ffa5dad948a40a7ed009aeed95164499aff06a213",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v1-reboard-return.png",
+      "bytes": 1611313,
+      "sha256": "392606a71ca1a90281a2d911c227ea4fced5789383fcccec377bfd100d0f2738",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v2-docked.png",
+      "bytes": 1611039,
+      "sha256": "18cf00d7fff90b836662fc48e71349eb54b81238f5702eba1777e201524438d2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v2-moving.png",
+      "bytes": 1612405,
+      "sha256": "269036cb8931caa653f1455b79b4fd403425551d239348b936051c7a42c238a8",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v2-ready.png",
+      "bytes": 1612280,
+      "sha256": "4f3a39f1b384fa464ad041682edcd1a3716adb02d7d2fd29405bd7f0c2f5b243",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-v2-reboard-return.png",
+      "bytes": 1610552,
+      "sha256": "2cae105db67557fb411968fdf552fb89832d1cf7fe0abbaf9a16ef0695150858",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-width-2.png",
+      "bytes": 1072215,
+      "sha256": "54cec0235c26a30e34ba0f070f56f04ff9af5274bc8f65e8d2ccdecf87d49bb2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-ferry-width-8.png",
+      "bytes": 1072038,
+      "sha256": "200add452f4d4f746859ccb2cea5e8cf20b5364c34f9af119537c00b395a872d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-large-reach-camera.png",
+      "bytes": 1615287,
+      "sha256": "e390f58ac2a58523f7f3cb7b94fb344325f898bc27c48690d1026051fd6985d6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-large-reach-drive-right.png",
+      "bytes": 1618584,
+      "sha256": "f8e474ebb8de94822bf4d3f006982060ab4cb2e187ace94d454cf93f455a1694",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-minimum-reaches-play.png",
+      "bytes": 1617311,
+      "sha256": "b429b0c56d6e193fb0af0bb72fb10edaf0e78bd07e9bea9713fa6b2c19cd532e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-reach-geometry-editor.png",
+      "bytes": 1130653,
+      "sha256": "f953ebd8c171116ac4b6847ca651955fb3f170934439d4562e25e81fd291a056",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-rain-transport-reaches-editor.png",
+      "bytes": 1065182,
+      "sha256": "30d7cc1e258a6423126bf54d302378fa20bc6b0aa5f68c597f54ffe07c50f84e",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-elevator-authoring.png",
+      "bytes": 1117038,
+      "sha256": "fde5d2495c4a648285ac0a6324db2b0de13885ba7fd1b398025f9a0fab4a1bdd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-elevator-v2-docked.png",
+      "bytes": 1648395,
+      "sha256": "01ffefb037f802e527591381ce4f990aa175bb90980452e4441e2a0fbbfdd20f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-elevator-v2-moving.png",
+      "bytes": 1688459,
+      "sha256": "66687e3c25aa4bf80905a082f658106a0009c71d88523d4e5ad978e55be9d413",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-elevator-v2-ready.png",
+      "bytes": 1689993,
+      "sha256": "70093bb559b5815ede6dfcd3d0fbda450e2ee4840327628706a1f1248230abcf",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-blocked-blocked.png",
+      "bytes": 1675338,
+      "sha256": "acd81e1814432276011e79375b3b12cdf4cb9b6c56ef9f3758760c104b54cb2a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-blocked-moving.png",
+      "bytes": 1674653,
+      "sha256": "72fab3595b44568d4f5726d3d17bd9e190b31d55889c51ac5a25f1972193bcfc",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-blocked-ready.png",
+      "bytes": 1674974,
+      "sha256": "40f9a27dec10e4038f18d8092be2102ce0cd6202339b0dd35ba4a1761e47acf2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v1-docked.png",
+      "bytes": 1672697,
+      "sha256": "22a8ef0a9d2d6f42852982486424fcacda579fa1396a3e9a1031bcf40ff72ef5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v1-moving.png",
+      "bytes": 1671894,
+      "sha256": "1fa2fcf0a0987c8acf9381454a790cac2fd2e7e9b02193415cc0cf479e6d9b15",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v1-ready.png",
+      "bytes": 1672127,
+      "sha256": "0ae83bdc0021ec6e61fcac67c73eb8202b0ba6fb13ec6339f4ab6b6e1d6f6cee",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v1-reboard-return.png",
+      "bytes": 1670890,
+      "sha256": "2f74f1c438cff843903cc50bbcc714d0313752c5c9a01325d7bb032175808f45",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v2-docked.png",
+      "bytes": 1672709,
+      "sha256": "fccdd300d2b2f146cbf9786a22661236f0e341e45404c6a32bfc59f015530b6b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v2-moving.png",
+      "bytes": 1671871,
+      "sha256": "ce3a733b98f0afa4e56c880229a5f19ae5ae1dabd6514e608692312aa823b72f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v2-ready.png",
+      "bytes": 1671760,
+      "sha256": "364aed6665602533195c8a109ad823333ade3c3d063de9c63413aab7f84da2e5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-v2-reboard-return.png",
+      "bytes": 1671657,
+      "sha256": "17c7dde8cd0e8e5483be76bac1ef555151d2a5246a7249edc9f1aeac8cda13a2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-width-2.png",
+      "bytes": 1116389,
+      "sha256": "8285695674b3ad578ed73ada61f75b5abf714898d1fe26bc67f2e54a13f763cd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-ferry-width-8.png",
+      "bytes": 1115655,
+      "sha256": "6edd8d458a3957047bdcbabf17eda614a88bf12bc016659a7cfd4b97a1da9a30",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-large-reach-camera.png",
+      "bytes": 1563997,
+      "sha256": "12689e430235893dd67b7c7e4a07915f8a3491d080de125ec7633441f6958c45",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-large-reach-drive-right.png",
+      "bytes": 1565978,
+      "sha256": "23520eb37e3ea6fa1db8c761e8319f13068b99d02df4ccc59a86fa8e72d191a5",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-minimum-reaches-play.png",
+      "bytes": 1561189,
+      "sha256": "75dd07cc3fdc33bfcdb2ff61ff2623d1dfa1bf4fae8831eb24772d07fc4aeac3",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-reach-geometry-editor.png",
+      "bytes": 1174635,
+      "sha256": "57552f1e6c47ee5f714c88fad1a54c55f4158b092f4c28e93da4d058d9f8f585",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-snow-transport-reaches-editor.png",
+      "bytes": 1110148,
+      "sha256": "8c1c60383368e581bf1d1c9c063975ba581b2e30a3cb1b835ce62dcd3daf7d59",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-elevator-authoring.png",
+      "bytes": 1117631,
+      "sha256": "7d12741ba81f021eed6f3a13a117379833b17dcd5d5ea2667b54174364bba69e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-elevator-v2-docked.png",
+      "bytes": 1648913,
+      "sha256": "45c32b06487ec44335971fe7954a87678ff2c96dd72079b2039f5aa9dc76d0b2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-elevator-v2-moving.png",
+      "bytes": 1688353,
+      "sha256": "fe29da642d31c683c41c64f27430097a0a66d506ff9829889b94e744b219dea8",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-elevator-v2-ready.png",
+      "bytes": 1690081,
+      "sha256": "aa3271939a9d6f3b0a49034d93bd1b83b78198886354638072a27db137599fe0",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-blocked-blocked.png",
+      "bytes": 1675316,
+      "sha256": "fece418c7ff173c84979314c4e1d3ab4b9eae5671f8f103e7a4cd6c599374279",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-blocked-moving.png",
+      "bytes": 1674639,
+      "sha256": "2424eb55f7de054a73d0fc699a9800549d7a29b56a814ffb4508c61cf2c63ab0",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-blocked-ready.png",
+      "bytes": 1674974,
+      "sha256": "40f9a27dec10e4038f18d8092be2102ce0cd6202339b0dd35ba4a1761e47acf2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v1-docked.png",
+      "bytes": 1672905,
+      "sha256": "893f4c62ed7d7a2a40c4ad2a22e211099a7e77e833855fb1fde453c07284bd12",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v1-moving.png",
+      "bytes": 1671894,
+      "sha256": "1fa2fcf0a0987c8acf9381454a790cac2fd2e7e9b02193415cc0cf479e6d9b15",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v1-ready.png",
+      "bytes": 1672127,
+      "sha256": "0ae83bdc0021ec6e61fcac67c73eb8202b0ba6fb13ec6339f4ab6b6e1d6f6cee",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v1-reboard-return.png",
+      "bytes": 1670890,
+      "sha256": "2f74f1c438cff843903cc50bbcc714d0313752c5c9a01325d7bb032175808f45",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v2-docked.png",
+      "bytes": 1672853,
+      "sha256": "9500550e7385eacbb89a1ce62450a9e06a34044f8885f11996d514f65707f128",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v2-moving.png",
+      "bytes": 1671871,
+      "sha256": "ce3a733b98f0afa4e56c880229a5f19ae5ae1dabd6514e608692312aa823b72f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v2-ready.png",
+      "bytes": 1671760,
+      "sha256": "364aed6665602533195c8a109ad823333ade3c3d063de9c63413aab7f84da2e5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-v2-reboard-return.png",
+      "bytes": 1671155,
+      "sha256": "8f70823e501b6e7a9e94f44925fb2636128e80f32662e121bcb75855bb8cedf6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-width-2.png",
+      "bytes": 1117004,
+      "sha256": "e04444a092936a2182d253957eb19b8bb0c2a9eb26d725b76075f71c48edf96a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-ferry-width-8.png",
+      "bytes": 1116227,
+      "sha256": "8fff8e594e1938020de5b52178bdb69cd799d60829392f3aa2d0f10af48224b5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-large-reach-camera.png",
+      "bytes": 1562959,
+      "sha256": "e3d1d497a57d466285fa9c287b6bdb1045759a07c317ba8f7dd177b8f082c1d3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-large-reach-drive-right.png",
+      "bytes": 1565556,
+      "sha256": "bd148d6727819e3b55232d32d0bf61bd23c1edc1f1778e5cf789d6398d6b3a5b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-minimum-reaches-play.png",
+      "bytes": 1561171,
+      "sha256": "f7fbb3ab8d9557b63ed8b6730e704ad98712a53522ec2d190d98d31e270a68db",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-reach-geometry-editor.png",
+      "bytes": 1175118,
+      "sha256": "cb6267e044a3b88eed66060c6180ee05d44901a241c230c0a6f52e5d296edb16",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-alpine-storm-transport-reaches-editor.png",
+      "bytes": 1110848,
+      "sha256": "d96365ba3f82323083144dadcba933c225c3e8d8c9b906b1b5d0b1a4787f5dcc",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-elevator-authoring.png",
+      "bytes": 990572,
+      "sha256": "4366a5891feea34946393bd081baa02ee400021551a9586b2366403c009aeb3c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-elevator-v2-docked.png",
+      "bytes": 1291296,
+      "sha256": "b98d97d2f2b6b11d3db4e4cb14849dfa10b94186700e378d3e942c31f9f807ea",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-elevator-v2-moving.png",
+      "bytes": 1344531,
+      "sha256": "312eb1da48d21345c2326b3171f7494ba9fc7322c3880823dcde6feb576f62c9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-elevator-v2-ready.png",
+      "bytes": 1342781,
+      "sha256": "da4b65755595a015b40f6cce0150c16ef909394f2a80e04717d52dee0dd45d84",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-blocked-blocked.png",
+      "bytes": 1331528,
+      "sha256": "b1055ffa94e06cfa6949927ba7c306cdd5fbf71473c27e56dda2f9418a80c08e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-blocked-moving.png",
+      "bytes": 1332582,
+      "sha256": "fe739aae4918ffc45161a83510ca34d7cdb370122e7289a1bd99658b1e7e7f7f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-blocked-ready.png",
+      "bytes": 1333079,
+      "sha256": "931a369c0e3f5c9af4f779fb6354752c4136eabdff2da4ac6dca079fdde02086",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v1-docked.png",
+      "bytes": 1326792,
+      "sha256": "dd669533fdbba766750d384f3aa7180a7601ef313af1d1bb4db03f7e38bfd529",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v1-moving.png",
+      "bytes": 1329167,
+      "sha256": "8bf80e5bc6bed53406b319890f29399c59dc6ca24ffc70285b77aab4770234b1",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v1-ready.png",
+      "bytes": 1329562,
+      "sha256": "96dc57224177975feaffd4dead1d970e7d1fbad1a1abaa4147ba8bb8c9c2b9ce",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v1-reboard-return.png",
+      "bytes": 1325319,
+      "sha256": "69239782e5825b61202517f45e8122121fa4de8f0bbdea313a2d7d8a2702d92c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v2-docked.png",
+      "bytes": 1328016,
+      "sha256": "c28a8e3e3612b9a49366f58c804b94bcf217c1b1c5ac9a5ff3935502b88fc600",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v2-moving.png",
+      "bytes": 1330572,
+      "sha256": "24d5934d8f106e50cfd61147878bf9c08dd60292dc1f1f51c4f128181022bdfd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v2-ready.png",
+      "bytes": 1331108,
+      "sha256": "64bda4da7189a5746de2087d5c24515a4807a5700a706cd6653149871cab7617",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-v2-reboard-return.png",
+      "bytes": 1326439,
+      "sha256": "e32a8feb869b35b96c33226ebb0cc12b9419b1abdf5eaa357286de5d2b669ac2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-width-2.png",
+      "bytes": 988838,
+      "sha256": "177dabb0b2190d8b2efc7c89d361f57438d602b9fa2ea132afd9af93daae0236",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-ferry-width-8.png",
+      "bytes": 988277,
+      "sha256": "4542731a8826e2f710172516cc23acd0b68cd1874411c1cf1cb3739299d7cc1f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-large-reach-camera.png",
+      "bytes": 419094,
+      "sha256": "64f5df939976288c4eb625bfe24c2c34d3f2179f28d4ff8a3eb24eac6f6c2b1c",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-large-reach-drive-right.png",
+      "bytes": 422312,
+      "sha256": "689b72429946224d8261a6598c1e54838f3ffba4a337c38c6f1d48cdedb4fdba",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-minimum-reaches-play.png",
+      "bytes": 405306,
+      "sha256": "369072c7e749e08ac74ad5ba237f5f62ccd637540ef0a9a0af30f6a7a4905bfe",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-reach-geometry-editor.png",
+      "bytes": 1025634,
+      "sha256": "8eaeeb9bb5d5f374507af380eac3d2dca0b5959c01d57671e5b0b9d38c0fc826",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-cave-transport-reaches-editor.png",
+      "bytes": 980702,
+      "sha256": "a36cd6521e839115097d877a5169acdeb6056b2db36e827e4cfa0aa41b233ade",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-elevator-authoring.png",
+      "bytes": 1185794,
+      "sha256": "260ae515f237e5eea3296735e7c92904fd03010c54cdb8f6d342262ddcfc86b4",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-elevator-v2-docked.png",
+      "bytes": 1612196,
+      "sha256": "ed5c48938af01e9736167a8ff576f3b58649d5b914c4f70d9dd90815015ce0eb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-elevator-v2-moving.png",
+      "bytes": 1688696,
+      "sha256": "ca6bfc9822c8f7503d0ceeda2373652c3bd52c08f96b2029c833017cac7c55db",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-elevator-v2-ready.png",
+      "bytes": 1688124,
+      "sha256": "0f0b3b306fd6076f3f73dc2a5c62f182663c5661e68b0d9d3a4c8aadc65c7aa9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-blocked-blocked.png",
+      "bytes": 1671251,
+      "sha256": "85d3f2fdb59c181ed729017e29c8daa03c13d3493c1dbb780e2370abcbb1240c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-blocked-moving.png",
+      "bytes": 1671503,
+      "sha256": "4c73b25759e58eb0617a492f847cbecf34e68c087e8c4401b4f26970c5cd0d99",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-blocked-ready.png",
+      "bytes": 1671873,
+      "sha256": "c405a44bd35fbff8990e66d870708d820073eb271ff4c5f0b950e5d638c0dc12",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v1-docked.png",
+      "bytes": 1670083,
+      "sha256": "e1d6a65b5945a946117edff50fc8e22c457a82f3d75fae20f4f2e1e5c9f52a28",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v1-moving.png",
+      "bytes": 1671234,
+      "sha256": "6eeb33c242c5135abc015b7400e42f12fb0990dad6e35c808d74f60758eba21c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v1-ready.png",
+      "bytes": 1671902,
+      "sha256": "74895bf03863dcff461ee86901e5091bd5f74aa3b267b965dd8f049ecf8ff30c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v1-reboard-return.png",
+      "bytes": 1668862,
+      "sha256": "781c2fe0fcddb5cf2c5861d2cc67474c235de3f682b1a5f3e90b4067812b090a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v2-docked.png",
+      "bytes": 1669417,
+      "sha256": "1d59c209c0c079cb2a242ff21ca78f2cdab1998a736c288faf720127f72d458a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v2-moving.png",
+      "bytes": 1670600,
+      "sha256": "9ca0e062a713a7f1d1b1e128b169524c320865df9a59b0d286afd8e94b0b005a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v2-ready.png",
+      "bytes": 1671063,
+      "sha256": "ae54a3433bebd6ba4a5da1ec36f2f10ce183921eea69858f4f204b5cc63aca68",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-v2-reboard-return.png",
+      "bytes": 1668503,
+      "sha256": "a550e2025cae51f381a94d735e41553c292abb6181dd4620d346dde8eb60a507",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-width-2.png",
+      "bytes": 1183494,
+      "sha256": "89cf86ba8b6164bbf8b9873cce5ea9ef4472091957eb76f45206a5c22ac3e511",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-ferry-width-8.png",
+      "bytes": 1182693,
+      "sha256": "e39c9fc99a13b0fa2059b1115bff10849fd2525dd4eac38b35aa8e9265f110f1",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-large-reach-camera.png",
+      "bytes": 1666234,
+      "sha256": "062c4bd609ef87a83e654c320a908151be3e072c7c2e20143502ca577bceec33",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-large-reach-drive-right.png",
+      "bytes": 1666602,
+      "sha256": "d3b3737fcff18894c91f10b755f083980111b740c756e5df89db4723be06f413",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-minimum-reaches-play.png",
+      "bytes": 1668668,
+      "sha256": "8acfc09d0f1a52f46f8344add7e95aae3bd92ce50e762ce424c27a6ee6dcfdde",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-reach-geometry-editor.png",
+      "bytes": 1243148,
+      "sha256": "0451fb7803a536bfcb00d22cd5698e1a1308c4fcd24ce56e850ddb88900e1c50",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-glowworm-outdoor-transport-reaches-editor.png",
+      "bytes": 1176077,
+      "sha256": "e855d77a31a8b2467ee725b13332bf76167c3fae8c9d4068c15748e94c369563",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-elevator-authoring.png",
+      "bytes": 260539,
+      "sha256": "3e58d44284f41813ddd125a8c2ffe8346d7e1a81974362b168f0f3e5b1ee6fbb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-elevator-v2-docked.png",
+      "bytes": 62876,
+      "sha256": "0845a8a0bdc65566dc43b6ca30a6a9911b086eddc09eab32278143b371d9d4d0",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-elevator-v2-moving.png",
+      "bytes": 88371,
+      "sha256": "633152e3cf5425c4709329dc57a3d5ebb419efc59789cd0e3bd49aa21c3345c0",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-elevator-v2-ready.png",
+      "bytes": 88029,
+      "sha256": "2d330df0ed66c0514ea15d2ec3124d68e656a4f72b1742fff6324b703076ce37",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-blocked-blocked.png",
+      "bytes": 82437,
+      "sha256": "1d0dcacbab9efb1eb23ae20a42118a0bd6dc3f8b4c178fac901217951725b140",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-blocked-moving.png",
+      "bytes": 82733,
+      "sha256": "d0e4b1829598e64160460d746a9be7718808aac1455a5808932039d223ba2035",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-blocked-ready.png",
+      "bytes": 80477,
+      "sha256": "9afd5a7e04f890d73c51161d4df48034409b2ebd320042f890f3c888cdc269c3",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v1-docked.png",
+      "bytes": 74658,
+      "sha256": "a271503ab01a18f268e62b55e1183c5faa1397db557acf59b840e75e08e1aa03",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v1-moving.png",
+      "bytes": 76405,
+      "sha256": "d47219b12d4e93c9dfd9ceb2c23340aff46c6590a38cf65bee1ef7de77d9481a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v1-ready.png",
+      "bytes": 74680,
+      "sha256": "1d8dafd61315d865b46edc65bfd31a90f7d89625e5a8812549811f10109732f8",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v1-reboard-return.png",
+      "bytes": 74667,
+      "sha256": "4f9cafcb0b468267f06343f57ad3cdb445e9419a2ef4ba85c87adfeb6d04bceb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v2-docked.png",
+      "bytes": 77895,
+      "sha256": "ced8b0a306b79eca9c05d6f4cc30c28a18239761a62026c31d1e2941a11cc40a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v2-moving.png",
+      "bytes": 80370,
+      "sha256": "95e16810e8963f729c72b11f71fe58854ce8b99def6910792b3ffb3fb66d79a6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v2-ready.png",
+      "bytes": 78078,
+      "sha256": "49d6613c36e07659da5834807c71149d317bf07db36385c4f458d0d000fc8533",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-v2-reboard-return.png",
+      "bytes": 77911,
+      "sha256": "9d628ad4df533290eec358c234343e33414161470a5ec3d09cb689eefb14c3bb",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-width-2.png",
+      "bytes": 262569,
+      "sha256": "27dfba0bea04eedc3c15c4bec79b1dd882f4ca6526f562701c2c2d7c805299d9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-ferry-width-8.png",
+      "bytes": 262963,
+      "sha256": "799e17a954996001d1484a63bb87c69a4da7e8e47c99940e13cc1147d11b7881",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-large-reach-camera.png",
+      "bytes": 94153,
+      "sha256": "edbec7de1978b35921109d903cd25414b56d41e3a195b9da9e93a0017942ec39",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-large-reach-drive-right.png",
+      "bytes": 93903,
+      "sha256": "fa351e8211674c55a8bdf2ce518dbf045e95b794a61f04d2e03f3873f0b41232",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-minimum-reaches-play.png",
+      "bytes": 82643,
+      "sha256": "9514ebef6a316404eebddb514b890d79986b98f02a4aeac5d0dd3460ef6a0857",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-reach-geometry-editor.png",
+      "bytes": 272013,
+      "sha256": "7df76b0f51962eb06c2db26c0a56e074dff98bd92e6e7140f08a133caab2ec85",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-paper-theatre-transport-reaches-editor.png",
+      "bytes": 255534,
+      "sha256": "ea259d6123b5dc3a32d3b7f81193273bd4e92d85c763878f038a9f35fe98b703",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-elevator-authoring.png",
+      "bytes": 1300593,
+      "sha256": "6935469056f2bb6c2be828eabeb508f16a5add89f01bef924cd4dbe3a0646cb9",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-elevator-v2-docked.png",
+      "bytes": 1855079,
+      "sha256": "807ab56a9d1889392f91f9ac2b8636ab51272e669f6d898c60a799119b15172d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-elevator-v2-moving.png",
+      "bytes": 1905892,
+      "sha256": "e337bdfd0805778616a45930c8cad51ee0209975a906aed2b2b014f2c61af650",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-elevator-v2-ready.png",
+      "bytes": 1904980,
+      "sha256": "a3dff01556eee060d21b3a7e3e336e655d952a2bbd178f82cbac797d249fb3ce",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-blocked-blocked.png",
+      "bytes": 1887977,
+      "sha256": "e7ec14a64a07e32eb55d13226e58a81c8570799e6c78d50475200c13f02bc4dd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-blocked-moving.png",
+      "bytes": 1886977,
+      "sha256": "296f47195d332910e7c99822c9e990c78de59b1f7cb796af01971c695e7da69d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-blocked-ready.png",
+      "bytes": 1887328,
+      "sha256": "30e3d6caa397b6eaad942552a60fd7a6976ade74e4dc04e33005613db1ad25f5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v1-docked.png",
+      "bytes": 1890261,
+      "sha256": "c667bab30de8d0cfd7ab74004ebdbf9efbb3055144b88568438159c1675ae220",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v1-moving.png",
+      "bytes": 1887953,
+      "sha256": "675cb79da2865c4b913dfcf0cb7944b9496cb81045d02f1b7f898bb0c1e584c5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v1-ready.png",
+      "bytes": 1888411,
+      "sha256": "76683c3dff1fb4abacbfae6c3bf995c79632daeec846934368e8c9edfbf2ac21",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v1-reboard-return.png",
+      "bytes": 1886461,
+      "sha256": "731bc920731d0a45999d10262fb578f0cd159070ee105a772caf3b0323e33fda",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v2-docked.png",
+      "bytes": 1888063,
+      "sha256": "8dd5a5e87210d467e60e06bbc8abce99e88bac63fa95bc095b04c7215c4b7062",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v2-moving.png",
+      "bytes": 1885757,
+      "sha256": "19db1e191d0872b1c802b03953ccf3b57b4ae3eab959322f3eb8081807eccf8c",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v2-ready.png",
+      "bytes": 1885709,
+      "sha256": "d00cdf8bba0310fb0a83b34ca7d0445b7babe632cc078cf24e72178fc985e05b",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-v2-reboard-return.png",
+      "bytes": 1884914,
+      "sha256": "ab51537c663a3e84c523cf9861c4640951086a7889a352ffc280f1deebfb76fd",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-width-2.png",
+      "bytes": 1297014,
+      "sha256": "3f7f3cabc34134535ee4174cc697391aae08a6af76a0f01999778b69fc2006ac",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-ferry-width-8.png",
+      "bytes": 1295660,
+      "sha256": "d88e95e7fac7e6cebf5b9a2ec5ec84a9a81e200a04881c8865e94565105cbee6",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-large-reach-camera.png",
+      "bytes": 1871797,
+      "sha256": "781afae163886b23e401940b1af318c2a629951bf1a0d7077a3d18cdb050708a",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-large-reach-drive-right.png",
+      "bytes": 1872169,
+      "sha256": "763322d31a207846f630be83787d1c1b13c1548baa2004fec2f4ae9a65915d34",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-minimum-reaches-play.png",
+      "bytes": 1871289,
+      "sha256": "a06ea14cd66fe892ed08884a20af2e6545b2df37d0d7b842204c9dc400fa2eff",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-reach-geometry-editor.png",
+      "bytes": 1359878,
+      "sha256": "3079b3fb1cc5438759ec3f4d934573d6f40ef3730f4e77b76e56154456c5f9ee",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-pastoral-transport-reaches-editor.png",
+      "bytes": 1289297,
+      "sha256": "67854d80d22a8f28646fe3728b8d4182d42126c2c3758a297d74978e0a412e92",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-elevator-authoring.png",
+      "bytes": 1142289,
+      "sha256": "87c46c126fbef2284ab08d4a920834adc0aa2fb175a430d3840ef7c3d4ceceda",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-elevator-v2-docked.png",
+      "bytes": 1550738,
+      "sha256": "0052140b601876140141ec2ecba281197b81be5a152f3be20242e5a36664fb8d",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-elevator-v2-moving.png",
+      "bytes": 1642271,
+      "sha256": "c368c19c46043b6ff610d550174a2eca717b802990d5905a9b8d9c62e63a4417",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-elevator-v2-ready.png",
+      "bytes": 1646025,
+      "sha256": "e3c7a84bb771e550a538e0753e87a01c419866e30e6bc03527567f453fea8e23",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-blocked-blocked.png",
+      "bytes": 1620430,
+      "sha256": "93e2e1a93138fd809cefd922654f61580a8350ba74cffbd0bc51cd45d79d16c5",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-blocked-moving.png",
+      "bytes": 1620362,
+      "sha256": "e53ca3c6cc72a450669f9a29d471034e3bc7f6111deecdaf9bb675a37d53a944",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-blocked-ready.png",
+      "bytes": 1621022,
+      "sha256": "60a2869e497b64614365559910a2a8c02dc470b681679282702007567917b710",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v1-docked.png",
+      "bytes": 1619458,
+      "sha256": "3f50202e15875040a57486be23a00b4387d4941fcd525a968035544614f0a038",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v1-moving.png",
+      "bytes": 1617578,
+      "sha256": "51fa2717d088fb5f9b4117061681cab8fb7abe9b2448591d952eb66a45a63c0f",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v1-ready.png",
+      "bytes": 1618184,
+      "sha256": "ad3a9b15f61bf2f8dec63f515a6628720dc409815603725ddafbfec0cd20dca7",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v1-reboard-return.png",
+      "bytes": 1615981,
+      "sha256": "25864807606c51bafcb739722c42bc3fb289a9508bbc8b40f29d91f4c171af48",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v2-docked.png",
+      "bytes": 1618680,
+      "sha256": "5475335f15e42c628b32e32cdbeff166aa6c69bf717b27d9c75ef43b2c76cf01",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v2-moving.png",
+      "bytes": 1617059,
+      "sha256": "0afcfd797aa3e313766126a5b838fb9f376784258f65720b396d6f78f3ece4f2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v2-ready.png",
+      "bytes": 1617590,
+      "sha256": "6cc8e6796b635e19a71f2051d296368fefd90758ea7b02e609cfb9628d5eb4a2",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-v2-reboard-return.png",
+      "bytes": 1615693,
+      "sha256": "f0e65a01261ab980be0dca344497bd764d895d8efa26cdf3196722730f0f6c9f",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-width-2.png",
+      "bytes": 1140435,
+      "sha256": "71ced5e977227946be298693d5b9ff96359df525864de772b764cce29202885e",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-ferry-width-8.png",
+      "bytes": 1139445,
+      "sha256": "61a993e16169ec1c5d0d838c24f4c0c126d3621bf89496f20f8af197c85b0e70",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-large-reach-camera.png",
+      "bytes": 1603924,
+      "sha256": "619ca1b3b9f72e212ecaa5c002572969108fe190294a2e2556bac4dad97740a7",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-large-reach-drive-right.png",
+      "bytes": 1603806,
+      "sha256": "61b00ab2e47c4cd4f3c2fd612c4f2bca91b7e4773271b2e9d7e1b8c3c5f13fed",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-minimum-reaches-play.png",
+      "bytes": 1603373,
+      "sha256": "f250cee34eb0b6c81ba7a3f979d9e32214ccc28d8d4c26d55c35d26f14052732",
+      "retainedInRepository": true
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-reach-geometry-editor.png",
+      "bytes": 1192226,
+      "sha256": "26946ee9357dfb84cf55bab434eb231d417f7d647d34d84e6e5fd24be07780de",
+      "retainedInRepository": false
+    },
+    {
+      "path": "docs/evidence/2026-10-04-universal-transports-reach-art/browser/webkit-round-door-volcanic-transport-reaches-editor.png",
+      "bytes": 1137492,
+      "sha256": "2eeb3d53aae75cf1d1557f336a012cb049db015a73e6e756cfe63d4c6833fc92",
+      "retainedInRepository": true
+    }
+  ]
+}

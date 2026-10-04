@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "auditedAtUtc": "2026-10-04T08:16:12.762416+00:00",
+  "browserCaptureCommit": "9ac8d076ecbeb7984ad9b322ff40c55318280bb5",
+  "finalIntegrationCommit": "f3f0a1e7ed9e561f225ef7bc712ff3f98144472c",
+  "mainIncluded": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+  "matchingBrowserSourceArtAndRuntimeFiles": 93,
+  "changedCaptureSourcesSinceCaptureCommit": [],
+  "matchingNativeSourceAndArtFiles": 29,
+  "matchingNativeImages": 18,
+  "matchingRetainedBrowserImages": 70,
+  "unmodifiedBrowserReportSha256": "163cd656a4db99dc949ae7deac80a95fc93ff7de72258e71e5210d7273dfe864",
+  "boundary": "Post-main-merge and post-build file/hash audit against the original capture. The generated Dart runtime is compared by bytes as well as tracked source/art. No capture timestamp or physical-device acceptance is inferred."
+}
