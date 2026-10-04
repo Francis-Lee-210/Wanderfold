@@ -2,10 +2,10 @@
 
 Date: 4 October 2026 (Pacific/Auckland). Main target:
 `551ba9778dfb352d28863c204bc8d4cd6399f3e5` (mail templates, PR #139).
-The full repository check and both browser matrices ran after the paper
-presentation integration on `aeb7713a227f1dbbb710e10411abea949f40b8fd` (PR #136).
-The later mail-only Main update leaves all 22 verified UI/browser source hashes
-unchanged; its API checks were completed separately below.
+The final full repository check and both fresh browser matrices ran on the
+implementation checkpoint `fb6b58964295189e985779335ce1fd485066fe35`, after
+integrating Main's paper presentation (PR #136) and mail templates (PR #139).
+All 22 recorded UI/browser source hashes match the final implementation.
 
 The desktop player fits the viewport while Sensor controls scrolls separately.
 Its heading stays visible; the stage, player actions, title and movement-key
@@ -18,7 +18,9 @@ feedback and an expand/collapse indicator. Settings open immediately below it.
 Their height follows the available palette space; the material list retains a
 visible area. Short expanded control groups can scroll to search/categories.
 Category labels and existing roving selection remain available in a horizontal
-row. Main's PaperSelect controls and theme conversion callbacks are retained.
+row. Keyboard navigation scrolls the focused tab completely into view before
+manual activation. Main's PaperSelect controls and theme conversion callbacks
+are retained.
 
 ## Checks
 
@@ -26,28 +28,36 @@ All commands ran from the repository root with its pinned Node/Flutter wrappers.
 
 | Command | Result |
 | --- | --- |
-| `VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check` | Exit 0: 7 local-services checks, 1272 Web tests in 100 files, 55 API tests in 13 files and 81 contract tests. Resource/audio checks, lint, type checking and all builds passed with existing test timeouts. |
-| `SENSOR_BROWSER_PORT=5293 SENSOR_EVIDENCE_DIRECTORY=/private/tmp/sensor-controls-latest-main-check bash scripts/node-tool.sh node apps/web/scripts/sensor-controls-browser-check.mjs` | Exit 0: eight input journeys and ten layout cases against the compiled Dart player. |
-| `THEME_PANEL_EVIDENCE_DIRECTORY=/private/tmp/theme-panel-latest-main-check bash scripts/node-tool.sh node apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0: six desktop layout/interaction cases and two narrow-screen guidance cases. |
+| `VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check` | Final run exit 0: 7 local-services checks, 1272 Web tests in 100 files, 62 API tests in 14 files and 81 contract tests. Resource/audio checks, lint, type checking and all builds passed with existing test timeouts. |
+| `VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx` | Exit 0: all 67 tests in three files passed with default timeouts after the initial loaded-host run described below. |
+| `SENSOR_BROWSER_PORT=5293 SENSOR_EVIDENCE_DIRECTORY=/private/tmp/sensor-controls-focus-main-check bash scripts/node-tool.sh node apps/web/scripts/sensor-controls-browser-check.mjs` | Exit 0: eight input journeys and ten layout cases against the compiled Dart player. |
+| `THEME_PANEL_EVIDENCE_DIRECTORY=/private/tmp/theme-panel-focus-main-check bash scripts/node-tool.sh node apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0: six desktop layout/interaction cases and two narrow-screen guidance cases. |
 | `bash scripts/node-tool.sh node --check apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0 on the final checker. |
 | `bash scripts/node-tool.sh npm exec --workspace @journalocracy/web -- eslint scripts/theme-panel-browser-check.mjs` | Exit 0 on the final checker, including Main's PaperSelect fixture adaptation. |
 | `git diff --check` | Passed. |
 
-After integrating `551ba977`, API lint, type checking, all **62 tests in 14 files**
-and the build passed using `npm run lint/typecheck/test/build --workspace
-@journalocracy/api` through `bash scripts/node-tool.sh`; the test command used
-`VITEST_MAX_WORKERS=2`. [API check output](./api-main-check.txt) and
-[API build output](./api-main-build.txt) retain the exact commands and results.
+The initial final-check attempt ended with six 5000ms Web test timeouts across
+the three files above while the observed host load average was 108.62; the other
+1266 Web tests, all API tests and contracts passed. The affected 67 tests then
+passed separately with default timeouts, and the full repository command was
+rerun successfully. No test assertions, timeouts or project configuration changed.
+The [initial run](./root-check-load-timeouts.txt) and
+[focused retry](./editor-tests-retry.txt) retain the results.
 
-[Full paper-Main integration check log](./root-check.txt),
+The earlier mail-Main API-only supplement also passed lint, type checking,
+62 tests in 14 files and the build. Its [check output](./api-main-check.txt) and
+[build output](./api-main-build.txt) are retained; the final full check now
+includes that same API suite.
+
+[Final full repository check log](./root-check.txt),
 [Sensor journey results](./sensor-controls-results.json),
 [Sensor scroll measurements](./sensor-scroll-measurements.json) and
 [Theme panel results](./theme-panel/browser-results.json) contain the evidence.
 [Source hashes](./verification-source.json) bind both browser runs to the final
 implementation and actual compiled runtime. All recorded source hashes match
-the final files; Theme hashes also match before and after its run. The checker
-received only fixture/measurement corrections after the full repository check;
-its final syntax and scoped lint were checked separately.
+the final files; Theme hashes also match before and after its run. Both browser
+runs followed the successful full check and build with production sources frozen.
+All 24 screenshots referenced recursively by the passed reports are archived.
 Archived console logs omit trailing whitespace only.
 
 ## Browser coverage and boundaries
@@ -74,10 +84,11 @@ panel starts **8px** below its button and retains **48px** of material-list spac
 Native pointer and Enter/Space toggle the disclosure; settings and materials
 scroll independently. All five categories are reached through native horizontal
 wheel input and hit-tested pointer selection, then roving focus and Enter
-activation. Keyboard measurements record the visible intersection and any
-partial tab clipping separately from pointer hit-testing. Search and Theme/Scene
-changes work with Main's PaperSelect. No page errors or outside-loopback requests
-occurred.
+activation. All **30** focused-tab measurements assert full containment in the
+category row and controls viewport, a visible keyboard focus style and precise
+Enter selection. No partial-label diagnostic screenshots were generated.
+Search and Theme/Scene changes work with Main's PaperSelect. No page errors or
+outside-loopback requests occurred.
 
 The blank-map Theme fixture dismisses the visible first-level checklist before
 measuring the ordinary editor. It still shows the expected missing-start/goal

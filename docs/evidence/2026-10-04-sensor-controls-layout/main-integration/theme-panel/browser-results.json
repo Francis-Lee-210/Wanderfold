@@ -1,8 +1,8 @@
 {
   "suite": "theme-panel-browser-check",
   "status": "passed",
-  "startedAt": "2026-10-04T07:51:58.036Z",
-  "sourceCommit": "848fe440ad19dc54d512e9c97dd8b96653287983",
+  "startedAt": "2026-10-04T08:29:56.367Z",
+  "sourceCommit": "fb6b58964295189e985779335ce1fd485066fe35",
   "sourcePaths": [
     "apps/web/src/editor/Workshop.tsx",
     "apps/web/src/editor/palette-usability.css",
@@ -241,11 +241,11 @@
               "keyboardFocus": [
                 {
                   "label": "Building blocks / decor",
-                  "x": 78.9765625,
+                  "x": 64.9765625,
                   "y": 603,
                   "tabRect": {
-                    "left": 14,
-                    "right": 143.953125,
+                    "left": 0,
+                    "right": 129.953125,
                     "top": 585,
                     "bottom": 621,
                     "width": 129.953125,
@@ -274,6 +274,7 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 129.953125,
                     "height": 36
@@ -293,7 +294,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -301,11 +302,11 @@
                 },
                 {
                   "label": "Journey",
-                  "x": 176.3203125,
+                  "x": 162.3203125,
                   "y": 603,
                   "tabRect": {
-                    "left": 146.953125,
-                    "right": 205.6875,
+                    "left": 132.953125,
+                    "right": 191.6875,
                     "top": 585,
                     "bottom": 621,
                     "width": 58.734375,
@@ -334,6 +335,7 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 58.734375,
                     "height": 36
@@ -353,7 +355,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -361,11 +363,11 @@
                 },
                 {
                   "label": "Hazards",
-                  "x": 238.546875,
+                  "x": 205.546875,
                   "y": 603,
                   "tabRect": {
-                    "left": 208.6875,
-                    "right": 268.40625,
+                    "left": 175.6875,
+                    "right": 235.40625,
                     "top": 585,
                     "bottom": 621,
                     "width": 59.71875,
@@ -393,19 +395,20 @@
                     "top": 579,
                     "bottom": 629
                   },
-                  "centerVisible": false,
+                  "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 26.3125,
+                    "width": 59.3125,
                     "height": 36
                   },
                   "hitAtCenter": {
-                    "tag": "CANVAS",
-                    "id": "",
-                    "className": "map-canvas tool-brush",
-                    "role": null,
-                    "text": ""
+                    "tag": "BUTTON",
+                    "id": "palette-tab-hazard",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Hazards"
                   },
-                  "hitIsTab": false,
+                  "hitIsTab": true,
                   "focusVisible": true,
                   "controlsScroll": {
                     "top": 0,
@@ -413,7 +416,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 33,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -421,11 +424,11 @@
                 },
                 {
                   "label": "Moving mechanisms",
-                  "x": 117.390625,
+                  "x": 176.390625,
                   "y": 603,
                   "tabRect": {
-                    "left": 58.40625,
-                    "right": 176.375,
+                    "left": 117.40625,
+                    "right": 235.375,
                     "top": 585,
                     "bottom": 621,
                     "width": 117.96875,
@@ -454,8 +457,9 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 117.96875,
+                    "width": 117.59375,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -473,7 +477,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 213,
+                    "left": 154,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -481,11 +485,11 @@
                 },
                 {
                   "label": "Sensor stations",
-                  "x": 226.8046875,
+                  "x": 187.8046875,
                   "y": 603,
                   "tabRect": {
-                    "left": 179.375,
-                    "right": 274.234375,
+                    "left": 140.375,
+                    "right": 235.234375,
                     "top": 585,
                     "bottom": 621,
                     "width": 94.859375,
@@ -514,8 +518,9 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 55.625,
+                    "width": 94.625,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -533,14 +538,13 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 213,
+                    "left": 252,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
                   }
                 }
               ],
-              "clippedFocusScreenshot": "chromium-1280x720-keyboard-03-hazards.png",
               "horizontalWheel": [
                 {
                   "before": 0,
@@ -650,7 +654,7 @@
               "count": 5,
               "scrollWidth": 501,
               "clientWidth": 206,
-              "scrollLeft": 0
+              "scrollLeft": 14
             },
             "materials": {
               "top": 496,
@@ -759,11 +763,11 @@
               "keyboardFocus": [
                 {
                   "label": "Building blocks / decor",
-                  "x": 78.9765625,
+                  "x": 64.9765625,
                   "y": 459.375,
                   "tabRect": {
-                    "left": 14,
-                    "right": 143.953125,
+                    "left": 0,
+                    "right": 129.953125,
                     "top": 441.375,
                     "bottom": 477.375,
                     "width": 129.953125,
@@ -792,6 +796,7 @@
                     "bottom": 485.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 129.953125,
                     "height": 36
@@ -811,7 +816,7 @@
                     "content": 272
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -819,11 +824,11 @@
                 },
                 {
                   "label": "Journey",
-                  "x": 176.3203125,
+                  "x": 162.3203125,
                   "y": 459.375,
                   "tabRect": {
-                    "left": 146.953125,
-                    "right": 205.6875,
+                    "left": 132.953125,
+                    "right": 191.6875,
                     "top": 441.375,
                     "bottom": 477.375,
                     "width": 58.734375,
@@ -852,6 +857,7 @@
                     "bottom": 485.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 58.734375,
                     "height": 36
@@ -871,7 +877,7 @@
                     "content": 272
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -879,11 +885,11 @@
                 },
                 {
                   "label": "Hazards",
-                  "x": 102.546875,
+                  "x": 176.546875,
                   "y": 459.375,
                   "tabRect": {
-                    "left": 72.6875,
-                    "right": 132.40625,
+                    "left": 146.6875,
+                    "right": 206.40625,
                     "top": 441.375,
                     "bottom": 477.375,
                     "width": 59.71875,
@@ -912,8 +918,9 @@
                     "bottom": 485.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 59.71875,
+                    "width": 59.3125,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -931,7 +938,7 @@
                     "content": 272
                   },
                   "categoriesScroll": {
-                    "left": 136,
+                    "left": 62,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -939,11 +946,11 @@
                 },
                 {
                   "label": "Moving mechanisms",
-                  "x": 194.390625,
+                  "x": 147.390625,
                   "y": 459.375,
                   "tabRect": {
-                    "left": 135.40625,
-                    "right": 253.375,
+                    "left": 88.40625,
+                    "right": 206.375,
                     "top": 441.375,
                     "bottom": 477.375,
                     "width": 117.96875,
@@ -972,8 +979,9 @@
                     "bottom": 485.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 70.59375,
+                    "width": 117.59375,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -991,7 +999,7 @@
                     "content": 272
                   },
                   "categoriesScroll": {
-                    "left": 136,
+                    "left": 183,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -999,11 +1007,11 @@
                 },
                 {
                   "label": "Sensor stations",
-                  "x": 144.8046875,
+                  "x": 158.8046875,
                   "y": 459.375,
                   "tabRect": {
-                    "left": 97.375,
-                    "right": 192.234375,
+                    "left": 111.375,
+                    "right": 206.234375,
                     "top": 441.375,
                     "bottom": 477.375,
                     "width": 94.859375,
@@ -1032,8 +1040,9 @@
                     "bottom": 485.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 94.859375,
+                    "width": 94.625,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -1051,7 +1060,7 @@
                     "content": 272
                   },
                   "categoriesScroll": {
-                    "left": 295,
+                    "left": 281,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1060,18 +1069,18 @@
               ],
               "horizontalWheel": [
                 {
-                  "before": 0,
-                  "after": 80,
+                  "before": 14,
+                  "after": 94,
                   "deltaX": 80
                 },
                 {
-                  "before": 80,
-                  "after": 160,
+                  "before": 94,
+                  "after": 174,
                   "deltaX": 80
                 },
                 {
-                  "before": 160,
-                  "after": 240,
+                  "before": 174,
+                  "after": 254,
                   "deltaX": 80
                 }
               ]
@@ -1167,7 +1176,7 @@
               "count": 5,
               "scrollWidth": 501,
               "clientWidth": 177,
-              "scrollLeft": 0
+              "scrollLeft": 14
             },
             "materials": {
               "top": 520,
@@ -1275,11 +1284,11 @@
               "keyboardFocus": [
                 {
                   "label": "Building blocks / decor",
-                  "x": 78.9765625,
+                  "x": 64.9765625,
                   "y": 483.375,
                   "tabRect": {
-                    "left": 14,
-                    "right": 143.953125,
+                    "left": 0,
+                    "right": 129.953125,
                     "top": 465.375,
                     "bottom": 501.375,
                     "width": 129.953125,
@@ -1308,6 +1317,7 @@
                     "bottom": 509.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 129.953125,
                     "height": 36
@@ -1327,7 +1337,7 @@
                     "content": 289
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1335,11 +1345,11 @@
                 },
                 {
                   "label": "Journey",
-                  "x": 176.3203125,
+                  "x": 147.3203125,
                   "y": 483.375,
                   "tabRect": {
-                    "left": 146.953125,
-                    "right": 205.6875,
+                    "left": 117.953125,
+                    "right": 176.6875,
                     "top": 465.375,
                     "bottom": 501.375,
                     "width": 58.734375,
@@ -1368,8 +1378,9 @@
                     "bottom": 509.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 30.046875,
+                    "width": 58.734375,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -1387,7 +1398,7 @@
                     "content": 289
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 29,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1395,11 +1406,11 @@
                 },
                 {
                   "label": "Hazards",
-                  "x": 88.546875,
+                  "x": 147.546875,
                   "y": 483.375,
                   "tabRect": {
-                    "left": 58.6875,
-                    "right": 118.40625,
+                    "left": 117.6875,
+                    "right": 177.40625,
                     "top": 465.375,
                     "bottom": 501.375,
                     "width": 59.71875,
@@ -1428,8 +1439,9 @@
                     "bottom": 509.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 59.71875,
+                    "width": 59.3125,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -1447,7 +1459,7 @@
                     "content": 289
                   },
                   "categoriesScroll": {
-                    "left": 150,
+                    "left": 91,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1455,11 +1467,11 @@
                 },
                 {
                   "label": "Moving mechanisms",
-                  "x": 180.390625,
+                  "x": 118.390625,
                   "y": 483.375,
                   "tabRect": {
-                    "left": 121.40625,
-                    "right": 239.375,
+                    "left": 59.40625,
+                    "right": 177.375,
                     "top": 465.375,
                     "bottom": 501.375,
                     "width": 117.96875,
@@ -1487,19 +1499,20 @@
                     "top": 459.375,
                     "bottom": 509.375
                   },
-                  "centerVisible": false,
+                  "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 55.59375,
+                    "width": 117.59375,
                     "height": 36
                   },
                   "hitAtCenter": {
-                    "tag": "CANVAS",
-                    "id": "",
-                    "className": "map-canvas tool-brush",
-                    "role": null,
-                    "text": ""
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
                   },
-                  "hitIsTab": false,
+                  "hitIsTab": true,
                   "focusVisible": true,
                   "controlsScroll": {
                     "top": 96,
@@ -1507,7 +1520,7 @@
                     "content": 289
                   },
                   "categoriesScroll": {
-                    "left": 150,
+                    "left": 212,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1515,11 +1528,11 @@
                 },
                 {
                   "label": "Sensor stations",
-                  "x": 115.8046875,
+                  "x": 129.8046875,
                   "y": 483.375,
                   "tabRect": {
-                    "left": 68.375,
-                    "right": 163.234375,
+                    "left": 82.375,
+                    "right": 177.234375,
                     "top": 465.375,
                     "bottom": 501.375,
                     "width": 94.859375,
@@ -1548,8 +1561,9 @@
                     "bottom": 509.375
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 94.859375,
+                    "width": 94.625,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -1567,33 +1581,32 @@
                     "content": 289
                   },
                   "categoriesScroll": {
-                    "left": 324,
+                    "left": 310,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
                   }
                 }
               ],
-              "clippedFocusScreenshot": "chromium-900x600-keyboard-04-moving-mechanisms.png",
               "horizontalWheel": [
                 {
-                  "before": 0,
-                  "after": 80,
+                  "before": 14,
+                  "after": 94,
                   "deltaX": 80
                 },
                 {
-                  "before": 80,
-                  "after": 160,
+                  "before": 94,
+                  "after": 174,
                   "deltaX": 80
                 },
                 {
-                  "before": 160,
-                  "after": 240,
+                  "before": 174,
+                  "after": 254,
                   "deltaX": 80
                 },
                 {
-                  "before": 240,
-                  "after": 320,
+                  "before": 254,
+                  "after": 324,
                   "deltaX": 80
                 }
               ]
@@ -1824,11 +1837,11 @@
               "keyboardFocus": [
                 {
                   "label": "Building blocks / decor",
-                  "x": 78.9765625,
+                  "x": 64.9765625,
                   "y": 603,
                   "tabRect": {
-                    "left": 14,
-                    "right": 143.953125,
+                    "left": 0,
+                    "right": 129.953125,
                     "top": 585,
                     "bottom": 621,
                     "width": 129.953125,
@@ -1857,6 +1870,7 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 129.953125,
                     "height": 36
@@ -1876,7 +1890,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1884,11 +1898,11 @@
                 },
                 {
                   "label": "Journey",
-                  "x": 176.3203125,
+                  "x": 162.3203125,
                   "y": 603,
                   "tabRect": {
-                    "left": 146.953125,
-                    "right": 205.6875,
+                    "left": 132.953125,
+                    "right": 191.6875,
                     "top": 585,
                     "bottom": 621,
                     "width": 58.734375,
@@ -1917,6 +1931,7 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 58.734375,
                     "height": 36
@@ -1936,7 +1951,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -1977,6 +1992,7 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 59.3125,
                     "height": 36
@@ -2004,11 +2020,11 @@
                 },
                 {
                   "label": "Moving mechanisms",
-                  "x": 117.390625,
+                  "x": 176.390625,
                   "y": 603,
                   "tabRect": {
-                    "left": 58.40625,
-                    "right": 176.375,
+                    "left": 117.40625,
+                    "right": 235.375,
                     "top": 585,
                     "bottom": 621,
                     "width": 117.96875,
@@ -2037,8 +2053,9 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 117.96875,
+                    "width": 117.59375,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -2056,7 +2073,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 213,
+                    "left": 154,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2064,11 +2081,11 @@
                 },
                 {
                   "label": "Sensor stations",
-                  "x": 226.8046875,
+                  "x": 187.8046875,
                   "y": 603,
                   "tabRect": {
-                    "left": 179.375,
-                    "right": 274.234375,
+                    "left": 140.375,
+                    "right": 235.234375,
                     "top": 585,
                     "bottom": 621,
                     "width": 94.859375,
@@ -2097,8 +2114,9 @@
                     "bottom": 629
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 55.625,
+                    "width": 94.625,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -2116,7 +2134,7 @@
                     "content": 321
                   },
                   "categoriesScroll": {
-                    "left": 213,
+                    "left": 252,
                     "clientWidth": 235,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2232,7 +2250,7 @@
               "count": 5,
               "scrollWidth": 501,
               "clientWidth": 206,
-              "scrollLeft": 0
+              "scrollLeft": 14
             },
             "materials": {
               "top": 496,
@@ -2341,11 +2359,11 @@
               "keyboardFocus": [
                 {
                   "label": "Building blocks / decor",
-                  "x": 78.9765625,
+                  "x": 64.9765625,
                   "y": 458.90625,
                   "tabRect": {
-                    "left": 14,
-                    "right": 143.953125,
+                    "left": 0,
+                    "right": 129.953125,
                     "top": 440.90625,
                     "bottom": 476.90625,
                     "width": 129.953125,
@@ -2374,6 +2392,7 @@
                     "bottom": 484.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 129.953125,
                     "height": 36
@@ -2393,7 +2412,7 @@
                     "content": 278
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2401,11 +2420,11 @@
                 },
                 {
                   "label": "Journey",
-                  "x": 176.3203125,
+                  "x": 162.3203125,
                   "y": 458.90625,
                   "tabRect": {
-                    "left": 146.953125,
-                    "right": 205.6875,
+                    "left": 132.953125,
+                    "right": 191.6875,
                     "top": 440.90625,
                     "bottom": 476.90625,
                     "width": 58.734375,
@@ -2434,6 +2453,7 @@
                     "bottom": 484.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 58.734375,
                     "height": 36
@@ -2453,7 +2473,7 @@
                     "content": 278
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2461,11 +2481,11 @@
                 },
                 {
                   "label": "Hazards",
-                  "x": 102.546875,
+                  "x": 176.546875,
                   "y": 458.90625,
                   "tabRect": {
-                    "left": 72.6875,
-                    "right": 132.40625,
+                    "left": 146.6875,
+                    "right": 206.40625,
                     "top": 440.90625,
                     "bottom": 476.90625,
                     "width": 59.71875,
@@ -2494,8 +2514,9 @@
                     "bottom": 484.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 59.71875,
+                    "width": 59.3125,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -2513,7 +2534,7 @@
                     "content": 278
                   },
                   "categoriesScroll": {
-                    "left": 136,
+                    "left": 62,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2521,11 +2542,11 @@
                 },
                 {
                   "label": "Moving mechanisms",
-                  "x": 194.390625,
+                  "x": 147.390625,
                   "y": 458.90625,
                   "tabRect": {
-                    "left": 135.40625,
-                    "right": 253.375,
+                    "left": 88.40625,
+                    "right": 206.375,
                     "top": 440.90625,
                     "bottom": 476.90625,
                     "width": 117.96875,
@@ -2554,8 +2575,9 @@
                     "bottom": 484.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 70.59375,
+                    "width": 117.59375,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -2573,7 +2595,7 @@
                     "content": 278
                   },
                   "categoriesScroll": {
-                    "left": 136,
+                    "left": 183,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2581,11 +2603,11 @@
                 },
                 {
                   "label": "Sensor stations",
-                  "x": 144.8046875,
+                  "x": 158.8046875,
                   "y": 458.90625,
                   "tabRect": {
-                    "left": 97.375,
-                    "right": 192.234375,
+                    "left": 111.375,
+                    "right": 206.234375,
                     "top": 440.90625,
                     "bottom": 476.90625,
                     "width": 94.859375,
@@ -2614,8 +2636,9 @@
                     "bottom": 484.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 94.859375,
+                    "width": 94.625,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -2633,7 +2656,7 @@
                     "content": 278
                   },
                   "categoriesScroll": {
-                    "left": 295,
+                    "left": 281,
                     "clientWidth": 206,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2642,23 +2665,18 @@
               ],
               "horizontalWheel": [
                 {
-                  "before": 0,
-                  "after": 80,
+                  "before": 14,
+                  "after": 94,
                   "deltaX": 80
                 },
                 {
-                  "before": 80,
-                  "after": 160,
+                  "before": 94,
+                  "after": 174,
                   "deltaX": 80
                 },
                 {
-                  "before": 160,
-                  "after": 240,
-                  "deltaX": 80
-                },
-                {
-                  "before": 240,
-                  "after": 295,
+                  "before": 174,
+                  "after": 254,
                   "deltaX": 80
                 }
               ]
@@ -2754,7 +2772,7 @@
               "count": 5,
               "scrollWidth": 501,
               "clientWidth": 177,
-              "scrollLeft": 0
+              "scrollLeft": 14
             },
             "materials": {
               "top": 520,
@@ -2862,11 +2880,11 @@
               "keyboardFocus": [
                 {
                   "label": "Building blocks / decor",
-                  "x": 78.9765625,
+                  "x": 64.9765625,
                   "y": 489.90625,
                   "tabRect": {
-                    "left": 14,
-                    "right": 143.953125,
+                    "left": 0,
+                    "right": 129.953125,
                     "top": 471.90625,
                     "bottom": 507.90625,
                     "width": 129.953125,
@@ -2895,6 +2913,7 @@
                     "bottom": 515.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 129.953125,
                     "height": 36
@@ -2914,7 +2933,7 @@
                     "content": 295
                   },
                   "categoriesScroll": {
-                    "left": 0,
+                    "left": 14,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -2955,6 +2974,7 @@
                     "bottom": 515.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
                     "width": 58.734375,
                     "height": 36
@@ -2982,11 +3002,11 @@
                 },
                 {
                   "label": "Hazards",
-                  "x": 88.546875,
+                  "x": 147.546875,
                   "y": 489.90625,
                   "tabRect": {
-                    "left": 58.6875,
-                    "right": 118.40625,
+                    "left": 117.6875,
+                    "right": 177.40625,
                     "top": 471.90625,
                     "bottom": 507.90625,
                     "width": 59.71875,
@@ -3015,8 +3035,9 @@
                     "bottom": 515.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 59.71875,
+                    "width": 59.3125,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -3034,7 +3055,7 @@
                     "content": 295
                   },
                   "categoriesScroll": {
-                    "left": 150,
+                    "left": 91,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -3042,11 +3063,11 @@
                 },
                 {
                   "label": "Moving mechanisms",
-                  "x": 180.390625,
+                  "x": 118.390625,
                   "y": 489.90625,
                   "tabRect": {
-                    "left": 121.40625,
-                    "right": 239.375,
+                    "left": 59.40625,
+                    "right": 177.375,
                     "top": 471.90625,
                     "bottom": 507.90625,
                     "width": 117.96875,
@@ -3074,19 +3095,20 @@
                     "top": 465.90625,
                     "bottom": 515.90625
                   },
-                  "centerVisible": false,
+                  "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 55.59375,
+                    "width": 117.59375,
                     "height": 36
                   },
                   "hitAtCenter": {
-                    "tag": "CANVAS",
-                    "id": "",
-                    "className": "map-canvas tool-brush",
-                    "role": null,
-                    "text": ""
+                    "tag": "BUTTON",
+                    "id": "palette-tab-mechanism",
+                    "className": "",
+                    "role": "tab",
+                    "text": "Moving mechanisms"
                   },
-                  "hitIsTab": false,
+                  "hitIsTab": true,
                   "focusVisible": true,
                   "controlsScroll": {
                     "top": 96,
@@ -3094,7 +3116,7 @@
                     "content": 295
                   },
                   "categoriesScroll": {
-                    "left": 150,
+                    "left": 212,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
@@ -3102,11 +3124,11 @@
                 },
                 {
                   "label": "Sensor stations",
-                  "x": 115.8046875,
+                  "x": 129.8046875,
                   "y": 489.90625,
                   "tabRect": {
-                    "left": 68.375,
-                    "right": 163.234375,
+                    "left": 82.375,
+                    "right": 177.234375,
                     "top": 471.90625,
                     "bottom": 507.90625,
                     "width": 94.859375,
@@ -3135,8 +3157,9 @@
                     "bottom": 515.90625
                   },
                   "centerVisible": true,
+                  "fullyVisible": true,
                   "visibleIntersection": {
-                    "width": 94.859375,
+                    "width": 94.625,
                     "height": 36
                   },
                   "hitAtCenter": {
@@ -3154,33 +3177,32 @@
                     "content": 295
                   },
                   "categoriesScroll": {
-                    "left": 324,
+                    "left": 310,
                     "clientWidth": 177,
                     "scrollWidth": 501,
                     "overflowX": "auto"
                   }
                 }
               ],
-              "clippedFocusScreenshot": "webkit-900x600-keyboard-04-moving-mechanisms.png",
               "horizontalWheel": [
                 {
-                  "before": 0,
-                  "after": 80,
+                  "before": 14,
+                  "after": 94,
                   "deltaX": 80
                 },
                 {
-                  "before": 80,
-                  "after": 160,
+                  "before": 94,
+                  "after": 174,
                   "deltaX": 80
                 },
                 {
-                  "before": 160,
-                  "after": 240,
+                  "before": 174,
+                  "after": 254,
                   "deltaX": 80
                 },
                 {
-                  "before": 240,
-                  "after": 320,
+                  "before": 254,
+                  "after": 324,
                   "deltaX": 80
                 }
               ]
@@ -3216,7 +3238,7 @@
     }
   ],
   "sourceSha256": {
-    "apps/web/src/editor/Workshop.tsx": "50110fe5da8634fdd770977a89c503c2a1dfce9ce7209dfe49febe0ca4dbb8b2",
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
     "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
     "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
     "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
@@ -3225,11 +3247,11 @@
     "apps/web/src/App.tsx": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
     "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
     "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
-    "apps/web/scripts/theme-panel-browser-check.mjs": "0f11fe264187c13aa4f5a9b19ea442ec3e7460e23825adeff42380b7867029f5"
+    "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079"
   },
   "viteOrigin": "http://127.0.0.1:5304",
   "sourceSha256After": {
-    "apps/web/src/editor/Workshop.tsx": "50110fe5da8634fdd770977a89c503c2a1dfce9ce7209dfe49febe0ca4dbb8b2",
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
     "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
     "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
     "apps/web/src/ui/PaperSelect.tsx": "4299fcc08787ff0ae2a784e34a1f503987fe9fb17de1c3b8885036aee30d1a51",
@@ -3238,8 +3260,8 @@
     "apps/web/src/App.tsx": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
     "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
     "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
-    "apps/web/scripts/theme-panel-browser-check.mjs": "0f11fe264187c13aa4f5a9b19ea442ec3e7460e23825adeff42380b7867029f5"
+    "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079"
   },
-  "completedAt": "2026-10-04T07:52:13.829Z",
-  "updatedAt": "2026-10-04T07:52:13.829Z"
+  "completedAt": "2026-10-04T08:30:11.947Z",
+  "updatedAt": "2026-10-04T08:30:11.947Z"
 }

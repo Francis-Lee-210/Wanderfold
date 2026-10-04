@@ -1,20 +1,20 @@
 {
   "mainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
-  "productionIntegrationCommit": "848fe440ad19dc54d512e9c97dd8b96653287983",
-  "identity": "Reports served the working tree. Every source hash below matches the final files; Theme hashes also matched before and after the browser run. Later evidence commits and the clean Main-based branch retain these source bytes.",
+  "productionIntegrationCommit": "fb6b58964295189e985779335ce1fd485066fe35",
+  "identity": "Both fresh browser suites served the clean implementation checkpoint. Every source hash below matches the final files; Theme hashes also match before and after its run. Later evidence-only commits retain these source bytes.",
   "browserVersions": {
     "chromium": "153.0.8010.12",
     "webkit": "26.6"
   },
   "sensorRun": {
-    "startedAt": "2026-10-04T07:39:19.312Z",
-    "finishedAt": "2026-10-04T07:40:18.951Z",
+    "startedAt": "2026-10-04T08:29:49.889Z",
+    "finishedAt": "2026-10-04T08:30:53.010Z",
     "journeys": 8,
     "layouts": 10
   },
   "themeRun": {
-    "startedAt": "2026-10-04T07:51:58.036Z",
-    "completedAt": "2026-10-04T07:52:13.829Z",
+    "startedAt": "2026-10-04T08:29:56.367Z",
+    "completedAt": "2026-10-04T08:30:11.947Z",
     "desktopCases": 6,
     "narrowCases": 2
   },
@@ -26,7 +26,7 @@
     "apps/web/scripts/paper-select-helper.mjs": "aaf0a13903c88cd5e36d4275faf72f0c8c956b745bdc52f5ad57bbcf9611f8ce",
     "apps/web/scripts/sensor-controls-browser-check.mjs": "cbb6f3de859cbb9fdf2a570328549cb6a4ca107903a0683d1cc791ce8b931001",
     "apps/web/scripts/sensor-fixtures.mjs": "234a89e9d92eeffb449886f951c96bcfc882ce0aa397f3f56c9261b595547653",
-    "apps/web/scripts/theme-panel-browser-check.mjs": "0f11fe264187c13aa4f5a9b19ea442ec3e7460e23825adeff42380b7867029f5",
+    "apps/web/scripts/theme-panel-browser-check.mjs": "ef16edf9822149bae48bfacfff0fc06e955af084bcf83b17af27067be51e2079",
     "apps/web/src/App.css": "0700ae03d631eea246f615537b8655f2c70b50a45001ebc46fde44f8eee1ba5c",
     "apps/web/src/App.tsx": "14c07f9e2a6d980143d2712b6debaba0639b730c48bdca045d1ca5e68c8b19c3",
     "apps/web/src/app-navigation.ts": "4eb9eb6fa307f5c937cd48ddc5585d2244b5d30ff3f10251cd5c953f008323d6",
@@ -36,7 +36,7 @@
     "apps/web/src/desktop-playtest/desktop-playtest.css": "c1a1783f7924247ddd03d05239562a410f186b4790a9549ba27faf5de1808a46",
     "apps/web/src/desktop-playtest/sensor-controls.css": "d6ca8648294d46ffd3f81d129908cd22ef6270ca0f55cef0c4381f22b802fb34",
     "apps/web/src/desktop-playtest/sensor-feedback.ts": "aa0eac2fe6d3deb5b71e06acddfac34c0e50128c9ed81fdc5a9a2005afa3b49c",
-    "apps/web/src/editor/Workshop.tsx": "50110fe5da8634fdd770977a89c503c2a1dfce9ce7209dfe49febe0ca4dbb8b2",
+    "apps/web/src/editor/Workshop.tsx": "93498593fe3a948afb1c81d99ac48a9e83f6e78499613bac6786f91913fc4b51",
     "apps/web/src/editor/editor-layout.css": "87b091ec75f2aeefd61c0d6f41cdadda8264a94baa6f180c7ae9d64d08ca8fba",
     "apps/web/src/editor/palette-usability.css": "89a9a16a8711f48bf7ed229e3551f709a45a85b8557ad57d24b88c1c0f74b598",
     "apps/web/src/editor/view/ThemeFields.tsx": "cd4ce9719803d893a1231f0d1cdf08fe0d2d4ccdd504601d9743600c1f763ad6",
@@ -46,6 +46,57 @@
     "apps/web/src/ui/paper-integration.css": "573866c0f20aa12ed850f3308cf923e6de240f74a7b1327d0752700740bce41d",
     "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53"
   },
-  "uiVerificationMainBase": "aeb7713a227f1dbbb710e10411abea949f40b8fd",
-  "laterMainIntegration": "PR #139 changes mail/API/templates only. All22UI/browser source hashes remain unchanged after integration. API lint,types,62tests/14files and build pass."
+  "uiVerificationMainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+  "screenshotFiles": [
+    "chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
+    "chromium-tilt-layout-scroll-1024x768.png",
+    "chromium-tilt-layout-scroll-1280x720.png",
+    "chromium-tilt-layout-scroll-390x844-stacked.png",
+    "chromium-tilt-layout-scroll-900x600.png",
+    "theme-panel/chromium-1024x576-scrolled.png",
+    "theme-panel/chromium-1024x576.png",
+    "theme-panel/chromium-1280x720-scrolled.png",
+    "theme-panel/chromium-1280x720.png",
+    "theme-panel/chromium-899x600-guidance.png",
+    "theme-panel/chromium-900x600-scrolled.png",
+    "theme-panel/chromium-900x600.png",
+    "theme-panel/webkit-1024x576-scrolled.png",
+    "theme-panel/webkit-1024x576.png",
+    "theme-panel/webkit-1280x720-scrolled.png",
+    "theme-panel/webkit-1280x720.png",
+    "theme-panel/webkit-899x600-guidance.png",
+    "theme-panel/webkit-900x600-scrolled.png",
+    "theme-panel/webkit-900x600.png",
+    "webkit-tilt-layout-scroll-1024x576-layout-125-percent.png",
+    "webkit-tilt-layout-scroll-1024x768.png",
+    "webkit-tilt-layout-scroll-1280x720.png",
+    "webkit-tilt-layout-scroll-390x844-stacked.png",
+    "webkit-tilt-layout-scroll-900x600.png"
+  ],
+  "checks": {
+    "fullCheck": {
+      "command": "VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check",
+      "exitCode": 0,
+      "localServices": 7,
+      "webTests": 1272,
+      "apiTests": 62,
+      "contractTests": 81,
+      "timeoutOverride": false
+    },
+    "initialFullCheck": {
+      "exitCode": 1,
+      "webPassed": 1266,
+      "webTimedOut": 6,
+      "observedHostLoadAverage": 108.62,
+      "log": "root-check-load-timeouts.txt"
+    },
+    "targetedRetry": {
+      "command": "VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx",
+      "exitCode": 0,
+      "testsPassed": 67,
+      "filesPassed": 3,
+      "timeoutOverride": false,
+      "log": "editor-tests-retry.txt"
+    }
+  }
 }
