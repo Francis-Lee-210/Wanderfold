@@ -1,14 +1,8 @@
 # Workshop controls review
 
-The fixed-range review below is the earlier `551ba977` integration record.
-Latest Main `1bd0071` was subsequently merged without conflicts. Its source
-review found no actionable issues; the fresh reports and extended input hashes
-are in the [current evidence record](./README.md). Final latest-Main evidence
-review supersedes this historical range.
-
-Baseline: `551ba9778dfb352d28863c204bc8d4cd6399f3e5`.
-Reviewed head: `d1ae61ea1f3ab3914662cf527160d8b0e41beae7`.
-Verified implementation checkpoint: `fb6b58964295189e985779335ce1fd485066fe35`.
+Baseline: `1bd0071be54d57c771dd854560b4ee4c3cc9950e`.
+Reviewed head: `0cc8c6f83ddb6792484b837aca6f94885e500560`.
+Verified implementation checkpoint: `f11320d597d9e547374b7c0873ad7641c93ce29a`.
 
 Two independent Codex reviewers examined the fixed range on separate Standards
 and Spec axes. The evidence update after the implementation checkpoint changes
@@ -28,7 +22,9 @@ The previously missing screenshot references are resolved by fresh reports.
 Their 34 recursive PNG references correspond to 24 unique archived images;
 every image exists, is valid and is committed. All 22 source hashes match the
 reviewed head, Theme hashes match before/after execution, and the Dart runtime
-hash matches the served artifact.
+hash matches the served artifact. The added 12 Main source, three compiled
+contracts/runtime and seven art-input hashes match; their before/after snapshots
+are identical.
 
 ## Spec
 
@@ -44,15 +40,16 @@ cases retain the existing guidance and inert editor.
 ## Verification and merge requirements
 
 The reviewers independently checked the committed reports, hashes and logs.
-The final full repository check exits 0 with 7 local-services checks, 1272 Web
-tests, 62 API tests, 81 contract tests, resources, lint, types and builds. Both
+The final full repository check exits 0 with 7 local-services checks, 1310 Web
+tests, 75 API tests, 84 contract tests, resources, lint, types and builds. Both
 browser commands exit 0: Sensor covers eight journeys and ten layouts; Theme
 covers six desktop cases, two narrow guidance cases and 30 keyboard focus cases.
-The initial host-load timeouts and successful default-timeout retries are
+The earlier 551ba977 host-load timeouts and successful default-timeout retries are
 preserved in the [evidence record](./README.md).
 
 These checks use loopback fixtures and the real compiled Dart runtime. They do
-not establish physical-phone sensing or production acceptance. Codex review
+not establish all-theme Ferry V2, physical-phone sensing or production acceptance.
+The reused Flutter provenance audit is not a new device capture. Codex review
 does not replace the independent teammate approval required by CONTRIBUTING.md.
 Successful PR CI and fresh teammate review of the documented Main integration
 choices are required before merging.

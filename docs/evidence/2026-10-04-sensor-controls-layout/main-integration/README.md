@@ -68,8 +68,8 @@ ferry atlases. They bind the UI runs to the latest Main rendering inputs.
 Archived console logs omit trailing whitespace only.
 
 [Independent Standards and Spec review](./code-review.md) found no actionable
-source issues on the latest Main integration. The final fresh evidence review
-is recorded separately; Codex review does not replace teammate approval.
+issues on the fixed latest-Main-to-evidence range, including the fresh reports
+and extended input hashes. Codex review does not replace teammate approval.
 
 ## Browser coverage and boundaries
 
