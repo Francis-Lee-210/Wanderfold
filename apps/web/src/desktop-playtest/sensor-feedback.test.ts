@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { COMPONENTS, componentDefaults } from '@journalocracy/contracts'
 import type { ComponentKind, LevelEntity } from '@journalocracy/contracts'
-import { headingDirection, requiredSensorAction, sensorFeedback } from './sensor-feedback'
+import { headingDirection, nearbySensor, receivingSensorInput, reportsSensorInput, requiredSensorAction, sensorFeedback } from './sensor-feedback'
 import type { DesktopState, MechanismState } from './types'
 
 function entity(kind: ComponentKind): LevelEntity { const c = COMPONENTS[kind]; return { id: 'target', kind, definitionVersion: kind === 'windField' || c.track !== 'none' ? 1 : c.version, rotation: 0, track: [], x: 3, y: 5, width: c.width[2], height: c.height[2], parameters: componentDefaults(kind), binding: 'source', activation: { x: 2, y: 10, width: 3, height: 2 } } }
@@ -85,5 +85,40 @@ describe('full-field wind feedback', () => {
     expect(sensorFeedback(wind, { ...selected(), needsFreshInputIds: ['target'] }).text).toMatch(/use a control again/)
     expect(sensorFeedback(wind, { ...selected(), paused: true }).text).toBe('Paused · wind input released')
     expect(sensorFeedback(wind, { ...selected(), player: { ...selected().player, grounded: false } }).text).toBe('Wind right · intensity 70%')
+  })
+})
+
+describe('control context and receiving counts', () => {
+  it('counts real enabled finite samples instead of active or materialized results', () => {
+    const bridge = entity('stabilityBridge')
+    expect(receivingSensorInput(bridge, current({ inputValue: 0, active: false }))).toBe(true)
+    expect(receivingSensorInput(bridge, current({ inputValue: null, active: true, materialized: true }))).toBe(false)
+    expect(receivingSensorInput(bridge, current({ inputValue: 750, enabled: false }))).toBe(false)
+    expect(receivingSensorInput(bridge, current({ inputValue: NaN }))).toBe(false)
+    expect(receivingSensorInput(bridge, { ...current(), paused: true })).toBe(false)
+    expect(receivingSensorInput(bridge, { ...current(), phase: 'completed' })).toBe(false)
+    expect(receivingSensorInput(bridge, { ...current(), station: { id: 'other', source: 'stability', tick: 0, canConfirm: false, ready: false } })).toBe(false)
+  })
+
+  it('requires eligible fresh moving and selected wind ownership before counting input', () => {
+    const rail: LevelEntity = { ...entity('railPlatform'), definitionVersion: 2, activation: null }
+    const moving = { ...current(), eligibleMovingIds: ['target'] }
+    expect(receivingSensorInput(rail, moving)).toBe(true)
+    expect(receivingSensorInput(rail, { ...moving, eligibleMovingIds: [] })).toBe(false)
+    expect(receivingSensorInput(rail, { ...moving, needsFreshInputIds: ['target'] })).toBe(false)
+    const wind: LevelEntity = { ...entity('windField'), definitionVersion: 2, activation: null }
+    const selected = { ...current(), eligibleWindIds: ['target'], controlledWindId: 'target' }
+    expect(receivingSensorInput(wind, selected)).toBe(true)
+    expect(receivingSensorInput(wind, { ...selected, controlledWindId: 'other' })).toBe(false)
+  })
+
+  it('prioritizes specialized authored reaches without inventing receiving input', () => {
+    const lamp = { ...entity('headlamp'), activation: null }
+    const near = { ...current({ inputValue: 700 }, false), player: { ...current().player, x: 100, y: 170 } }
+    expect(nearbySensor(lamp, near)).toBe(true)
+    expect(nearbySensor(lamp, { ...near, player: { ...near.player, x: 10000 } })).toBe(false)
+    expect(reportsSensorInput(lamp)).toBe(false)
+    expect(receivingSensorInput(lamp, near)).toBe(false)
+    expect(sensorFeedback(lamp, near).text).toBe('Use this input inside its authored reach')
   })
 })

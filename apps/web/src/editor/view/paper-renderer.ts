@@ -21,6 +21,12 @@ import { lowArchSolidRects } from '../core/spike-attachment'
 import type { SurfaceSize, Viewport } from './viewport'
 
 export const PAPER = { ink: '#223c42', paper: '#f0e6d2', mist: '#b9cdcb', moss: '#5c8b7a', light: '#eab85f', danger: '#aa5250' }
+export interface ConnectionOverlay {
+  readonly sourceId: string
+  readonly targetIds: readonly string[]
+  readonly targetId: string | null
+  readonly valid?: boolean
+}
 export interface RenderOverlay {
   selectedIds: readonly string[]
   grid: boolean
@@ -34,6 +40,7 @@ export interface RenderOverlay {
   hover?: GridPoint | null
   placement?: { entity: LevelEntity; valid: boolean } | null
   move?: { ids: readonly string[]; dx: number; dy: number; entities?: readonly LevelEntity[]; valid?: boolean }
+  connection?: ConnectionOverlay | null
 }
 function decoration(ctx: CanvasRenderingContext2D, kind: DecorationKind, x: number, y: number, hidden: boolean, diagnostic: boolean) {
   if (kind === 'none') return
@@ -378,6 +385,29 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     ctx.restore()
   }
   ctx.globalAlpha = 1
+  if (overlay.connection) {
+    const connection = overlay.connection
+    const source = document.entities.find(item => item.id === connection.sourceId)
+    ctx.save()
+    for (const target of document.entities.filter(item => connection.targetIds.includes(item.id))) {
+      const chosen = target.id === connection.targetId
+      const colour = chosen && connection.valid === false ? PAPER.danger : PAPER.moss
+      const x = target.x * TILE - 3 / view.scale, y = target.y * TILE - 3 / view.scale
+      const w = target.width * TILE + 6 / view.scale, h = target.height * TILE + 6 / view.scale
+      // Paper halo and dashes remain legible against cave, snow and lava art.
+      ctx.setLineDash([]); ctx.lineWidth = 6 / view.scale; ctx.strokeStyle = PAPER.paper; ctx.strokeRect(x, y, w, h)
+      ctx.setLineDash(chosen ? [] : [6 / view.scale, 4 / view.scale]); ctx.lineWidth = 2 / view.scale; ctx.strokeStyle = colour; ctx.strokeRect(x, y, w, h)
+      if (chosen && source) {
+        const fromX = (source.x + source.width / 2) * TILE, fromY = (source.y + source.height / 2) * TILE
+        const toX = (target.x + target.width / 2) * TILE, toY = (target.y + target.height / 2) * TILE
+        ctx.setLineDash([6 / view.scale, 4 / view.scale]); ctx.beginPath(); ctx.moveTo(fromX, fromY); ctx.bezierCurveTo(fromX, fromY - 50, toX, toY - 50, toX, toY)
+        ctx.strokeStyle = PAPER.paper; ctx.lineWidth = 5 / view.scale; ctx.stroke()
+        ctx.strokeStyle = colour; ctx.lineWidth = 2 / view.scale; ctx.stroke()
+        ctx.setLineDash([]); ctx.fillStyle = colour; ctx.beginPath(); ctx.arc(toX, toY, 4 / view.scale, 0, Math.PI * 2); ctx.fill()
+      }
+    }
+    ctx.restore()
+  }
   if (overlay.activationPlacement) activationArea(ctx, overlay.activationPlacement, true)
   if (overlay.hover) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1 / view.scale; ctx.strokeRect(overlay.hover.x * TILE, overlay.hover.y * TILE, TILE, TILE) }
   ctx.restore(); ctx.strokeStyle = '#223c424d'; ctx.lineWidth = 1 / view.scale; ctx.strokeRect(0, 0, mapW, mapH); ctx.restore()

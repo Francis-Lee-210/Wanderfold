@@ -2,8 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { PlaytestPanel } from './PlaytestPanel'
 import { AccessVault } from './access-vault'
-import { access, detail, draftId, session } from './test-fixtures'
-import type { SyncState } from '../projects/remote-draft'
+import { access, deferred, detail, draftId, session } from './test-fixtures'
+import type { SavedDraftRevision, SyncState } from '../projects/remote-draft'
 
 const sync: SyncState = { kind: 'ready', dirty: false, revision: 2, text: 'Saved' }
 beforeEach(() => { sessionStorage.clear(); vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-09-08T01:00:00.000Z')) })
@@ -119,4 +119,67 @@ it('requires an explicit replacement decision and keeps keyboard focus inside th
   expect(document.activeElement).not.toBe(closeButton)
   fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' }); expect(close).toHaveBeenCalledTimes(1)
   view.unmount(); expect(document.body.style.overflow).toBe(previousOverflow)
+})
+
+it('waits for the confirmed save before creating once in the same phone panel', async () => {
+  const fetcher = transport(false), pending = deferred<SavedDraftRevision>()
+  const save = vi.fn(() => pending.promise), matches = vi.fn(() => true)
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...sync, dirty: true, revision: 1 }} onClose={() => {}} onSaveForContinuation={save} matchesConfirmedRevision={matches} />)
+  await screen.findByRole('heading', { name: 'No phone playtests yet' })
+  const create = screen.getByRole('button', { name: 'Save draft and create phone playtest' })
+  fireEvent.click(create); fireEvent.click(create)
+  expect(save).toHaveBeenCalledOnce()
+  expect(create).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Close playtest' })).toBeDisabled()
+  expect(fetcher.mock.calls.filter(([, options]) => options?.method === 'POST')).toHaveLength(0)
+  const confirmed = { revision: 2, contentHash: session.snapshot.contentHash }
+  await act(async () => { pending.resolve(confirmed) })
+  expect(await screen.findByLabelText('Playtest PIN')).toHaveTextContent(access.pin)
+  const posts = fetcher.mock.calls.filter(([, options]) => options?.method === 'POST')
+  expect(posts).toHaveLength(1)
+  expect(JSON.parse(String(posts[0][1]?.body))).toMatchObject({ draftId, expectedRevision: confirmed.revision })
+  expect(matches).toHaveBeenCalledWith(confirmed, true)
+})
+
+it('keeps the phone panel usable after a failed save without keeping a creation request', async () => {
+  const fetcher = transport(false)
+  const save = vi.fn().mockRejectedValue(new Error('Database save failed. Your edits are preserved.'))
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...sync, dirty: true }} onClose={() => {}} onSaveForContinuation={save} />)
+  await screen.findByRole('heading', { name: 'No phone playtests yet' })
+  fireEvent.click(screen.getByRole('button', { name: 'Save draft and create phone playtest' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('Database save failed')
+  expect(fetcher.mock.calls.filter(([, options]) => options?.method === 'POST')).toHaveLength(0)
+  expect(new AccessVault('alice', draftId).attempt).toBeNull()
+  expect(screen.getByRole('button', { name: 'Save draft and create phone playtest' })).toBeEnabled()
+  expect(screen.getByRole('button', { name: 'Close playtest' })).toBeEnabled()
+})
+
+it('explicitly creates the saved server revision while preserving current edits', async () => {
+  const fetcher = transport(false), save = vi.fn()
+  const confirmed = { revision: 2, contentHash: session.snapshot.contentHash }, matches = vi.fn(() => true)
+  render(<PlaytestPanel owner="alice" draftId={draftId} sync={{ ...sync, dirty: true }} onClose={() => {}} onSaveForContinuation={save} readConfirmedRevision={() => confirmed} matchesConfirmedRevision={matches} />)
+  await screen.findByRole('heading', { name: 'No phone playtests yet' })
+  fireEvent.click(screen.getByRole('button', { name: 'Use saved revision 2' }))
+  await screen.findByLabelText('Playtest PIN')
+  expect(save).not.toHaveBeenCalled()
+  expect(matches).toHaveBeenCalledWith(confirmed, false)
+  const post = fetcher.mock.calls.find(([, options]) => options?.method === 'POST')
+  expect(JSON.parse(String(post?.[1]?.body))).toMatchObject({ expectedRevision: 2 })
+  expect(screen.getByRole('button', { name: 'Save draft and create phone playtest' })).toBeInTheDocument()
+})
+
+it('does not create or reveal phone access after the account changes during saving', async () => {
+  const fetcher = transport(false), pending = deferred<SavedDraftRevision>(), close = vi.fn()
+  const props = { owner: 'alice', draftId, sync: { ...sync, dirty: true }, onClose: close, onSaveForContinuation: () => pending.promise }
+  const view = render(<PlaytestPanel {...props} sessionValid />)
+  await screen.findByRole('heading', { name: 'No phone playtests yet' })
+  fireEvent.click(screen.getByRole('button', { name: 'Save draft and create phone playtest' }))
+  view.rerender(<PlaytestPanel {...props} sessionValid={false} />)
+  await act(async () => { pending.resolve({ revision: 2, contentHash: session.snapshot.contentHash }) })
+  expect(screen.getByRole('alert')).toHaveTextContent('account session changed')
+  expect(fetcher.mock.calls.filter(([, options]) => options?.method === 'POST')).toHaveLength(0)
+  expect(screen.queryByLabelText('Playtest PIN')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Close playtest' })).toBeEnabled()
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
+  expect(close).toHaveBeenCalledOnce()
 })

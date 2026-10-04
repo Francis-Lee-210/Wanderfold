@@ -1,0 +1,9 @@
+.static-map-preview { margin: 0; min-width: 0; }
+.static-map-preview canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--paper-radius, 4px) var(--paper-radius, 4px) 0 0; }
+.static-map-preview canvas[hidden] { display: none; }
+.static-map-preview figcaption { padding: 6px 12px; border-bottom: 1px solid var(--paper-border, #223c4233); font-size: 12px; color: var(--paper-muted, #526864); }
+.static-map-preview.is-scene-preview { width: min(100%, 240px); border: 1px solid var(--paper-border, #223c4233); border-radius: var(--paper-radius, 4px); overflow: hidden; }
+.static-map-preview.is-scene-preview figcaption { border-bottom: 0; }
+.map-preview-failure { display: flex; aspect-ratio: 16 / 9; padding: 12px; gap: 8px; align-items: center; justify-content: center; flex-direction: column; color: var(--paper-muted, #526864); font-size: 12px; }
+.new-stage .theme-fields:has(.static-map-preview) { align-items: start; }
+.new-stage .theme-fields .static-map-preview { grid-column: 1 / -1; margin-top: 10px; }

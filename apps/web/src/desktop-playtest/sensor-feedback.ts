@@ -7,6 +7,38 @@ export function sensorResponders(level: LevelDocumentV2, source: ChannelSource):
   return level.entities.filter(entity => entity.binding && bindings.has(entity.binding))
 }
 
+const specializedReachKinds = new Set(['slideZone', 'headlamp', 'lightSwarm', 'piton', 'blizzard'])
+
+/** Proximity is presentation only; the runtime still decides input acceptance. */
+export function nearbySensor(entity: LevelEntity, state: DesktopState): boolean {
+  if (state.station) return state.station.id === entity.id
+  if (state.nearbyStations.includes(entity.id) || state.eligibleMovingIds?.includes(entity.id) ||
+    state.eligibleWindIds?.includes(entity.id) || state.riddenMovingId === entity.id ||
+    state.riddenTransport?.id === entity.id || state.controlledTransport?.id === entity.id ||
+    state.controlledWindId === entity.id) return true
+  if (receivingSensorInput(entity, state)) return true
+  // These theme-specific reaches are not generic stationary previews. Keep
+  // their nearby controls discoverable without claiming they accept input.
+  if (!specializedReachKinds.has(entity.kind)) return false
+  const area = entity.activation ?? entity
+  const left = area.x * 32, top = area.y * 32
+  const dx = Math.max(left - state.player.x, 0, state.player.x - (left + area.width * 32))
+  const dy = Math.max(top - state.player.y, 0, state.player.y - (top + area.height * 32))
+  return dx * dx + dy * dy <= 64 * 64
+}
+
+export function reportsSensorInput(entity: LevelEntity): boolean { return !specializedReachKinds.has(entity.kind) }
+
+/** A materialized result can persist after input ends. Count samples, not results. */
+export function receivingSensorInput(entity: LevelEntity, state: DesktopState): boolean {
+  if (!reportsSensorInput(entity) || state.phase !== 'playing' || (state.paused && !state.station) ||
+    (state.station && state.station.id !== entity.id) || state.needsFreshInputIds?.includes(entity.id)) return false
+  if (isWindFieldControl(entity) && (state.controlledWindId !== entity.id || !state.eligibleWindIds?.includes(entity.id))) return false
+  if (isMovingMarkedShore(entity) && !state.eligibleMovingIds?.includes(entity.id)) return false
+  const mechanism = state.mechanisms.find(item => item.id === entity.id)
+  return !!mechanism?.enabled && mechanism.inputValue != null && Number.isFinite(mechanism.inputValue)
+}
+
 export function requiredSensorAction(entity: LevelEntity, source?: ChannelSource): string {
   const p = entity.parameters
   const hold = Number(p.dwellMs ?? p.chargeMs ?? 0) / 1000

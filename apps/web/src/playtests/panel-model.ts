@@ -8,6 +8,7 @@ interface PanelState {
   pendingRevision: number | null; storageAvailable: boolean
 }
 type Api = Pick<PlaytestApi, 'list' | 'get' | 'create' | 'revoke'>
+type CreateRevision = number | ((current: () => boolean) => Promise<{ revision: number; contentHash: string }>)
 /** The owner/map lifetime owns requests, credential restoration and retries.
  * No stale reply may update a later map or recreate cleared account credentials. */
 export class PlaytestPanelModel {
@@ -69,11 +70,16 @@ export class PlaytestPanelModel {
       if (valid()) this.update({ sessions: [...this.state.sessions, ...page.sessions.filter(session => !this.state.sessions.some(row => row.id === session.id))], nextCursor: page.nextCursor })
     })
   }
-  async create(revision: number) {
+  async create(revision: CreateRevision) {
     await this.run(async valid => {
       // An uncertain response is retried with the same saved revision and key,
       // even if the editor now has a newer revision. Never create twice silently.
-      const attempt = this.vault.attempt ?? { revision, requestId: crypto.randomUUID() }
+      let attempt = this.vault.attempt
+      if (!attempt) {
+        const selected = typeof revision === 'number' ? { revision } : await revision(valid)
+        if (!valid()) return
+        attempt = { ...selected, requestId: crypto.randomUUID() }
+      }
       this.vault.setAttempt(attempt); this.update({ notice: '' })
       let created
       try { created = await this.api.create(this.draftId, attempt.revision, attempt.requestId) }
@@ -82,6 +88,7 @@ export class PlaytestPanelModel {
         throw error
       }
       if (!valid()) return
+      if (attempt.contentHash && created.session.snapshot.contentHash !== attempt.contentHash) throw new Error('The phone playtest does not match the acknowledged saved map. Its access has not been shared; refresh before continuing.')
       this.vault.store(created.session, created.access)
       this.update({ notice: created.access ? 'This playtest is ready. Later edits will not change its saved version.' : 'The earlier request created this playtest, but its PIN and QR code were not received. Create a replacement to get new access; it will revoke the earlier session.' })
       const detail = await this.api.get(created.session.id)

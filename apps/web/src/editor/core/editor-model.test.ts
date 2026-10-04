@@ -287,6 +287,45 @@ describe('component and signal commands', () => {
     expect(editor.getSnapshot().document.links[0].from).toBe(second)
     editor.undo(); expect(editor.getSnapshot().document.links[0].from).toBe(first)
   })
+  it('previews replacement without allocating IDs, notifying or changing history and commits once', () => {
+    let ids = 0
+    const editor = new EditorModel(createLevelV2(), () => `preview-test-${++ids}`)
+    const first = editor.place('prismWheel', { x: 3, y: 4 }), second = editor.place('compassBeacon', { x: 8, y: 4 }), gate = editor.place('gate', { x: 18, y: 4 })
+    editor.connect({ from: first, output: 'active', to: gate, input: 'open' })
+    const before = editor.getSnapshot(), allocated = ids
+    let notices = 0
+    editor.subscribe(() => { notices++ })
+    const proposed = { from: second, output: 'active', to: gate, input: 'open' }
+    expect(editor.previewConnection(proposed)).toEqual({ valid: true, replaced: before.document.links[0], alreadyConnected: false })
+    expect(editor.previewConnection(proposed).valid).toBe(true)
+    expect(editor.getSnapshot()).toBe(before); expect(ids).toBe(allocated); expect(notices).toBe(0)
+    editor.connect(proposed)
+    expect(editor.getSnapshot().revision).toBe(before.revision + 1); expect(notices).toBe(1)
+    editor.undo(); expect(editor.getSnapshot().document).toEqual(before.document)
+    editor.redo(); expect(editor.getSnapshot().document.links[0].from).toBe(second)
+    const connected = editor.getSnapshot(), currentIds = ids
+    expect(editor.previewConnection(proposed)).toMatchObject({ valid: true, alreadyConnected: true })
+    expect(editor.connect(proposed)).toBe(false); expect(editor.getSnapshot()).toBe(connected); expect(ids).toBe(currentIds)
+  })
+  it('rejects preview cycles and incompatible ports while retaining the current input and redo', () => {
+    const editor = model(), first = editor.place('prismWheel', { x: 3, y: 4 }), second = editor.place('compassBeacon', { x: 8, y: 4 }), pulse = editor.place('resonanceSwitch', { x: 12, y: 4 })
+    editor.connect({ from: first, output: 'active', to: second, input: 'enabled' })
+    editor.setTitle('Later name'); editor.undo()
+    const before = editor.getSnapshot()
+    expect(editor.previewConnection({ from: second, output: 'active', to: first, input: 'enabled' })).toMatchObject({ valid: false, reason: expect.stringContaining('acyclic') })
+    expect(editor.previewConnection({ from: pulse, output: 'pulse', to: second, input: 'enabled' })).toMatchObject({ valid: false, replaced: before.document.links[0], reason: expect.stringContaining('same signal type') })
+    expect(editor.previewConnection({ from: first, output: 'missing', to: second, input: 'enabled' })).toMatchObject({ valid: false, reason: expect.stringContaining('Unknown source or target port') })
+    expect(editor.getSnapshot()).toBe(before); expect(editor.redo()).toBe(true)
+  })
+  it('enforces source fan-out in previews while allowing an unchanged eighth connection', () => {
+    const editor = model(), source = editor.place('prismWheel', { x: 3, y: 4 })
+    const gates = Array.from({ length: 9 }, (_, index) => editor.place('gate', { x: 2 + index * 3, y: 8 }))
+    for (const to of gates.slice(0, 8)) editor.connect({ from: source, output: 'active', to, input: 'open' })
+    const before = editor.getSnapshot()
+    expect(editor.previewConnection({ from: source, output: 'active', to: gates[8], input: 'open' })).toMatchObject({ valid: false, reason: expect.stringContaining('at most eight links') })
+    expect(editor.previewConnection({ from: source, output: 'active', to: gates[7], input: 'open' })).toMatchObject({ valid: true, alreadyConnected: true })
+    expect(editor.getSnapshot()).toBe(before)
+  })
   it('moves unique starts instead of duplicating them and rejects unsafe parameter values', () => {
     const editor = model()
     editor.place('playerSpawn', { x: 3, y: 12 })

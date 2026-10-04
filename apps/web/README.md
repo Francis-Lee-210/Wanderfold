@@ -30,7 +30,7 @@ mobile launcher artwork and legacy files remain independent. See the
 and [browser evidence](../../docs/evidence/2026-10-03-wanderfold-web-brand/README.md).
 
 The current React Router workshop separates **Theme** and **Scene** before stage
-creation and in the inspector. Cave/Alpine/Round Door offer the reviewed 21/20/16
+creation and under **Theme and scene** in the palette. Cave/Alpine/Round Door offer the reviewed 21/20/16
 component unions across all their scenes. Paper Theatre retains its entry and
 tools; 5-3 scenic flows are deferred. Imported components remain editable; a
 mixed unsupported paste is rejected as a whole. Theme conversion previews
@@ -51,6 +51,34 @@ snapshot and shares role selection across editor previews and play. Supplemental
 atlases load for their required raster roles; wind is drawn from runtime state.
 Set `THEME_AUTHORING_EVIDENCE_DIRECTORY` to a new evidence folder when rerunning
 the browser script to keep prior records intact.
+
+## Authoring usability (4 October 2026)
+
+The palette keeps search and category navigation above an independently scrolling
+material list. Theme/Scene settings and full compatibility notes start collapsed.
+Details keeps the selected identity visible, explains the action before its
+behaviour/activation/connection fields, and groups exact geometry in **Advanced**.
+**Connect to…** retains the source selection, highlights compatible destinations,
+and previews a link until **Connect** or **Replace connection**. The read-only
+preview shares the commit validator; one source may have eight outgoing links in
+total. Escape, undo and tool changes cancel the pending selection.
+
+Draft status sits beside **Save draft**; browser recovery is a separate local
+copy. Named versions and phone playtests can save and continue inside their own
+panels, using only the acknowledged revision/hash. Edits during the save or an
+invalidated session stop continuation and preserve the form. Uncertain creation
+retries retain the original identity. A secondary action explicitly uses the
+current saved revision and excludes unsaved changes.
+
+Creation shows an illustrative Scene preview without changing default map size.
+My stages renders full saved-map thumbnails only from hash-checked server
+documents, with matching Theme/Scene/revision metadata. Visible cards share an
+account-scoped, twenty-map cache with two concurrent reads. Extreme shapes have
+a labelled whole-map overview; failed artwork or document reads offer retry
+without disabling Open/Archive. These previews do not read browser recovery.
+
+See [design details](../../docs/WEB_OPTIMIZATION_SPEC.md) and
+[acceptance evidence](../../docs/evidence/2026-10-04-web-authoring-usability/README.md).
 
 Camera colour/brightness gameplay was retired on 2026-10-02. Legacy documents
 remain readable, but camera mechanisms/channels cannot create new shared
@@ -266,12 +294,20 @@ and screenshots; all account responses use isolated fictional fixtures.
 
 ## Local playtesting
 
-**Play here** opens the current draft directly in the desktop browser, including
+**Play → On this computer** opens the current draft in the desktop browser, including
 edits not yet saved to the database. It works in the open account project; the runtime itself remains independent
 of storage and account writes. A traveller start, exit and valid playable document are
 required. The editor commits focused title/property fields before copying the
 document. Closing the player retains the draft, selection and undo history;
 opening it again copies the latest changes.
+
+Sensor controls default to **Nearby**: eligible, nearby, selected and actively
+used input groups expand. Choose an object, pin controls or show all. Held or
+focused controls keep their position; all input groups remain mounted, allowing
+simultaneous inputs. These display choices never release input. **Stop all sensor
+input** remains visible. Linked objects and currently receiving objects are
+separate counts, with reception derived from explicit runtime state. Preferences
+last for this play session; closing returns focus to **Play**.
 
 Use A/D or Left/Right to move, Space to jump, R to restart, Escape to pause and
 E to focus **Sensor controls**. W/Up do not jump. A slider, compass choice,
@@ -392,7 +428,13 @@ QR/PIN playtests remain independent.
 
 ### Phone snapshots and results
 
-Save the account map, open **Phone playtest & results**, then create its 24-hour playtest. Unsaved/conflicting edits must be resolved before a new creation. Replacing an active session explicitly revokes only that map’s previous session; historical results stay attached to their original revision. The panel polls visible-session results every five seconds and also provides manual refresh.
+Open **Play → On phone** for QR/PIN, history and results. With unsaved edits,
+**Save draft and create phone playtest** saves and creates its 24-hour fixed
+snapshot inside the panel. **Use saved revision** explicitly excludes current
+edits. Conflicts stop creation. Replacing an active session explicitly revokes
+only that map’s previous access; historical results stay attached to their
+original revision. The panel polls visible-session results every five seconds
+and also provides manual refresh. Closing returns focus to **Play**.
 
 `PlaytestApi` validates owner response metadata/report identity. `PlaytestPanelModel` owns one account/map lifetime, serializes actions, and retains an uncertain creation key/revision for an idempotent retry. `AccessVault` stores credentials and pending attempts only in `sessionStorage`, separately from editor recovery; successful owner reads precede restoration. Account changes invalidate live vaults before React disposal so late responses cannot repopulate cleared access. Unavailable tab storage has an explicit volatile-only warning. A creation retry cannot recover a lost server response’s raw QR/PIN; the UI offers an explicit replacement.
 
@@ -450,8 +492,10 @@ The published-map/API support gate is unchanged. Local theme support does not pr
 ## Saved Versions
 
 **Save draft** writes the mutable account Working Draft. **Saved Versions** opens
-named checkpoint history; **Save version** requires a clean saved revision and
-accepts incomplete structurally valid V2 maps. Names are limited to 80 characters
+named checkpoint history. **Save draft and create version** includes current
+edits inside the form; **Use saved revision** explicitly excludes them. With a
+clean draft, **Save version** captures its saved revision. Incomplete structurally
+valid V2 maps are accepted. Names are limited to 80 characters
 and optional notes to 1,000. Each history row shows the capture time, source
 revision and a tile thumbnail derived from the fixed hash-checked document.
 Selecting it opens the existing pan/zoom preview. **Play here** copies that fixed

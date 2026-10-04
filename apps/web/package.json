@@ -18,6 +18,7 @@
     "preview": "vite preview",
     "build:desktop-playtest": "bash ../../scripts/build-desktop-playtest.sh",
     "test:desktop-playtest": "bash ../../scripts/build-desktop-playtest.sh --test",
+    "test:desktop-controls-browser": "node scripts/desktop-controls-browser-check.mjs",
     "predev": "npm run build --workspace @journalocracy/contracts && npm run build:desktop-playtest",
     "pretypecheck": "npm run build --workspace @journalocracy/contracts",
     "pretest": "npm run build --workspace @journalocracy/contracts",

@@ -6,7 +6,7 @@ import { BrowserDraft, blankSheet } from './view/browser-draft'
 import { RecoveryStore } from './core/recovery'
 import { fitViewport } from './view/viewport'
 
-vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: () => <button>Play here</button> }))
+vi.mock('../desktop-playtest', () => ({ DesktopPlaytest: ({ launcherLabel }: { launcherLabel?: string }) => <button>{launcherLabel ?? 'Play here'}</button> }))
 let width = 1280
 beforeEach(() => {
   width = 1280
@@ -22,16 +22,25 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.use
 function open() {
   const values = new Map<string, string>()
   const draft = new BrowserDraft(new RecoveryStore({ getItem: key => values.get(key) ?? null, setItem: (key, value) => { values.set(key, value) }, removeItem: key => { values.delete(key) } }, 'layout', 'stage'), async action => action(), { document: blankSheet('Layout stage'), baseRevision: null })
-  render(<Workshop draft={draft} primaryActions={<><button>Save draft</button><button>Saved Versions</button></>} fileActions={<button>Duplicate level</button>} shareActions={<button>Publish</button>} />)
+  render(<Workshop draft={draft} primaryActions={<><button>Save draft</button><button>Saved Versions</button></>} fileActions={<button>Duplicate level</button>} playActions={<button>On phone</button>} shareActions={<button>Publish</button>} />)
   return draft.model
 }
 function resize(next: number) { width = next; act(() => { window.dispatchEvent(new Event('resize')) }) }
 function summary(label: string) { return screen.getByText(label, { selector: 'summary' }) }
+function openMapAdvanced() {
+  const mapSize = screen.getByText(/^Map size/, { selector: 'summary' })
+  fireEvent.click(mapSize)
+  fireEvent.click(within(mapSize.closest('details')!).getByText('Advanced', { selector: 'summary' }))
+}
 
 describe('compact editor presentation', () => {
-  it('keeps save, versions and play direct while grouping document, sharing and help actions', () => {
+  it('keeps save and versions direct with both play destinations in a common menu', () => {
     open()
-    for (const label of ['Save draft', 'Saved Versions', 'Play here']) expect(screen.getByRole('button', { name: label }).closest('details')).toBeNull()
+    for (const label of ['Save draft', 'Saved Versions']) expect(screen.getByRole('button', { name: label }).closest('details')).toBeNull()
+    expect(summary('Play').closest('details')).not.toHaveAttribute('open')
+    fireEvent.click(summary('Play'))
+    for (const label of ['On this computer', 'On phone']) expect(within(summary('Play').closest('details')!).getByRole('button', { name: label })).toBeInTheDocument()
+    fireEvent.keyDown(summary('Play'), { key: 'Escape' })
     expect(summary('File').closest('details')).not.toHaveAttribute('open')
     expect(summary('Share').closest('details')).not.toHaveAttribute('open')
     expect(summary('Help').closest('details')).not.toHaveAttribute('open')
@@ -57,7 +66,8 @@ describe('compact editor presentation', () => {
     act(() => { id = model.place('checkpoint', { x: 8, y: 8 }); model.select([id]); model.setTitle('History title'); model.undo() })
     expect(screen.getByRole('tab', { name: 'Details' })).toHaveAttribute('aria-selected', 'true')
     expect(palette).toHaveAttribute('inert'); expect(inspector).not.toHaveAttribute('inert')
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
+    openMapAdvanced()
+    fireEvent.click(inspector.querySelector('.inspector-advanced > summary')!)
     const columns = screen.getByLabelText('Map columns')
     fireEvent.change(columns, { target: { value: '48' } })
     const column = screen.getByLabelText('Column')
@@ -113,7 +123,7 @@ describe('compact editor presentation', () => {
     ['Boundary left', '1.5'], ['Boundary top', ''], ['Map columns', '15'], ['Map rows', '11'], ['Fit margin', '-1'], ['Add space cells', '0'],
   ])('retains invalid %s input with a described inline error and no model transaction', (label, value) => {
     const model = open(), before = model.getSnapshot()
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
+    openMapAdvanced()
     const input = screen.getByLabelText(label)
     fireEvent.change(input, { target: { value } }); fireEvent.blur(input)
     expect(input).toHaveValue(value ? Number(value) : null)
@@ -134,7 +144,7 @@ describe('compact editor presentation', () => {
     const save = screen.getByRole('button', { name: 'Save draft' })
     save.focus(); fireEvent.keyDown(save, { key: 'ArrowLeft' }); fireEvent.keyDown(save, { key: 'z', metaKey: true })
     expect(model.getSnapshot()).toBe(before)
-    fireEvent.click(screen.getByText(/^Map size/, { selector: 'summary' })); fireEvent.click(screen.getByText('Advanced', { selector: 'summary' }))
+    openMapAdvanced()
     fireEvent.change(screen.getByLabelText('Map columns'), { target: { value: '48' } })
     fireEvent.click(screen.getByRole('button', { name: 'Preview size' }))
     save.focus(); fireEvent.keyDown(save, { key: 'Escape' })

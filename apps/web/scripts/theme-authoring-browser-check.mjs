@@ -10,10 +10,12 @@ import { createServer } from 'vite'
 import { installAccountBrowserFixture } from './account-browser-fixture.mjs'
 import { canonicalJson, COMPONENTS, SHARED_THEME_COMPONENTS, parseLevelV2 } from '../../../packages/contracts/dist/index.js'
 import { waitForPlayableRuntime } from './issue50-browser-utils.mjs'
+import { runPreviewScenarios } from './theme-preview-browser-checks.mjs'
 
 const root = fileURLToPath(new URL('../../..', import.meta.url))
 const webRoot = fileURLToPath(new URL('..', import.meta.url))
-const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, 'docs/evidence/2026-10-03-theme-editor')
+const previewsOnly = process.env.THEME_AUTHORING_PREVIEWS_ONLY === '1'
+const evidence = process.env.THEME_AUTHORING_EVIDENCE_DIRECTORY ?? join(root, previewsOnly ? 'docs/evidence/2026-10-04-web-authoring-usability/previews' : 'docs/evidence/2026-10-03-theme-editor')
 const resultsPath = join(evidence, 'browser-results.json')
 const apiOrigin = 'http://127.0.0.1:39997'
 const templatePath = join(root, 'docs/evidence/2026-09-08-editor/authored-map.v2.json')
@@ -21,12 +23,23 @@ const mutableMovingKinds = ['railPlatform', 'pressureLift', 'ferryPlatform', 'ti
 const sourcePaths = [
   'apps/web/scripts/theme-authoring-browser-check.mjs',
   'apps/web/scripts/account-browser-fixture.mjs',
+  'apps/web/scripts/theme-preview-browser-checks.mjs',
+  'apps/web/scripts/preview-browser-fixture.mjs',
   'apps/web/src/editor/Workshop.tsx',
   'apps/web/src/editor/authoring-policy.ts',
   'apps/web/src/editor/core/editor-model.ts',
   'apps/web/src/editor/view/browser-draft.ts',
   'apps/web/src/editor/view/ThemeChangeDialog.tsx',
   'apps/web/src/editor/view/ThemeFields.tsx',
+  'apps/web/src/editor/view/MapThumbnail.tsx',
+  'apps/web/src/editor/view/static-map-preview.ts',
+  'apps/web/src/editor/view/static-alpine-preview.ts',
+  'apps/web/src/editor/view/map-preview.css',
+  'apps/web/src/editor/palette-usability.css',
+  'apps/web/src/projects/ProjectLibrary.tsx',
+  'apps/web/src/projects/StageCard.tsx',
+  'apps/web/src/projects/saved-preview-cache.ts',
+  'apps/web/src/projects/library-previews.css',
   'apps/web/src/editor/view/MapCanvas.tsx',
   'apps/web/src/editor/view/paper-renderer.ts',
   'apps/web/src/editor/view/material-icons.tsx',
@@ -91,18 +104,20 @@ const report = {
   sourceState: 'Vite served the current working tree at runtime; sourceCommit identifies HEAD and does not include any uncommitted editor/art changes.',
   boundary: {
     app: 'Actual Vite-served Web source, actual browser editor, and actual canvas rendering.',
-    accountTransport: 'account-browser-fixture.mjs intercepts a fictional verified author and in-memory draft API. No local API listener, account, database, mail, publication, or deployment is used.',
+    accountTransport: 'account-browser-fixture.mjs and preview-browser-fixture.mjs intercept fictional verified authors and in-memory draft APIs. No local API listener, account, database, mail, publication, or deployment is used.',
     externalTraffic: 'Only the ephemeral loopback Vite origin and intercepted fixture API origin are allowed. Other network requests are recorded and blocked.',
     nativeAcceptance: 'This records Chromium/WebKit browser evidence only; it does not claim compiled native Mobile, QR/PIN service acceptance, physical-device behavior, or deployment.',
     alpineArtwork: 'Module draws are observed from real 2050-pixel source images loaded by the editor; canvas calls are observed without changing arguments, results, or application state.',
-    oldImport: 'Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
-    mutableImport: 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.'
+    oldImport: previewsOnly ? 'Not exercised in previews-only mode; compatibility inputs are retained for the regular theme harness.' : 'Two synthetic valid V2 compatibility files are derived from the unchanged checked-in authored-map fixture and imported through the actual file input. Each covers all four v1 moving kinds, legacy v1 wind, a signal link, and nonempty decoration layers. Their exact source and DOM-exported history states are archived.',
+    mutableImport: previewsOnly ? 'Not exercised in previews-only mode.' : 'Import first preserves the original V2 document, then applies one undoable Working Draft edit: only railPlatform, pressureLift, ferryPlatform, and tiltElevator v1 become v2 with activation:null. Undo must restore the exact raw import; Redo must restore the exact editable copy. This browser fixture makes no assertion about real API Saved Versions or snapshot persistence.',
+    savedPreviews: 'Owner-bound summaries and GETs use separate fictional transport data. Failures and newer revisions are injected only at the fixture HTTP boundary; no browser recovery or application state is altered.',
   },
   requestedBrowsers: ['chromium', 'webkit'],
   expectedScenes,
   expectedPaletteCounts,
   selectedScenes: selectedScenes.map(scene => scene.id),
-  includesLegacyScenarios: !sharedOnly,
+  includesLegacyScenarios: !sharedOnly && !previewsOnly,
+  includesPreviewScenarios: previewsOnly || !sharedOnly,
   results: [],
 }
 
@@ -232,6 +247,11 @@ async function waitForLibrary(page) {
     const button = document.querySelector('.new-stage button[type="submit"]')
     return !!button && !button.disabled
   })
+}
+
+async function expandThemeSettings(page) {
+  const toggle = page.getByRole('button', { name: /^Theme and scene/ })
+  if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click()
 }
 
 async function createStage(page, scene, title) {
@@ -581,6 +601,7 @@ async function runPaperConversion(browserName, browser, importPath, imported) {
     const { page } = session
     await createStage(page, { id: '', pack: 'paper-theatre-v1' }, 'Theme conversion base')
     const editable = await importAndVerifyHistory(page, browserName, result, importPath, imported)
+    await expandThemeSettings(page)
     await page.getByLabel('Theme', { exact: true }).selectOption('alpine-gouache-v1')
     const firstDialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await firstDialog.waitFor()
@@ -653,6 +674,7 @@ async function runLegacyAdoption(browserName, browser, legacyPath, legacyDocumen
     assert.equal(before.dimensions.height, 18)
     assert.equal(before.alpineBackground, undefined, 'The old document does not adopt background metadata on import.')
     result.imported = { dimensions: before.dimensions, themeId: before.themeId, alpineBackground: null, entityKinds: before.entities.map(entity => entity.kind) }
+    await expandThemeSettings(page)
     await page.getByRole('button', { name: 'Adopt extending mountain background', exact: true }).click()
     const dialog = page.getByRole('dialog', { name: 'Change theme?', exact: true })
     await dialog.waitFor()
@@ -758,6 +780,8 @@ async function runSharedMechanisms(browserName, browser, scene, fixturePath, fix
       await page.getByRole('button', { name: /^Select/ }).click()
       await clickMapCell(page, entity.x, entity.y)
       await page.locator('.inspector-title').getByRole('heading', { name: COMPONENTS[entity.kind].label, exact: true }).waitFor()
+      const advanced = page.locator('details.inspector-advanced')
+      if (!(await advanced.evaluate(panel => panel.open))) await advanced.locator(':scope > summary').click()
     }
     for (const [index, kind] of SHARED_THEME_COMPONENTS.entries()) {
       const label = COMPONENTS[kind].label, [x, y] = positions[index]
@@ -835,7 +859,8 @@ async function runSharedMechanisms(browserName, browser, scene, fixturePath, fix
     await frames(page, 4)
     result.screenshots.push(await screenshot(page, browserName + '-shared-' + scene.id + '-playable-editor.png'))
     await installSharedRuntimeObserver(page)
-    await page.getByRole('button', { name: 'Play here', exact: true }).click()
+    await page.getByText('Play', { selector: 'summary', exact: true }).click()
+    await page.getByRole('button', { name: 'On this computer', exact: true }).click()
     await waitForPlayableRuntime(page)
     const dialog = page.locator('dialog.desktop-playtest-dialog[open]')
     const resume = dialog.getByRole('button', { name: 'Resume', exact: true })
@@ -885,6 +910,11 @@ async function runBrowser(browserName, browserType, importPath, imported, legacy
   let browser
   try {
     browser = await browserType.launch({ headless: true })
+    if (previewsOnly || !sharedOnly) await runPreviewScenarios({ browserName, browser, origin, apiOrigin, scenes, source: sharedFixtures[0].document, evidence, root, onResult: async result => {
+      report.results.push(result); await saveReport()
+      console.log(browserName + ' ' + result.scenario + ': ' + result.status + (result.error ? ' · ' + result.error : ''))
+    } })
+    if (previewsOnly) return
     const paletteCounts = {}, visualSamples = {}
     if (!sharedOnly) for (const scene of selectedScenes) await runScene(browserName, browser, scene, paletteCounts, visualSamples)
     report.browsers ??= {}

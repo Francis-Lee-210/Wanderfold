@@ -13,6 +13,7 @@ import { contains, gridLine, gridRectangle, rectangleCells } from '../core/grid'
 import { fitViewport, gridPoint, zoomViewport, OVERVIEW_ZOOM } from './viewport'
 import type { SurfaceSize, Viewport } from './viewport'
 import { renderPaperMap } from './paper-renderer'
+import type { ConnectionOverlay } from './paper-renderer'
 import { BoundaryHandles } from './BoundaryHandles'
 import { EntityHandles } from './EntityHandles'
 import { loadGouachePack } from '../../art/gouache-pack'
@@ -40,8 +41,9 @@ interface Props {
   boundaryEditing?: boolean; onResizeTarget?: (target: ResizeTarget) => void; onCancelResize?: () => void; onApplyResize?: () => void; resizeError?: string
   paletteDrag: PaletteDrag | null; onPaletteDragChange: (drag: PaletteDrag | null) => void; onPaletteDragEnd: (consumed: boolean) => void
   onRegion: (region: GridRect | null) => void; onActivationPlaced: () => void; report: (message: string) => void; run: (action: () => unknown) => void
+  connection?: ConnectionOverlay | null; onConnectionTarget?: (id: string) => void
 }
-export function MapCanvas({ model, snapshot, tool, brush, component, placementSize, readPlacementSize, clipboard, region, layers, resizePreview, boundaryEditing, onResizeTarget, onCancelResize, onApplyResize, resizeError, paletteDrag, onPaletteDragChange, onPaletteDragEnd, onRegion, onActivationPlaced, report, run }: Props) {
+export function MapCanvas({ model, snapshot, tool, brush, component, placementSize, readPlacementSize, clipboard, region, layers, resizePreview, boundaryEditing, onResizeTarget, onCancelResize, onApplyResize, resizeError, paletteDrag, onPaletteDragChange, onPaletteDragEnd, onRegion, onActivationPlaced, report, run, connection, onConnectionTarget }: Props) {
   const host = useRef<HTMLDivElement>(null); const canvas = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState<SurfaceSize>({ width: 800, height: 600 })
   const [manualView, setManualView] = useState<Viewport | null>(null)
@@ -85,7 +87,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
   }, [paletteLocal, view])
   const dragPoint = paletteDrag?.active && dragLocal ? gridPoint(dragLocal, view) : null
   const dragPreview = dragPoint && paletteDrag ? model.previewPlacement(paletteDrag.kind, dragPoint, paletteDrag.size) : null
-  const clickPreview = !paletteDrag && tool === 'place' && hover ? model.previewPlacement(component, hover, placementSize) : null
+  const clickPreview = !connection && !paletteDrag && tool === 'place' && hover ? model.previewPlacement(component, hover, placementSize) : null
   const movePreview = gesture?.moveIds.length ? model.previewMove(gesture.moveIds, gesture.last.x - gesture.start.x, gesture.last.y - gesture.start.y) : null
   const footprint = dragPreview?.entity ? ` ${footprintDescription(dragPreview.entity)}` : ''
   useEffect(() => {
@@ -145,7 +147,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
     if (gesture?.tool === 'rectangle') points = rectangleCells(gridRectangle(gesture.start, gesture.last))
     const activation = snapshot.selectedIds.length === 1 ? snapshot.document.entities.find(item => item.id === snapshot.selectedIds[0])?.activation : null
     renderPaperMap(ctx, size, view, snapshot.document, { ...layers, selectedIds: snapshot.selectedIds, hover: paletteDrag ? null : hover, region: selected,
-      points, placement: dragPreview?.entity ? { entity: dragPreview.entity, valid: dragPreview.valid } : clickPreview?.entity ? { entity: clickPreview.entity, valid: clickPreview.valid } : null,
+      points, connection, placement: dragPreview?.entity ? { entity: dragPreview.entity, valid: dragPreview.valid } : clickPreview?.entity ? { entity: clickPreview.entity, valid: clickPreview.valid } : null,
       activationPlacement: tool === 'activation' && hover && activation ? { ...activation, ...hover } : null,
       move: geometryPreview?.entity && selectedEntity ? { ids: [selectedEntity.id], dx: 0, dy: 0, entities: [geometryPreview.entity], valid: geometryPreview.valid } : gesture?.moveIds.length && movePreview ? { ids: gesture.moveIds, dx: gesture.last.x - gesture.start.x, dy: gesture.last.y - gesture.start.y, entities: movePreview.valid ? movePreview.entities : undefined, valid: movePreview.valid } : undefined })
     if (dragPoint && dragPreview && !dragPreview.valid && !dragPreview.entity) {
@@ -182,7 +184,7 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
       }
       ctx.restore()
     }
-  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview, movePreview, artRevision, geometryPreview, selectedEntity])
+  }, [size, view, snapshot, layers, hover, gesture, region, tool, component, resizePreview, paletteDrag, dragPoint, dragPreview, clickPreview, movePreview, artRevision, geometryPreview, selectedEntity, connection])
   useEffect(() => {
     const node = canvas.current
     if (!node) return
@@ -209,6 +211,12 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
     if (active.current || geometryActive.current || (event.button !== 0 && event.button !== 1)) return
     event.preventDefault(); event.currentTarget.focus()
     const screen = local(event); const point = gridPoint(screen, view); const action = event.button === 1 ? 'pan' : tool
+    if (connection && event.button === 0) {
+      const hit = inMap(point) ? model.entitiesAt(point).find(item => connection.targetIds.includes(item.id)) : undefined
+      if (hit) onConnectionTarget?.(hit.id)
+      else report('Choose a highlighted destination, or use the destination selector in Details.')
+      return
+    }
     if (boundaryEditing && action !== 'pan') return
     if (action !== 'pan' && !inMap(point)) return
     if (action === 'fill') { run(() => model.fill(point, brush)); return }
@@ -272,8 +280,9 @@ export function MapCanvas({ model, snapshot, tool, brush, component, placementSi
     <canvas ref={canvas} tabIndex={0} aria-label="Level map canvas" className={`map-canvas tool-${tool}`} style={{ width: size.width, height: size.height }}
       onPointerDown={down} onPointerMove={move} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)} onPointerLeave={() => { if (!active.current) setHover(null) }} />
     {boundaryEditing && onResizeTarget && onCancelResize && <BoundaryHandles target={resizePreview ?? { originX: 0, originY: 0, ...snapshot.document.dimensions }} view={view} hasPreview={!!resizePreview} revision={snapshot.revision} onTarget={onResizeTarget} onCancel={onCancelResize} onApply={onApplyResize} onActive={freezeGeometryView} fixedWidth={!!snapshot.document.alpineBackground} />}
-    {!boundaryEditing && !paletteDrag && !gesture && tool === 'select' && selectedEntity && <EntityHandles key={selectedEntity.id} entity={selectedEntity} revision={snapshot.revision} view={view} model={model} onPreview={setGeometryPreview} onActive={freezeGeometryView} report={report} />}
+    {!connection && !boundaryEditing && !paletteDrag && !gesture && tool === 'select' && selectedEntity && <EntityHandles key={selectedEntity.id} entity={selectedEntity} revision={snapshot.revision} view={view} model={model} onPreview={setGeometryPreview} onActive={freezeGeometryView} report={report} />}
     <div className="canvas-caption"><span>THE STAGE</span><span>{snapshot.document.dimensions.width} × {snapshot.document.dimensions.height} tiles · 32 px</span></div>
+    {connection && <div className="connection-canvas-caption" role="status">{connection.valid === false ? 'Connection blocked · review the reason in Details.' : connection.targetId ? 'Destination selected · confirm the connection in Details.' : 'Choose a dashed destination on the map or in Details. Escape cancels.'}</div>}
     {boundaryEditing && <div className="resize-canvas-actions" aria-label="Map resize preview"><span>{resizePreview ? `${resizePreview.width} × ${resizePreview.height} tiles${resizePreview.blockerCount ? ` · ${resizePreview.blockerCount} blocked` : ''}` : 'Drag an edge or corner to change map size'}</span><button className="primary-button" disabled={!resizePreview || (!!resizePreview.blockerCount && (resizePreview.sourceRevision === undefined || resizePreview.sourceRevision === snapshot.revision))} onClick={onApplyResize}>Apply</button><button onClick={onCancelResize}>Cancel</button>{resizeError && <span role="alert">{resizeError}</span>}{!!resizePreview?.blockers.length && <span role="alert">{resizePreview.blockers[0].label} at ({resizePreview.blockers[0].location.x}, {resizePreview.blockers[0].location.y}): {resizePreview.blockers[0].reason}</span>}</div>}
     {geometryPreview && <div className={`geometry-canvas-caption${geometryPreview.valid ? '' : ' is-invalid'}`} role="status">{geometryPreview.valid ? `${COMPONENTS[geometryPreview.entity.kind].label}: ${geometryPreview.entity.width} × ${geometryPreview.entity.height} · release or Enter to apply` : `Cannot adjust: ${geometryPreview.reason}`}</div>}
     {paletteDrag?.active && <div className={`palette-drag-caption${dragPreview && !dragPreview.valid ? ' is-invalid' : ''}`} role="status" aria-live="polite">{dragPoint ? dragPreview?.valid ? `Drop to place ${COMPONENTS[paletteDrag.kind].label} at ${dragPreview.entity.x}, ${dragPreview.entity.y}.${footprint}` : `Cannot place ${COMPONENTS[paletteDrag.kind].label} here: ${dragPreview?.reason ?? 'Invalid location.'}` : 'Move over the map to place this component.'}</div>}
