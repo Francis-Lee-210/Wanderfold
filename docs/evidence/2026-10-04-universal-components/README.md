@@ -8,6 +8,8 @@ mechanisms and Web usability work through cherry-picks `5a29a88`, `67f2538`,
 scene-entry fixes were retained when integrating those commits.
 The final implementation and artwork are committed as `a685401`.
 Remote `main` was rechecked during final validation and remained `44d3d2c`.
+Before PR submission, the later `main` commit `9fc4672` was merged without
+conflicts as `4b6a1ce`; the submission refresh below records the repeated checks.
 
 The original `6849` checkout, its untracked product-audit materials, the existing
 5173/5198 previews, unsaved user drafts and app database were preserved. All new
@@ -106,6 +108,33 @@ Glowworm bytes retain their `main` identity.
 | Full Flutter | `SWAYBOUND_FLUTTER_SDK='<repository Flutter SDK>' bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded` | 1289 passed, 4 skipped, 0 failures. [Log](checks/mobile-test-final.log) |
 | Chromium and WebKit | `bash scripts/node-tool.sh node apps/web/scripts/universal-components-browser-check.mjs` | 18/18 cases, 162 component flows, 36 signed slide observations, 72 flame phases, 8 compass and 8 elevator probes; 160 final screenshots, zero errors/layout warnings and 87 unchanged inputs. [Receipt](browser/README.md) |
 | Actual HTTP chain | Universal-scene invocation below | 9 scenes, 209 requests, 3 fictional accounts, all passed; per-scene disposable sessions revoked and own data cleaned up. [Final JSON](checks/http-chain-final-results.json), [log](checks/http-chain-retry.log) |
+
+### PR submission refresh
+
+Remote `main` advanced to `9fc46724aaf5ecf353a83d7fc0ff6de0ecf3d949`
+(Community draft recovery and report evidence, PR #134). Merge `4b6a1ce`
+retains it in this feature branch; only Web README/package changes needed
+automatic merging, and no conflict resolution or remote history rewrite occurred.
+
+The complete repository check was repeated successfully against the combined
+source: **Web 96 files / 1258 tests, API 13 files / 55 tests, Contracts 81 tests**,
+plus local services, deterministic art/audio, lint, typecheck and production
+builds. The dedicated-database integration suite then passed **10 files / 113
+tests**, including the newly merged Community cases and evidence migration.
+
+Both runs used the same guarded `checks/db-runner.mjs` with the private local env
+file. The exact command forms are the full-check row above and the portable API
+integration command below. Their fresh logs are
+[repository check](checks/pr-main-check.log) and
+[API integration](checks/pr-main-api-integration.log).
+
+All **87 browser source/runtime input hashes** still match the final browser
+matrix after rebuilding. This main update changes no Mobile, mechanism runtime,
+Workshop renderer or theme artwork files; existing Flutter/runtime/browser
+results retain their recorded boundary rather than being presented as new runs.
+The [submission comparison](checks/pr-main-refresh.json) records the combined
+source identity, successful exit codes and matching input hashes. Hosted CI and
+independent teammate review remain separate from these local checks.
 
 The additive fixture
 [`theme-universal-components.json`](../../../packages/contracts/fixtures/v2/theme-universal-components.json)
