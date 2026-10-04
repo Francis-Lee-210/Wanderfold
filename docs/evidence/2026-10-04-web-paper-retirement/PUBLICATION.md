@@ -142,3 +142,28 @@ remain pending at delivery; this local record does not claim them passed.
 Earlier remote main CI on `8a20550` passed, including Mobile **1,297 passed,
 four skipped**; this supersedes the earlier local native failure as the remote
 result, without relabelling those historical local logs.
+
+## Community recovery fixture follow-up
+
+[Run 37194394336](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/37194394336/job/111413116735)
+on `b4d6661` passed the real-account Community journey, then failed two recovery
+scenarios in each browser. The separate recovery harness still created 21 Paper
+maps: the Web guard hid the review form and filtered every map choice.
+
+Its documents now pass through the existing retained-fixture adapter before
+snapshot metadata and hashes are created. All original recovery, account,
+revision, pagination, fixed-version and narrow-layout assertions remain. The
+last paginated option is selected with the combobox's normal End/Enter keys,
+avoiding Chromium's pointer auto-scroll closing the long floating popup.
+
+Only the affected browser scenarios and this script's syntax/lint were checked:
+
+- `COMMUNITY_RECOVERY_SCENARIO_FILTER='review recovery|map 21' COMMUNITY_RECOVERY_EVIDENCE_DIR=docs/evidence/2026-10-04-web-paper-retirement/checks/community-recovery bash scripts/node-tool.sh node apps/web/scripts/community-recovery-browser-check.mjs`: both review cases passed; WebKit pagination passed; Chromium exposed the popup auto-scroll issue.
+- After the keyboard adjustment, the same command with `COMMUNITY_RECOVERY_SCENARIO_FILTER='map 21'` passed pagination in both browsers. Final affected coverage is **4/4**, without repeating the passed review cases.
+- `bash scripts/node-tool.sh node --check apps/web/scripts/community-recovery-browser-check.mjs` and scoped recommended ESLint passed. Lint initially identified an existing unused destructured document; the list now explicitly projects the same `id`, `author`, and `version` metadata.
+- `git diff --check` passed. Application, API, Mobile and shared contracts were not changed; their tests and builds were not repeated.
+
+The optional local scenario filter is reported in the output and fails if it
+matches no checks. CI leaves it unset and still executes all recovery scenarios.
+Local screenshots and intermediate logs remain diagnostic artifacts; no new
+product UI or full-suite pass is claimed by this follow-up.
