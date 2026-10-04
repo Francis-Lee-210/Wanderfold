@@ -1,10 +1,11 @@
 # Workshop controls on current Main
 
 Date: 4 October 2026 (Pacific/Auckland). Main target:
-`551ba9778dfb352d28863c204bc8d4cd6399f3e5` (mail templates, PR #139).
+`1bd0071be54d57c771dd854560b4ee4c3cc9950e` (universal ferry/reach presentation, PR #141).
 The final full repository check and both fresh browser matrices ran on the
-implementation checkpoint `fb6b58964295189e985779335ce1fd485066fe35`, after
-integrating Main's paper presentation (PR #136) and mail templates (PR #139).
+implementation checkpoint `f11320d597d9e547374b7c0873ad7641c93ce29a`, after
+integrating Main's paper presentation (PR #136), mail templates (PR #139) and
+universal ferry/reach presentation (PR #141).
 All 22 recorded UI/browser source hashes match the final implementation.
 
 The desktop player fits the viewport while Sensor controls scrolls separately.
@@ -28,26 +29,28 @@ All commands ran from the repository root with its pinned Node/Flutter wrappers.
 
 | Command | Result |
 | --- | --- |
-| `VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check` | Final run exit 0: 7 local-services checks, 1272 Web tests in 100 files, 62 API tests in 14 files and 81 contract tests. Resource/audio checks, lint, type checking and all builds passed with existing test timeouts. |
+| `VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check` | Final run exit 0: 7 local-services checks, 1310 Web tests in 101 files, 75 API tests in 15 files and 84 contract tests. Resource/audio checks, lint, type checking and all builds passed with existing test timeouts. |
 | `VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx` | Exit 0: all 67 tests in three files passed with default timeouts after the initial loaded-host run described below. |
-| `SENSOR_BROWSER_PORT=5293 SENSOR_EVIDENCE_DIRECTORY=/private/tmp/sensor-controls-focus-main-check bash scripts/node-tool.sh node apps/web/scripts/sensor-controls-browser-check.mjs` | Exit 0: eight input journeys and ten layout cases against the compiled Dart player. |
-| `THEME_PANEL_EVIDENCE_DIRECTORY=/private/tmp/theme-panel-focus-main-check bash scripts/node-tool.sh node apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0: six desktop layout/interaction cases and two narrow-screen guidance cases. |
+| `SENSOR_BROWSER_PORT=5293 SENSOR_EVIDENCE_DIRECTORY=/private/tmp/sensor-controls-transport-main-check bash scripts/node-tool.sh node apps/web/scripts/sensor-controls-browser-check.mjs` | Exit 0: eight input journeys and ten layout cases against the compiled Dart player. |
+| `THEME_PANEL_EVIDENCE_DIRECTORY=/private/tmp/theme-panel-transport-main-check bash scripts/node-tool.sh node apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0: six desktop layout/interaction cases and two narrow-screen guidance cases. |
 | `bash scripts/node-tool.sh node --check apps/web/scripts/theme-panel-browser-check.mjs` | Exit 0 on the final checker. |
 | `bash scripts/node-tool.sh npm exec --workspace @journalocracy/web -- eslint scripts/theme-panel-browser-check.mjs` | Exit 0 on the final checker, including Main's PaperSelect fixture adaptation. |
 | `git diff --check` | Passed. |
 
-The initial final-check attempt ended with six 5000ms Web test timeouts across
+On the earlier `551ba977` integration checkpoint, an initial check attempt ended
+with six 5000ms Web test timeouts across
 the three files above while the observed host load average was 108.62; the other
 1266 Web tests, all API tests and contracts passed. The affected 67 tests then
 passed separately with default timeouts, and the full repository command was
-rerun successfully. No test assertions, timeouts or project configuration changed.
+rerun successfully. The later `1bd0071` integration full check also passed with
+default timeouts. No test assertions, timeouts or project configuration changed.
 The [initial run](./root-check-load-timeouts.txt) and
 [focused retry](./editor-tests-retry.txt) retain the results.
 
 The earlier mail-Main API-only supplement also passed lint, type checking,
 62 tests in 14 files and the build. Its [check output](./api-main-check.txt) and
 [build output](./api-main-build.txt) are retained; the final full check now
-includes that same API suite.
+includes its expanded 75-test API suite.
 
 [Final full repository check log](./root-check.txt),
 [Sensor journey results](./sensor-controls-results.json),
@@ -58,10 +61,15 @@ implementation and actual compiled runtime. All recorded source hashes match
 the final files; Theme hashes also match before and after its run. Both browser
 runs followed the successful full check and build with production sources frozen.
 All 24 screenshots referenced recursively by the passed reports are archived.
+The additional [Main inputs before](./upstream-inputs-before.json) and
+[after](./upstream-inputs-after.json) snapshots match exactly: 12 capability/render
+sources, three compiled contracts/runtime files and seven Web art manifests or
+ferry atlases. They bind the UI runs to the latest Main rendering inputs.
 Archived console logs omit trailing whitespace only.
 
 [Independent Standards and Spec review](./code-review.md) found no actionable
-issues on the fixed Main-to-evidence range. It does not replace teammate approval.
+source issues on the latest Main integration. The final fresh evidence review
+is recorded separately; Codex review does not replace teammate approval.
 
 ## Browser coverage and boundaries
 
@@ -71,6 +79,14 @@ isolated loopback previews, fictional verified-owner account/draft transports
 and actual application components. The Sensor suite uses the real compiled
 Dart bridge. Physical phone sensors, production deployment and external account
 or database services were not exercised.
+
+The dedicated Sensor fixtures are Paper Theatre version 1. These UI regressions
+do not establish every theme's Ferry V2 or reach-art acceptance. That upstream
+scope is documented in the [ferry/reach verification](../../2026-10-04-universal-transports-reach-art/README.md).
+An independent read-only audit matched that record's 21 Flutter source hashes
+and eight art hashes to the current bytes; the native captures are reused,
+not newly performed by this UI integration. No mobile source change is introduced
+relative to the current Main baseline.
 
 Sensor cases cover 1280×720, 1024×768, 900×600, 1024×576 and 390×844. The
 1024×576 case emulates available space at 125% zoom; native browser zoom was not

@@ -1,5 +1,11 @@
 # Workshop controls review
 
+The fixed-range review below is the earlier `551ba977` integration record.
+Latest Main `1bd0071` was subsequently merged without conflicts. Its source
+review found no actionable issues; the fresh reports and extended input hashes
+are in the [current evidence record](./README.md). Final latest-Main evidence
+review supersedes this historical range.
+
 Baseline: `551ba9778dfb352d28863c204bc8d4cd6399f3e5`.
 Reviewed head: `d1ae61ea1f3ab3914662cf527160d8b0e41beae7`.
 Verified implementation checkpoint: `fb6b58964295189e985779335ce1fd485066fe35`.

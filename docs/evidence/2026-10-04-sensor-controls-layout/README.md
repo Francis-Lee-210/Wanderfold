@@ -3,7 +3,7 @@
 Date: 2026-10-04 (Pacific/Auckland).
 
 The combined Sensor controls and Theme/Scene changes are integrated with Main
-`551ba9778dfb352d28863c204bc8d4cd6399f3e5`. See the
+`1bd0071be54d57c771dd854560b4ee4c3cc9950e`. See the
 [current integration evidence](./main-integration/README.md) for source hashes,
 browser acceptance, responsive screenshots and check results for that base.
 

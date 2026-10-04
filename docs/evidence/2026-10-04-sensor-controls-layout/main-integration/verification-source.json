@@ -1,20 +1,20 @@
 {
-  "mainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
-  "productionIntegrationCommit": "fb6b58964295189e985779335ce1fd485066fe35",
+  "mainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+  "productionIntegrationCommit": "f11320d597d9e547374b7c0873ad7641c93ce29a",
   "identity": "Both fresh browser suites served the clean implementation checkpoint. Every source hash below matches the final files; Theme hashes also match before and after its run. Later evidence-only commits retain these source bytes.",
   "browserVersions": {
     "chromium": "153.0.8010.12",
     "webkit": "26.6"
   },
   "sensorRun": {
-    "startedAt": "2026-10-04T08:29:49.889Z",
-    "finishedAt": "2026-10-04T08:30:53.010Z",
+    "startedAt": "2026-10-04T08:52:55.976Z",
+    "finishedAt": "2026-10-04T08:54:22.835Z",
     "journeys": 8,
     "layouts": 10
   },
   "themeRun": {
-    "startedAt": "2026-10-04T08:29:56.367Z",
-    "completedAt": "2026-10-04T08:30:11.947Z",
+    "startedAt": "2026-10-04T08:52:56.413Z",
+    "completedAt": "2026-10-04T08:53:20.156Z",
     "desktopCases": 6,
     "narrowCases": 2
   },
@@ -46,7 +46,7 @@
     "apps/web/src/ui/paper-integration.css": "573866c0f20aa12ed850f3308cf923e6de240f74a7b1327d0752700740bce41d",
     "apps/web/src/ui/paper-select.css": "0c6033ddf6d4552f7dd8a527d9d40cbc8e0794bc9da5c633010eed9e3c6b3c53"
   },
-  "uiVerificationMainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+  "uiVerificationMainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
   "screenshotFiles": [
     "chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
     "chromium-tilt-layout-scroll-1024x768.png",
@@ -78,12 +78,14 @@
       "command": "VITEST_MAX_WORKERS=2 bash scripts/node-tool.sh npm run check",
       "exitCode": 0,
       "localServices": 7,
-      "webTests": 1272,
-      "apiTests": 62,
-      "contractTests": 81,
+      "webTests": 1310,
+      "apiTests": 75,
+      "contractTests": 84,
       "timeoutOverride": false
     },
     "initialFullCheck": {
+      "mainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+      "implementationCheckpoint": "fb6b58964295189e985779335ce1fd485066fe35",
       "exitCode": 1,
       "webPassed": 1266,
       "webTimedOut": 6,
@@ -91,6 +93,8 @@
       "log": "root-check-load-timeouts.txt"
     },
     "targetedRetry": {
+      "mainBase": "551ba9778dfb352d28863c204bc8d4cd6399f3e5",
+      "implementationCheckpoint": "fb6b58964295189e985779335ce1fd485066fe35",
       "command": "VITEST_MAX_WORKERS=1 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx",
       "exitCode": 0,
       "testsPassed": 67,
@@ -98,5 +102,16 @@
       "timeoutOverride": false,
       "log": "editor-tests-retry.txt"
     }
+  },
+  "upstreamIntegration": {
+    "mainBase": "1bd0071be54d57c771dd854560b4ee4c3cc9950e",
+    "implementationCheckpoint": "f11320d597d9e547374b7c0873ad7641c93ce29a",
+    "before": "upstream-inputs-before.json",
+    "after": "upstream-inputs-after.json",
+    "identicalBeforeAfter": true,
+    "sourceFiles": 12,
+    "compiledFiles": 3,
+    "artFiles": 7,
+    "boundary": "Main ferry/reach painters and capability inputs were audited and held stable. The UI browser fixtures do not establish all-theme ferry V2 or physical-phone acceptance."
   }
 }

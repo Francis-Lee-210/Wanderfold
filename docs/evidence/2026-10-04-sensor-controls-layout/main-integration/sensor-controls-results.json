@@ -1,8 +1,8 @@
 {
   "suite": "734-w08-sensor-controls",
   "status": "passed",
-  "startedAt": "2026-10-04T08:29:49.889Z",
-  "finishedAt": "2026-10-04T08:30:53.010Z",
+  "startedAt": "2026-10-04T08:52:55.976Z",
+  "finishedAt": "2026-10-04T08:54:22.835Z",
   "sourceState": "Working-tree content; source hashes identify the executed implementation.",
   "sourceSha256": {
     "apps/web/scripts/sensor-controls-browser-check.mjs": "cbb6f3de859cbb9fdf2a570328549cb6a4ca107903a0683d1cc791ce8b931001",
@@ -30,7 +30,7 @@
       "browser": "chromium",
       "fixture": "compass",
       "rooms": 1,
-      "runtimeCommands": 297,
+      "runtimeCommands": 416,
       "milestones": [
         "before-paper-focus-option",
         "player-open",
@@ -47,7 +47,7 @@
       "browser": "chromium",
       "fixture": "tilt",
       "rooms": 2,
-      "runtimeCommands": 748,
+      "runtimeCommands": 899,
       "milestones": [
         "before-paper-focus-option",
         "player-open",
@@ -585,7 +585,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/chromium-tilt-layout-scroll-1280x720.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-1280x720.png",
           "passed": true
         },
         {
@@ -1100,7 +1100,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/chromium-tilt-layout-scroll-1024x768.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-1024x768.png",
           "passed": true
         },
         {
@@ -1615,7 +1615,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/chromium-tilt-layout-scroll-900x600.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-900x600.png",
           "passed": true
         },
         {
@@ -2131,7 +2131,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-1024x576-layout-125-percent.png",
           "passed": true
         },
         {
@@ -2646,7 +2646,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/chromium-tilt-layout-scroll-390x844-stacked.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/chromium-tilt-layout-scroll-390x844-stacked.png",
           "passed": true
         }
       ],
@@ -2656,7 +2656,7 @@
       "browser": "chromium",
       "fixture": "pulse",
       "rooms": 1,
-      "runtimeCommands": 110,
+      "runtimeCommands": 131,
       "milestones": [
         "before-paper-focus-option",
         "player-open",
@@ -2670,7 +2670,7 @@
       "browser": "chromium",
       "fixture": "transport",
       "rooms": 1,
-      "runtimeCommands": 151,
+      "runtimeCommands": 153,
       "milestones": [
         "player-open",
         "actual-transport-waiting-for-neutral",
@@ -2686,7 +2686,7 @@
       "browser": "webkit",
       "fixture": "compass",
       "rooms": 1,
-      "runtimeCommands": 337,
+      "runtimeCommands": 346,
       "milestones": [
         "before-paper-focus-option",
         "player-open",
@@ -2703,7 +2703,7 @@
       "browser": "webkit",
       "fixture": "tilt",
       "rooms": 2,
-      "runtimeCommands": 668,
+      "runtimeCommands": 792,
       "milestones": [
         "before-paper-focus-option",
         "player-open",
@@ -3241,7 +3241,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/webkit-tilt-layout-scroll-1280x720.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-1280x720.png",
           "passed": true
         },
         {
@@ -3756,7 +3756,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/webkit-tilt-layout-scroll-1024x768.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-1024x768.png",
           "passed": true
         },
         {
@@ -4271,7 +4271,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/webkit-tilt-layout-scroll-900x600.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-900x600.png",
           "passed": true
         },
         {
@@ -4787,7 +4787,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/webkit-tilt-layout-scroll-1024x576-layout-125-percent.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-1024x576-layout-125-percent.png",
           "passed": true
         },
         {
@@ -5302,7 +5302,7 @@
               "panelY": 0
             }
           },
-          "screenshot": "/private/tmp/sensor-controls-focus-main-check/webkit-tilt-layout-scroll-390x844-stacked.png",
+          "screenshot": "/private/tmp/sensor-controls-transport-main-check/webkit-tilt-layout-scroll-390x844-stacked.png",
           "passed": true
         }
       ],
@@ -5312,7 +5312,7 @@
       "browser": "webkit",
       "fixture": "pulse",
       "rooms": 1,
-      "runtimeCommands": 108,
+      "runtimeCommands": 136,
       "milestones": [
         "before-paper-focus-option",
         "player-open",
@@ -5326,7 +5326,7 @@
       "browser": "webkit",
       "fixture": "transport",
       "rooms": 1,
-      "runtimeCommands": 172,
+      "runtimeCommands": 168,
       "milestones": [
         "player-open",
         "actual-transport-waiting-for-neutral",
