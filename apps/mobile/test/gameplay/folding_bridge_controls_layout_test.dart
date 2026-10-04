@@ -218,8 +218,10 @@ void main() {
         final hintText = tester.widget<Text>(
           find.descendant(of: hint, matching: find.byType(Text)),
         );
-        expect(hintText.maxLines, isNull);
-        expect(hintText.overflow, isNot(TextOverflow.ellipsis));
+        expect(hintText.maxLines, 2);
+        expect(hintText.overflow, TextOverflow.ellipsis);
+        expect(hintText.semanticsLabel, hintText.data);
+        expect(find.byTooltip(hintText.data!), findsOneWidget);
         expect(find.byType(EquivalentControls), findsNothing);
         expect(find.byType(MechanismSensorControls), findsNothing);
         expect(find.byType(MechanismStationEntry), findsNothing);

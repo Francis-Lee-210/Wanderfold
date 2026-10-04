@@ -1,3 +1,5 @@
+import 'presentation/platform_layout.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -417,7 +419,11 @@ class _HomeMenuPage extends StatelessWidget {
     appBar: AppBar(title: Text(title)),
     body: SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(
+          adaptiveAndroidMenus && MediaQuery.sizeOf(context).height < 400
+              ? 12
+              : 24,
+        ),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720),

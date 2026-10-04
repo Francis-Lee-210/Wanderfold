@@ -264,6 +264,8 @@ class SectionedRun {
           revision++;
           return const [LevelEvent.completed];
         }
+        // Walking resumes here; keep jump/landing feedback after disembarking.
+        return events;
       case FerryPhase.complete:
         break;
     }
@@ -363,44 +365,58 @@ class SectionedRun {
     setPaused(true);
   }
 
-  /// The four removed outdoor spikes only had inert checkpoint rows. This exact
-  /// revision retains every rest, bridge ID and all three cave documents.
-  /// Unknown content revisions still fail normal checkpoint validation.
+  /// Migrate only the three known hazard-removal revisions. All surviving
+  /// entities, terrain, rest positions and state must still validate exactly.
   static LevelCheckpoint migrateSaved(
     SectionedStage stage,
     LevelCheckpoint saved,
   ) {
-    const previous =
+    const original =
         '1a28ea49efc5d4e7745fd666ab109a351e543813973cf20e044c509f692108e7';
-    const revised =
+    const sheepTrail =
         '17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9';
+    const entrance =
+        '6635453bc566e1e7331df96286ac3877538a4192b52e0fb7433f95740bfed2d1';
+    const revised =
+        '00d77cef69b1757f721dbd786091b08520045b734e876920280d5acdae324305';
     if (!saved.sectioned ||
-        saved.contentHash != previous ||
+        !{original, sheepTrail, entrance}.contains(saved.contentHash) ||
         stage.contentHash != revised) {
       return saved;
     }
     final data = saved.toJson()..['contentHash'] = revised;
-    if (saved.section == 0) {
+    final removed = <String>[];
+    String? previousLocal;
+    if (saved.section == 0 && saved.contentHash == original) {
+      previousLocal =
+          'd10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30';
+      removed.addAll(['spikeUp-2', 'spikeUp-12', 'spikeUp-13', 'spikeUp-14']);
+    } else if (saved.section == 1 && saved.contentHash != entrance) {
+      previousLocal =
+          '535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a';
+      removed.add('spikeUp-27');
+    } else if (saved.section == 2) {
+      previousLocal =
+          '62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e';
+      removed.add('spikeUp-39');
+    }
+    if (previousLocal != null) {
       final local = saved.local;
-      if (local?.contentHash !=
-          'd10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30') {
-        throw const FormatException('Unknown Sheep Trail checkpoint revision.');
+      if (local?.contentHash != previousLocal) {
+        throw const FormatException(
+          'Unknown hazard-removal checkpoint revision.',
+        );
       }
       final localData = local!.toJson();
       final mechanisms = localData['mechanisms'] as Map;
-      for (final id in [
-        'spikeUp-2',
-        'spikeUp-12',
-        'spikeUp-13',
-        'spikeUp-14',
-      ]) {
+      for (final id in removed) {
         if (!mechanisms.containsKey(id)) {
-          throw const FormatException('Missing previous Sheep Trail entity.');
+          throw const FormatException('Missing previous hazard entity.');
         }
         mechanisms.remove(id);
       }
       data['local'] = localData
-        ..['contentHash'] = stage.sections.first.document.contentHash;
+        ..['contentHash'] = stage.sections[saved.section].document.contentHash;
     }
     final migrated = LevelCheckpoint.decode(data);
     validateSaved(stage, migrated);

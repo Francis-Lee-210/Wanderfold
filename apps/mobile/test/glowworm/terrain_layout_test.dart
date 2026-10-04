@@ -40,14 +40,22 @@ void main() {
     final stage = await fixture.load();
     const positions = [
       <int>[],
-      [66, 158, 224],
-      [38, 82, 201, 322],
+      [66, 158],
+      [38, 201, 322],
     ];
     expect(
       stage.sections.first.document.entities.where(
         (e) => e.kind == ComponentKind.spikeUp,
       ),
       isEmpty,
+    );
+    expect(
+      stage.sections[1].document.entities.any((e) => e.id == 'spikeUp-27'),
+      false,
+    );
+    expect(
+      stage.sections[2].document.entities.any((e) => e.id == 'spikeUp-39'),
+      false,
     );
     for (var i = 0; i < 3; i++) {
       final level = stage.sections[i].document;
@@ -84,6 +92,47 @@ void main() {
       }
     }
   });
+
+  test(
+    'the final Cave Entrance Slide sign remains clear and keeps its passage',
+    () async {
+      final stage = await fixture.load();
+      final run = SectionedRun(stage)..inspectSection(1);
+      final assets = await GouacheAssets.load(chapterCues: true);
+      addTearDown(assets.dispose);
+      final slide = run.section.document.entities
+          .where((e) => e.kind == ComponentKind.slideZone)
+          .last;
+      expect(slide.x, 226);
+      expect(
+        run.section.document.entities.any(
+          (e) => e.kind == ComponentKind.lowArch && e.x == 232,
+        ),
+        true,
+      );
+      run.world.placeAtSafeSupport(x: 224 * 32, feet: 24 * 32);
+      run.world.cavern!.lampSeconds = 6;
+      final recorder = ui.PictureRecorder(), canvas = ui.Canvas(recorder);
+      GouacheScene(
+        assets: assets,
+        world: run.world,
+        run: run,
+        inspectionLighting: true,
+      ).paint(canvas, const ui.Size(874, 402));
+      expect(assets.missingImageIds, isEmpty);
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(874, 402);
+      final directory = Platform.environment['GLOWWORM_CAPTURE_DIR'];
+      if (directory != null) {
+        await Directory(directory).create(recursive: true);
+        final png = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+        await File('$directory/entrance-slide-clear.png')
+            .writeAsBytes(png.buffer.asUint8List());
+      }
+      image.dispose();
+      picture.dispose();
+    },
+  );
 
   test('all six outdoor slope joins render at the phone viewport with the independent terrain art', () async {
     final assets = await GouacheAssets.load();

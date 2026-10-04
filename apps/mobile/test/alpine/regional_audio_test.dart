@@ -55,7 +55,8 @@ void main() {
       expect(player.audible, true);
       expect(
         player.volumes.last,
-        backgroundMusicVolume(chapterSoundscapes['5-2/$zone']!, 70),
+        backgroundMusicVolume(chapterSoundscapes['5-2/$zone']!, 70) *
+            (c.microphone ? .25 : 1),
       );
       expect(
         c.capture.volume,
@@ -65,9 +66,7 @@ void main() {
       expect(c.capture.session.running, !c.run.section.scenic);
       expect(
         player.context!.iOS.category,
-        c.microphone
-            ? AVAudioSessionCategory.playAndRecord
-            : AVAudioSessionCategory.ambient,
+        AVAudioSessionCategory.playAndRecord,
       );
       await c.pause(save: false);
       expect(player.audible, false);

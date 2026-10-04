@@ -20,8 +20,8 @@ class ScenicScene extends CustomPainter {
   ScenicScene({
     required this.controller,
     this.reducedMotion = false,
-    super.repaint,
-  });
+    Listenable? repaint,
+  }) : super(repaint: Listenable.merge([repaint, controller.assets]));
   final ScenicController controller;
   final bool reducedMotion;
   ScenicRun get r => controller.run;

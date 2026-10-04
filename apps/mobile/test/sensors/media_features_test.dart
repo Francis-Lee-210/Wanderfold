@@ -27,6 +27,27 @@ Uint8List tone(
 );
 
 void main() {
+  test(
+    'onset-only extraction preserves RMS, clipping and all sample windows',
+    () {
+      for (final input in [
+        tone(220),
+        pcm(2400, (i) => i % 40 < 20 ? 1 : -1),
+        pcm(800, (_) => 0),
+      ]) {
+        final full = PcmFeatureExtractor().pushPcm16(input);
+        final onset = PcmFeatureExtractor(extractPitch: false).pushPcm16(input);
+        expect(onset.length, full.length);
+        for (var i = 0; i < full.length; i++) {
+          expect(onset[i].endSample, full[i].endSample);
+          expect(onset[i].rms, full[i].rms);
+          expect(onset[i].clippedFraction, full[i].clippedFraction);
+          expect(onset[i].pitchHz, 0);
+          expect(onset[i].pitchConfidence, 0);
+        }
+      }
+    },
+  );
   test('PCM estimates clean tones across the supported humming range', () {
     for (final hz in [80.0, 110.0, 220.0, 440.0, 650.0]) {
       final f = PcmFeatureExtractor().pushPcm16(tone(hz)).single;

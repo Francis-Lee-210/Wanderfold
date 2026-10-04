@@ -455,7 +455,7 @@ class _AlpinePageState extends State<AlpinePage>
                       child: DeathNotice(
                         deaths: r.deaths,
                         active: !r.paused,
-                        color: sceneTextColor(r.section.zone),
+                        color: gameplayTextColor,
                       ),
                     ),
                     Positioned(
@@ -466,7 +466,7 @@ class _AlpinePageState extends State<AlpinePage>
                         title: chapterSceneTitle('5-2', r.section.zone),
                         attempts: r.attempts,
                         paused: r.paused,
-                        textColor: sceneTextColor(r.section.zone),
+                        textColor: gameplayTextColor,
                         onExit: () => _pause(_Menu.leave),
                         onRestart: () => _pause(_Menu.restart),
                         onTogglePause: controller.busy || r.completed

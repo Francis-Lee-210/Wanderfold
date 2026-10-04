@@ -128,6 +128,8 @@ class SensorSession extends ChangeNotifier {
           selected,
           motionSensitivity: motionSensitivity,
           rotationRangeDegrees: rotationRangeDegrees,
+          asynchronousDependencies:
+              !kIsWeb && defaultTargetPlatform == TargetPlatform.android,
         );
     clearInput();
     message = 'Starting selected sources…';

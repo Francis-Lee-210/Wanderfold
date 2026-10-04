@@ -88,9 +88,6 @@ class CavernMechanics {
   bool sliding = false;
   bool _slideArmed = false;
   int _slideDwell = 0;
-  int slideDriveDirection = 0;
-  String? slideOwnerId;
-  int _slideVersion = 1, _slideCandidate = 0, _slideMinimumTick = 0;
   final _armedStations = <String>{};
   final _stationDwell = <String, int>{};
   final _prismOrigins = <String, int>{};
@@ -100,6 +97,20 @@ class CavernMechanics {
   bool get enabled => entities.isNotEmpty;
   Iterable<LevelEntity> of(ComponentKind kind) =>
       _byKind[kind] ?? const <LevelEntity>[];
+
+  /// Include the painted sign (centred 18 px before the zone, 70 px wide).
+  /// Reading the sign, holding neutral and tilting must be one valid gesture,
+  /// even before the player walks into the authored descent/arch rectangle.
+  Iterable<LevelEntity> slideZonesAt(Aabb body) =>
+      of(ComponentKind.slideZone).where((e) {
+        final bounds = cavernBounds(e);
+        return Aabb(
+          left: bounds.left - 64,
+          top: bounds.top,
+          right: bounds.right,
+          bottom: bounds.bottom,
+        ).overlaps(body);
+      });
   double currentStrength(LevelEntity e) {
     final period = e.integer('periodMs') / 1000;
     final phase = (_age / 120) % period / period;
@@ -145,58 +156,56 @@ class CavernMechanics {
     final dt = tuning.fixedStep;
     final feet = player.y + (sliding ? 8 : tuning.playerHalfHeight);
     final body = player.hitbox(movementTuning(tuning));
-    final slideAreas = of(ComponentKind.slideZone)
-        .where(
-          (e) =>
-              cavernBounds(e).overlaps(body) &&
-              (world.targets[ChannelSource.tiltX] == null ||
-                  world.targets[ChannelSource.tiltX] == e.id),
-        )
-        .toList(growable: false);
-    final owner = transport
-        ? null
-        : slideAreas.where((e) => e.id == slideOwnerId).firstOrNull ??
-              slideAreas.firstOrNull;
-    if (owner?.id != slideOwnerId) {
-      if (_slideVersion == 2 || owner?.definitionVersion == 2) {
-        _clearSlideGesture();
-        // A slide-only barrier must never invalidate lamps or bridge input.
-        _slideMinimumTick = tick;
-      }
-      slideOwnerId = owner?.id;
+    final slideAreas = slideZonesAt(body).where(
+      (e) =>
+          world.usable(
+            ChannelSource.tiltX,
+            tick,
+            minimumTick: _minimumTick,
+            entityId: e.id,
+          ) !=
+          null,
+    );
+    final tilt =
+        world
+            .usable(ChannelSource.tiltX, tick, minimumTick: _minimumTick)
+            ?.value ??
+        0;
+    if (slideAreas.isEmpty || transport) {
+      _slideArmed = false;
+      _slideDwell = 0;
     }
-    if (owner != null) _slideVersion = owner.definitionVersion;
-    if (_slideVersion == 1) {
-      player = _prepareLegacySlide(
-        player,
-        world,
-        tick,
-        tuning,
-        collision,
-        slideAreas,
-        feet,
-        transport,
-      );
-      slideDriveDirection = sliding ? 1 : 0;
-      if (input.horizontal.abs() > .05) facing = input.horizontal > 0 ? 1 : -1;
-      if (sliding) facing = 1;
-    } else {
-      player = _prepareDirectionalSlide(
-        player,
-        world,
-        tick,
-        tuning,
-        collision,
-        owner,
-        feet,
-        transport,
-      );
-      if (slideDriveDirection != 0) {
-        facing = slideDriveDirection;
-      } else if (!sliding && input.horizontal.abs() > .05) {
-        facing = input.horizontal > 0 ? 1 : -1;
-      }
+    if (slideAreas.isNotEmpty && !transport && tilt.abs() < 120) {
+      _slideArmed = true;
     }
+    _slideDwell = _slideArmed && tilt > 420 ? _slideDwell + 1 : 0;
+    var wantsSlide =
+        !transport &&
+        slideAreas.isNotEmpty &&
+        _slideArmed &&
+        (sliding ? tilt > 220 : _slideDwell >= 15) &&
+        (player.grounded || sliding);
+    if (sliding && !wantsSlide) {
+      final standing = Aabb(
+        left: player.x - tuning.playerHalfWidth,
+        right: player.x + tuning.playerHalfWidth,
+        top: feet - tuning.playerHalfHeight * 2,
+        bottom: feet - .1,
+      );
+      // Do not stand into a low ceiling when tilt becomes neutral.
+      wantsSlide = collision.overlaps(standing);
+    }
+    if (wantsSlide && slideAreas.isNotEmpty) {
+      _slideSpeed = slideAreas.first.integer('speed').toDouble();
+    }
+    if (wantsSlide != sliding) {
+      sliding = wantsSlide;
+      player = player.copyWith(
+        y: feet - (sliding ? 8 : tuning.playerHalfHeight),
+      );
+    }
+    if (input.horizontal.abs() > .05) facing = input.horizontal > 0 ? 1 : -1;
+    if (sliding) facing = 1;
     lampSeconds = math.max(0, lampSeconds - dt);
     final lampAreas = of(ComponentKind.headlamp)
         .where((e) => cavernBounds(e).overlaps(body));
@@ -282,134 +291,9 @@ class CavernMechanics {
     return player;
   }
 
-  PlayerKinematicState _prepareLegacySlide(
-    PlayerKinematicState player,
-    WorldInputFrame world,
-    int tick,
-    GameTuning tuning,
-    SolidCollisionWorld collision,
-    List<LevelEntity> slideAreas,
-    double feet,
-    bool transport,
-  ) {
-    final tilt =
-        world
-            .usable(ChannelSource.tiltX, tick, minimumTick: _minimumTick)
-            ?.value ??
-        0;
-    if (slideAreas.isEmpty || transport) {
-      _slideArmed = false;
-      _slideDwell = 0;
-    }
-    if (slideAreas.isNotEmpty && tilt.abs() < 120) _slideArmed = true;
-    _slideDwell = _slideArmed && tilt > 420 ? _slideDwell + 1 : 0;
-    var wantsSlide =
-        !transport &&
-        slideAreas.isNotEmpty &&
-        (sliding ? tilt > 220 : _slideDwell >= 15) &&
-        (player.grounded || sliding);
-    if (sliding && !wantsSlide) {
-      final standing = Aabb(
-        left: player.x - tuning.playerHalfWidth,
-        right: player.x + tuning.playerHalfWidth,
-        top: feet - tuning.playerHalfHeight * 2,
-        bottom: feet - .1,
-      );
-      // Do not stand into a low ceiling when tilt becomes neutral.
-      wantsSlide = collision.overlaps(standing);
-    }
-    if (wantsSlide && slideAreas.isNotEmpty) {
-      _slideSpeed = slideAreas.first.integer('speed').toDouble();
-    }
-    if (wantsSlide != sliding) {
-      sliding = wantsSlide;
-      player = player.copyWith(
-        y: feet - (sliding ? 8 : tuning.playerHalfHeight),
-      );
-    }
-    return player;
-  }
-
-  void _clearSlideGesture() {
-    slideDriveDirection = 0;
-    _slideArmed = false;
-    _slideCandidate = 0;
-    _slideDwell = 0;
-  }
-
-  PlayerKinematicState _prepareDirectionalSlide(
-    PlayerKinematicState player,
-    WorldInputFrame world,
-    int tick,
-    GameTuning tuning,
-    SolidCollisionWorld collision,
-    LevelEntity? owner,
-    double feet,
-    bool transport,
-  ) {
-    final sample = owner == null || transport
-        ? null
-        : world.usable(
-            ChannelSource.tiltX,
-            tick,
-            minimumTick: math.max(_minimumTick, _slideMinimumTick),
-            entityId: owner.id,
-          );
-    if (sample == null || (!player.grounded && !sliding)) {
-      _clearSlideGesture();
-    } else {
-      final tilt = sample.value;
-      final sign = tilt.sign;
-      final direction = owner!.choice('direction');
-      final allowed =
-          direction == 'both' || direction == (sign < 0 ? 'left' : 'right');
-      if (tilt.abs() < 120) {
-        _clearSlideGesture();
-        _slideArmed = true;
-      } else if (slideDriveDirection != 0) {
-        if (tilt * slideDriveDirection <= 220) _clearSlideGesture();
-      } else if (_slideArmed && allowed && tilt.abs() > 420) {
-        if (_slideCandidate != 0 && _slideCandidate != sign) {
-          _clearSlideGesture();
-        } else {
-          _slideCandidate = sign;
-          _slideDwell++;
-          if (_slideDwell >= 15) {
-            slideDriveDirection = sign;
-            _slideArmed = false;
-            _slideCandidate = 0;
-            _slideDwell = 0;
-          }
-        }
-      } else {
-        _slideCandidate = 0;
-        _slideDwell = 0;
-      }
-    }
-    var crouched = slideDriveDirection != 0;
-    if (sliding && !crouched) {
-      crouched = collision.overlaps(
-        Aabb(
-          left: player.x - tuning.playerHalfWidth,
-          right: player.x + tuning.playerHalfWidth,
-          top: feet - tuning.playerHalfHeight * 2,
-          bottom: feet - .1,
-        ),
-      );
-    }
-    if (owner != null) _slideSpeed = owner.integer('speed').toDouble();
-    if (crouched != sliding) {
-      sliding = crouched;
-      player = player.copyWith(
-        y: feet - (sliding ? 8 : tuning.playerHalfHeight),
-      );
-    }
-    return player;
-  }
-
   PlayerInputFrame movementInput(PlayerInputFrame input) => sliding
       ? PlayerInputFrame(
-          horizontal: slideDriveDirection.toDouble(),
+          horizontal: 1,
           jumpPressed: input.jumpPressed,
           jumpHeld: input.jumpHeld,
           jumpReleased: input.jumpReleased,
@@ -561,9 +445,8 @@ class CavernMechanics {
   }
 
   void discardInput(int tick) {
-    _clearSlideGesture();
-    slideOwnerId = null;
-    _slideMinimumTick = tick + 1;
+    _slideArmed = false;
+    _slideDwell = 0;
     _armedStations.clear();
     _stationDwell.clear();
     _prismOrigins.clear();

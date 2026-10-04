@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/gameplay/glowworm/cavern_capture.dart';
+import 'package:journalocracy_mobile/gameplay/audio/game_audio.dart';
 import 'package:journalocracy_mobile/gameplay/movement/player_input_frame.dart';
 import 'package:journalocracy_mobile/gameplay/round_door/round_door_controller.dart';
 import 'package:journalocracy_mobile/preferences/player_preferences.dart';
@@ -12,6 +13,38 @@ import 'route_test.dart' show loadStage, drive, zoneIndex;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('5-4 jump and landing are silent with effects enabled', () async {
+    final audio = AudioProbe();
+    final c = RoundDoorController(
+      stage: await loadStage(),
+      capture: CavernCapture(
+        feedbackFactory: CaptureCueProbe.new,
+        author: true,
+        device: FakeDevice(),
+      ),
+      audio: audio,
+      saveCheckpoint: (_) async => true,
+      onCompleted: (_) {},
+    )..preferences = const PlayerPreferences(music: false, soundEffects: true);
+    addTearDown(() => c.close(save: false));
+    await c.resume();
+    expect(audio.active, true);
+    for (var tick = 0; tick < 60 && !c.run.player.grounded; tick++) {
+      c.step(PlayerInputFrame.idle);
+    }
+    expect(c.run.player.grounded, true);
+    c.step(
+      const PlayerInputFrame(horizontal: 0, jumpPressed: true, jumpHeld: true),
+    );
+    expect(c.run.player.grounded, false);
+    for (var tick = 0; tick < 240 && !c.run.player.grounded; tick++) {
+      c.step(PlayerInputFrame.idle);
+    }
+    expect(c.run.player.grounded, true);
+    expect(audio.cues, isNot(contains(SoundCue.jump)));
+    expect(audio.cues, isNot(contains(SoundCue.landing)));
+  });
+
   test(
     'entering and leaving a sluice hint keeps the native session running',
     () async {

@@ -6,7 +6,7 @@ import { alpineSprite } from './alpine-pack'
 import { gouacheSprite } from './gouache-pack'
 import { roundSprite } from './round-door-pack'
 import { drawThemedMechanism, sharedMechanismRoles, themedMechanismBounds } from './themed-mechanisms'
-import { UNIVERSAL_TRAVERSAL_KINDS, drawThemedTraversalFeedback, slideDirections, slideStatus } from './themed-traversal'
+import { UNIVERSAL_TRAVERSAL_KINDS, drawThemedTraversalFeedback, slideStatus } from './themed-traversal'
 
 vi.mock('./alpine-pack', () => ({ alpineSprite: vi.fn(() => true), alpineGateOpening: () => undefined }))
 vi.mock('./gouache-pack', () => ({ gouacheSprite: vi.fn(() => true), gouacheGateOpening: () => undefined }))
@@ -93,14 +93,11 @@ it('reads compass angle, charge, sample validity, lock and materialization separ
   expect(locked.lineTo).toHaveBeenCalledWith(132, 282)
 })
 
-it('uses versioned left/right/both flow and authoritative valid drive and actual owner rather than global crouch posture', () => {
+it('shows rightward flow only for the active reach and valid runtime posture', () => {
   const e = entity('slideZone'), s = state(e)
-  expect(slideDirections({ ...e, definitionVersion: 1 })).toEqual([1])
-  expect(slideDirections({ ...e, parameters: { ...e.parameters, direction: 'left' } })).toEqual([-1])
-  expect(slideDirections(e)).toEqual([-1, 1])
   expect(slideStatus(e, s)).toEqual({ owner: false, drive: 0, inputAvailable: true })
-  const active = { ...s, inputs: [{ source: 'tiltX' as const, enabled: true, value: -500 }], cavern: { ...s.cavern!, sliding: true, slideOwnerId: e.id, slideDriveDirection: -1 as const } }
-  expect(slideStatus(e, active)).toEqual({ owner: true, drive: -1, inputAvailable: false })
+  const active = { ...s, inputs: [{ source: 'tiltX' as const, enabled: true, value: 500 }], cavern: { ...s.cavern!, sliding: true, slideOwnerId: e.id, slideDriveDirection: 1 as const } }
+  expect(slideStatus(e, active)).toEqual({ owner: true, drive: 1, inputAvailable: false })
   expect(slideStatus({ ...e, id: 'overlapping-other-reach' }, active).drive).toBe(0)
   expect(slideStatus(e, { ...s, player: { ...s.player, x: 950 } }).inputAvailable).toBe(false)
   expect(slideStatus({ ...e, id: 'overlapping-other-reach' }, active).inputAvailable).toBe(false)

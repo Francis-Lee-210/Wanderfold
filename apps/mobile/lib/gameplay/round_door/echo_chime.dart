@@ -36,6 +36,9 @@ class NativeEchoChime implements EchoChime {
       final player = _player ??= _createPlayer();
       await player.setAudioContext(
         AudioContext(
+          android: const AudioContextAndroid(
+            audioFocus: AndroidAudioFocus.none,
+          ),
           iOS: AudioContextIOS(
             category: AVAudioSessionCategory.playAndRecord,
             options: {

@@ -101,7 +101,7 @@ production API; physical QR/PIN completion remains a separate acceptance step.
 
 Issue #140 adds ferry V1/V2 to both independent execution manifests without
 schema or database changes. `fixtures/v2/universal-transports.json` covers
-legacy/current ferry and elevator, directional slide and fall reaches; tests
+legacy/current ferry and elevator, rightward slide and fall reaches; tests
 clone it across all nine scenes without altering older fixtures. The themed
 ferry follows its live bounds, with fixed caps, an extensible centre and
 independently culled endpoint docks. Slide flow traces and fall dust keep a
@@ -200,3 +200,11 @@ The historical V2 catalogue fixture contains its original components, canonical 
 The generator also emits integer/Unicode canonical vectors and the compiled Dart catalogue copy. Dart tests consume the same fixtures and the actual editor-exported artifact, requiring matching canonical identity and rejection codes. Generated catalogue metadata is not a runtime support manifest.
 
 When adding a component: update its declaration and parameter defaults, implement and register the compiled Dart behaviour, add editor properties/placement, visual states and equivalent controls, extend shared valid/invalid fixtures and replay tests, and author a playable example. Regenerate reviewed schema/catalogue artifacts explicitly; the test command checks they match. Do not build a runtime support manifest from catalogue keys: a definition alone cannot authorize execution.
+
+### Withdrawn Slide V2
+
+`slideZone` supports definition version 1 and exact `{speed}` parameters only.
+The direction parameter and V2 authoring/runtime support have been removed.
+`fixtures/v2/retired-slide-controls.json` is a negative-test corpus: these old
+immutable snapshots must be rejected, never rewritten to a different route.
+The historical V1 Glowworm fixture and official campaign hashes are unchanged.

@@ -699,3 +699,10 @@ with `VITE_API_ORIGIN=http://127.0.0.1:3013`, configure only the dedicated loopb
 `swaybound_test` database, then run
 `node apps/web/scripts/account-avatar-browser-check.mjs` from the root. The script
 creates and removes its own fictional identity. See [evidence](../../docs/evidence/2026-10-04-account-avatars/README.md).
+
+### Slide compatibility
+
+Slide reaches use V1 speed-only rightward controls. Bidirectional Slide V2 and
+its upgrade action are withdrawn; validation rejects retired V2 snapshots
+without modifying their contents. Other Workshop traversal features remain
+supported. See [the decision](../../docs/adr/0004-alpine-ascent-and-reusable-themes.md#slide-withdrawal--owner-decision-4-october-2026).

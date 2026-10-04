@@ -67,3 +67,34 @@ Statistics, visited rests and bridge state remain intact; resuming still begins
 paused and increments Attempt normally. Unknown revisions, missing old entity
 rows and invalid retained state are rejected. No save schema changes, generic
 hash bypass or direct edits to device saves are introduced.
+
+## 2026-10-04 Cave Entrance sign clearance amendment
+
+The owner requests removal of the single pointed stone overlapping the final
+painted Slide sign in Cave Entrance. Remove only `spikeUp-27` at tile (224, 23),
+after stable entity IDs are assigned; the sign, passage, remaining hazards and
+art asset stay intact. The new stage hash is
+`6635453bc566e1e7331df96286ac3877538a4192b52e0fb7433f95740bfed2d1`.
+
+`migrateSaved` now targets that exact revision from either of the two known
+preceding hashes above. Cave Entrance checkpoints must match the previous local
+hash `535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a`;
+only the removed spike's inert mechanism row is discarded. The original Sheep
+Trail migration is composed for older saves when needed. All six rests, counts,
+surviving mechanism state and other regions retain full validation. Missing
+removed rows, unknown revisions and invalid retained state still fail closed.
+
+## 2026-10-04 Glowworm Depths sign clearance amendment
+
+The next owner playtest removes only `spikeUp-39` at tile (82, 23), beside the
+first painted Slide sign in Glowworm Depths. Keep the artwork, sign, slide zone,
+terrain and every other entity. The installed stage hash becomes
+`00d77cef69b1757f721dbd786091b08520045b734e876920280d5acdae324305`.
+
+Compose the three exact preceding revisions above into this revision. Only a
+Depths checkpoint with old local hash
+`62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e`
+may discard the removed hazard's required inert row. Existing Sheep Trail and
+Cave Entrance migrations apply only to their original revisions. All six
+rests, ferry anchors, statistics and surviving mechanism state still pass the
+normal strict validator; unknown revisions and damaged saves remain rejected.

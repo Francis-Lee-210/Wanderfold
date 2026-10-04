@@ -36,6 +36,7 @@ class MotionProbe implements CavernCapture {
     bool caveAmbience = false,
     bool heading = false,
     bool rotation = false,
+    bool preserveRecordingRoute = false,
     String? ambienceAssetOverride,
     String? checkpointSound,
   }) async {

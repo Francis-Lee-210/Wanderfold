@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journalocracy_mobile/campaign/campaign_controller.dart';
 import 'package:journalocracy_mobile/campaign/campaign_library.dart';
@@ -101,7 +102,27 @@ void main() {
     library = await CampaignLibrary.bundled(bundle: CampaignFileBundle());
   });
 
-  test('retirement preserves story identity and Chapter 5 except the approved Sheep Trail revision', () {
+  test(
+    'packaged assets exclude retired experiments and the workshop sample',
+    () async {
+      final assets = (await AssetManifest.loadFromAssetBundle(rootBundle))
+          .listAssets();
+      for (final id in {...retiredExperiments, 'workshop-trial'}) {
+        final asset = 'assets/levels/$id.v2.json';
+        expect(assets, isNot(contains(asset)));
+        expect(File(asset).existsSync(), false);
+      }
+      expect(assets, contains('assets/levels/first-fold.v1.json'));
+      final manifest = jsonDecode(
+        await rootBundle.loadString('assets/levels/campaign.json'),
+      );
+      for (final level in manifest['levels'] as List) {
+        expect(assets, contains('assets/levels/${level['asset']}'));
+      }
+    },
+  );
+
+  test('retirement preserves story identity and Chapter 5 except the approved hazard removals', () {
     expect(library.levels, hasLength(18));
     final manifest = jsonDecode(
       File('assets/levels/campaign.json').readAsStringSync(),
@@ -119,7 +140,7 @@ void main() {
       );
       var expectedAssetHash = old['assetSha256'];
       if (metadata['id'] == 'glowworm-cavern') {
-        // Issue #117 removes exactly four Sheep Trail spikes. The migration
+        // Owner reviews remove four Sheep Trail spikes and two cave sign spikes. The migration
         // suite checks that delta and all six saved rests; every other Chapter
         // 5 asset and metadata field still uses the original cleanup baseline.
         final delta = jsonDecode(
@@ -128,9 +149,9 @@ void main() {
         );
         expect(metadata['contentHash'], delta['stageHash']);
         metadata['contentHash'] =
-            '17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9';
+            '00d77cef69b1757f721dbd786091b08520045b734e876920280d5acdae324305';
         expectedAssetHash =
-            'c308ed9e99db66544949485d18b0f9ee20605789d5d4ae4c986ca0a9201b2166';
+            '54aaeeb3567ffd442c35b1e89a4553e5d6d52afd3db309d8474e92d5495d9828';
       }
       if (metadata['chapter'] <= 4) {
         // Hash alone changes; numbering, guide text and asset identity do not.

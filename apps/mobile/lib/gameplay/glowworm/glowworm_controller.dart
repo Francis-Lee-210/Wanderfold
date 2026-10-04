@@ -19,6 +19,14 @@ import 'sectioned_run.dart';
 import '../easter_eggs/cameo.dart';
 
 class GlowwormController extends ChangeNotifier {
+  /// Artwork shared by the story handoff and ordinary stage entry.
+  static Future<GouacheAssets> loadArtwork() => GouacheAssets.load(
+    chapterCues: true,
+    extraRoot: cameoArtRoot,
+    extraAssetIds: cameoMeetingAssets,
+    extraMaxDecodeWidth: 1024,
+  );
+
   GlowwormController({
     required SectionedStage stage,
     LevelCheckpoint? checkpoint,
@@ -63,12 +71,7 @@ class GlowwormController extends ChangeNotifier {
   Future<void> initialize() async {
     if (assets != null) return;
     try {
-      final result = await GouacheAssets.load(
-        chapterCues: true,
-        extraRoot: cameoArtRoot,
-        extraAssetIds: cameoMeetingAssets,
-        extraMaxDecodeWidth: 1024,
-      );
+      final result = await loadArtwork();
       if (closed) {
         result.dispose();
         return;

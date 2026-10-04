@@ -311,8 +311,8 @@ void main() {
     expect(h.controller.running, isTrue, reason: h.controller.message);
     expect(h.native.requested, {SensorFamily.microphone});
     expect(h.recorder.config?.sampleRate, 16000);
-    // A low, non-zero background is required. Digital silence is deliberately
-    // invalid so denied/missing input cannot masquerade as a quiet environment.
+    // Quiet derived PCM establishes the baseline; permission and stream
+    // validity are checked separately from the measured amplitude.
     for (var frame = 0; frame < 50; frame++) {
       h.audio(64);
     }

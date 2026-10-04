@@ -24,7 +24,7 @@ export interface DesktopState {
   alpine?: { climbing: boolean; resisting: boolean; ropeTaut: boolean; hammerSeconds: number;
     confirmed: string[]; anchor: { x: number; y: number } | null; storm: string | null;
     hazards: { id: string; phase: 'dormant' | 'warning' | 'falling' | 'clear'; front: { left: number; top: number; right: number; bottom: number } | null }[] } | null
-  cavern?: { sliding: boolean; slideDriveDirection: -1 | 0 | 1; slideOwnerId: string | null; facing: number; lampSeconds: number; lampRadius: number;
+  cavern?: { sliding: boolean; slideDriveDirection: 0 | 1; slideOwnerId: string | null; facing: number; lampSeconds: number; lampRadius: number;
     cracks: Record<string, number>; swarms: {x: number; y: number; radius: number; remaining: number}[] } | null
   phase: 'playing' | 'respawning' | 'completed'
   paused: boolean; tick: number; fixedStep: number; elapsedSeconds: number

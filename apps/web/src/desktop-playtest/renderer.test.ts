@@ -130,11 +130,6 @@ it('anchors real sliding artwork at the eight-pixel feet and restores the normal
   expect(ctx.scale).not.toHaveBeenCalledWith(-1, 1)
   expect(JSON.stringify(sliding)).toBe(before)
 
-  const left = canvas()
-  renderDesktopPlaytest(left, { width: 768, height: 432 }, level, { ...sliding, player: { ...sliding.player, velocityX: 0 }, cavern: { ...cavern, facing: -1, slideDriveDirection: -1 } })
-  expect(left.translate).toHaveBeenCalledWith(160, 308)
-  expect(left.scale).toHaveBeenCalledWith(-1, 1)
-
   const stopped = canvas()
   renderDesktopPlaytest(stopped, { width: 768, height: 432 }, level, { ...state, cavern: { ...cavern, sliding: false } })
   expect(stopped.translate).toHaveBeenCalledWith(160, 314)

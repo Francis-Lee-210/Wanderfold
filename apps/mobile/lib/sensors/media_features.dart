@@ -20,6 +20,10 @@ class AudioFeatures {
 /// byte between calls; outputs never retain raw audio. Malformed bursts reset
 /// the partial window so later input cannot be joined to stale samples.
 class PcmFeatureExtractor {
+  PcmFeatureExtractor({this.extractPitch = true});
+
+  /// Level/onset-only consumers need no autocorrelation on the UI isolate.
+  final bool extractPitch;
   static const sampleRate = 16000;
   static const windowSamples = 800;
   static const maxChunkBytes = 8192;
@@ -74,7 +78,7 @@ class PcmFeatureExtractor {
     }
     final rms = math.sqrt(energy / windowSamples);
     var pitch = 0.0, confidence = 0.0;
-    if (rms >= 0.001 && clipped < windowSamples * 0.02) {
+    if (extractPitch && rms >= 0.001 && clipped < windowSamples * 0.02) {
       // Normalized autocorrelation with a symmetric overlap denominator.
       // The first strong peak after the initial zero crossing avoids choosing
       // a later multiple of a clean tone's period. Search is bounded to 70–700 Hz.

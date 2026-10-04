@@ -73,6 +73,7 @@ void main() {
           AVAudioSessionCategory.playAndRecord,
         );
         expect(player.contexts, 1);
+        expect(player.context!.android.audioFocus, AndroidAudioFocus.none);
         expect(player.sources, ['audio/round-door-echo-song.wav']);
         expect(player.resumes, 2);
         expect(player.volumes, [.35]);

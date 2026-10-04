@@ -8,7 +8,7 @@ const SHARED_THEME_RUNTIME_COMPONENTS = {
 } as const;
 
 const UNIVERSAL_TRAVERSAL_RUNTIME_COMPONENTS = {
-  flameVent: 1, slideZone: [1, 2], compassBridge: [1, 2], fallZone: 1,
+  flameVent: 1, slideZone: 1, compassBridge: [1, 2], fallZone: 1,
   tiltElevator: [1, 2], ferryPlatform: [1, 2], spikeUp: [1, 2], spikeDown: [1, 2],
   spikeLeft: [1, 2], spikeRight: [1, 2],
 } as const;

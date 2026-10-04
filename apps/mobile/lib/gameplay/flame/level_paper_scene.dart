@@ -1,3 +1,5 @@
+import '../world/slide_cue.dart';
+
 import 'dart:math' as math;
 
 import '../alpine/alpine_fallback.dart';
@@ -156,8 +158,8 @@ class LevelPaperScene extends Component {
         beamVisibleBounds: viewport,
         activeTargetId: controlTargetId?.call(),
         deviceBasePainter: deviceBasePainter,
-        slideOwnerId: simulation.cavern?.slideOwnerId,
-        slideDriveDirection: simulation.cavern?.slideDriveDirection ?? 0,
+        slideOwnerId: activeSlideCueId(simulation),
+        slideDriveDirection: simulation.cavern?.sliding == true ? 1 : 0,
         sliding: simulation.cavern?.sliding ?? false,
         nearbyTargetIds: {
           ...simulation.nearbyStations,
