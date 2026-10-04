@@ -2,9 +2,9 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { expect, it } from 'vitest'
 import { openMail, retryMail, sealMail } from '../src/mail/resend.js'
 
-it('encrypts token-bearing messages and authenticates the key, payload and job identity', () => {
+it.each([false, true])('encrypts token-bearing messages (HTML: %s) and authenticates the key, payload and job identity', html => {
   const key = randomBytes(32).toString('base64url'), id = randomUUID()
-  const message = { from: 'accounts@example.test', to: ['private@example.test'], subject: 'Verify', text: 'https://example.test/?token=secret' }
+  const message = { from: 'accounts@example.test', to: ['private@example.test'], subject: 'Verify', text: 'https://example.test/?token=secret', ...(html ? { html: '<a href="https://example.test/?token=secret">Verify email</a>' } : {}) }
   const sealed = sealMail(message, key, id)
   expect(sealed).not.toContain('secret')
   expect(openMail(sealed, key, id)).toEqual(message)
