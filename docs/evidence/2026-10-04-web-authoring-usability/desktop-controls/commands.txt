@@ -1,0 +1,6 @@
+Working directory: /Users/LITC/.codex/worktrees/6849/project-implementation-journalocracy
+Node: v24.20.0
+bash scripts/node-tool.sh node apps/web/scripts/desktop-controls-browser-check.mjs
+Frontend: 127.0.0.1:5197; API: http://127.0.0.1:3008, fully intercepted in-memory
+Runtime SHA-256: 019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1
+No requests to 5173, no database, no physical sensor claim.

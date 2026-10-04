@@ -1,0 +1,382 @@
+{
+  "suite": "contextual-desktop-controls",
+  "status": "passed",
+  "startedAt": "2026-10-04T01:27:00.463Z",
+  "finishedAt": "2026-10-04T01:27:23.162Z",
+  "sourceSha256": {
+    "apps/web/scripts/desktop-controls-browser-check.mjs": "f6fbb8255505840c05889d25a88c18cc1748cac898be5ce95c32aff70f4ea3d5",
+    "apps/web/scripts/desktop-controls-fixture.mjs": "965ba525dbde748447d0786068c22855e04762968a2dc75cd6fed83919ee9ab1",
+    "apps/web/src/desktop-playtest/SensorControls.tsx": "7fead7b53b88e9c03cd7dfe0809fb8c343e3d0549ab87e38b79691025622a4dc",
+    "apps/web/src/desktop-playtest/sensor-feedback.ts": "5dd3d3d2c685d88d9cb116448f1a2df681740b128d5615883a2d7e2bb097332e",
+    "apps/web/src/desktop-playtest/PlaytestDialog.tsx": "c82d95b2694b8dad4aa46b98150accba4bb01c97a4f55e6c496b5e10162bb68c",
+    "apps/web/src/desktop-playtest/index.tsx": "0360a3c20fa994aca6a64dea0cb6501aab26fd7840df2e78c816749511275152",
+    "apps/web/src/desktop-playtest/sensor-controls.css": "6d3af6df28fa5ddf109e2869fb1845abbdd52fb0a42cda67c759346704a81f3b",
+    "apps/web/src/editor/Workshop.tsx": "f5cdb75c0f583d444d8f3793bab365c1cceab39478f3b8762bd0481042d22309"
+  },
+  "runtimeSha256": "019e217dc9b2f5eb8e4863b163ba9cab213d216f4e6fe32379770f2341befdb1",
+  "results": [
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "passed": true,
+      "runtimeCommands": 308,
+      "milestones": [
+        "opened-real-runtime",
+        "before-nearby-pin-focus",
+        "nearby-layout",
+        "show-all-layout",
+        "before-motion-pulse-click",
+        "before-pin-with-pending-input-priority",
+        "parallel-inputs-held-stable",
+        "before-held-stop-all",
+        "global-stop-after-late-release",
+        "before-keyboard-pulses",
+        "keyboard-focus-stable-after-leaving-shore",
+        "pause-and-window-blur-clear-held-input"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "fixture": "moving",
+      "passed": true,
+      "runtimeCommands": 77,
+      "milestones": [
+        "opened-real-runtime",
+        "moving-platform-authoritative-feedback"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "fixture": "wind",
+      "passed": true,
+      "runtimeCommands": 73,
+      "milestones": [
+        "opened-real-runtime",
+        "targeted-wind-and-heading-parallel",
+        "targeted-wind-neutral-and-global-stop"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "passed": true,
+      "runtimeCommands": 291,
+      "milestones": [
+        "opened-real-runtime",
+        "before-nearby-pin-focus",
+        "nearby-layout",
+        "show-all-layout",
+        "before-motion-pulse-click",
+        "before-pin-with-pending-input-priority",
+        "parallel-inputs-held-stable",
+        "before-held-stop-all",
+        "global-stop-after-late-release",
+        "before-keyboard-pulses",
+        "keyboard-focus-stable-after-leaving-shore",
+        "pause-and-window-blur-clear-held-input"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "fixture": "moving",
+      "passed": true,
+      "runtimeCommands": 78,
+      "milestones": [
+        "opened-real-runtime",
+        "moving-platform-authoritative-feedback"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "fixture": "wind",
+      "passed": true,
+      "runtimeCommands": 69,
+      "milestones": [
+        "opened-real-runtime",
+        "targeted-wind-and-heading-parallel",
+        "targeted-wind-neutral-and-global-stop"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "initial-editor-focus",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-initial-editor-focus.png",
+      "sha256": "bff9aee89ff8c4ee00111871b4b1b7cce17a802ef497ac31540ac4b16087e200"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "nearby-first",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-nearby-first.png",
+      "sha256": "e9926a9932dab3bd6919c58571aa28eac2ed652c0726ed55b0bad5ec190ca7a8"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "nearby-collapsed-groups",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-nearby-collapsed-groups.png",
+      "sha256": "bdbe8933bf2716329da3e799c06d0361cd418498bc49ace15cb16f82ac333954"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "pinned",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-pinned.png",
+      "sha256": "a8f41edd229949d194fe38b492ecd5b53a6e1fe3f97090dfc6a8e87db3d93733"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "show-all",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-show-all.png",
+      "sha256": "20c9ddbe8bf97b0b3a49fbef35a3c0f5be0823f0b59bd02870118cf5ca3d1be9"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "parallel-inputs",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-parallel-inputs.png",
+      "sha256": "c97bc111daf7be1cec68f55b1059500e7dbac7c068f3f3505258c96c647f7d1f"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "all-stopped",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-all-stopped.png",
+      "sha256": "5520e3ae3f61488adbdea5d03ef9804c629ed75339bfd9ffee52cfd853af245b"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "keyboard-focus-stable",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-keyboard-focus-stable.png",
+      "sha256": "88e2dcff2f3aec46767eddd250d7480a80187a69afb515f18a0bcd541e79013c"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "resume-neutral",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-overview-resume-neutral.png",
+      "sha256": "2551080496c6676bbcb243f879bf91dd8dd30a731f43a7053f9b31b089ebb5ed"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "moving",
+      "label": "carried-and-receiving",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-moving-carried-and-receiving.png",
+      "sha256": "b086ca8c4a904f459efef512ecf8f12946802714a4289725648e17eb02a88afd"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "moving",
+      "label": "track-feedback",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-moving-track-feedback.png",
+      "sha256": "3e1ea6abaf548f50b3ff1c6c58c6d201820eb5787da42e07dd2a3ecd43f4854b"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "wind",
+      "label": "wind-up-and-parallel",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-wind-wind-up-and-parallel.png",
+      "sha256": "802af96411f413703f2f7d5974525960bcf5a1475cb649eba939c656ffdbc2c3"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "wind",
+      "label": "wind-feedback",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-wind-wind-feedback.png",
+      "sha256": "c9b26fa2ea1637f956233e516e2dbabda1c58ec0f5dc872881639814286f0e2c"
+    },
+    {
+      "browser": "chromium",
+      "fixture": "wind",
+      "label": "wind-stopped",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/chromium-wind-wind-stopped.png",
+      "sha256": "b06153e8e207542032d26429f0de895545542b4de23b1c17d2aa3e6c0e014e53"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "initial-editor-focus",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-initial-editor-focus.png",
+      "sha256": "2cfbed8e1b60c953475856fe18ec7b5daef3bd994f594b09e2c635a2a922b67a"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "nearby-first",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-nearby-first.png",
+      "sha256": "63a954b58fe2207fbb1c1a991aedb16978e03fa28f4ad69c8760d3609ac1ed30"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "nearby-collapsed-groups",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-nearby-collapsed-groups.png",
+      "sha256": "864a8a0b86e18b7b8d369fef13c327e98968674ceeef16f1138b06bbb2a10250"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "pinned",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-pinned.png",
+      "sha256": "91f8e4004d3fbe48ed5b593f0318d2b6f3a9eefd1830d6abb981fc6966e2c717"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "show-all",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-show-all.png",
+      "sha256": "5e74868bfff8a943ec3c35858ad4164b81c81b80093bcf3dc10becc5d0bd6dfd"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "parallel-inputs",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-parallel-inputs.png",
+      "sha256": "d6a05437a239a4c23855cc9f440518c3b06d433950e81645b924a1c6daa60f06"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "all-stopped",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-all-stopped.png",
+      "sha256": "2340bf41f6bbc0ee760b1197913047bfd35f2e9ffed0e1ce8fac2eee0d1bfcca"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "keyboard-focus-stable",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-keyboard-focus-stable.png",
+      "sha256": "95f198aa62ee61d041f7af1eb81e77682d7dff96d3e20bfd9179e6ecbf1ada46"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "resume-neutral",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-overview-resume-neutral.png",
+      "sha256": "82a3b7dc0dad7c173dbb293c85aba7d1ab99573878f3648c4d3e23abca9c105c"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "moving",
+      "label": "carried-and-receiving",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-moving-carried-and-receiving.png",
+      "sha256": "69b33621d66f3953e160b890a8b8f8f67c3f4928e6210b0640b61d6b166dbede"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "moving",
+      "label": "track-feedback",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-moving-track-feedback.png",
+      "sha256": "67138061bd74fd8af1e6b317101df6338c4e02299daf0d889fb299eea910f500"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "wind",
+      "label": "wind-up-and-parallel",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-wind-wind-up-and-parallel.png",
+      "sha256": "046c60f2bd3e7ffdb2f72bdcb9c89b69403ba37cd0c71078bcbb9ce9bcd3a929"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "wind",
+      "label": "wind-feedback",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-wind-wind-feedback.png",
+      "sha256": "31f296b782799074d85864a8215923c60292c6da14fd2546b628f1bb98626ea3"
+    },
+    {
+      "browser": "webkit",
+      "fixture": "wind",
+      "label": "wind-stopped",
+      "path": "docs/evidence/2026-10-04-web-authoring-usability/desktop-controls/webkit-wind-wind-stopped.png",
+      "sha256": "7add43e6e68fcd4431bd3115d3ea50f54998a6c67de72f7f465e5fd0eb929e4c"
+    }
+  ],
+  "contrastChecks": [
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "Pinned control",
+      "foreground": "rgb(34, 60, 66)",
+      "background": "rgb(229, 237, 227)",
+      "ratio": 9.790407983386979
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "Hovered pinned control",
+      "foreground": "rgb(34, 60, 66)",
+      "background": "rgb(229, 237, 227)",
+      "ratio": 9.790407983386979
+    },
+    {
+      "browser": "chromium",
+      "fixture": "overview",
+      "label": "Held tilt control",
+      "foreground": "rgb(23, 62, 72)",
+      "background": "rgb(234, 184, 95)",
+      "ratio": 6.332909480328338
+    },
+    {
+      "browser": "chromium",
+      "fixture": "moving",
+      "label": "Held moving-platform control",
+      "foreground": "rgb(23, 62, 72)",
+      "background": "rgb(234, 184, 95)",
+      "ratio": 6.332909480328338
+    },
+    {
+      "browser": "chromium",
+      "fixture": "wind",
+      "label": "Held wind control",
+      "foreground": "rgb(23, 62, 72)",
+      "background": "rgb(234, 184, 95)",
+      "ratio": 6.332909480328338
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "Pinned control",
+      "foreground": "rgb(34, 60, 66)",
+      "background": "rgb(229, 237, 227)",
+      "ratio": 9.790407983386979
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "Hovered pinned control",
+      "foreground": "rgb(34, 60, 66)",
+      "background": "rgb(229, 237, 227)",
+      "ratio": 9.790407983386979
+    },
+    {
+      "browser": "webkit",
+      "fixture": "overview",
+      "label": "Held tilt control",
+      "foreground": "rgb(23, 62, 72)",
+      "background": "rgb(234, 184, 95)",
+      "ratio": 6.332909480328338
+    },
+    {
+      "browser": "webkit",
+      "fixture": "moving",
+      "label": "Held moving-platform control",
+      "foreground": "rgb(23, 62, 72)",
+      "background": "rgb(234, 184, 95)",
+      "ratio": 6.332909480328338
+    },
+    {
+      "browser": "webkit",
+      "fixture": "wind",
+      "label": "Held wind control",
+      "foreground": "rgb(23, 62, 72)",
+      "background": "rgb(234, 184, 95)",
+      "ratio": 6.332909480328338
+    }
+  ],
+  "boundary": "Fixture account transport and actual compiled runtime. No live draft or physical device acceptance."
+}

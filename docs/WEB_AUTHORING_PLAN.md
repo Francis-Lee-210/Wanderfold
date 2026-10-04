@@ -108,3 +108,48 @@ retarget the next PR to latest `main`, rerun applicable checks and obtain fresh
 review. Issues remain open until the normal delivery workflow completes.
 Real inbox receipt, physical phone sensors and deployment retain their separate
 acceptance boundaries.
+
+## Approved usability follow-up — 4 October 2026
+
+The owner approved implementing every finding in the current Web product audit,
+on latest team main with the shared-theme mechanism work retained. This follows
+W03/W04/W08 authoring flows and preserves the existing paper/green visual
+identity. The detailed current implementation decisions are in
+[the authoring usability specification](WEB_OPTIMIZATION_SPEC.md#authoring-usability-follow-up--4-october-2026).
+
+Palette search and category navigation remain visible above the scrolling
+materials; a compact **Theme and scene** disclosure contains the selectors,
+existing guidance and a real rendered scene illustration. The creation form
+shows the same scene mapping before Create. The illustration is a small
+display-only sheet; actual defaults, theme-change confirmation, placement,
+undo, compatibility and import/export behavior stay unchanged.
+
+My stages lazily reads hash-checked server documents for saved thumbnails and
+accurate Theme/Scene labels. Cache scope includes account/revision/hash, with
+two concurrent reads and at most 20 retained records. Account/access changes,
+collection changes and refresh invalidate private pending work. A valid newer
+GET revision advances metadata and image together; a moved archived record is
+removed from the wrong collection. Browser recovery content cannot replace a
+saved preview. Failure/retry remains local to the illustration, so Create and
+Open stay usable. Extreme maps have a whole-map structural overview, and
+legacy documents retain their legacy labels and wire identity.
+Alpine static illustrations wait for decoded modules and paint in sequence
+within the existing 24MB artwork budget. Completed canvases stop subscribing
+to module-cache updates, so several visible Scenes cannot repeatedly evict and
+redraw each other. This does not change gameplay painting or cache capacity.
+
+Deliver code, focused tests, and Chromium/WebKit preview evidence under
+`docs/evidence/2026-10-04-web-authoring-usability/previews/`. Run the existing
+theme-authoring script with `THEME_AUTHORING_PREVIEWS_ONLY=1` for all eight
+Scene choices, saved-card labels, extreme dimensions, newer-revision races and
+GET/hash/artwork failure retries. The isolated fixture never uses the live
+port-5173 draft or database. Full checks and the other audit findings are
+accepted together; this preview evidence does not stand in for real
+save/publication/QR/PIN or physical-device acceptance. No API/schema, map
+format, snapshot hash, new artwork or dependency change is required.
+
+The final isolated preview matrix passed **6/6 journeys** across Chromium and
+WebKit, including control/fallback geometry and completed Alpine snapshot
+stability. The [preview evidence](evidence/2026-10-04-web-authoring-usability/previews/README.md)
+records the actual fixtures, source hashes, commands and screenshots; combined
+authoring acceptance remains in the parent evidence record.
