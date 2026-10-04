@@ -1,7 +1,7 @@
-.sensor-channel { margin-bottom: 12px; border: 1px solid #223c4233; border-radius: 6px; }
+.sensor-channel { margin-bottom: 18px; border: 1px solid #223c4233; border-radius: 3px; }
 .sensor-context-options { margin-bottom: 14px; }
 .sensor-context-options > label:first-child { display: grid; gap: 5px; }
-.sensor-context-options select { width: 100%; min-height: 36px; color: #223c42; background: #fffaf0; }
+.sensor-context-options .paper-select-trigger { width: 100%; min-height: 36px; color: #223c42; background: #fffaf0; }
 .sensor-show-all { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
 .sensor-context-options p { font-size: 12px; color: #526864; margin: 7px 0 0; }
 .sensor-channel-heading { display: flex; align-items: flex-start; gap: 5px; padding: 8px; }
@@ -15,7 +15,7 @@
 .sensor-wind-target { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #9d803e; }
 .sensor-wind-target legend { color: #223c42; font-weight: 600; padding: 0 4px; }
 .sensor-wind-target label { display: grid; gap: 5px; }
-.sensor-wind-target select { width: 100%; min-height: 36px; color: #223c42; background: #fffaf0; }
+.sensor-wind-target .paper-select-trigger { width: 100%; min-height: 36px; color: #223c42; background: #fffaf0; }
 .sensor-wind-target p { margin: 8px 0 0; color: #526864; font-size: 11px; }
 .sensor-channel .desktop-playtest-channel { margin: 0 0 9px; }
 .sensor-channel .desktop-playtest-channel > label { display: block; }
@@ -44,3 +44,9 @@
 /* Input blur changes feedback before pointerup. Keep later Help targets still. */
 .sensor-responder-status { min-height: 4.5em; }
 .sensor-responder progress { width: 100%; height: 8px; accent-color: #5c8b7a; margin-top: 6px; }
+
+/* Targeted wind controls added after the paper-style baseline. */
+.sensor-wind-target { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #9d803e; }
+.sensor-wind-target legend { color: #223c42; font-weight: 600; padding: 0 4px; }
+.sensor-wind-target label { display: grid; gap: 5px; }
+.sensor-wind-target p { margin: 8px 0 0; color: #526864; font-size: 11px; }

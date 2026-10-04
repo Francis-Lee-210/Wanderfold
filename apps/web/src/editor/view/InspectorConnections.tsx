@@ -1,3 +1,4 @@
+import { PaperSelect } from '../../ui/PaperSelect'
 import { COMPONENTS, V2_LIMITS } from '@journalocracy/contracts'
 import type { LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import type { EditorModel } from '../core/editor-model'
@@ -21,10 +22,10 @@ export function InspectorConnections({ item, document, model, run, connection }:
     {inputs.length > 0 && <div className="connection-inputs"><h4>This object is controlled by</h4>{inputs.map(([input, type]) => {
       const link = document.links.find(link => link.to === item.id && link.input === input)
       const options = document.entities.flatMap(source => source.id === item.id ? [] : Object.entries(COMPONENTS[source.kind].outputs).filter(([, signal]) => signal === type).map(([port]) => ({ value: `${source.id}/${port}`, label: `${COMPONENTS[source.kind].label} (${source.x}, ${source.y}) · ${outputLabel(port)}` })))
-      return <label className="field" key={input}><span>{inputLabel(input)}</span><select aria-label={`${input} signal source`} value={link ? `${link.from}/${link.output}` : ''} onChange={event => run(() => {
+      return <label className="field" key={input}><span>{inputLabel(input)}</span><PaperSelect aria-label={`${input} signal source`} value={link ? `${link.from}/${link.output}` : ''} onChange={event => run(() => {
         if (!event.target.value) { if (link) model.disconnect(link.id); return }
         const [from, output] = event.target.value.split('/'); model.connect({ from, output, to: item.id, input })
-      })}><option value="">{input === 'enabled' ? 'Always allowed' : 'No connection'}</option>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+      })}><option value="">{input === 'enabled' ? 'Always allowed' : 'No connection'}</option>{options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</PaperSelect></label>
     })}</div>}
     {outputs.length > 0 && <div className="connection-outputs"><h4>Send to other objects</h4>{outputs.map(([output]) => <div className="connection-output" key={output}>
       <span>{outputLabel(output)}</span>
@@ -40,10 +41,10 @@ export function InspectorConnections({ item, document, model, run, connection }:
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); connection.cancel(true) }
     }}>
       <h4>Choose a destination</h4><p className="micro-copy">Pick a dashed object on the map or choose it below. The connection is applied when you confirm.</p>
-      {outputs.length > 1 && <label className="field"><span>Send</span><select aria-label="Connection output" value={picking.output} onChange={event => connection.chooseOutput(event.target.value)}>{outputs.map(([output]) => <option key={output} value={output}>{outputLabel(output)}</option>)}</select></label>}
-      <label className="field"><span>Destination</span><select autoFocus aria-label="Connection destination" value={picking.to} onChange={event => connection.chooseTarget(event.target.value)}><option value="">Choose an object…</option>{connection.targets.filter((target, index, targets) => targets.findIndex(other => other.id === target.id) === index).map(target => <option key={target.id} value={target.id}>{target.label}</option>)}</select></label>
+      {outputs.length > 1 && <label className="field"><span>Send</span><PaperSelect aria-label="Connection output" value={picking.output} onChange={event => connection.chooseOutput(event.target.value)}>{outputs.map(([output]) => <option key={output} value={output}>{outputLabel(output)}</option>)}</PaperSelect></label>}
+      <label className="field"><span>Destination</span><PaperSelect autoFocus aria-label="Connection destination" value={picking.to} onChange={event => connection.chooseTarget(event.target.value)}><option value="">Choose an object…</option>{connection.targets.filter((target, index, targets) => targets.findIndex(other => other.id === target.id) === index).map(target => <option key={target.id} value={target.id}>{target.label}</option>)}</PaperSelect></label>
       {!connection.targets.length && <p className="micro-copy">No other object accepts this signal. Add a compatible receiving mechanism first.</p>}
-      {destination && <label className="field"><span>Action on destination</span><select aria-label="Connection destination action" value={picking.input} onChange={event => connection.chooseInput(event.target.value)}>{!picking.input && <option value="">Choose an action…</option>}{connection.targets.filter(target => target.id === picking.to).map(target => <option key={target.input} value={target.input}>{inputLabel(target.input)}</option>)}</select></label>}
+      {destination && <label className="field"><span>Action on destination</span><PaperSelect aria-label="Connection destination action" value={picking.input} onChange={event => connection.chooseInput(event.target.value)}>{!picking.input && <option value="">Choose an action…</option>}{connection.targets.filter(target => target.id === picking.to).map(target => <option key={target.input} value={target.input}>{inputLabel(target.input)}</option>)}</PaperSelect></label>}
       {preview && !preview.valid && <p className="connection-error" role="alert">{preview.reason}</p>}
       {preview?.valid && preview.alreadyConnected && <p className="micro-copy">This source is already connected to that action.</p>}
       {preview?.valid && preview.replaced && !preview.alreadyConnected && <p className="connection-replacement" role="status">Replaces {replacedSource ? COMPONENTS[replacedSource.kind].label : 'the current source'} for this action. Undo restores its connection.</p>}

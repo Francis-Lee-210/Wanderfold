@@ -1,22 +1,22 @@
-.site-header { border-bottom: 1px solid var(--paper-border, #223c4233); color: var(--paper-ink, #223c42); padding: 12px 0 0; }
-.site-header-main { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; min-height: 50px; padding-bottom: 12px; }
-.site-wordmark { display: inline-flex; flex: 0 0 auto; color: inherit; text-decoration: none; }
-.site-primary-nav, .site-secondary-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
-.site-primary-nav a, .site-secondary-nav a { display: inline-flex; align-items: center; min-height: var(--paper-control-height, 36px); padding: 6px 9px; color: inherit; text-decoration: none; border-radius: var(--paper-radius, 4px); font-size: 14px; }
-.site-primary-nav a:hover, .site-secondary-nav a:hover { background: #223c420a; }
-.site-header a[aria-current="page"] { background: #dae5d8; font-weight: 650; box-shadow: inset 0 -2px var(--paper-accent, #5c8b7a); }
-.site-account { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-left: auto; font-size: 14px; }
-.site-account > span { max-width: 18ch; overflow-wrap: anywhere; }
-.site-account small { font-size: 12px; color: var(--paper-muted, #526864); }
-.site-account button { min-height: var(--paper-control-height, 36px); border: 1px solid var(--paper-border, #223c4233); font-size: 14px; }
-.site-secondary-nav { padding: 0 0 8px; border-top: 1px solid #223c4214; }
-.site-secondary-nav a { font-size: 14px; }
-.site-header :focus-visible { outline: 3px solid var(--paper-accent, #5c8b7a); outline-offset: 2px; }
-@media (max-width: 700px) {
-  .site-header-main { gap: 10px 16px; }
-  .site-primary-nav { order: 3; flex-basis: 100%; gap: 4px; }
-  .site-primary-nav a { padding: 6px 8px; }
-  .site-account { gap: 4px 8px; }
-  .site-account > span { max-width: 12ch; }
-  .site-account small { display: none; }
-}
+.site-header { border-bottom: 1px solid #223c4228; color: #223c42; padding: 22px 0 0; }
+.site-header-main { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; min-height: 60px; padding-bottom: 22px; }
+.site-wordmark { display: inline-flex; flex: none; color: inherit; text-decoration: none; }
+.site-primary-nav,.site-secondary-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.site-primary-nav { margin-left: auto; }
+.site-primary-nav a,.site-secondary-nav a { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 8px 9px; color: inherit; text-decoration: none; border-radius: 0; font-size: 13px; transition: background-color 160ms, color 160ms; }
+.site-primary-nav a::after,.site-secondary-nav a::after { content: ''; position: absolute; left: 9px; right: 9px; bottom: 1px; height: 2px; background: #35565b; transform: scaleX(0); transform-origin: left; transition: transform 160ms; }
+.site-primary-nav a:hover,.site-secondary-nav a:hover { background: #e8e6d8; }
+.site-primary-nav a:hover::after,.site-secondary-nav a:hover::after { transform: scaleX(.45); }
+.site-header a[aria-current=page] { font-weight: 650; color: #254d45; background: #dfe4d650; }
+.site-header a[aria-current=page]::after { transform: scaleX(1); }
+.site-account { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; font-size: 12px; border-left: 1px solid #223c4228; padding-left: 18px; }
+.site-account > span { max-width: 16ch; overflow-wrap: anywhere; }
+.site-account small { font-size: 12px; color: #526864; }
+.site-account button { min-height: 36px; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.site-secondary-nav { padding: 12px 0; border-top: 1px solid #223c4218; gap: 8px 24px; }
+.site-secondary-nav a { min-height: 40px; font-size: 14px; padding: 8px 12px; }
+.nav-index { margin-right: 12px; font: 12px Georgia,serif; color: #637267; }
+.site-header :focus-visible { outline: 2px solid #35565b; outline-offset: 3px; }
+@media (max-width: 1180px) { .site-account { border: 0; padding: 0; margin-left: auto; } .site-primary-nav { order: 3; flex-basis: 100%; margin-left: 0; } }
+@media (max-width: 700px) { .site-header { padding-top: 16px; } .site-header-main { gap: 14px; padding-bottom: 14px; } .site-primary-nav { gap: 4px; } .site-primary-nav a { padding: 8px; font-size: 13px; } .site-account small,.site-account > span { display: none; } .site-secondary-nav { gap: 4px 12px; } .site-secondary-nav a { flex: 1 0 calc(50% - 12px); font-size: 13px; padding: 8px; } .nav-index { margin-right: 8px; } }
+@media (prefers-reduced-motion: reduce) { .site-header a,.site-header a::after { transition: none; } }

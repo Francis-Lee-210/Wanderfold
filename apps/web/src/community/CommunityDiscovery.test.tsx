@@ -1,3 +1,4 @@
+import { paperOptionLabels, selectPaperOption } from '../test/paper-select'
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { render } from '../test/router'
@@ -29,10 +30,11 @@ it('loads maps beyond the first page and preserves a selected fixed version whil
   })
   const api = new CommunityApi(new LocalApi(transport).forAccount(alice.id))
   render(<PostEditorPage api={api} account={alice} />)
-  await screen.findByRole('option', { name: 'Stage 20 · version 2' })
+  const picker = screen.getByRole('combobox', { name: 'Connect a public map (optional)' })
+  await waitFor(() => expect(paperOptionLabels(picker)).toContain('Stage 20 · version 2'))
   fireEvent.click(screen.getByRole('button', { name: 'Load more maps' }))
-  await screen.findByRole('option', { name: 'Stage 21 · version 2' })
-  fireEvent.change(screen.getByLabelText('Connect a public map (optional)'), { target: { value: `${id(21)}:2` } })
+  await waitFor(() => expect(paperOptionLabels(picker)).toContain('Stage 21 · version 2'))
+  selectPaperOption(picker, `${id(21)}:2`)
   fireEvent.change(screen.getByLabelText('Search public maps'), { target: { value: 'Stage 1' } })
   fireEvent.click(screen.getByRole('button', { name: 'Search maps' }))
   await waitFor(() => expect(transport.mock.calls.some(([input]) => String(input).includes('q=Stage+1'))).toBe(true))
@@ -62,7 +64,7 @@ it('keeps forum filters in the URL, combines them with paging and restarts new s
   await waitFor(() => expect(transport.mock.calls.some(([input]) => String(input).includes(`cursor=${id(3000)}`) && String(input).includes('q=fold'))).toBe(true))
   fireEvent.change(screen.getByLabelText('Search conversations'), { target: { value: 'paper' } })
   fireEvent.change(screen.getByLabelText('Public author name'), { target: { value: 'Paper author' } })
-  fireEvent.change(screen.getByLabelText('Filter by public map'), { target: { value: `${id(1)}:2` } })
+  selectPaperOption(screen.getByLabelText('Filter by public map'), `${id(1)}:2`)
   fireEvent.click(screen.getByRole('button', { name: 'Search forum' }))
   await screen.findByRole('link', { name: 'Filtered paper discussion' })
   const last = new URL(String(transport.mock.calls.filter(([input]) => String(input).includes('/forum/posts')).at(-1)?.[0]))

@@ -1,3 +1,4 @@
+import { selectPaperOption } from '../test/paper-select'
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { LevelDocumentV1, LevelDocumentV2 } from '@journalocracy/contracts'
@@ -79,8 +80,8 @@ it('shows the selected scene artwork without changing Alpine creation dimensions
   render(<ProjectLibrary account={account} accessAvailable onOpen={() => true} onSignOut={async () => {}} />)
   const button = await screen.findByRole('button', { name: 'Create stage' })
   await waitFor(() => expect(button).toBeEnabled())
-  fireEvent.change(screen.getByLabelText('Theme'), { target: { value: 'alpine-gouache-v1' } })
-  fireEvent.change(screen.getByLabelText('Scene'), { target: { value: 'alpine-storm' } })
+  selectPaperOption(screen.getByLabelText('Theme'), 'alpine-gouache-v1')
+  selectPaperOption(screen.getByLabelText('Scene'), 'alpine-storm')
   expect(screen.getByRole('img', { name: 'Scene artwork preview: Alpine · upper mountain' })).toHaveAttribute('data-scene', 'alpine-storm')
   fireEvent.click(button)
   await waitFor(() => expect(create).toHaveBeenCalledTimes(1))

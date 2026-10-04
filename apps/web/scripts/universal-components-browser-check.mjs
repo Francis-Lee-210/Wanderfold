@@ -1,3 +1,4 @@
+import { selectPaperOption } from './paper-select-helper.mjs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -48,7 +49,7 @@ async function archive(name, document) { const path = join(evidence, 'fixtures',
 async function exportDocument(page) {
   const button = page.getByRole('button', { name: /^Export JSON/ }); if (!await button.isVisible()) await page.getByText('File', { selector: 'summary', exact: true }).click()
   const [download] = await Promise.all([page.waitForEvent('download'), button.click()]); const document = JSON.parse(await readFile(await download.path(), 'utf8'))
-  await page.getByText('File', { selector: 'summary', exact: true }).click(); return document
+  return document
 }
 async function mapPoint(page, x, y) {
   await frames(page); const view = await page.evaluate(() => window.__universalObservation.camera), box = await page.getByLabel('Level map canvas', { exact: true }).boundingBox()
@@ -349,9 +350,9 @@ async function runScene(browserName, browser, entry) {
   page.on('response', r => { if (r.url().includes('/art/') && r.status() >= 400) assetFailures.push({ url: r.url(), status: r.status() }) })
   try {
     await page.route('**/*', async route => { const u = new URL(route.request().url()); if ([origin, apiOrigin].includes(u.origin) || ['blob:', 'data:'].includes(u.protocol)) await route.continue(); else { blocked.push(u.origin + u.pathname); await route.abort() } })
-    await installAccountBrowserFixture(page, origin, { signedIn: true, document: d, apiOrigin }); await installObservers(page); await page.goto(origin)
+    await installAccountBrowserFixture(page, origin, { signedIn: true, document: d, apiOrigin }); await installObservers(page); await page.goto(origin + '/projects')
     await page.getByLabel('Name a new stage', { exact: true }).fill('Universal editor · ' + scene)
-    await page.getByLabel('Theme', { exact: true }).selectOption(d.assetPackId); if (d.themeId) await page.getByLabel('Scene', { exact: true }).selectOption(d.themeId)
+    await selectPaperOption(page.getByLabel('Theme', { exact: true }), d.assetPackId); if (d.themeId) await selectPaperOption(page.getByLabel('Scene', { exact: true }), d.themeId)
     await page.locator('.new-stage').getByRole('button', { name: /Create stage/ }).click(); await page.getByLabel('Level map canvas', { exact: true }).waitFor()
     const fixture = await archive(scene, d); await importDocument(page, fixture, d)
     if (scope === 'transport-reaches') {
@@ -407,7 +408,7 @@ async function runScene(browserName, browser, entry) {
     await search.fill(''); await selectEntity(page, d.entities.find(e => e.kind === 'compassBridge')); result.screenshots.push(await screenshot(page, `${browserName}-${scene}-editor`))
     const themeToggle = page.getByRole('button', { name: /^Theme and scene/ }); if (await themeToggle.getAttribute('aria-expanded') === 'false') await themeToggle.click()
     const target = d.assetPackId === 'paper-theatre-v1' ? 'round-door-gouache-v1' : 'paper-theatre-v1'
-    await palette.getByLabel('Theme', { exact: true }).selectOption(target); await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
+    await selectPaperOption(palette.getByLabel('Theme', { exact: true }), target); await page.getByRole('button', { name: 'Apply theme change', exact: true }).click()
     const converted = await exportDocument(page); assert.deepEqual(converted.entities, d.entities); assert.deepEqual(converted.channels, d.channels)
     await history.getByRole('button', { name: /Undo/ }).click(); assert.deepEqual(await exportDocument(page), d); result.themeSwitch = { target, componentsPreserved: true, exactUndo: true }
     await runtimeObserver(page); let dialog = await openPlayer(page)

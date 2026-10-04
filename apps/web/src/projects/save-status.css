@@ -7,11 +7,11 @@
 .editor-save-details { position: absolute; top: 100%; right: 0; z-index: 12; width: min(320px, 80vw); margin: 8px 0 0; padding: 12px; background: var(--paper-surface, #fff9ed); border: 1px solid var(--paper-border, #c1c9b8); box-shadow: 0 6px 20px #223c4226; color: var(--paper-ink, #223c42); }
 .editor-save-details p { margin: 0; }
 .editor-save-details > button { margin-top: 8px; font-size: 12px; }
-@media (min-width: 900px) and (max-width: 1199px) {
-  .paper-editor .workshop-header { height: auto; min-height: 60px; flex-wrap: wrap; }
-  .paper-editor .header-actions { margin-left: auto; }
-}
+.paper-editor .project-bar .editor-save-group { margin-left: auto; flex-wrap: wrap; }
 @media (max-width: 899px) {
-  .paper-editor .workshop-header .header-actions > .editor-save-group { display: flex; }
-  .editor-save-state { max-width: 170px; }
+  .paper-editor .project-bar .editor-save-group { margin-left: 0; flex-basis: 100%; }
+  .paper-editor .editor-save-group > button,
+  .paper-editor .editor-save-details > button { display: none; }
+  .paper-editor .editor-save-state { max-width: none; }
+  .paper-editor .editor-save-details { position: static; width: 100%; box-shadow: none; }
 }

@@ -243,7 +243,7 @@ describe('desktop playtest workshop integration', () => {
   })
   it('rejects an incomplete sheet before loading a runtime and leaves the draft intact', async () => {
     const { model } = openWorkshop()
-    fireEvent.click(screen.getByText('File', { selector: 'summary' }))
+
     fireEvent.click(screen.getByRole('button', { name: 'New sheet' }))
     const before = model.getSnapshot()
     await launch()

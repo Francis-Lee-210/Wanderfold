@@ -1,3 +1,4 @@
+import { selectPaperOption } from '../test/paper-select'
 import { cleanup, fireEvent, render as renderView, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, Link, RouterProvider } from 'react-router'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -43,7 +44,7 @@ it('retains a player review draft while same-account access is temporarily uncon
   const value = fixture()
   const view = render(<MapFeedbackPanel {...value.props} />)
   fireEvent.change(await screen.findByLabelText('Review', { exact: true }), { target: { value: 'My unsaved review after reconnecting.' } })
-  fireEvent.change(screen.getByLabelText('Rating'), { target: { value: '2' } })
+  selectPaperOption(screen.getByLabelText('Rating'), '2')
   view.rerender(<MapFeedbackPanel {...value.props} accountApi={null} sessionValid={false} />)
   await waitFor(() => expect(value.publicRead).toHaveBeenCalled())
   expect(screen.queryByRole('textbox', { name: 'Review' })).not.toBeInTheDocument()
@@ -95,7 +96,7 @@ it('reloads a conflicting saved review without replacing the edit and honors a m
   const value = fixture()
   render(<MapFeedbackPanel {...value.props} />)
   fireEvent.change(await screen.findByLabelText('Review', { exact: true }), { target: { value: 'My retained conflict edit.' } })
-  fireEvent.change(screen.getByLabelText('Rating'), { target: { value: '2' } })
+  selectPaperOption(screen.getByLabelText('Rating'), '2')
   value.rejectedWrite.mockReturnValueOnce(new Response(JSON.stringify({ code: 'REVIEW_CONFLICT', message: 'This review changed. Reload before editing.' }), { status: 409 }))
   fireEvent.click(screen.getByRole('button', { name: 'Update review' }))
   await screen.findByText('This review changed. Reload before editing.')

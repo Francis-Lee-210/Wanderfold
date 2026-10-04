@@ -1,0 +1,125 @@
+{
+  "purpose": "Web journey exports of existing mobile gouache masters",
+  "conversion": "macOS sips: JPEG, formatOptions 82, resampleWidth maxWidth. No source asset changed.",
+  "assets": [
+    {
+      "output": "apps/web/public/journey/pasture.jpg",
+      "source": "apps/mobile/assets/art/glowworm/pasture-background-v1.png",
+      "sourceSha256": "edb42aeb0419a1874ba3c354894decaa70c2f70908c44dd3e338057fb03c5a0d",
+      "outputSha256": "43970cd1fbd5e4fc9a764669a747ead0ef6fd75746edf54231d7a223998f72df",
+      "bytes": 518317,
+      "maxWidth": 1680
+    },
+    {
+      "output": "apps/web/public/journey/cavern.jpg",
+      "source": "apps/mobile/assets/art/glowworm/cave-background-v1.png",
+      "sourceSha256": "b1ef7f9f8fe38d2936a64bed406aaa4171b6a232fde08f25792e0fe733035766",
+      "outputSha256": "b3c6d27865e83527756366ef1ee7bfd297b95524d4b766b4f746f544b627e7ed",
+      "bytes": 285205,
+      "maxWidth": 1680
+    },
+    {
+      "output": "apps/web/public/journey/summit.jpg",
+      "source": "apps/mobile/assets/art/alpine/summit-plate-v1.png",
+      "sourceSha256": "c8024d7e750189d910707462fbeaee3c11d21eca641be76eac3d85536fa07afa",
+      "outputSha256": "04c45e0a8e8bb2ef35cb8befb52fc3d6192fa00f040abbaa0fed7c6cbdadb820",
+      "bytes": 711861,
+      "maxWidth": 1680
+    },
+    {
+      "output": "apps/web/public/journey/forest.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-forest-v1.png",
+      "sourceSha256": "eb3e9cf21a8c5fea68b43fd1833a8fc954af80830b0c1c4228f78c662826fdc0",
+      "outputSha256": "4b050ea01b3f66b3c6045b79c91a2c631351d1896b834b8a8b4608af9b6c71e4",
+      "bytes": 446444,
+      "maxWidth": 1200
+    },
+    {
+      "output": "apps/web/public/journey/village.jpg",
+      "source": "apps/mobile/assets/art/round-door/meadow-village-day-v2.png",
+      "sourceSha256": "ef38c9b002044d53c5c9961ab9c842154305e1e10af3ecd8a059fb8aa3a37712",
+      "outputSha256": "ca3915b924666fb9426d98593cc557e170555faf716de7b082e148075a6fb03e",
+      "bytes": 388910,
+      "maxWidth": 1200
+    },
+    {
+      "output": "apps/web/public/journey/dunes.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-dunes-v1.png",
+      "sourceSha256": "6e2c348dfb31eb6e5188320edace8de174577262aab66318f690a7e501ba2b13",
+      "outputSha256": "5c56697f60c50eb243d525f6150bdea33cf2cee228185669a27a1566f3b36da3",
+      "bytes": 186329,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/beach.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-beach-v1.png",
+      "sourceSha256": "9924f19e4904d6eda7a450c430dd69ead8997ef03fc15fc85d0e77eddeafd956",
+      "outputSha256": "6fe04478bfbaa03327704144401ca603ab37556d674af425d4630894d539b61b",
+      "bytes": 281458,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/geothermal.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-geothermal-v1.png",
+      "sourceSha256": "348389ef8cf826a2aee244e667dd7b86b87cd9bfe4002a2727330e4a8adaa249",
+      "outputSha256": "9775ad41a275932ff3a2283828054b1e3f80fa4e775cc249f41d0488b4d00c5c",
+      "bytes": 288930,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/napier.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-napier-v1.png",
+      "sourceSha256": "e1f535de4ae311794754efb4c778391b20595b39b251ccfbf7e818f29bb88b3d",
+      "outputSha256": "7148e7dcda8ead28f0ab214c8ca6de4b68daa9808ce88c9bd3a24e38c96c2da6",
+      "bytes": 272544,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/queenstown.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-queenstown-v1.png",
+      "sourceSha256": "ff55bf11a961e2eea48b8598830b8d78a0e808e895cb5dd5e17c317beeebbc85",
+      "outputSha256": "ba4179d9104150024aab405b00ee23124dec0b595e687508c09bcd7b606c59d3",
+      "bytes": 275983,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/milford.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-milford-v1.png",
+      "sourceSha256": "e0816170a1f0925ddab234fbef8c28810176a7c952eda0ee5cd5be45603ce832",
+      "outputSha256": "cfff40b9a438215a516835eae39c1981cba72fca78ba9a03e9b4be9bc38235d1",
+      "bytes": 213410,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/tekapo.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-tekapo-v1.png",
+      "sourceSha256": "74959d183ff4fafd8e2ddc5bed73cb356b799ac6eb69ba49448a49656a5f4e16",
+      "outputSha256": "803a029465abd05f3e11e2445033ec7c7fbaa56f563e004b23e6bb2671f4d4ed",
+      "bytes": 204140,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/street.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-street-v1.png",
+      "sourceSha256": "0aefa3d0198da9c9cde51b6bd4c9503ddf15ef4f552c84b434c739fe622c7d91",
+      "outputSha256": "5218dfadb3e723aa523a4cdb58f068717c1087d3ddcb678ddb542aa30760e004",
+      "bytes": 191777,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/tower.jpg",
+      "source": "apps/mobile/assets/art/scenic/view-tower-v1.png",
+      "sourceSha256": "da231674967fe901d9f3855dd270873e7cd8727c5b55107115cca978389ae655",
+      "outputSha256": "14df80ff03344024b0badd965a1a604b4b83db06ec819c0ee1b0bffc8cd9f2da",
+      "bytes": 201711,
+      "maxWidth": 1000
+    },
+    {
+      "output": "apps/web/public/journey/glowworm-hero-atlas-v1.png",
+      "source": "apps/mobile/assets/art/glowworm/hero-atlas-v1.png",
+      "sourceSha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+      "outputSha256": "450a125a0492714d345e59ff288996e1852ff8a6c7b9ae03ccd25dbb5d1b7671",
+      "conversion": "Exact byte-for-byte copy. SVG viewBox 73 28 168 291 selects mobile manifest hero-0."
+    }
+  ]
+}

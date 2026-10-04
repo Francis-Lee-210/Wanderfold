@@ -7,7 +7,7 @@ import { SiteHeader } from '../ui/SiteHeader'
 import { PasswordField } from './PasswordField'
 
 type Action = 'username' | 'email' | 'password'
-const inbox = import.meta.env.PROD ? 'your email inbox (including spam)' : 'the local inbox'
+const inbox = 'your email inbox (including spam)'
 
 function settingsError(failure: unknown): string {
   if (!(failure instanceof RequestError)) return errorMessage(failure)
@@ -95,6 +95,6 @@ export function AccountSettings({ account, accessAvailable, onChanged, onSignOut
       <section className="account-settings-card"><h2>{account.email ? 'Change email' : 'Add an email'}</h2><p>Verify the new address before it becomes your login and recovery email. Your current address stays active until then.</p><form aria-label="Update email" onSubmit={event => { void submit(event, 'email') }}><fieldset disabled={busy !== null || !accessAvailable}><label>New email address<input key={account.pendingEmail ?? 'none'} name="email" type="email" autoComplete="email" required maxLength={320} defaultValue={account.pendingEmail ?? ''} /></label><PasswordField name="currentPassword" label="Current password" creating={false} /><button className="primary-button" type="submit">{busy === 'email' ? 'Sending verification link…' : 'Send verification link'}</button></fieldset>{error && errorAction === 'email' && <p id={errorId} role="alert" className="account-error">{error}</p>}</form></section>
       <section className="account-settings-card account-settings-password"><h2>Change password</h2><p>Confirm your current password to choose a new one.</p><form aria-label="Update password" key={passwordGeneration} onSubmit={event => { void submit(event, 'password') }}><fieldset disabled={busy !== null || !accessAvailable}><PasswordField name="currentPassword" label="Current password" creating={false} /><PasswordField name="newPassword" label="New password" creating describedBy={`${requirementsId} ${specialCharactersId}`} onInput={event => setNewPassword(event.currentTarget.value)} /><div className="password-requirements"><p>Password requirements</p><ul id={requirementsId} aria-label="Password requirements" aria-live="polite" aria-atomic="true">{checkPasswordRequirements(newPassword).map(requirement => <li key={requirement.id} className={requirement.met ? 'is-met' : undefined}><span aria-hidden="true">{requirement.met ? '✓' : '○'}</span><span className="password-rule-state">{requirement.met ? 'Met: ' : 'Needed: '}</span>{requirement.label}</li>)}</ul><p id={specialCharactersId}>Special characters are allowed.</p></div><PasswordField name="confirmPassword" label="Confirm password" creating invalid={errorAction === 'password' && error === 'Passwords do not match.'} describedBy={error === 'Passwords do not match.' ? errorId : undefined} /><button className="primary-button" type="submit">{busy === 'password' ? 'Updating password…' : 'Update password'}</button></fieldset>{error && errorAction === 'password' && <p id={errorId} role="alert" className="account-error">{error}</p>}</form></section>
     </div>
-    <footer className="library-footer">Login information is private to this account.{!import.meta.env.PROD && <a href="http://127.0.0.1:8025/" target="_blank" rel="noreferrer">Local inbox ↗</a>}</footer>
+    <footer className="library-footer">Login information is private to this account.</footer>
   </main>
 }

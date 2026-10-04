@@ -13,7 +13,7 @@ const otherId = '9aff22d3-15d7-4418-8c33-7f4c85122ce1'
 const account = { id: authorId, name: 'Alice', email: null, emailVerified: false, role: 'author' as const }
 const profile = { id: authorId, displayName: 'Alice author', bio: 'Alice biography', revision: 1 }
 beforeEach(() => {
-  history.replaceState(null, '', '/')
+  history.replaceState(null, '', '/projects')
   vi.spyOn(localApi, 'me').mockResolvedValue(account)
   vi.spyOn(LocalApi.prototype, 'list').mockResolvedValue({ drafts: [], nextCursor: null })
   vi.spyOn(CommunityApi.prototype, 'browse').mockResolvedValue({ items: [], nextCursor: null })
@@ -21,7 +21,7 @@ beforeEach(() => {
   vi.spyOn(CommunityApi.prototype, 'own').mockResolvedValue({ items: [], nextCursor: null })
   vi.spyOn(CommunityApi.prototype, 'reports').mockResolvedValue({ items: [], nextCursor: null })
 })
-afterEach(() => { cleanup(); vi.restoreAllMocks(); history.replaceState(null, '', '/') })
+afterEach(() => { cleanup(); vi.restoreAllMocks(); history.replaceState(null, '', '/projects') })
 
 it('navigates through accounts, author profiles, reports and Learn in one router', async () => {
   const { router } = renderApp()
@@ -35,7 +35,7 @@ it('navigates through accounts, author profiles, reports and Learn in one router
   fireEvent.click(screen.getByRole('link', { name: 'Your reports' }))
   await screen.findByRole('heading', { name: 'Your reports' })
   fireEvent.click(screen.getByRole('link', { name: 'Learn' }))
-  await screen.findByRole('heading', { name: 'Learn', level: 1 })
+  await screen.findByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })
   await act(async () => { await router.navigate('/learn#movement') })
   expect(screen.getByRole('heading', { name: 'Meet the traveller: movement and jump' })).toBeInTheDocument()
   act(() => { history.back() })
@@ -178,13 +178,13 @@ it.each(['success', 'failure'])('keeps newer Learn navigation when an old sign-o
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   expect(request.auth).toHaveBeenCalledWith('sign-out', {})
   fireEvent.click(screen.getByRole('link', { name: 'Learn' }))
-  await screen.findByRole('heading', { name: 'Learn', level: 1 })
+  await screen.findByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })
   await act(async () => {
     if (outcome === 'success') { vi.mocked(localApi.me).mockResolvedValue(null); request.resolve({}) }
     else request.reject(new Error('Sign-out connection failed'))
   })
   expect(location.pathname).toBe('/learn')
-  expect(screen.getByRole('heading', { name: 'Learn', level: 1 })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'A little curiosity. A world to discover.', level: 1 })).toBeInTheDocument()
   expect(screen.queryByText('Sign-out connection failed')).not.toBeInTheDocument()
   expect(request.clearAccess).toHaveBeenCalledTimes(outcome === 'success' ? 1 : 0)
 })

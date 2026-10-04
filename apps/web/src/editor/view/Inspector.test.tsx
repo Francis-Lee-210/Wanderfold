@@ -1,3 +1,4 @@
+import { paperOptionLabels, selectPaperOption, openPaperSelect } from '../../test/paper-select'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { useSyncExternalStore } from 'react'
@@ -105,7 +106,7 @@ it('filters wind sources by version and axis and upgrades only the selected lega
   }
   const inspector = () => <Inspector snapshot={model.getSnapshot()} model={model} run={action => { action() }} placingShore={false} onPlaceShore={() => {}} resize={resize} onHelp={() => {}} onFocusTitle={() => {}} />
   const view = render(inspector())
-  const options = () => within(screen.getByRole('combobox', { name: 'Input control' })).getAllByRole('option').map(item => item.textContent)
+  const options = () => paperOptionLabels(screen.getByRole('combobox', { name: 'Input control' }))
   expect(options()).toEqual(['Left/right tilt', 'Relative sound level'])
   expect(screen.queryByRole('button', { name: 'Place Marked shore on map' })).not.toBeInTheDocument()
   expect(screen.queryByRole('spinbutton', { name: 'Area width' })).not.toBeInTheDocument()
@@ -161,8 +162,8 @@ it('picks a typed destination without editing, confirms replacement once and exp
   connectedInspector(model)
   const start = screen.getByRole('button', { name: 'Connect to…' }); start.focus(); fireEvent.click(start)
   expect(screen.getByRole('combobox', { name: 'Connection destination' })).toHaveFocus()
-  expect(within(screen.getByRole('combobox', { name: 'Connection destination' })).getAllByRole('option')).toHaveLength(2)
-  fireEvent.change(screen.getByRole('combobox', { name: 'Connection destination' }), { target: { value: gate } })
+  expect(within(openPaperSelect(screen.getByRole('combobox', { name: 'Connection destination' }))).getAllByRole('option')).toHaveLength(2)
+  selectPaperOption(screen.getByRole('combobox', { name: 'Connection destination' }), gate)
   expect(screen.getByRole('combobox', { name: 'Connection destination action' })).toHaveValue('toggle')
   expect(model.getSnapshot().document).toBe(before.document)
   expect(screen.getByRole('button', { name: 'Replace connection' })).toBeEnabled()
@@ -173,7 +174,7 @@ it('picks a typed destination without editing, confirms replacement once and exp
   expect(screen.getByText('1/8 connections from this object.')).toBeInTheDocument()
   const selectTarget = screen.getByRole('button', { name: 'Select Paper gate (18, 6)' })
   fireEvent.click(screen.getByRole('button', { name: 'Connect to…' }))
-  fireEvent.change(screen.getByRole('combobox', { name: 'Connection destination' }), { target: { value: gate } })
+  selectPaperOption(screen.getByRole('combobox', { name: 'Connection destination' }), gate)
   expect(screen.getByRole('button', { name: 'Already connected' })).toBeDisabled()
   fireEvent.click(screen.getByRole('button', { name: 'Cancel connection' }))
   fireEvent.click(selectTarget)
@@ -198,7 +199,7 @@ it('shows loop rejection before confirmation and invalidates pending picks after
   connectedInspector(model)
   fireEvent.click(screen.getByRole('button', { name: 'Connect to…' }))
   const before = model.getSnapshot()
-  fireEvent.change(screen.getByRole('combobox', { name: 'Connection destination' }), { target: { value: first } })
+  selectPaperOption(screen.getByRole('combobox', { name: 'Connection destination' }), first)
   expect(screen.getByRole('alert')).toHaveTextContent('acyclic')
   expect(screen.getByRole('button', { name: 'Connect' })).toBeDisabled()
   expect(model.getSnapshot()).toBe(before)
