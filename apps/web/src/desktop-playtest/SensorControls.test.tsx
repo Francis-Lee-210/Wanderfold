@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { COMPONENTS, componentDefaults } from '@journalocracy/contracts'
 import type { ComponentKind, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
@@ -27,7 +27,8 @@ describe('direct sensor input', () => {
   it('starts heading from the first cardinal or angle operation without an enable checkbox', () => {
     const send = vi.fn()
     render(<SensorControls level={level([entity('compassBeacon', 'compass')], [{ id: 'compass', source: 'heading', fallback: 'dial' }])} state={state()} disabled={false} send={send} />)
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
+    expect(screen.queryByRole('checkbox', { name: /^Enable / })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Magnetic heading.*Elsewhere/ }))
     expect(screen.getByRole('button', { name: 'East' })).toBeEnabled()
     fireEvent.click(screen.getByRole('button', { name: 'East' }))
     expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'heading', enabled: true, value: 250 })
@@ -87,15 +88,15 @@ describe('direct sensor input', () => {
     const onHelp = vi.fn()
     const current = state({ nearbyStations: [first.id], mechanisms: [mechanism(first.id, { inputValue: 250, progress: .375 }), mechanism(second.id), mechanism(third.id, { active: true, locked: true })] })
     render(<SensorControls level={level([first, second, third], [{ id: 'shared', source: 'heading', fallback: 'dial' }, { id: 'other', source: 'heading', fallback: 'dial' }])} state={current} disabled={false} send={vi.fn()} onHelp={onHelp} />)
-    expect(screen.getByText('3 responding objects')).toBeInTheDocument()
+    expect(screen.getByText('3 linked objects · 1 receiving input')).toBeInTheDocument()
     expect(screen.getAllByText('Shares this channel with 1 other object.')).toHaveLength(2)
-    expect(screen.getByText('Compass windmill (4, 6)')).toBeInTheDocument()
-    expect(screen.getByText('Compass windmill (10, 6)')).toBeInTheDocument()
-    expect(screen.getByText('Compass windmill (18, 6)')).toBeInTheDocument()
+    expect(screen.getByText('Compass windmill (4, 6)', { selector: '.sensor-responder-heading' })).toBeInTheDocument()
+    expect(screen.getByText('Compass windmill (10, 6)', { selector: '.sensor-responder-heading' })).toBeInTheDocument()
+    expect(screen.getByText('Compass windmill (18, 6)', { selector: '.sensor-responder-heading' })).toBeInTheDocument()
     expect(screen.getByText('Hold steady · 38%')).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: 'Compass windmill (4, 6) Activation progress' })).toHaveAttribute('value', '0.375')
-    expect(screen.getByText('Move into the Marked shore on solid ground')).toBeInTheDocument()
-    expect(screen.getByText('Activated')).toBeInTheDocument()
+    expect(screen.getByText('Move into the Marked shore on solid ground', { selector: '.sensor-responder-summary' })).toBeVisible()
+    expect(screen.getByText('Activated', { selector: '.sensor-responder-summary' })).toBeVisible()
     expect(screen.getAllByText('Face 90° (±54°) for 0.8 s.')).toHaveLength(3)
     fireEvent.click(screen.getAllByRole('button', { name: 'Help: Compass windmill' })[0])
     expect(onHelp).toHaveBeenCalledWith('mechanism-compassBeacon')
@@ -107,7 +108,7 @@ describe('direct sensor input', () => {
     render(<SensorControls level={level([ferry, rail], [{ id: 'shared', source: 'tiltX', fallback: 'slider' }])} state={state({ inputs: [{ source: 'tiltX', enabled: true, value: 0 }], riddenTransport: { id: ferry.id, kind: 'ferryPlatform', source: 'tiltX', docked: true, departureReady: false, reboardRequired: false, enabled: true, value: 0 } })} disabled={false} send={send} />)
     expect(within(screen.getByRole('group', { name: 'Left/right tilt' })).queryByRole('slider')).not.toBeInTheDocument()
     expect(screen.getByText('Waiting for neutral · keep the boarding input centred')).toBeInTheDocument()
-    expect(screen.getByText('Tilt rail (10, 6)')).toBeInTheDocument()
+    expect(screen.getByText('Tilt rail (10, 6)', { selector: '.sensor-responder-heading' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Stop all sensor input' }))
     expect(send).toHaveBeenCalledWith({ type: 'transport', id: ferry.id, value: 0 })
     expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: false, value: 0 })
@@ -194,6 +195,7 @@ describe('targeted Folded wind controls', () => {
     const first = { ...wind('tilt'), parameters: { ...componentDefaults('windField'), axis: 'vertical' } }, legacy: LevelEntity = { ...entity('windField', 'tilt', 10), definitionVersion: 1 }, send = vi.fn()
     render(<SensorControls level={level([first, legacy], [{ id: 'tilt', source: 'tiltY', fallback: 'slider' }])} state={state({ eligibleWindIds: [first.id], controlledWindId: first.id, hasEnabledInputs: true, inputs: [{ source: 'tiltY', enabled: false, value: 0 }] })} disabled={false} send={send} />)
     expect(screen.getByRole('button', { name: 'Stop all sensor input' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /Forward\/back tilt.*Nearby/ })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Stop all sensor input' }))
     expect(send.mock.calls.map(([command]) => command)).toEqual([{ type: 'input', source: 'tiltY', targetId: first.id, enabled: false, value: 0 }, { type: 'input', source: 'tiltY', enabled: false, value: 0 }])
   })
@@ -213,5 +215,159 @@ describe('targeted Folded wind controls', () => {
     calls = send.mock.calls.length
     right = screen.getByRole('button', { name: /Tilt right/ })
     fireEvent.keyUp(right, { code: 'Enter' }); expect(send).toHaveBeenCalledTimes(calls)
+  })
+})
+
+describe('contextual sensor controls', () => {
+  function fixture() {
+    const rail = entity('railPlatform', 'tilt'), compass = entity('compassBeacon', 'heading', 10)
+    const motion = entity('resonanceSwitch', 'motion', 16), rhythm = entity('rhythmLock', 'beats', 22)
+    const document = level([rail, compass, motion, rhythm], [
+      { id: 'tilt', source: 'tiltX', fallback: 'slider' }, { id: 'heading', source: 'heading', fallback: 'dial' },
+      { id: 'motion', source: 'motionPulse', fallback: 'pulse' }, { id: 'beats', source: 'audioPulse', fallback: 'pulse' },
+    ])
+    return { document, rail, compass, motion, rhythm }
+  }
+  const order = (container: HTMLElement) => [...container.querySelectorAll('[data-sensor-source]')].map(node => node.getAttribute('data-sensor-source'))
+
+  it('opens nearby shake controls first and keeps distant controls mounted but hidden', () => {
+    const { document, motion } = fixture(), send = vi.fn()
+    const { container } = render(<SensorControls level={document} state={state({ nearbyStations: [motion.id] })} disabled={false} send={send} />)
+    expect(order(container)).toEqual(['motionPulse', 'tiltX', 'heading', 'audioPulse'])
+    expect(screen.getByRole('button', { name: 'Send Gentle motion pulse' })).toBeVisible()
+    expect(screen.queryByRole('slider', { name: 'Left/right tilt value' })).not.toBeInTheDocument()
+    const slider = screen.getByRole('slider', { name: 'Left/right tilt value', hidden: true })
+    expect(slider).not.toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Pin Left/right tilt' }))
+    expect(screen.getByRole('slider', { name: 'Left/right tilt value' })).toBe(slider)
+    expect(screen.getByRole('button', { name: 'Pin Left/right tilt' })).toHaveAttribute('aria-pressed', 'true')
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('focuses a chosen distant mechanism and pins independent controls without changing input ownership', () => {
+    const { document, rhythm, motion } = fixture(), send = vi.fn()
+    const { container, rerender } = render(<SensorControls level={document} state={state({ nearbyStations: [motion.id] })} disabled={false} send={send} initialFocusedEntityId={rhythm.id} />)
+    expect(order(container)[0]).toBe('audioPulse')
+    expect(screen.getByRole('combobox', { name: 'Focus mechanism' })).toHaveValue(rhythm.id)
+    expect(screen.getByRole('button', { name: 'Send Sound rhythm' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Pin Left/right tilt' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Focus mechanism' }), { target: { value: '' } })
+    rerender(<SensorControls level={document} state={state()} disabled={false} send={send} />)
+    expect(order(container)[0]).toBe('tiltX')
+    expect(screen.getByRole('slider', { name: 'Left/right tilt value' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Send Sound rhythm' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Show all controls' }))
+    expect(screen.getByRole('button', { name: 'Send Sound rhythm' })).toBeVisible()
+    expect(screen.getByRole('slider', { name: 'Magnetic heading angle' })).toBeVisible()
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it.each(['pointer', 'keyboard'] as const)('retains channel identity and order while %s tilt is held and nearby mechanisms change', gesture => {
+    const { document, rail, motion } = fixture(), send = vi.fn()
+    const current = state({ eligibleMovingIds: [rail.id], inputs: [{ source: 'tiltX', enabled: true, value: 700 }] })
+    const { container, rerender } = render(<SensorControls level={document} state={current} disabled={false} send={send} />)
+    const right = screen.getByRole('button', { name: /Tilt right/ }), originalOrder = order(container)
+    if (gesture === 'pointer') fireEvent.pointerDown(right, { pointerId: 51, button: 0 })
+    else fireEvent.keyDown(right, { code: 'Space' })
+    const callCount = send.mock.calls.length
+    rerender(<SensorControls level={document} state={{ ...current, eligibleMovingIds: [], nearbyStations: [motion.id] }} disabled={false} send={send} />)
+    expect(order(container)).toEqual(originalOrder)
+    expect(screen.getByRole('button', { name: /Tilt right/ })).toBe(right)
+    expect(send).toHaveBeenCalledTimes(callCount)
+    if (gesture === 'pointer') fireEvent.pointerUp(right, { pointerId: 51 })
+    else fireEvent.keyUp(right, { code: 'Space' })
+    expect(send).toHaveBeenLastCalledWith({ type: 'input', source: 'tiltX', enabled: true, value: 0 })
+  })
+
+  it('does not collapse or reorder keyboard-focused controls when the traveller leaves their area', () => {
+    const { document, rail, motion } = fixture()
+    const { container, rerender } = render(<SensorControls level={document} state={state({ eligibleMovingIds: [rail.id] })} disabled={false} send={vi.fn()} />)
+    const slider = screen.getByRole('slider', { name: 'Left/right tilt value' }), originalOrder = order(container)
+    act(() => slider.focus())
+    rerender(<SensorControls level={document} state={state({ nearbyStations: [motion.id] })} disabled={false} send={vi.fn()} />)
+    expect(slider).toHaveFocus()
+    expect(slider).toBeVisible()
+    expect(order(container)).toEqual(originalOrder)
+    act(() => screen.getByRole('combobox', { name: 'Focus mechanism' }).focus())
+    expect(slider).not.toBeVisible()
+    expect(order(container)[0]).toBe('motionPulse')
+  })
+
+  it('focuses a pointer action and preserves its click target through pointerup on browsers that do not focus buttons', () => {
+    const { document, compass, motion } = fixture(), send = vi.fn()
+    const current = state({ nearbyStations: [motion.id], inputs: [{ source: 'heading', enabled: true, value: 250 }] })
+    const { container, rerender } = render(<SensorControls level={document} state={current} disabled={false} send={send} />)
+    act(() => screen.getByRole('slider', { name: 'Magnetic heading angle' }).focus())
+    const pulse = screen.getByRole('button', { name: 'Send Gentle motion pulse' }), originalOrder = order(container)
+    const pointer = new PointerEvent('pointerdown', { pointerId: 60, button: 0, bubbles: true, cancelable: true })
+    fireEvent(pulse, pointer)
+    expect(pointer.defaultPrevented).toBe(true)
+    expect(pulse).toHaveFocus()
+    rerender(<SensorControls level={document} state={state({ nearbyStations: [compass.id] })} disabled={false} send={send} />)
+    fireEvent.pointerUp(pulse, { pointerId: 60 })
+    expect(order(container)).toEqual(originalOrder)
+    expect(pulse).toBeVisible()
+    fireEvent.click(pulse)
+    expect(send).toHaveBeenCalledExactlyOnceWith({ type: 'input', source: 'motionPulse', enabled: true, pulse: true })
+    act(() => screen.getByRole('combobox', { name: 'Focus mechanism' }).focus())
+    expect(order(container)[0]).toBe('heading')
+  })
+
+  it('protects a collapsed Pin action across pending reprioritization without opening it before click', () => {
+    const { document, motion } = fixture(), send = vi.fn()
+    const current = state({ nearbyStations: [motion.id], inputs: [{ source: 'heading', enabled: true, value: 250 }] })
+    const { container, rerender } = render(<SensorControls level={document} state={current} disabled={false} send={send} />)
+    act(() => screen.getByRole('slider', { name: 'Magnetic heading angle' }).focus())
+    const originalOrder = order(container)
+    rerender(<SensorControls level={document} state={state({ inputs: [{ source: 'tiltX', enabled: true, value: 700 }] })} disabled={false} send={send} />)
+    const pin = screen.getByRole('button', { name: 'Pin Sound rhythm' })
+    const pointer = new PointerEvent('pointerdown', { pointerId: 61, button: 0, bubbles: true, cancelable: true })
+    fireEvent(pin, pointer)
+    expect(pointer.defaultPrevented).toBe(true)
+    expect(pin).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Send Sound rhythm' })).not.toBeInTheDocument()
+    fireEvent.pointerUp(pin, { pointerId: 61 })
+    expect(order(container)).toEqual(originalOrder)
+    fireEvent.click(pin)
+    expect(pin).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Send Sound rhythm' })).toBeVisible()
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('does not send pulse input on pointer cancellation or a secondary pointer action', () => {
+    const { document, motion } = fixture(), send = vi.fn()
+    render(<SensorControls level={document} state={state({ nearbyStations: [motion.id] })} disabled={false} send={send} />)
+    const pulse = screen.getByRole('button', { name: 'Send Gentle motion pulse' })
+    fireEvent.pointerDown(pulse, { pointerId: 62, button: 0 })
+    fireEvent.pointerCancel(pulse, { pointerId: 62 })
+    expect(send).not.toHaveBeenCalled()
+    act(() => screen.getByRole('combobox', { name: 'Focus mechanism' }).focus())
+    const secondary = new PointerEvent('pointerdown', { pointerId: 63, button: 2, bubbles: true, cancelable: true })
+    fireEvent(pulse, secondary)
+    expect(secondary.defaultPrevented).toBe(false)
+    expect(pulse).not.toHaveFocus()
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('keeps simultaneous running controls visible and stops all sources even when others are collapsed', () => {
+    const { document } = fixture(), send = vi.fn()
+    render(<SensorControls level={document} state={state({ inputs: [{ source: 'tiltX', enabled: true, value: 700 }, { source: 'heading', enabled: true, value: 250 }] })} disabled={false} send={send} />)
+    expect(screen.getByRole('slider', { name: 'Left/right tilt value' })).toBeVisible()
+    expect(screen.getByRole('slider', { name: 'Magnetic heading angle' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Send Sound rhythm' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Stop all sensor input' }))
+    expect(send.mock.calls.map(([command]) => command)).toEqual([
+      { type: 'input', source: 'tiltX', enabled: false, value: 0 }, { type: 'input', source: 'heading', enabled: false, value: 0 },
+      { type: 'input', source: 'motionPulse', enabled: false }, { type: 'input', source: 'audioPulse', enabled: false },
+    ])
+  })
+
+  it('keeps isolated previews restricted to their source and hides live layout tools', () => {
+    const { document, rhythm } = fixture()
+    const { container } = render(<SensorControls level={document} state={state({ paused: true, station: { id: rhythm.id, source: 'audioPulse', tick: 1, canConfirm: false, ready: false } })} disabled={false} send={vi.fn()} />)
+    expect(order(container)).toEqual(['audioPulse'])
+    expect(screen.getByRole('button', { name: 'Send Sound rhythm' })).toBeEnabled()
+    expect(screen.queryByRole('combobox', { name: 'Focus mechanism' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('checkbox', { name: 'Show all controls' })).not.toBeInTheDocument()
   })
 })

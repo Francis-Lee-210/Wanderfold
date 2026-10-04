@@ -29,12 +29,12 @@ function open() { render(<ProjectEditor account={account} record={record} onBack
 function summary(name: string) { return screen.getByText(name, { selector: 'summary' }) }
 
 describe('grouped project actions', () => {
-  it('uses the visible Share summary as the modal return-focus target after closing that menu', async () => {
-    open(); fireEvent.click(summary('Share'))
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Phone playtest & results' })) })
+  it('uses the visible Play summary as the modal return-focus target after closing that menu', async () => {
+    open(); fireEvent.click(summary('Play'))
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'On phone' })) })
     expect(screen.getByRole('dialog', { name: 'Phone panel' })).toBeInTheDocument()
-    expect(summary('Share').closest('details')).not.toHaveAttribute('open')
-    expect(panel.returnFocus?.()).toBe(summary('Share'))
+    expect(summary('Play').closest('details')).not.toHaveAttribute('open')
+    expect(panel.returnFocus?.()).toBe(summary('Play'))
   })
   it('announces the copied project link as success and retains the project editor', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)

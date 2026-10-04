@@ -6,6 +6,9 @@ import { render } from '../test/router'
 import { ProjectLibrary } from './ProjectLibrary'
 import type { Account } from './api'
 
+// Collection behavior tests do not exercise Canvas artwork; visual checks do.
+vi.mock('../editor/view/MapThumbnail', () => ({ MapThumbnail: () => null }))
+
 const account: Account = { id: 'author', name: 'Author', email: null, emailVerified: false, role: 'author' }
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); localStorage.clear() })
 

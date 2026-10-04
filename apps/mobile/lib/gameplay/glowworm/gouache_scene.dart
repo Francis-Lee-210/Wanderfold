@@ -24,6 +24,7 @@ import 'gouache_paddle.dart';
 import 'gouache_scenery.dart';
 import 'gouache_geometry.dart';
 import 'gouache_terrain.dart';
+import 'gouache_shared_mechanisms.dart';
 import 'sectioned_run.dart';
 import 'scenic_ferry.dart';
 
@@ -53,6 +54,9 @@ class GouacheScene extends CustomPainter {
     double time = 0,
     this.outdoor = false,
     this.inspectionLighting = false,
+    this.mechanismPreview,
+    this.viewport,
+    this.activeTargetId,
     super.repaint,
     // Keep the existing public time argument while reading live run time per paint.
     // ignore: prefer_initializing_formals
@@ -62,6 +66,10 @@ class GouacheScene extends CustomPainter {
   final SectionedRun? run;
   final bool reducedMotion, outdoor;
   final bool inspectionLighting;
+  final MechanismSimulation? mechanismPreview;
+  final Rect? viewport;
+  final String? activeTargetId;
+  MechanismSimulation get mechanisms => mechanismPreview ?? world.mechanisms!;
   final double _time;
   double get time => run?.elapsedSeconds ?? _time;
   final paintFill = Paint();
@@ -127,15 +135,19 @@ class GouacheScene extends CustomPainter {
     final reveal = ferry && !reducedMotion
         ? smooth((seconds - 24) / 16) * (1 - smooth((seconds - 94) / 22))
         : 0.0;
-    final viewportWidth = 800 * (1 + reveal * .23);
+    final viewportWidth = viewport?.width ?? 800 * (1 + reveal * .23);
     final scale = size.width / viewportWidth;
     final height = size.height / scale;
-    final cameraX = (player.x - viewportWidth * .35)
-        .clamp(0, math.max(0, world.geometry.width - viewportWidth))
-        .toDouble();
-    final cameraY = (player.y - height * .63)
-        .clamp(0, math.max(0, world.geometry.height - height))
-        .toDouble();
+    final cameraX =
+        viewport?.left ??
+        (player.x - viewportWidth * .35)
+            .clamp(0, math.max(0, world.geometry.width - viewportWidth))
+            .toDouble();
+    final cameraY =
+        viewport?.top ??
+        (player.y - height * .63)
+            .clamp(0, math.max(0, world.geometry.height - height))
+            .toDouble();
     view = Rect.fromLTWH(cameraX, cameraY, viewportWidth, height);
     c.save();
     c.clipRect(Offset.zero & size);
@@ -205,7 +217,27 @@ class GouacheScene extends CustomPainter {
     if (!pasture && !ferry) {
       scenery.ceiling(roof: _caveRoof);
     }
-    for (final v in world.mechanisms?.views ?? <MechanismView>[]) {
+    if (run == null) {
+      paintSharedGouacheMechanisms(
+        c,
+        mechanisms,
+        assets,
+        view,
+        activeTargetId: activeTargetId,
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
+        paintFeedback: false,
+        world: world,
+        reducedMotion: reducedMotion,
+      );
+    }
+    for (final v in mechanisms.views) {
+      if (run == null && sharedThemeMechanismKinds.contains(v.entity.kind)) {
+        continue;
+      }
       if (box(v.entity).inflate(220).overlaps(view)) _entity(v);
     }
     if (ferry) {
@@ -226,6 +258,25 @@ class GouacheScene extends CustomPainter {
       }
     }
     if (!pasture) _waterGlints();
+    if (run == null) {
+      // Device bodies stay inside the cave's authored lighting. Input, timer,
+      // linked-result and Marked shore cues remain legible beyond the lamp.
+      paintSharedGouacheMechanisms(
+        c,
+        mechanisms,
+        assets,
+        view,
+        activeTargetId: activeTargetId,
+        nearbyTargetIds: {
+          ...world.nearbyStations,
+          ...world.eligibleMovingIds,
+          if (world.riddenTransport case final transport?) transport.entity.id,
+        },
+        paintBodies: false,
+        world: world,
+        reducedMotion: reducedMotion,
+      );
+    }
     if (run?.completed ?? false) {
       text('GLOWWORM CAVERN', Offset(player.x, player.y - 90), size: 22);
     }
@@ -528,6 +579,9 @@ class GouacheScene extends CustomPainter {
 
   String get heroPose {
     final p = run?.player ?? world.player;
+    if (run == null && (world.cavern?.sliding ?? false)) {
+      return sharedGouacheSprite(world.mechanisms!.level, 'slide-hero');
+    }
     final frame = run?.completed ?? false
         ? 15
         : run?.onBoat ?? false

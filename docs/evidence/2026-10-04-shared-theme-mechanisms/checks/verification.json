@@ -1,0 +1,171 @@
+{
+  "recordedAt": "2026-10-03T17:49:52.469281+00:00",
+  "recordLocalDate": "2026-10-04",
+  "timezone": "Pacific/Auckland",
+  "branch": "codex/shared-theme-mechanisms",
+  "baseMainCommit": "839bb57e6d51c95a8d8fd1787f7fd5c0fb2d8e87",
+  "testedImplementationCommit": "3025b28485ba6f81b7535101caa879215c970d2f",
+  "sourceIdentity": {
+    "browserMonitoredFiles": 39,
+    "beforeAfterHashesIdentical": true,
+    "hashesStillMatchCurrentFiles": true,
+    "browserReport": "../browser/browser-results.json",
+    "additiveFixtureSha256": "e47eb0c66702866fbe7724d68e6065dcb1cc6802083f0361d34f6eac5c01ce52",
+    "historicalFixturesChanged": false,
+    "httpInputIdentity": "http-source-identity.json",
+    "mobileFullSuiteBoundary": "Final production source; final additive fixture refinement was subsequently checked by six Mobile runtime tests and all 51 direct desktop Dart checks."
+  },
+  "checks": [
+    {
+      "command": "bash scripts/node-tool.sh npm run check",
+      "exitCode": 0,
+      "result": {
+        "web": 924,
+        "apiUnit": 44,
+        "contracts": 77,
+        "localServices": 7,
+        "artLintTypecheckBuild": "passed"
+      },
+      "log": "root-check.log"
+    },
+    {
+      "command": "bash scripts/node-tool.sh node --env-file=.env.local docs/evidence/2026-10-04-deployment-integration/checks/db-runner.mjs run test:integration --workspace @journalocracy/api",
+      "exitCode": 0,
+      "passed": 105,
+      "log": "api-integration.log"
+    },
+    {
+      "command": "bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "exitCode": 0,
+      "result": {
+        "directDartChecks": 51,
+        "compiledJavaScriptBridge": "passed",
+        "bundledV2Maps": 15,
+        "retainedFixtures": 4,
+        "mechanismStations": 17,
+        "liveVehicles": 2
+      },
+      "log": "desktop-check.log"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh analyze --no-pub",
+      "exitCode": 0,
+      "result": "No issues found! (ran in 2.0s)",
+      "recordSource": "Observed final tool output; not redirected to a raw log."
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh test --no-pub",
+      "exitCode": 0,
+      "passed": 1200,
+      "skipped": 3,
+      "duration": "02:06",
+      "log": "mobile-full.log"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh test --no-pub test/playtests/theme_runtime_test.dart test/playtests/wind_runtime_test.dart test/playtests/moving_runtime_test.dart",
+      "exitCode": 0,
+      "passed": 6,
+      "log": "mobile-fixture.log"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh test --no-pub test/gameplay/shared_theme_mechanisms_test.dart",
+      "exitCode": 0,
+      "passed": 21,
+      "log": "mobile-render.log"
+    },
+    {
+      "command": ".cache/toolchains/flutter/bin/cache/dart-sdk/bin/dart --packages=apps/mobile/.dart_tool/package_config.json apps/web/desktop-runtime/engine_test.dart",
+      "exitCode": 0,
+      "passed": 51,
+      "log": "desktop-fixture.log"
+    },
+    {
+      "command": "bash scripts/flutter-tool.sh build ios --profile --no-codesign --no-pub --dart-define=SWAYBOUND_API_ORIGIN=https://wanderfold.app",
+      "exitCode": 0,
+      "result": "Built unsigned profile iOS candidate with matching assets",
+      "log": "ios-build.log",
+      "installed": false
+    },
+    {
+      "command": "THEME_AUTHORING_EVIDENCE_DIRECTORY=\"/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/docs/evidence/2026-10-04-shared-theme-mechanisms/browser\" bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
+      "exitCode": 0,
+      "passed": 36,
+      "browsers": [
+        "chromium",
+        "webkit"
+      ],
+      "scenes": 8,
+      "screenshots": 62,
+      "log": "browser.log"
+    },
+    {
+      "command": "SWAYBOUND_THEME_CHAIN_EVIDENCE_PATH=docs/evidence/2026-10-04-shared-theme-mechanisms/theme-http-results.json MAIL_TRANSPORT=capture bash scripts/node-tool.sh node --env-file=.env.local apps/api/scripts/theme-chain-http-smoke.mjs",
+      "exitCode": 0,
+      "themes": 3,
+      "requests": 74,
+      "log": "http-chain.log",
+      "report": "../theme-http-results.json",
+      "syntheticReceiptsOnly": true
+    }
+  ],
+  "skips": [
+    {
+      "test": "browser entry offers only its touch alternative",
+      "file": "apps/mobile/test/gameplay/mechanism_station_entry_test.dart",
+      "reason": "skip: !kIsWeb in native VM suite"
+    },
+    {
+      "test": "P0 evidence export is opt-in",
+      "file": "apps/mobile/test/campaign/campus_baseline_capture_test.dart",
+      "reason": "SWAYBOUND_CAMPUS_CAPTURE is unset"
+    },
+    {
+      "test": "local device diagnostic copies load without changing any resume or clear",
+      "file": "apps/mobile/test/campaign/progress_v3_compatibility_test.dart",
+      "reason": "SWAYBOUND_PROGRESS_DIAGNOSTIC is unset; private diagnostics are not repository artifacts"
+    }
+  ],
+  "physicalAcceptance": {
+    "status": "not performed",
+    "supportedPhysicalIphoneDetected": true,
+    "matchingUnsignedCandidateBuilt": true,
+    "qrOrPinNativePlaythrough": false,
+    "nativeSensorGameplay": false,
+    "humanCompletionReceipt": false,
+    "requirements": [
+      "Matching signed client and assets",
+      "Approved API reachable from phone carrying this feature",
+      "Human QR/PIN playthrough with native and equivalent input records"
+    ]
+  },
+  "productionDeployed": false,
+  "logSha256": {
+    "api-integration.log": "ed5db045e43db8426763e21f86d2904da81cfb350ad4e6c5bf4d8607f9ff6bc7",
+    "browser.log": "33141e7f9403eb58a810d4d1e3a394ff366e178ccb8e3fe9ceb9c29ac1326b6e",
+    "db-migration.log": "a288437a3fe97f9089d8c886aafa2aacacea4fbe18eb185e0ba682c46c328062",
+    "desktop-check.log": "97dd55d8ef86946198b31396f1de3d907632d37564869a10d7321192afb0817f",
+    "desktop-fixture.log": "54aef251db9230ac1328efa4bedd56811e4eb781764018972297433f2acf6d63",
+    "http-chain.log": "75403f750c816c01b135f195f415954dd2d6985297597c46901d5493367ad736",
+    "ios-build.log": "35a3fca2100a77153df2c70731202abf37bd419d30cc7c9fd4aa388ea3fac6b4",
+    "mobile-fixture.log": "b16fba0098241e7b079b022269dd34634d11b62ea864cda84c891a4f019e091d",
+    "mobile-full.log": "adc2fbc3bd5d49c9bd1b326fd6083bac52d051703503720f0189b5cac525ca4c",
+    "mobile-render.log": "6d1474129743431f24f91da23154f04df4b78aa87af0b0246f44585238576b75",
+    "root-check.log": "b67711db8fc71e69855f5e8357bc269085df13253cd9cfa6f8de02a4914e3d8c"
+  },
+  "logCapture": {
+    "formatting": "Progress carriage returns become lines; trailing spaces and blank final lines are removed; one final newline is retained. Command content and results are unchanged.",
+    "originalCommandOutputSha256": {
+      "api-integration.log": "6f8a567eaafd315bb5989164a791f0eab98dfee9b00ce34f3c414bae01d2971a",
+      "browser.log": "33141e7f9403eb58a810d4d1e3a394ff366e178ccb8e3fe9ceb9c29ac1326b6e",
+      "db-migration.log": "a288437a3fe97f9089d8c886aafa2aacacea4fbe18eb185e0ba682c46c328062",
+      "desktop-check.log": "97dd55d8ef86946198b31396f1de3d907632d37564869a10d7321192afb0817f",
+      "desktop-fixture.log": "54aef251db9230ac1328efa4bedd56811e4eb781764018972297433f2acf6d63",
+      "http-chain.log": "75403f750c816c01b135f195f415954dd2d6985297597c46901d5493367ad736",
+      "ios-build.log": "898bfeb6233d83ab754bfa06146655d13da3152eccb29ddc8d5ee4f7687c7cc7",
+      "mobile-fixture.log": "b16fba0098241e7b079b022269dd34634d11b62ea864cda84c891a4f019e091d",
+      "mobile-full.log": "adc2fbc3bd5d49c9bd1b326fd6083bac52d051703503720f0189b5cac525ca4c",
+      "mobile-render.log": "6d1474129743431f24f91da23154f04df4b78aa87af0b0246f44585238576b75",
+      "root-check.log": "8f2771e231748b6dab2b4fd6369b4991e7eac2f6f66426f48b4fbcbb1a7775df"
+    }
+  }
+}

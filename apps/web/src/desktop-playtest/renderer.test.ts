@@ -68,7 +68,7 @@ it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses native %s hazard 
   const entities = kinds.map((kind, index) => hazard(kind, index)), original = createLevelV2(), ctx = canvas()
   const level = { ...original, assetPackId, terrain: original.terrain.map(() => 'empty' as const), entities }
   const runtime: DesktopState = { ...state,
-    cavern: { sliding: false, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: { crumblingLedge: .5 }, swarms: [] },
+    cavern: { sliding: false, slideDriveDirection: 0, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: { crumblingLedge: .5 }, swarms: [] },
     alpine: { climbing: false, resisting: false, ropeTaut: false, hammerSeconds: 0, confirmed: [], anchor: null, storm: 'blizzard',
       hazards: [{ id: 'rockfall', phase: 'falling', front: { left: 265, top: 195, right: 290, bottom: 220 } }, { id: 'avalanche', phase: 'warning', front: null }] },
     mechanisms: entities.map(entity => ({ id: entity.id, x: entity.x * 32, y: entity.y * 32, active: false, enabled: true,
@@ -88,7 +88,7 @@ it('draws a low arch ceiling and removes a collapsed shelf even without mechanis
   const original = createLevelV2(), arch = hazard('lowArch'), shelf = hazard('crumblingLedge'), ctx = canvas()
   const level = { ...original, terrain: original.terrain.map(() => 'empty' as const), entities: [arch, shelf] }
   renderDesktopPlaytest(ctx, { width: 768, height: 432 }, level, { ...state, player: { ...state.player, y: 64 }, cavern: {
-    sliding: false, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: { [shelf.id]: 1 }, swarms: [],
+    sliding: false, slideDriveDirection: 0, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: { [shelf.id]: 1 }, swarms: [],
   } })
   expect(ctx.fillRect).toHaveBeenCalledWith(64, 0, 160, 428)
   expect(ctx.fillRect).not.toHaveBeenCalledWith(shelf.x * 32, shelf.y * 32, shelf.width * 32, 8)
@@ -120,7 +120,7 @@ it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses native %s journey
 
 it('anchors real sliding artwork at the eight-pixel feet and restores the normal body after stopping', () => {
   const original = createLevelV2(), level = { ...original, terrain: original.terrain.map(() => 'empty' as const), entities: [] }
-  const cavern = { sliding: true, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] }
+  const cavern = { sliding: true, slideDriveDirection: 1 as const, slideOwnerId: 'slide', facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [] }
   const sliding: DesktopState = { ...state, player: { ...state.player, velocityX: 360 }, cavern }
   const before = JSON.stringify(sliding), ctx = canvas()
   renderDesktopPlaytest(ctx, { width: 768, height: 432 }, level, sliding)
@@ -128,6 +128,11 @@ it('anchors real sliding artwork at the eight-pixel feet and restores the normal
   expect(drawPaperSprite).toHaveBeenCalledWith(ctx, 'traveller-idle-0', -16, -22.8, 40, 24)
   expect(ctx.scale).not.toHaveBeenCalledWith(-1, 1)
   expect(JSON.stringify(sliding)).toBe(before)
+
+  const left = canvas()
+  renderDesktopPlaytest(left, { width: 768, height: 432 }, level, { ...sliding, player: { ...sliding.player, velocityX: 0 }, cavern: { ...cavern, facing: -1, slideDriveDirection: -1 } })
+  expect(left.translate).toHaveBeenCalledWith(160, 308)
+  expect(left.scale).toHaveBeenCalledWith(-1, 1)
 
   const stopped = canvas()
   renderDesktopPlaytest(stopped, { width: 768, height: 432 }, level, { ...state, cavern: { ...cavern, sliding: false } })
@@ -140,7 +145,7 @@ it.each(['paper-theatre-v1', 'pixel-ruins-v1'] as const)('uses real timed suppor
   const original = createLevelV2(), ctx = canvas(), entities = [steady, prism, colony]
   const level = { ...original, assetPackId, terrain: original.terrain.map(() => 'empty' as const), entities }
   const runtime: DesktopState = { ...state,
-    cavern: { sliding: false, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [{ x: 800, y: 240, radius: 320, remaining: 12 }] },
+    cavern: { sliding: false, slideDriveDirection: 0, slideOwnerId: null, facing: 1, lampSeconds: 0, lampRadius: 0, cracks: {}, swarms: [{ x: 800, y: 240, radius: 320, remaining: 12 }] },
     mechanisms: entities.map(entity => ({ id: entity.id, x: entity.x * 32, y: entity.y * 32, active: entity.kind !== 'lightSwarm', enabled: true,
       progress: 1, blocked: false, seed: 0, windStrength: 0, inputValue: 0, remainingMs: 400, beats: 0, beatAgeMs: 0,
       materialized: entity.kind !== 'lightSwarm', foldProgress: 1, locked: true, bridgeAngle: 0, lockedAgeMs: 0, docked: false,

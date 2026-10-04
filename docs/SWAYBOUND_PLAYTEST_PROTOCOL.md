@@ -20,6 +20,13 @@ Legacy optional fields stay absent and fixed snapshots retain their original
 hashes. Protocol/equivalent-input checks and native phone acceptance remain
 separate; deployment follows client/runtime verification.
 
+The 4 October 2026 component extension explicitly adds gate, railPlatform
+(versions 1/2), windField (versions 1/2), stabilityBridge, resonanceSwitch and
+rhythmLock to all eight scenes. These maps use the existing saved-version,
+QR/PIN and fixed public-version protocols. The additive eight-scene fixture
+includes both gentle-shake and rhythm gate links; [current verification](evidence/2026-10-04-shared-theme-mechanisms/README.md)
+records immutable snapshots and separately identifies synthetic receipts.
+
 ## Theme integration handoff
 
 Phone QR/network connectivity and hosted transport are being implemented by

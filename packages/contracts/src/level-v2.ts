@@ -1,7 +1,7 @@
 import { LEVEL_THEMES, type LevelThemeId } from './themes.js';
 import { ALPINE_BACKGROUND, type AlpineBackground } from './alpine-background.js';
 import { canonicalJson } from './canonical-json.js';
-import { CHANNELS, COMPONENTS, componentDefaults } from './catalogue.js';
+import { CHANNELS, COMPONENTS, componentDefaults, componentParameters } from './catalogue.js';
 import type { ChannelSource, ComponentDefinition, ComponentKind, FallbackControl, ParameterValue } from './catalogue.js';
 import { createEmptyLevelV1, LevelValidationError, parseLevelV1, TERRAIN_KINDS } from './level-v1.js';
 import type { GridPoint, TerrainKind, ValidationIssue } from './level-v1.js';
@@ -213,8 +213,8 @@ function validateWithLimits(value: unknown, mode: ValidationMode, officialAssetP
     }
     if (!record(entity.parameters)) issue(`${path}.parameters`, 'TYPE', 'Expected parameter object');
     else {
-      exact(entity.parameters, Object.keys(definition.parameters), `${path}.parameters`);
-      for (const [name, parameter] of Object.entries(definition.parameters)) {
+      exact(entity.parameters, Object.keys(componentParameters(entity.kind as ComponentKind, Number(entity.definitionVersion))), `${path}.parameters`);
+      for (const [name, parameter] of Object.entries(componentParameters(entity.kind as ComponentKind, Number(entity.definitionVersion)))) {
         const current = entity.parameters[name];
         const valid = parameter.type === 'integer' ? integer(current, parameter.min, parameter.max) : parameter.type === 'boolean' ? typeof current === 'boolean' : typeof current === 'string' && parameter.values.includes(current);
         if (!valid) issue(`${path}.parameters.${name}`, 'PARAMETER', 'Parameter does not match its declared type or range');
@@ -343,7 +343,7 @@ export function upgradeV1ToV2(value: unknown, title = 'Untitled fold'): LevelDoc
     dimensions: source.dimensions, terrain: source.terrain,
     decorations: { back: Array(576).fill('none'), front: Array(576).fill('none') },
     channels: [], links: [],
-    entities: source.objects.map((object, index) => ({ id: `legacy-${index}`, ...object, definitionVersion: 1, width: 1, height: 1, rotation: 0, parameters: componentDefaults(object.kind), binding: null, activation: null, track: [] })),
+    entities: source.objects.map((object, index) => ({ id: `legacy-${index}`, ...object, definitionVersion: 1, width: 1, height: 1, rotation: 0, parameters: componentDefaults(object.kind, 1), binding: null, activation: null, track: [] })),
   }, 'playable');
 }
 export function createLevelV2(title = 'Untitled fold'): LevelDocumentV2 { return upgradeV1ToV2(createEmptyLevelV1(), title); }

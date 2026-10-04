@@ -3,6 +3,7 @@ import { alpineEntity, alpineSprite, drawAlpineTerrain } from '../../art/alpine-
 import { gouacheEntity, gouacheSprite } from '../../art/gouache-pack'
 import { drawGouacheTerrain } from '../../art/gouache-terrain'
 import { drawFlameVentPreview } from '../../art/flame-vent'
+import { drawThemedMechanism, isThemedMechanismKind, themedMechanismBounds } from '../../art/themed-mechanisms'
 import type { DecorationKind, GridPoint, GridRect, LevelDocumentV2, LevelEntity } from '@journalocracy/contracts'
 import { isMovingMarkedShore, markedShoreBounds } from '@journalocracy/contracts'
 import { TILE, OVERVIEW_ZOOM } from './viewport'
@@ -20,6 +21,12 @@ import { lowArchSolidRects } from '../core/spike-attachment'
 import type { SurfaceSize, Viewport } from './viewport'
 
 export const PAPER = { ink: '#223c42', paper: '#f0e6d2', mist: '#b9cdcb', moss: '#5c8b7a', light: '#eab85f', danger: '#aa5250' }
+export interface ConnectionOverlay {
+  readonly sourceId: string
+  readonly targetIds: readonly string[]
+  readonly targetId: string | null
+  readonly valid?: boolean
+}
 export interface RenderOverlay {
   selectedIds: readonly string[]
   grid: boolean
@@ -33,6 +40,7 @@ export interface RenderOverlay {
   hover?: GridPoint | null
   placement?: { entity: LevelEntity; valid: boolean } | null
   move?: { ids: readonly string[]; dx: number; dy: number; entities?: readonly LevelEntity[]; valid?: boolean }
+  connection?: ConnectionOverlay | null
 }
 function decoration(ctx: CanvasRenderingContext2D, kind: DecorationKind, x: number, y: number, hidden: boolean, diagnostic: boolean) {
   if (kind === 'none') return
@@ -232,7 +240,12 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     decoration(ctx, kind, x * TILE, y * TILE, decorationPolicy.hiddenReason(kind, index) !== null, false)
   }
   const drawEntity = (item: LevelEntity, selected: boolean, preview = false, valid?: boolean, previewDocument = document) => {
-    if (!gouache && isPaperHazardKind(item.kind)) {
+    if (gouache && isThemedMechanismKind(item.kind)) {
+      drawThemedMechanism(ctx, previewDocument, item, {
+        view: { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE },
+        outline: valid === false ? PAPER.danger : valid === true ? PAPER.moss : undefined,
+      })
+    } else if (!gouache && isPaperHazardKind(item.kind)) {
       drawPaperHazard(ctx, item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE }, {
         outline: valid === false ? PAPER.danger : valid === true ? PAPER.moss : selected ? PAPER.light : undefined,
       })
@@ -295,15 +308,17 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
   for (const item of document.entities) {
     const selected = overlay.selectedIds.includes(item.id)
     const trackVisible = item.track.length && Math.min(...item.track.map(p => p.x)) <= x1 && Math.max(...item.track.map(p => p.x)) + item.width >= x0 && Math.min(...item.track.map(p => p.y)) <= y1 && Math.max(...item.track.map(p => p.y)) + item.height >= y0
-    if (!overview && trackVisible && (item.kind === 'ferryPlatform' || item.kind === 'tiltElevator')) vehicleTrack(ctx, item, y0*TILE, y1*TILE)
-    else if (!overview && trackVisible) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
+    if (!overview && trackVisible && (item.kind === 'ferryPlatform' || (!gouache && item.kind === 'tiltElevator'))) vehicleTrack(ctx, item, y0*TILE, y1*TILE)
+    else if (!overview && trackVisible && !(gouache && (item.kind === 'railPlatform' || item.kind === 'tiltElevator'))) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); item.track.forEach((point, index) => index ? ctx.lineTo((point.x + .5) * TILE, (point.y + .5) * TILE) : ctx.moveTo((point.x + .5) * TILE, (point.y + .5) * TILE)); ctx.stroke(); ctx.setLineDash([]) }
     const markedShore = markedShoreBounds(item)
     if ((selected || overlay.activation) && markedShore) activationArea(ctx, markedShore, selected)
     const ceilingVisible = item.kind === 'lowArch' && lowArchSolidRects(item).some(column => column.right >= x0 && column.left <= x1 && column.bottom >= y0 && column.top <= y1)
     const lightVisible = !gouache && item.kind === 'fixedLamp' && paperJourneyVisible(item, { left: x0*TILE, top: y0*TILE, right: x1*TILE, bottom: y1*TILE })
     const lightBounds = !gouache && isPaperLightMaterialKind(item.kind) ? paperLightMaterialBounds(item) : null
     const materialVisible = lightBounds && lightBounds.left <= x1*TILE && lightBounds.right >= x0*TILE && lightBounds.top <= y1*TILE && lightBounds.bottom >= y0*TILE
-    if (ceilingVisible || lightVisible || materialVisible || (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1)) {
+    const themedBounds = gouache && isThemedMechanismKind(item.kind) ? themedMechanismBounds(document, item) : null
+    const themedVisible = themedBounds && themedBounds.left <= x1*TILE && themedBounds.right >= x0*TILE && themedBounds.top <= y1*TILE && themedBounds.bottom >= y0*TILE
+    if (ceilingVisible || lightVisible || materialVisible || themedVisible || (gouache && item.kind === 'railPlatform' && trackVisible) || (item.x + item.width >= x0 && item.x <= x1 && item.y + item.height >= y0 && item.y - (item.kind === 'foldingBridge' ? item.width : 0) <= y1)) {
       if (!overview) drawEntity(item, selected)
       else if (selected) { ctx.strokeStyle = PAPER.light; ctx.lineWidth = 2 / view.scale; ctx.strokeRect(item.x*TILE, item.y*TILE, item.width*TILE, item.height*TILE) }
     }
@@ -370,6 +385,29 @@ export function renderPaperMap(ctx: CanvasRenderingContext2D, size: SurfaceSize,
     ctx.restore()
   }
   ctx.globalAlpha = 1
+  if (overlay.connection) {
+    const connection = overlay.connection
+    const source = document.entities.find(item => item.id === connection.sourceId)
+    ctx.save()
+    for (const target of document.entities.filter(item => connection.targetIds.includes(item.id))) {
+      const chosen = target.id === connection.targetId
+      const colour = chosen && connection.valid === false ? PAPER.danger : PAPER.moss
+      const x = target.x * TILE - 3 / view.scale, y = target.y * TILE - 3 / view.scale
+      const w = target.width * TILE + 6 / view.scale, h = target.height * TILE + 6 / view.scale
+      // Paper halo and dashes remain legible against cave, snow and lava art.
+      ctx.setLineDash([]); ctx.lineWidth = 6 / view.scale; ctx.strokeStyle = PAPER.paper; ctx.strokeRect(x, y, w, h)
+      ctx.setLineDash(chosen ? [] : [6 / view.scale, 4 / view.scale]); ctx.lineWidth = 2 / view.scale; ctx.strokeStyle = colour; ctx.strokeRect(x, y, w, h)
+      if (chosen && source) {
+        const fromX = (source.x + source.width / 2) * TILE, fromY = (source.y + source.height / 2) * TILE
+        const toX = (target.x + target.width / 2) * TILE, toY = (target.y + target.height / 2) * TILE
+        ctx.setLineDash([6 / view.scale, 4 / view.scale]); ctx.beginPath(); ctx.moveTo(fromX, fromY); ctx.bezierCurveTo(fromX, fromY - 50, toX, toY - 50, toX, toY)
+        ctx.strokeStyle = PAPER.paper; ctx.lineWidth = 5 / view.scale; ctx.stroke()
+        ctx.strokeStyle = colour; ctx.lineWidth = 2 / view.scale; ctx.stroke()
+        ctx.setLineDash([]); ctx.fillStyle = colour; ctx.beginPath(); ctx.arc(toX, toY, 4 / view.scale, 0, Math.PI * 2); ctx.fill()
+      }
+    }
+    ctx.restore()
+  }
   if (overlay.activationPlacement) activationArea(ctx, overlay.activationPlacement, true)
   if (overlay.hover) { ctx.strokeStyle = PAPER.ink; ctx.lineWidth = 1 / view.scale; ctx.strokeRect(overlay.hover.x * TILE, overlay.hover.y * TILE, TILE, TILE) }
   ctx.restore(); ctx.strokeStyle = '#223c424d'; ctx.lineWidth = 1 / view.scale; ctx.strokeRect(0, 0, mapW, mapH); ctx.restore()

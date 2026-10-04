@@ -13,8 +13,10 @@ export type LevelThemeId = keyof typeof LEVEL_THEMES;
 export const ALPINE_COMPONENTS = ['playerSpawn', 'goal', 'checkpoint', 'slope', 'foldingBridge', 'prismBridge', 'headlamp', 'crumblingLedge', 'fixedLamp', 'rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'fallZone'] as const;
 
 /** New authoring only; imports and existing entities retain the full V2 contract. */
+export const SHARED_THEME_COMPONENTS = ['gate', 'railPlatform', 'windField', 'stabilityBridge', 'resonanceSwitch', 'rhythmLock'] as const;
+export const UNIVERSAL_TRAVERSAL_COMPONENTS = ['flameVent', 'slideZone', 'compassBridge', 'fallZone', 'tiltElevator', 'spikeUp', 'spikeDown', 'spikeLeft', 'spikeRight'] as const;
 export const THEME_AUTHORING_COMPONENTS = {
-  'glowworm-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'slope', 'slideZone', 'headlamp', 'lightSwarm', 'fixedLamp', 'glowThread', 'crumblingLedge', 'lowArch', 'spikeUp', 'compassBridge', 'foldingBridge', 'prismBridge'],
-  'alpine-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche', 'blizzard', 'fallZone', 'climbWall', 'piton', 'foldingBridge', 'prismBridge'],
-  'round-door-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'flameVent', 'spikeUp', 'gate', 'tiltElevator', 'foldingBridge', 'prismBridge'],
+  'glowworm-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'lightSwarm', 'fixedLamp', 'glowThread', 'crumblingLedge', 'lowArch', 'foldingBridge', 'prismBridge', ...SHARED_THEME_COMPONENTS, ...UNIVERSAL_TRAVERSAL_COMPONENTS],
+  'alpine-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'slope', 'headlamp', 'crumblingLedge', 'rockfall', 'avalanche', 'blizzard', 'climbWall', 'piton', 'foldingBridge', 'prismBridge', ...SHARED_THEME_COMPONENTS, ...UNIVERSAL_TRAVERSAL_COMPONENTS],
+  'round-door-gouache-v1': ['playerSpawn', 'goal', 'checkpoint', 'crumblingLedge', 'rockfall', 'gate', 'foldingBridge', 'prismBridge', ...SHARED_THEME_COMPONENTS.filter(kind => kind !== 'gate'), ...UNIVERSAL_TRAVERSAL_COMPONENTS],
 } as const;

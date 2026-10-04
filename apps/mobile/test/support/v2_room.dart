@@ -6,13 +6,10 @@ import 'package:journalocracy_mobile/levels/level_document_v2.dart';
 
 class V2Room {
   V2Room() {
-    data =
-        jsonDecode(
-              File(
-                '../../docs/evidence/2026-09-08-editor/authored-map.v2.json',
-              ).readAsStringSync(),
-            )
-            as Map<String, dynamic>;
+    data = jsonDecode(
+      File('../../docs/evidence/2026-09-08-editor/authored-map.v2.json')
+          .readAsStringSync(),
+    ) as Map<String, dynamic>;
     data['terrain'] = List.generate(
       576,
       (index) => index >= 17 * 32 ? 'solid' : 'empty',
@@ -58,7 +55,7 @@ class V2Room {
       'width': def.width[2],
       'height': def.height[2],
       'rotation': 0,
-      'parameters': {...def.defaults, ...parameters},
+      'parameters': {...def.defaultsForVersion(1), ...parameters},
       'binding': binding,
       'activation': source == null
           ? null

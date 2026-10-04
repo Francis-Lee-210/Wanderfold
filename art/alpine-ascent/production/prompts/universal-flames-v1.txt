@@ -1,0 +1,1 @@
+Byte-identical reuse of the approved Round Door flame-frames-v1 master. No generation or pixel editing performed. Original prompt: art/round-door-journey/production/prompts/flame-frames-v1.txt; original production source and measurements remain authoritative. All themes use the same six visible orange flame phases, fitted by measured ink bounds.
