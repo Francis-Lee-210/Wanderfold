@@ -83,3 +83,18 @@ only the removed spike's inert mechanism row is discarded. The original Sheep
 Trail migration is composed for older saves when needed. All six rests, counts,
 surviving mechanism state and other regions retain full validation. Missing
 removed rows, unknown revisions and invalid retained state still fail closed.
+
+## 2026-10-04 Glowworm Depths sign clearance amendment
+
+The next owner playtest removes only `spikeUp-39` at tile (82, 23), beside the
+first painted Slide sign in Glowworm Depths. Keep the artwork, sign, slide zone,
+terrain and every other entity. The installed stage hash becomes
+`00d77cef69b1757f721dbd786091b08520045b734e876920280d5acdae324305`.
+
+Compose the three exact preceding revisions above into this revision. Only a
+Depths checkpoint with old local hash
+`62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e`
+may discard the removed hazard's required inert row. Existing Sheep Trail and
+Cave Entrance migrations apply only to their original revisions. All six
+rests, ferry anchors, statistics and surviving mechanism state still pass the
+normal strict validator; unknown revisions and damaged saves remain rejected.

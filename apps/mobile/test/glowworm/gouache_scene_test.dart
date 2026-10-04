@@ -446,6 +446,7 @@ void main() {
         ('ceiling-jump', 1),
         ('low-pendant', 1),
         ('mirror-crossing', 2),
+        ('depths-slide-sign', 2),
         ('docked-ferry', 3),
       ]) {
         final run = SectionedRun(stage)..inspectSection(spec.$2);
@@ -510,6 +511,10 @@ void main() {
           run.ferryPhase = FerryPhase.boarding;
           run.boatX = 1440;
           run.boardingSeconds = 1.5;
+        }
+        if (spec.$1 == 'depths-slide-sign') {
+          run.world.placeAtSafeSupport(x: 82 * 32.0, feet: 768);
+          run.world.cavern!.lampSeconds = 6;
         }
         final recorder = ui.PictureRecorder();
         GouacheScene(

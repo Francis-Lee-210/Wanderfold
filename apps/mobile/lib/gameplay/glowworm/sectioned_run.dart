@@ -264,6 +264,8 @@ class SectionedRun {
           revision++;
           return const [LevelEvent.completed];
         }
+        // Walking resumes here; keep jump/landing feedback after disembarking.
+        return events;
       case FerryPhase.complete:
         break;
     }
@@ -363,7 +365,7 @@ class SectionedRun {
     setPaused(true);
   }
 
-  /// Migrate only the two known hazard-removal revisions. All surviving
+  /// Migrate only the three known hazard-removal revisions. All surviving
   /// entities, terrain, rest positions and state must still validate exactly.
   static LevelCheckpoint migrateSaved(
     SectionedStage stage,
@@ -373,10 +375,12 @@ class SectionedRun {
         '1a28ea49efc5d4e7745fd666ab109a351e543813973cf20e044c509f692108e7';
     const sheepTrail =
         '17472142c94cc5717c87ff23cdbc7facce05a9e0472774ce1a82d2af786858d9';
-    const revised =
+    const entrance =
         '6635453bc566e1e7331df96286ac3877538a4192b52e0fb7433f95740bfed2d1';
+    const revised =
+        '00d77cef69b1757f721dbd786091b08520045b734e876920280d5acdae324305';
     if (!saved.sectioned ||
-        !{original, sheepTrail}.contains(saved.contentHash) ||
+        !{original, sheepTrail, entrance}.contains(saved.contentHash) ||
         stage.contentHash != revised) {
       return saved;
     }
@@ -387,10 +391,14 @@ class SectionedRun {
       previousLocal =
           'd10aaf6516f4e79c4d408351a5ef3d780c0e1d1b17cba538fea3feffb77acd30';
       removed.addAll(['spikeUp-2', 'spikeUp-12', 'spikeUp-13', 'spikeUp-14']);
-    } else if (saved.section == 1) {
+    } else if (saved.section == 1 && saved.contentHash != entrance) {
       previousLocal =
           '535e3d530aec461652f5b889221e0159cd0a66a0a453416e2a2cb9e7d5276f0a';
       removed.add('spikeUp-27');
+    } else if (saved.section == 2) {
+      previousLocal =
+          '62a16f1ddaa26c2e3252da7dd8d7b1495c0400e760a196856a195c89827ac57e';
+      removed.add('spikeUp-39');
     }
     if (previousLocal != null) {
       final local = saved.local;

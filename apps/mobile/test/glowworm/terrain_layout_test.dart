@@ -41,7 +41,7 @@ void main() {
     const positions = [
       <int>[],
       [66, 158],
-      [38, 82, 201, 322],
+      [38, 201, 322],
     ];
     expect(
       stage.sections.first.document.entities.where(
@@ -51,6 +51,10 @@ void main() {
     );
     expect(
       stage.sections[1].document.entities.any((e) => e.id == 'spikeUp-27'),
+      false,
+    );
+    expect(
+      stage.sections[2].document.entities.any((e) => e.id == 'spikeUp-39'),
       false,
     );
     for (var i = 0; i < 3; i++) {

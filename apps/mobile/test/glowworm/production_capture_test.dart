@@ -120,6 +120,64 @@ class _ReleasingDevice extends FakeDevice {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  for (final arrival in ['cruise', 'skip', 'resume']) {
+    test('ferry $arrival forwards shore jump and landing haptics', () async {
+      final pulses = <Object?>[];
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'HapticFeedback.vibrate') pulses.add(call.arguments);
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      final stage = await fixture.load();
+      final controller = GlowwormController(
+        stage: stage,
+        checkpoint: await fixture.rest(
+          stage,
+          3,
+          scenic: arrival == 'resume' ? 3 : 2,
+        ),
+        capture: CavernCapture(device: FakeDevice())..audible = false,
+        saveCheckpoint: (_) async => true,
+        onCompleted: (_) {},
+      );
+      addTearDown(controller.close);
+      final run = controller.run;
+      if (arrival == 'skip') {
+        run.skipToDock();
+      } else if (arrival == 'cruise') {
+        run.setPaused(false);
+        while (run.ferryPhase != FerryPhase.shore) {
+          controller.step(PlayerInputFrame.idle);
+        }
+      }
+      run.setPaused(false);
+      expect(run.ferryPhase, FerryPhase.shore);
+      // Walk from the boat onto the bank, then jump through the real controller.
+      for (var i = 0; i < 35; i++) {
+        controller.step(const PlayerInputFrame(horizontal: 1));
+      }
+      expect(run.completed, false);
+      pulses.clear();
+      controller.step(
+        const PlayerInputFrame(jumpPressed: true, jumpHeld: true),
+      );
+      expect(pulses, ['HapticFeedbackType.selectionClick']);
+      for (var i = 0; i < 160; i++) {
+        controller.step(PlayerInputFrame.idle);
+      }
+      expect(pulses, [
+        'HapticFeedbackType.selectionClick',
+        'HapticFeedbackType.lightImpact',
+      ]);
+      expect(run.world.player.grounded, true);
+      expect(controller.microphone, false);
+      expect(controller.capture.session.running, false);
+    });
+  }
   test(
     'Android cave playback cannot interrupt music or microphone capture',
     () async {

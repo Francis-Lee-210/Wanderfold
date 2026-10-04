@@ -140,7 +140,7 @@ void main() {
       );
       var expectedAssetHash = old['assetSha256'];
       if (metadata['id'] == 'glowworm-cavern') {
-        // Owner reviews remove four Sheep Trail spikes and one entrance spike. The migration
+        // Owner reviews remove four Sheep Trail spikes and two cave sign spikes. The migration
         // suite checks that delta and all six saved rests; every other Chapter
         // 5 asset and metadata field still uses the original cleanup baseline.
         final delta = jsonDecode(
@@ -149,9 +149,9 @@ void main() {
         );
         expect(metadata['contentHash'], delta['stageHash']);
         metadata['contentHash'] =
-            '6635453bc566e1e7331df96286ac3877538a4192b52e0fb7433f95740bfed2d1';
+            '00d77cef69b1757f721dbd786091b08520045b734e876920280d5acdae324305';
         expectedAssetHash =
-            'b2acae05905aeebfc7b1aed2562b0cd18a34684efe9cc4a0ca91042b7813da1b';
+            '54aaeeb3567ffd442c35b1e89a4553e5d6d52afd3db309d8474e92d5495d9828';
       }
       if (metadata['chapter'] <= 4) {
         // Hash alone changes; numbering, guide text and asset identity do not.
