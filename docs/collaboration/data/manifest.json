@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy",
+  "export_date_utc": "2026-12-12",
+  "counts": {
+    "issues": 85,
+    "pull_requests": 60,
+    "issue_and_pr_conversation_comments": 72,
+    "pull_request_reviews": 111,
+    "inline_review_comments": 28
+  },
+  "redaction_counts": {
+    "credential value": 3,
+    "email address": 2,
+    "local user directory": 34
+  },
+  "confirmed_comment_count_discrepancies": [
+    {
+      "number": 44,
+      "summary_count": 0,
+      "listed_count": 1
+    },
+    {
+      "number": 21,
+      "summary_count": 3,
+      "listed_count": 2
+    }
+  ]
+}
