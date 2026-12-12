@@ -5,6 +5,13 @@ phone movement and sound become part of the puzzles, paired with a Web workshop
 for creating and sharing stages. Play the story on your phone, build a stage on
 your computer, then send it to the phone to try it with real sensors.
 
+This is Francis Lee’s personal archive of the original [University of Auckland
+COMPSCI 734 team repository](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy).
+It preserves the team’s development history. The [collaboration archive](docs/collaboration/)
+contains the original issue, pull request and review records.
+
+![Wanderfold mobile home screen](art/wanderfold-mobile-ui/verification/home-844-2x.png)
+
 This guide is for assessors and people trying the project for the first time.
 **Swaybound** is the earlier project name still used in some folders and documents.
 
@@ -42,8 +49,8 @@ first; resolve the relevant issues reported by `flutter doctor -v`.
 If you have not downloaded the repository yet:
 
 ```sh
-git clone --branch main https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy.git
-cd project-implementation-journalocracy
+git clone --branch main https://github.com/Francis-Lee-210/Wanderfold.git
+cd Wanderfold
 ```
 
 From the root of your downloaded repository:
@@ -226,6 +233,30 @@ docs/                     Guides, design records and test evidence
 scripts/                  Build, local setup and verification tools
 .github/workflows/        Automated checks
 ```
+
+## My contributions
+
+I worked on the Web workshop and its connection to Mobile. My work included
+authoring guidance, named stage versions, support for larger maps and clearer
+map boundaries, and more direct sensor controls during playtesting. I also
+worked on the shared transport mechanisms and helped retain Mobile support for
+Paper Theatre while retiring it from the Web workshop.
+
+- Authoring guidance and version history ([#77](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/77),
+  [#79](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/79))
+- Larger maps, map boundaries and sensor controls ([#80](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/80),
+  [#81](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/81),
+  [#82](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/82))
+- Shared transport and Paper Theatre compatibility ([#141](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/141),
+  [#145](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/145))
+
+## Team and acknowledgements
+
+Wanderfold was built by Team Journalocracy. The [development history](https://github.com/Francis-Lee-210/Wanderfold/commits/main/)
+preserves contributors’ original commits. The [collaboration
+archive](docs/collaboration/) records reviews and discussions, including work
+that does not appear in the default branch’s commit log. See the art and audio
+attribution links below for external sources.
 
 ## Assessment and further reading
 

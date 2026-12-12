@@ -1,0 +1,1112 @@
+[
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/1#pullrequestreview-4921981467",
+    "body": "",
+    "id": 4921981467,
+    "submitted_at": "2026-08-12T23:31:09Z",
+    "state": "APPROVED",
+    "commit_id": "85bd00f16c7fc782b5e495abd3a16572d4dae06b",
+    "pull_request": 1
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/1#pullrequestreview-4922875331",
+    "body": "",
+    "id": 4922875331,
+    "submitted_at": "2026-08-13T02:27:46Z",
+    "state": "COMMENTED",
+    "commit_id": "85bd00f16c7fc782b5e495abd3a16572d4dae06b",
+    "pull_request": 1
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/1#pullrequestreview-4922883075",
+    "body": "",
+    "id": 4922883075,
+    "submitted_at": "2026-08-13T02:29:53Z",
+    "state": "COMMENTED",
+    "commit_id": "85bd00f16c7fc782b5e495abd3a16572d4dae06b",
+    "pull_request": 1
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/1#pullrequestreview-4922906881",
+    "body": "",
+    "id": 4922906881,
+    "submitted_at": "2026-08-13T02:35:37Z",
+    "state": "COMMENTED",
+    "commit_id": "85bd00f16c7fc782b5e495abd3a16572d4dae06b",
+    "pull_request": 1
+  },
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/1#pullrequestreview-4948385518",
+    "body": "",
+    "id": 4948385518,
+    "submitted_at": "2026-08-17T04:16:45Z",
+    "state": "APPROVED",
+    "commit_id": "ab84a44cd341392f7fc93cb50ede39c399ea04d6",
+    "pull_request": 1
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/1#pullrequestreview-4948822309",
+    "body": "",
+    "id": 4948822309,
+    "submitted_at": "2026-08-17T06:00:49Z",
+    "state": "APPROVED",
+    "commit_id": "ab84a44cd341392f7fc93cb50ede39c399ea04d6",
+    "pull_request": 1
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/5#pullrequestreview-5068097621",
+    "body": "",
+    "id": 5068097621,
+    "submitted_at": "2026-08-31T15:16:16Z",
+    "state": "APPROVED",
+    "commit_id": "d58d154e63b6f160f16a199b73932819a6bec46c",
+    "pull_request": 5
+  },
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/5#pullrequestreview-5071930075",
+    "body": "",
+    "id": 5071930075,
+    "submitted_at": "2026-08-31T22:22:16Z",
+    "state": "COMMENTED",
+    "commit_id": "d58d154e63b6f160f16a199b73932819a6bec46c",
+    "pull_request": 5
+  },
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/5#pullrequestreview-5071984679",
+    "body": "",
+    "id": 5071984679,
+    "submitted_at": "2026-08-31T22:28:48Z",
+    "state": "COMMENTED",
+    "commit_id": "d58d154e63b6f160f16a199b73932819a6bec46c",
+    "pull_request": 5
+  },
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/5#pullrequestreview-5072009821",
+    "body": "Overall seems good to me - thoughts\n1. Could use an asset pack instead of AI (e.g. https://pixelfrog-assets.itch.io/pixel-adventure-1) \n2. Could use github issues or somewhere else for capturing ideas instead of a markdown file",
+    "id": 5072009821,
+    "submitted_at": "2026-08-31T22:31:52Z",
+    "state": "COMMENTED",
+    "commit_id": "d58d154e63b6f160f16a199b73932819a6bec46c",
+    "pull_request": 5
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/5#pullrequestreview-5074217286",
+    "body": "",
+    "id": 5074217286,
+    "submitted_at": "2026-09-01T05:12:00Z",
+    "state": "COMMENTED",
+    "commit_id": "d58d154e63b6f160f16a199b73932819a6bec46c",
+    "pull_request": 5
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/5#pullrequestreview-5074282153",
+    "body": "",
+    "id": 5074282153,
+    "submitted_at": "2026-09-01T05:24:54Z",
+    "state": "COMMENTED",
+    "commit_id": "d58d154e63b6f160f16a199b73932819a6bec46c",
+    "pull_request": 5
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/7#pullrequestreview-5092728959",
+    "body": "",
+    "id": 5092728959,
+    "submitted_at": "2026-09-02T17:06:31Z",
+    "state": "APPROVED",
+    "commit_id": "a58c48fc597cbfa468486e298096e0cf4a5860ac",
+    "pull_request": 7
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/11#pullrequestreview-5112573428",
+    "body": "### 🟡 Changes recommended\n\n`docs/agents/domain.md` references `docs/adr/` as an existing ADR location, but that path does not exist, so the guidance currently points readers to an invalid repository location.\n\n*Once you've addressed the issues Copilot identified, you can request another Copilot review.*\n\n<details>\n<summary>Pull request overview</summary>\n\nThis PR adds repository-level agent guidance to route coding agents to existing sources of truth (contribution guide, planning docs, app READMEs, and domain documentation) without duplicating them.\n\n**Changes:**\n- Added root `AGENTS.md` to centralize context routing, verification expectations, and pointers to agent-specific docs.\n- Added `docs/agents/issue-tracker.md` documenting GitHub Issues workflow and clarifying PRs are not a triage request surface.\n- Added `docs/agents/domain.md` describing how to consume domain docs and how a future `CONTEXT-MAP.md` migration would work.\n</details>\n\n<details>\n<summary>File summaries</summary>\n\n| File | Description |\r\n| ---- | ----------- |\r\n| `AGENTS.md` | Adds repository-wide agent guidance and pointers to existing authoritative docs. |\r\n| `docs/agents/issue-tracker.md` | Documents GitHub Issues conventions and CLI operations, including triage-surface guidance. |\r\n| `docs/agents/domain.md` | Documents how agents should consume domain docs and ADRs (currently references a non-existent ADR path). |\n</details>\n\n<details>\n<summary>Review details</summary>\n\n### Suppressed comments (1)\n\n**docs/agents/domain.md:19**\n* This section states the repository has architectural decisions under `docs/adr/`, but there is no `docs/adr/` directory today. Reword to avoid asserting a non-existent layout (or introduce an ADR directory in a follow-up change).\n```\nThe repository currently uses a single-context layout: one root `CONTEXT.md`\nwith architectural decisions under `docs/adr/`.\n```\n\n- **Files reviewed:** 3/3 changed files\n- **Comments generated:** 1\n- **Review effort level:** Lite\n</details>\n\n---\n\n💡 <a href=\"/UOA-CS734-S2-2026/project-implementation-journalocracy/new/main?filename=.github/skills/code-review/SKILL.md\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Add a `code-review` agent skill</a> or configure MCP servers for context-aware, tailored reviews. <a href=\"https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review?tool=webui#mcp-servers-and-agent-skills\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more in the docs.</a>",
+    "id": 5112573428,
+    "submitted_at": "2026-09-04T11:51:45Z",
+    "state": "COMMENTED",
+    "commit_id": "2d345aca1e9088d6fcec4aaba29f7fddd0ae5813",
+    "pull_request": 11
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/11#pullrequestreview-5112713512",
+    "body": "",
+    "id": 5112713512,
+    "submitted_at": "2026-09-04T12:04:47Z",
+    "state": "APPROVED",
+    "commit_id": "2d345aca1e9088d6fcec4aaba29f7fddd0ae5813",
+    "pull_request": 11
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/13#pullrequestreview-5124829050",
+    "body": "### 🔵 Needs a closer look\n\nIt introduces a sizable new gameplay/input subsystem where final validation should include a human review of core collision/timing semantics and the suggested fixes.\n\n<details>\n<summary>Pull request overview</summary>\n\nImplements the first playable mobile movement slice for Journalocracy: a deterministic, fixed-step (120 Hz) kinematic movement controller with keyboard + multi-touch input adapters, integrated into a debug-only Flame “Movement Test Room” harness, plus supporting tests and documentation/ADR context.\n\n**Changes:**\n- Added pure-Dart movement core (tuning, kinematic state, controller, solid-tile collision world) with jump buffering/coyote time and variable jump height.\n- Added input contract + adapters (keyboard/touch) with an aggregator, and a debug-only Flame test room screen/game/layout/markers/sprite fitting.\n- Added a comprehensive test suite and documentation set (design, verification, ADR, placeholder asset provenance, terminology/context, and deferred ideas).\n</details>\n\n<details>\n<summary>File summaries</summary>\n\n| File | Description |\r\n| ---- | ----------- |\r\n| README.md | Updates repo-level status/limitations and links new movement docs. |\r\n| CONTEXT.md | Adds shared glossary/terminology for the movement slice. |\r\n| docs/PLAYER_MOVEMENT_DESIGN.md | Documents intended movement rules, tuning, input contract, and scope boundaries. |\r\n| docs/PLAYER_MOVEMENT_VERIFICATION.md | Records local verification commands/results and known limits. |\r\n| docs/DEVELOPMENT_IDEAS_AND_NOTES.md | Expands “idea notebook” guidance and records deferred camera/scenery ideas. |\r\n| docs/assets/PLACEHOLDER_ASSETS.md | Records placeholder asset provenance and replacement guidance. |\r\n| docs/adr/0001-use-deterministic-kinematic-player-movement.md | ADR for deterministic kinematic movement approach. |\r\n| apps/mobile/README.md | Updates mobile package readme for movement slice usage, structure, and links. |\r\n| apps/mobile/pubspec.yaml | Adds Flame + Flame test deps and declares movement placeholder assets. |\r\n| apps/mobile/pubspec.lock | Locks new Flutter dependencies for Flame/Flame test. |\r\n| apps/mobile/lib/main.dart | Adds debug-only entry point to open the Movement Test Room screen. |\r\n| apps/mobile/lib/gameplay/gameplay_assets.dart | Centralizes asset keys for gameplay placeholders. |\r\n| apps/mobile/lib/gameplay/movement/game_tuning.dart | Defines movement tuning constants (including fixedStep=1/120). |\r\n| apps/mobile/lib/gameplay/movement/player_input_frame.dart | Defines the device-independent input frame contract. |\r\n| apps/mobile/lib/gameplay/movement/player_kinematic_state.dart | Defines the immutable kinematic state + hitbox helper. |\r\n| apps/mobile/lib/gameplay/movement/player_movement_controller.dart | Implements fixed-step kinematic movement, jumping, and collision resolution. |\r\n| apps/mobile/lib/gameplay/movement/solid_collision_world.dart | Defines AABB + tile-based solid collision world queries. |\r\n| apps/mobile/lib/gameplay/input/keyboard_input_adapter.dart | Maps keyboard keys to the shared input contract (+ reset request). |\r\n| apps/mobile/lib/gameplay/input/touch_input_adapter.dart | Maps multi-touch zones to the shared input contract with pointer roles. |\r\n| apps/mobile/lib/gameplay/input/player_input_aggregator.dart | Merges sibling adapter frames into a single intent frame. |\r\n| apps/mobile/lib/gameplay/flame/flame_player_component.dart | Renders/synchronizes sprite with kinematic state (bottom-center anchoring). |\r\n| apps/mobile/lib/gameplay/flame/player_sprite.dart | Fits sprite source rect to visible alpha bounds for presentation only. |\r\n| apps/mobile/lib/gameplay/flame/movement_test_layout.dart | Defines the debug room collision layout, spawn, and course geometry. |\r\n| apps/mobile/lib/gameplay/flame/movement_room_markers.dart | Draws non-colliding debug ruler/labels in the room. |\r\n| apps/mobile/lib/gameplay/flame/movement_test_game.dart | Flame fixed-step adapter with accumulator, capped catch-up, and reset/clear rules. |\r\n| apps/mobile/lib/gameplay/movement_test_room_screen.dart | Debug-only screen composing Flame game, SafeArea touch controls, and HUD. |\r\n| apps/mobile/test/widget_test.dart | Adds widget test covering open/exit flow for the debug test room. |\r\n| apps/mobile/test/gameplay/input/input_adapters_test.dart | Unit tests for keyboard/touch mapping and merged intent semantics. |\r\n| apps/mobile/test/gameplay/movement/player_movement_controller_test.dart | Pure-Dart controller tests for movement, jumping, grace windows, collision. |\r\n| apps/mobile/test/gameplay/movement_test_room_screen_test.dart | Widget tests for lifecycle/focus clearing, reset, multi-touch highlights, HUD isolation. |\r\n| apps/mobile/test/gameplay/movement_test_room_layout_test.dart | Widget tests asserting edge-to-edge canvas + SafeArea controls and clearance. |\r\n| apps/mobile/test/gameplay/flame/player_sprite_test.dart | Tests sprite alpha-bound fitting behavior using real tracked asset. |\r\n| apps/mobile/test/gameplay/flame/movement_test_layout_test.dart | Tests five-row-ground layout invariants + course traversal. |\r\n| apps/mobile/test/gameplay/flame/movement_test_game_test.dart | Tests fixed-step advancement, catch-up cap, input edge persistence, teardown clearing. |\n</details>\n\n<details>\n<summary>Review details</summary>\n\n- **Files reviewed:** 33/39 changed files\n- **Comments generated:** 4\n- **Review effort level:** Lite\n</details>\n\n---\n\n💡 <a href=\"/UOA-CS734-S2-2026/project-implementation-journalocracy/new/main?filename=.github/skills/code-review/SKILL.md\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Add a `code-review` agent skill</a> or configure MCP servers for context-aware, tailored reviews. <a href=\"https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review?tool=webui#mcp-servers-and-agent-skills\" class=\"Link--inTextBlock\" target=\"_blank\" rel=\"noopener noreferrer\">Learn more in the docs.</a>",
+    "id": 5124829050,
+    "submitted_at": "2026-09-06T09:10:24Z",
+    "state": "COMMENTED",
+    "commit_id": "44ddb2607c280d2248d5c70f2b758e99938544d3",
+    "pull_request": 13
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/13#pullrequestreview-5130255919",
+    "body": "",
+    "id": 5130255919,
+    "submitted_at": "2026-09-07T09:21:02Z",
+    "state": "COMMENTED",
+    "commit_id": "9d70786c58dfc73fe66e6f556333e5b9e701cdbc",
+    "pull_request": 13
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/13#pullrequestreview-5130259578",
+    "body": "",
+    "id": 5130259578,
+    "submitted_at": "2026-09-07T09:21:23Z",
+    "state": "COMMENTED",
+    "commit_id": "9d70786c58dfc73fe66e6f556333e5b9e701cdbc",
+    "pull_request": 13
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/13#pullrequestreview-5130260489",
+    "body": "",
+    "id": 5130260489,
+    "submitted_at": "2026-09-07T09:21:29Z",
+    "state": "COMMENTED",
+    "commit_id": "9d70786c58dfc73fe66e6f556333e5b9e701cdbc",
+    "pull_request": 13
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/13#pullrequestreview-5130261604",
+    "body": "",
+    "id": 5130261604,
+    "submitted_at": "2026-09-07T09:21:34Z",
+    "state": "COMMENTED",
+    "commit_id": "9d70786c58dfc73fe66e6f556333e5b9e701cdbc",
+    "pull_request": 13
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/13#pullrequestreview-5132638274",
+    "body": "Approved based on the current player-movement implementation and verification at commit 9d70786.  \nThe latest commit increases the validation coverage to 59 passing tests and 25 format-checked files.  \nOne known follow-up remains: solid.png is currently opaque and does not meet the documented requirement for a transparent solid-platform PNG. I am treating this as non-blocking for this movement slice because it is replaceable placeholder artwork and does not affect collision behaviour. We will replace it with a suitably licensed Creative Commons sprite pack, with the exact source, licence, and attribution recorded, before declaring the first-release MVP complete. AI-generated final artwork can be reconsidered after the first playable version is completed.",
+    "id": 5132638274,
+    "submitted_at": "2026-09-07T13:44:12Z",
+    "state": "APPROVED",
+    "commit_id": "9d70786c58dfc73fe66e6f556333e5b9e701cdbc",
+    "pull_request": 13
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/14#pullrequestreview-5149453910",
+    "body": "Requesting changes for one CI coverage gap.\n\n**[P2] Preserve unfinished main validation when a documentation-only push arrives**\n\nIn `.github/scripts/ci-scope.mjs:85–88`, main scope is determined only from the current push's `before..after` diff. Meanwhile, `.github/workflows/ci.yml:16–18` places all main pushes in the same concurrency group with `cancel-in-progress: true`.\n\nThis creates the following sequence:\n\n1. A code PR is merged into main, starting full application validation.\n2. Before that run finishes, a documentation-only PR is merged.\n3. The newer run cancels the unfinished code-validation run.\n4. The newer run sees only the documentation changes in its own diff, skips all application checks, and can finish successfully after the CI policy tests.\n\nThe latest main still contains the earlier code changes, but their full main validation has not completed. Cancellation is safe only when the replacement run covers the validation being discarded. Pre-merge PR checks do not necessarily fill this gap because ordinary PR runs omit the Web/API production builds.\n\nPlease adjust the cancellation policy or scope calculation so a documentation-only push cannot discard unfinished validation of earlier code changes. Add regression coverage for a code push followed by a documentation-only push while the first run is still unfinished. This is necessary to satisfy Issue #9's requirement to run full required validation on main.\n\nI reproduced the scope decisions using real Git commits. The cancellation consequence follows from the workflow configuration and GitHub's documented concurrency behavior; I have not triggered this sequence on GitHub. The existing 38 policy tests and this PR's hosted full JS/TS and Flutter checks passed, but they do not cover this interaction between consecutive runs.\n\n**Non-blocking: align the configuration exception with Issue #9**\n\nApplication-local configuration changes, such as `apps/mobile/analysis_options.yaml`, `apps/mobile/pubspec.yaml`, and `apps/web/vite.config.ts`, currently trigger full checks for both application groups. Issue #9 describes the cross-group exception as shared or root configuration changes. The PR explicitly documents this conservative choice, so this is an acceptance-criteria clarification rather than a validation gap: please align the issue with the broader exception, or narrow the classification rules.",
+    "id": 5149453910,
+    "submitted_at": "2026-09-09T03:33:07Z",
+    "state": "CHANGES_REQUESTED",
+    "commit_id": "572c9ff0f4fe0f34a4d59a0ccbb5e16c40183c0c",
+    "pull_request": 14
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/14#pullrequestreview-5162916064",
+    "body": "Re-reviewed at 96f0d0e. Both points from my previous review are resolved.\n\nEach main push now has an independent concurrency group, preserving earlier running and pending validation while retaining cancellation for superseded PR runs. Application-local configuration now selects only its owning group; shared/root changes still validate both groups.\n\nValidation: all 51 CI policy tests passed locally, git diff --check passed, and the current commit's hosted full JS/TS and Flutter checks passed. Restoring the old concurrency policy in a temporary fixture caused the new regression tests to fail as expected. The consecutive-push scheduler behavior was modeled locally, not exercised on GitHub.\n\nNo remaining blocking findings. Approved.",
+    "id": 5162916064,
+    "submitted_at": "2026-09-10T05:00:46Z",
+    "state": "APPROVED",
+    "commit_id": "96f0d0ef9d04124b881f91ad5080da3fe5b14825",
+    "pull_request": 14
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/16#pullrequestreview-5175633646",
+    "body": "",
+    "id": 5175633646,
+    "submitted_at": "2026-09-11T06:37:03Z",
+    "state": "APPROVED",
+    "commit_id": "5405e611c9ba9fd6d7c29d8efb835fa293945189",
+    "pull_request": 16
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/36#pullrequestreview-5193162578",
+    "body": "",
+    "id": 5193162578,
+    "submitted_at": "2026-09-14T01:34:41Z",
+    "state": "APPROVED",
+    "commit_id": "13b73394fe276a8c5f110c41ce8e1f877888de73",
+    "pull_request": 36
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/37#pullrequestreview-5229982889",
+    "body": "The job was not started because recent GitHub Actions payments have failed or your spending limit needs to be increased.",
+    "id": 5229982889,
+    "submitted_at": "2026-09-17T01:21:43Z",
+    "state": "COMMENTED",
+    "commit_id": "f901ca61b9932f284a1d30652217c4c3e0761488",
+    "pull_request": 37
+  },
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/37#pullrequestreview-5260403050",
+    "body": "",
+    "id": 5260403050,
+    "submitted_at": "2026-09-20T10:52:21Z",
+    "state": "APPROVED",
+    "commit_id": "f901ca61b9932f284a1d30652217c4c3e0761488",
+    "pull_request": 37
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/38#pullrequestreview-5264829741",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5264829741,
+    "submitted_at": "2026-09-21T09:10:34Z",
+    "state": "COMMENTED",
+    "commit_id": "f81bca1c97288a21d7ca86a463115382bcd0d7f0",
+    "pull_request": 38
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/38#pullrequestreview-5286621444",
+    "body": "",
+    "id": 5286621444,
+    "submitted_at": "2026-09-23T03:39:06Z",
+    "state": "APPROVED",
+    "commit_id": "4341f19d1e5f810dbb73d5d0dbe234620fd5271e",
+    "pull_request": 38
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/40#pullrequestreview-5329061297",
+    "body": "",
+    "id": 5329061297,
+    "submitted_at": "2026-09-27T06:02:23Z",
+    "state": "APPROVED",
+    "commit_id": "252c5a412cc1bebe20bbc2c5df3fc52a02e68db5",
+    "pull_request": 40
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/42#pullrequestreview-5329524370",
+    "body": "",
+    "id": 5329524370,
+    "submitted_at": "2026-09-27T08:32:33Z",
+    "state": "APPROVED",
+    "commit_id": "fada49aaa93e6db9af859567d6d625feae09606e",
+    "pull_request": 42
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/52#pullrequestreview-5338488989",
+    "body": "Reviewed the follow-up changes at 1179207. Successful palette drops now restore canvas focus, and focused keyboard undo/redo coverage has been added. The previously reduced drag and resize regression scenarios have been restored, and browser evidence is attached. Verified the current CI logs: Web 168 tests, API 8 tests, and Contracts 43 tests passed, along with lint and type checks. This review inspected code, tests, and CI evidence; it did not independently rerun browser interactions.",
+    "id": 5338488989,
+    "submitted_at": "2026-09-28T12:19:08Z",
+    "state": "APPROVED",
+    "commit_id": "11792076db117d4bd82715f64de86204e917b977",
+    "pull_request": 52
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/53#pullrequestreview-5340655929",
+    "body": "Non-blocking suggestion: the new unit tests verify that the fallback elements exist and editor state is preserved, but they do not verify the CSS breakpoint behavior. Consider adding a browser regression test that checks fallback visibility at 899px, editor visibility at 900px, and the absence of page-level horizontal overflow. This would complement the documented browser checks and help catch future layout regressions. This does not block approval.",
+    "id": 5340655929,
+    "submitted_at": "2026-09-28T15:07:43Z",
+    "state": "APPROVED",
+    "commit_id": "d1f64d9e19930a2d79f8b948d212ea76176bb67c",
+    "pull_request": 53
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/54#pullrequestreview-5340675640",
+    "body": "",
+    "id": 5340675640,
+    "submitted_at": "2026-09-28T15:09:08Z",
+    "state": "APPROVED",
+    "commit_id": "f89825eb75e7fba06f6267df440f7c69a388be55",
+    "pull_request": 54
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/56#pullrequestreview-5348549649",
+    "body": "Reviewed 47fa8df. Holding approval for one remaining Issue #47 acceptance gap.\n\n**[P2] Keep editing can dismiss an in-flight destructive reload** — `apps/web/src/projects/ProjectEditor.tsx:71-76`.\n\nAfter selecting “Discard changes and reload”, the database GET is awaited with `busy=true`, but “Keep editing” remains enabled. Clicking it closes the confirmation, while the pending operation still executes `draft.clearForReload()` and `onOpen(latest)` when the GET resolves. A user who chose to keep editing can therefore still lose the local recovery copy and be moved to the database version.\n\nAn isolated deferred-GET component test reproduced this on the reviewed head: Keep editing stayed enabled, closed the dialog, and the later response still cleared recovery and opened the replacement. This cancellation gap already existed before this PR, but the explicit safe-busy-dialog requirement in Issue #47 remains unmet.\n\nDisable dismissal controls while the destructive reload is in flight, or implement real cancellation/operation invalidation before clearing recovery. Add a deferred-request regression test proving that apparent cancellation cannot later discard work, and keep Escape and button behavior consistent.\n\nVerification: inspected changed code and tests; verified successful CI logs (Web 187, API 8, Contracts 45); ran the focused reproduction through the review worker. No full live account/browser flow was independently rerun.",
+    "id": 5348549649,
+    "submitted_at": "2026-09-29T06:30:19Z",
+    "state": "COMMENTED",
+    "commit_id": "47fa8df72765bd98f4da0d70616c7d1ac0ec08b9",
+    "pull_request": 56
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/57#pullrequestreview-5348555810",
+    "body": "Reviewed c488131. Holding approval for two Issue #48 correctness gaps.\n\n**[P2] A repaired mail capture still returns failure indefinitely** — `apps/api/src/http/routes.ts:41-43`.\n\nThe new successful-response gate calls `MailCapture.flush()`, but its `failed` flag is a lifetime latch. Reproduced with the head-identical capture class: make the capture path a file, trigger a failed write, replace it with a writable directory, then retry. The retry saves a message, yet flush still throws and healthy remains false. These successful auth requests are therefore converted to 503 until the API restarts, even after the underlying storage problem is fixed.\n\nMake delivery status reflect the relevant attempt/current failure state without losing concurrent-write errors. Add an HTTP failure → storage repair → successful resend/reset regression. Keep known/unknown-account recovery responses neutral while handling capture failures.\n\n**[P2] Duplicate signup claims a message that was not captured** — `apps/web/src/account/AuthGate.tsx:40-42`.\n\nWith the configured required verification, Better Auth returns a generic successful duplicate-signup response for an existing address without invoking the mail callback. The new UI unconditionally says a verification message was captured, while flush with no pending message succeeds. Use neutral conditional guidance rather than claiming delivery, and add duplicate-signup coverage that asserts truthful copy without disclosing account existence.\n\nVerification: inspected the configured Better Auth duplicate-signup path, reproduced the capture failure/recovery problem, and checked both successful CI logs, including 44 database integration tests and the Chromium/WebKit happy-path flow. Those passing tests do not cover these two cases; the database/browser suite was not independently rerun locally.",
+    "id": 5348555810,
+    "submitted_at": "2026-09-29T06:31:04Z",
+    "state": "COMMENTED",
+    "commit_id": "c48813197f4ef9e0554610824ab9338747186366",
+    "pull_request": 57
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/58#pullrequestreview-5348556733",
+    "body": "Reviewed 9b79dd8. Holding approval for two state-loss regressions introduced by the new session-validity rendering gates.\n\n**[P2] Transient session-check failure deletes an unsaved profile edit** — `apps/web/src/community/CommunityApp.tsx:50`.\n\nOn the author page, edit the biography, make a focus/poll `/me` check fail temporarily, then reconnect as the same account. The new `!sessionValid` branch unmounts AuthorPage/ProfileForm; remounting restores the saved biography and silently loses the unsaved text. Temporarily hide/disable private content while retaining account-scoped draft state, or preserve it outside the remounted subtree. A genuinely different account must never inherit that state.\n\n**[P2] Transient session-check failure loses an uncertain create request identity** — `apps/web/src/App.tsx:57`.\n\nAfter Create stage receives an uncertain network failure, ProjectLibrary retains the request ID for retry. A subsequent failed `/me` check now unmounts that component. Reconnecting as the same account produces a fresh request ID on the next create; if the first operation succeeded server-side but its response was lost, this can create a duplicate stage. Preserve the original request identity and payload across temporary access checks, isolated by owner, until a definitive outcome or explicit safe recovery action.\n\nVerification: added two temporary focused RTL regression tests to isolated snapshots. Both pass on base 11a330c and fail on this head (biography reset; request ID changed), independently rerun during review. Existing CI logs pass (Web 184, API 8, Contracts 45). Server authorization must remain enforced; do not fix this by displaying stale private content or re-enabling protected actions while access is unknown.\n\nIntegration note: this branch and PR #57 currently conflict in their shared account/API files. After either merges, reconcile the other branch while preserving both sets of safeguards and rerun the relevant checks before requesting fresh review.",
+    "id": 5348556733,
+    "submitted_at": "2026-09-29T06:31:10Z",
+    "state": "COMMENTED",
+    "commit_id": "9b79dd805b0f865ee926c6225b619f81201e211b",
+    "pull_request": 58
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/56#pullrequestreview-5349278472",
+    "body": "Re-reviewed the follow-up at 83cc5bf. The delayed discard/reload issue is resolved: cancellation stays disabled during the request, Escape cannot dismiss the busy dialog, and recovery is retained on failure and cleared only after success.\n\nValidation against an isolated exact-head checkout: Web lint and typecheck passed; all 189 Web tests passed, including the delayed reload and failure regressions. No remaining blocking finding in this review.\n\nGeneral GitHub CI is still queued at review time. This approval records the code review; required checks must still pass before merging.",
+    "id": 5349278472,
+    "submitted_at": "2026-09-29T07:44:31Z",
+    "state": "APPROVED",
+    "commit_id": "83cc5bf25586b8d91de00fc272bc26e0c3f6c920",
+    "pull_request": 56
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/58#pullrequestreview-5349281694",
+    "body": "Follow-up review at 85e28ea: the unsaved-biography regression is fixed, and confirmed account-switch isolation passed focused checks. One previous P2 remains, so I cannot approve yet.\n\n[P2] Preserve the uncertain stage-creation request across a temporary session-check failure (apps/web/src/App.tsx:57). The sessionValid conditional still unmounts ProjectLibrary. Its creation ref holds the request ID and payload, so a failed create followed by a failed /me check and same-account reconnect loses the original attempt. The next create uses a new ID; if the first request committed but its response was lost, retrying can create a duplicate.\n\nI reran the original two regressions on this exact head: biography retention passes; creation-ID retention still fails (the second create call receives a different ID). Alongside App, CommunityApp, projects/api and PublicationPanel tests: 18 passed, 1 failed. Three additional account-isolation tests passed. The new App test covers ProjectEditor and the publication retry test covers publication state; neither covers ProjectLibrary creation.\n\nPlease preserve the owner-scoped creation ID and original payload across transient session failures, while hiding/disabling unconfirmed private UI and clearing/isolating state on confirmed logout or identity change. Add an App-level test with the real ProjectLibrary: uncertain create -> failed /me -> same account reconnects -> retry with the identical request ID and payload; also test confirmed account switching. Existing biography and isolation behavior should remain intact.",
+    "id": 5349281694,
+    "submitted_at": "2026-09-29T07:44:53Z",
+    "state": "COMMENTED",
+    "commit_id": "85e28ea95d87965e4604474b02e7ebc2071c8bbc",
+    "pull_request": 58
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/57#pullrequestreview-5349299804",
+    "body": "Follow-up review at 7e6c190: the repaired-storage retry bug and misleading duplicate-signup copy are fixed. Request-scoped mail outcomes also isolate concurrent sends. API/Web lint and typechecks, the focused mail test and 8 AuthGate tests passed locally; the auth-flow CI passed 44 database integration tests and Chromium/WebKit authentication checks.\n\nOne Issue #48 requirement remains before approval: account-neutral recovery responses during mail failure.\n\n[P2] Do not reveal account existence through mail-capture failure status (apps/api/src/http/routes.ts:38-43). Better Auth request-password-reset returns its generic 200 immediately when findUserByEmail finds no user, without calling sendResetPassword. For an existing user it invokes the mail callback. With a blocked capture directory, the existing-user request therefore has a failed operation and flushRequestMail throws -> 503 MAIL_CAPTURE_UNAVAILABLE, while the unknown-user request has no operations and returns 200. This status difference exposes account existence, despite neutral UI copy. The previous review also requested neutral known/unknown recovery responses during capture failures.\n\nEvidence boundary: this finding is based on the exact-head route/capture code and the installed Better Auth reset handler; I did not independently rerun the known-vs-unknown HTTP comparison against PostgreSQL. The current integration test covers capture failure and repaired resend, not this comparison.\n\nPlease make delivery-error behavior independent of whether the address exists, while retaining truthful local-service feedback and the repaired-storage/concurrent-request fixes. Add real API regression coverage comparing known and unknown recovery addresses during capture failure and after recovery (status and public body), and check resend behavior where applicable. No approval yet.",
+    "id": 5349299804,
+    "submitted_at": "2026-09-29T07:46:48Z",
+    "state": "COMMENTED",
+    "commit_id": "7e6c190e2beb4742c41069444cb170c3da640c48",
+    "pull_request": 57
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/57#pullrequestreview-5350082687",
+    "body": "Re-reviewed the final repair with an independent Sol reviewer after DS implementation. The account-dependent mail failure response is resolved: accepted signup, verification resend and recovery replies remain neutral, while failed delivery remains observable through readiness and structured logging. Regression coverage includes known/unknown accounts and recovery after mail capture is restored.\n\nValidation: full npm run check passed (Web 187, API 8, contracts 45); isolated PostgreSQL integration 45/45; real registration, local mail, verification, session and password recovery passed in Chromium and WebKit. Browser evidence is committed under docs/evidence/2026-09-29-issue48 and the follow-up report documents scope.\n\nNo remaining blocking findings. The newly triggered remote CI is still running at review time; this approval does not claim its result or merge the PR.",
+    "id": 5350082687,
+    "submitted_at": "2026-09-29T08:57:34Z",
+    "state": "APPROVED",
+    "commit_id": "86898bd5b6554816d616a972475c21f9ed42ec55",
+    "pull_request": 57
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/58#pullrequestreview-5350082852",
+    "body": "Re-reviewed the final integrated repair with an independent Sol reviewer after DS implementation. A late create response can no longer open private editor state while session confirmation is unavailable, and the pending payload/request ID is retained for an idempotent same-account retry. Account switching remains isolated. PR57's account-neutral mail failure repair is incorporated.\n\nValidation: integrated npm run check passed (Web 197, API 8, contracts 45), isolated PostgreSQL integration 46/46, and independent focused review tests 22/22. New component regressions cover deferred success during session loss, recovery and an account switch. Shared auth browser coverage passed in Chromium/WebKit on PR57; this does not claim a new full-browser reproduction of the deferred-create race.\n\nNo remaining blocking findings. An overlapping AuthGate regression is optional cleanup. The newly triggered remote CI is still running at review time; this approval does not claim its result or merge the PR.",
+    "id": 5350082852,
+    "submitted_at": "2026-09-29T08:57:35Z",
+    "state": "APPROVED",
+    "commit_id": "5d8c114da506ca267657fa0d4cb04209f496da2a",
+    "pull_request": 58
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5360493127",
+    "body": "Reviewed head `dc8d81b0e762178b5a0d633d6ad8df95df04882c`. The GitHub CI run is successful, and I did not identify a confirmed functional regression in the version-label presentation changes after checking the affected components, tests, and publication state transitions.\n\nI found three actionable problems in the new acceptance/performance evidence, detailed inline:\n1. Animation-frame samplers survive between measurements and contaminate subsequent observations.\n2. The browser journey and preview-opening benchmark can succeed without the desktop runtime becoming playable.\n3. Several performance-summary medians do not match the committed raw JSON.\n\nVerification: independently reproduced the sampler defect in headless Chromium using the committed sampling callbacks, and recalculated the cited medians from the committed JSON values. I did not rerun the complete repository check or the full PostgreSQL/Chromium/WebKit journey in this environment; the successful CI and author-reported integration results are distinct from my local reproduction.\n\nLeaving **COMMENT**, not approval, so these evidence defects can be corrected and the affected captures/measurements regenerated. The explicitly documented physical-device and literal-200%-zoom limitations are not being reported as newly introduced bugs.",
+    "id": 5360493127,
+    "submitted_at": "2026-09-30T01:39:33Z",
+    "state": "COMMENTED",
+    "commit_id": "dc8d81b0e762178b5a0d633d6ad8df95df04882c",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361011365",
+    "body": "Follow-up review and fixes on `340406f4d37ae75fc7b632adc4dfd42a3846914a`.\n\nI pushed fixes directly to this PR branch for the three existing review findings:\n\n1. **Frame-sampling isolation:** each action now owns its samples and callback, stops/cancels in `finally`, and disposes its browser handle. The regression exercises consecutive measurements, late cancelled callbacks, empty samples and action failures.\n2. **Actual desktop readiness:** both the real journey and the preview benchmark now require session UI, a canvas containing rendered pixels, and no caught dialog error. The journey includes a fresh-context negative test that blocks the runtime request and must fail readiness. An unconditional dialog or Return button is no longer sufficient.\n3. **Reproducible evidence summaries:** a generator calculates the two per-run medians from validated raw samples, checks source/environment/harness compatibility, and explicitly rejects the superseded measurement format. The inaccurate historical table and frame-gap conclusions were withdrawn; the original raw files remain clearly marked historical, rather than being relabelled as new evidence.\n\n**Executed locally:** `CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --test apps/web/scripts/issue50-*.check.mjs` passed **13/13** checks. These are helper-level tests with browser fixtures, run with Node 22.16.0, Chromium 144.0.7559.96 and bundled Playwright core 1.57.0-beta-1764944708000. They do not substitute for the repository-pinned environment, the real application runtime or the PostgreSQL journey.\n\nA focused, read-only, single-job [Issue 50 acceptance run](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36662756646) has started to produce the corrected Chromium/WebKit journey captures, the blocked-runtime checks, all four baseline/branch measurements and their generated summary. It has a 10-minute limit, no deployment/native build, and uploads source-labelled evidence. The normal [CI run](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36662756695) also targets this head. Neither was complete when this review was submitted.\n\n**Not approving yet:** inspect successful final-head CI and complete regenerated evidence before resolving the existing review conversations and requesting fresh approval. An incomplete artifact or a passing older commit is not acceptance evidence. I did not find an additional confirmed functional regression in the version-label changes.\n\nKeep issue #50 open for the already documented literal 200% browser zoom and explicit performance-budget acceptance. The revised rendered-preview metric cannot inherit the old dialog-shell timing budget. Author acknowledgement of AI-assisted work and the normal non-author review / author squash-merge requirements still apply.",
+    "id": 5361011365,
+    "submitted_at": "2026-09-30T03:05:35Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361017418",
+    "body": "",
+    "id": 5361017418,
+    "submitted_at": "2026-09-30T03:06:20Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361018969",
+    "body": "",
+    "id": 5361018969,
+    "submitted_at": "2026-09-30T03:06:36Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361020385",
+    "body": "",
+    "id": 5361020385,
+    "submitted_at": "2026-09-30T03:06:47Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361086846",
+    "body": "",
+    "id": 5361086846,
+    "submitted_at": "2026-09-30T03:17:28Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361088468",
+    "body": "",
+    "id": 5361088468,
+    "submitted_at": "2026-09-30T03:17:42Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361091019",
+    "body": "",
+    "id": 5361091019,
+    "submitted_at": "2026-09-30T03:18:00Z",
+    "state": "COMMENTED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/59#pullrequestreview-5361094415",
+    "body": "Reviewed and approved the changes at `340406f4d37ae75fc7b632adc4dfd42a3846914a`. All three findings from my initial review are addressed and their conversations are resolved: isolated frame sampling with failure cleanup, real rendered-runtime readiness with blocked-load negative checks, and reproducible summaries generated from fresh compatible measurements.\n\nThe exact-head [Issue 50 acceptance workflow](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36662756646) completed successfully. Its repository-pinned environment passed all 13 instrumentation/summary regressions, both real Chromium/WebKit journeys, both blocked-runtime checks, and the four baseline/branch measurement runs. I downloaded the [source-labelled artifact](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36662756646/artifacts/11075396057), checked the raw-data provenance, independently regenerated the summary with a byte-for-byte match, and inspected both desktop runtime captures. The PR description now records this evidence and distinguishes it from the withdrawn historical measurements. No additional confirmed functional blocker was found in the version-identity changes.\n\n**Merge gates are not waived by this approval.** The ordinary [CI checks for this head](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36662756695) are still queued, not passed. Wait for all required checks to succeed; do not merge based only on the focused acceptance workflow. The submitting author must review and understand the AI-assisted fixes, complete the acknowledgement, and perform the normal squash merge under CONTRIBUTING.md. Further code commits require fresh review.\n\nThis approval does not close #50 or accept performance budgets: literal 200% browser UI zoom and numeric-budget agreement remain explicitly open. The new rendered-preview metric is not the old dialog-shell metric; native-phone gameplay, physical sensors, device Safari and goal completion are not established by these tests.",
+    "id": 5361094415,
+    "submitted_at": "2026-09-30T03:18:38Z",
+    "state": "APPROVED",
+    "commit_id": "340406f4d37ae75fc7b632adc4dfd42a3846914a",
+    "pull_request": 59
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/65#pullrequestreview-5365034848",
+    "body": "",
+    "id": 5365034848,
+    "submitted_at": "2026-09-30T10:35:54Z",
+    "state": "APPROVED",
+    "commit_id": "c8b32ed86ee6c911dc8ce9613208ccebd5538f0f",
+    "pull_request": 65
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/74#pullrequestreview-5366215337",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5366215337,
+    "submitted_at": "2026-09-30T12:34:16Z",
+    "state": "COMMENTED",
+    "commit_id": "c0835db4ed2bba1187b99a8693a3f2071bc58cb6",
+    "pull_request": 74
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/75#pullrequestreview-5366619034",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5366619034,
+    "submitted_at": "2026-09-30T13:10:34Z",
+    "state": "COMMENTED",
+    "commit_id": "f9b27ed75e1819936f9c122ce227f574054808c6",
+    "pull_request": 75
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/77#pullrequestreview-5367232233",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5367232233,
+    "submitted_at": "2026-09-30T14:00:48Z",
+    "state": "COMMENTED",
+    "commit_id": "213eaca5b5195f10cbb35d8bd0a91e4e3aa681b7",
+    "pull_request": 77
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/79#pullrequestreview-5367455859",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5367455859,
+    "submitted_at": "2026-09-30T14:17:36Z",
+    "state": "COMMENTED",
+    "commit_id": "52ce09d6477de5d0d93c41e40fbabbef62b14684",
+    "pull_request": 79
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/78#pullrequestreview-5367643176",
+    "body": "",
+    "id": 5367643176,
+    "submitted_at": "2026-09-30T14:29:52Z",
+    "state": "APPROVED",
+    "commit_id": "032b48f5188ba48d766c7364165792fa2ff680c0",
+    "pull_request": 78
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/80#pullrequestreview-5367748597",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5367748597,
+    "submitted_at": "2026-09-30T14:38:04Z",
+    "state": "COMMENTED",
+    "commit_id": "0cee3efba1976e00ebc83dc89e0468d146c667ff",
+    "pull_request": 80
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/81#pullrequestreview-5368247063",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5368247063,
+    "submitted_at": "2026-09-30T15:14:40Z",
+    "state": "COMMENTED",
+    "commit_id": "28e88e13a641cd8a618d017313546f00de9e5453",
+    "pull_request": 81
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/82#pullrequestreview-5369053641",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5369053641,
+    "submitted_at": "2026-09-30T16:24:29Z",
+    "state": "COMMENTED",
+    "commit_id": "63bcfb1219a95e0fadb6176f147326842cbc77f9",
+    "pull_request": 82
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/85#pullrequestreview-5374079898",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5374079898,
+    "submitted_at": "2026-10-01T01:59:23Z",
+    "state": "COMMENTED",
+    "commit_id": "c919c5b11732551626e400fdeab3798118f8295c",
+    "pull_request": 85
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/74#pullrequestreview-5374281043",
+    "body": "",
+    "id": 5374281043,
+    "submitted_at": "2026-10-01T02:33:10Z",
+    "state": "APPROVED",
+    "commit_id": "b426bfdc4e94c5f509904d304271e95b2e1fb5dc",
+    "pull_request": 74
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/77#pullrequestreview-5374426223",
+    "body": "",
+    "id": 5374426223,
+    "submitted_at": "2026-10-01T02:57:43Z",
+    "state": "APPROVED",
+    "commit_id": "ca601db566c307aaae51197a62bc5c99929fb579",
+    "pull_request": 77
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/79#pullrequestreview-5374585023",
+    "body": "",
+    "id": 5374585023,
+    "submitted_at": "2026-10-01T03:24:53Z",
+    "state": "APPROVED",
+    "commit_id": "1f0abfa3154f00d21de6ae3413aa9c6c045b5596",
+    "pull_request": 79
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/80#pullrequestreview-5374699773",
+    "body": "",
+    "id": 5374699773,
+    "submitted_at": "2026-10-01T03:42:02Z",
+    "state": "APPROVED",
+    "commit_id": "c024caa3d564177b50532845ad39fb150b48e21e",
+    "pull_request": 80
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/81#pullrequestreview-5374836719",
+    "body": "",
+    "id": 5374836719,
+    "submitted_at": "2026-10-01T04:02:48Z",
+    "state": "APPROVED",
+    "commit_id": "2adc02f3d4612cc9b0e3924e10a3c63eb0b7311d",
+    "pull_request": 81
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/82#pullrequestreview-5374966922",
+    "body": "",
+    "id": 5374966922,
+    "submitted_at": "2026-10-01T04:24:48Z",
+    "state": "APPROVED",
+    "commit_id": "71124ef168560630472064950d6c228bc688e833",
+    "pull_request": 82
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/85#pullrequestreview-5375062884",
+    "body": "",
+    "id": 5375062884,
+    "submitted_at": "2026-10-01T04:42:55Z",
+    "state": "APPROVED",
+    "commit_id": "04baf337a53f6a4ac488fc0e7bca15295f8387c8",
+    "pull_request": 85
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/86#pullrequestreview-5375673078",
+    "body": "Reviewed exact head `28bb0bb8cada9a75b5412ede0e1bcb01b7e9a9b8` against `main` at `9bcafa6813e0aa6258ad2f3b1d55124d4d385786` after the fixes and normal main integration.\n\n- Standards: 0 unresolved hard violations and 0 remaining smells. Existing account settings, identity/session checks, Saved Versions and editor/recovery behavior are retained.\n- Spec: 0 unresolved blockers against Issue #84. Authoring issues remain reachable, entity issues select/focus the canvas, title issues focus the actual input, and missing-component issues do not invent targets. Private project links, refresh, history, session retry, stale recovery cancellation and explicit leave remain guarded.\n\nVerification passed: 350 Web tests across 48 files, lint without warnings, typecheck, production build, and Chromium/WebKit responsive checks. The corrected project-navigation fixture passed twice in both engines and still uses real history and native Web Locks; its earlier WebKit timeout came from a lost instance-level test hook, with diagnostics confirming successful title commit and recovery. The evidence manifest's 14 source hashes were independently checked.\n\nFinal-head [CI](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36824085623) and [Local auth flow](https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/actions/runs/36824085632) both succeeded, including real API/PostgreSQL integration and browser journeys. Local browser fixtures do not claim live team-account, deployment or physical-device acceptance. No unresolved review threads remain.\n\nApproved. The existing bundle-size advisory remains non-blocking.\n",
+    "id": 5375673078,
+    "submitted_at": "2026-10-01T06:25:22Z",
+    "state": "APPROVED",
+    "commit_id": "28bb0bb8cada9a75b5412ede0e1bcb01b7e9a9b8",
+    "pull_request": 86
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/89#pullrequestreview-5377599023",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5377599023,
+    "submitted_at": "2026-10-01T09:42:03Z",
+    "state": "COMMENTED",
+    "commit_id": "3c00908cfa8e9cb8501d031670690afbecc78da9",
+    "pull_request": 89
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/88#pullrequestreview-5378315354",
+    "body": "",
+    "id": 5378315354,
+    "submitted_at": "2026-10-01T10:55:40Z",
+    "state": "APPROVED",
+    "commit_id": "dc6236e2a22f36c751095a2ddfefa7fa4c8cdc4b",
+    "pull_request": 88
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/98#pullrequestreview-5388469097",
+    "body": "",
+    "id": 5388469097,
+    "submitted_at": "2026-10-02T05:03:17Z",
+    "state": "APPROVED",
+    "commit_id": "6799c3c3c9997c670858f304501a063bc966ec1d",
+    "pull_request": 98
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/100#pullrequestreview-5388609043",
+    "body": "",
+    "id": 5388609043,
+    "submitted_at": "2026-10-02T05:34:43Z",
+    "state": "APPROVED",
+    "commit_id": "c58a17958502b3b277c75bf0853e33bd35aa8342",
+    "pull_request": 100
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/101#pullrequestreview-5390264698",
+    "body": "",
+    "id": 5390264698,
+    "submitted_at": "2026-10-02T09:30:45Z",
+    "state": "APPROVED",
+    "commit_id": "383b963862bfc8e40539b2b5d96cbefcb1ce6d85",
+    "pull_request": 101
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/109#pullrequestreview-5399314934",
+    "body": "",
+    "id": 5399314934,
+    "submitted_at": "2026-10-03T06:07:07Z",
+    "state": "APPROVED",
+    "commit_id": "edb72485e024db0a4cc57a6d3ce4336785af80b4",
+    "pull_request": 109
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/111#pullrequestreview-5399393072",
+    "body": "",
+    "id": 5399393072,
+    "submitted_at": "2026-10-03T06:34:31Z",
+    "state": "APPROVED",
+    "commit_id": "04e6c88d146ca694f4c1e0838104a92b8cb0ea03",
+    "pull_request": 111
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/115#pullrequestreview-5399669318",
+    "body": "",
+    "id": 5399669318,
+    "submitted_at": "2026-10-03T08:12:07Z",
+    "state": "APPROVED",
+    "commit_id": "6827d0e4b0f03200429e255b14c69363374b46de",
+    "pull_request": 115
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/116#pullrequestreview-5399818018",
+    "body": "",
+    "id": 5399818018,
+    "submitted_at": "2026-10-03T08:53:00Z",
+    "state": "APPROVED",
+    "commit_id": "6844cac5ecc07fb487fbefa45ea3b2d0f0d89c2c",
+    "pull_request": 116
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/118#pullrequestreview-5400341148",
+    "body": "",
+    "id": 5400341148,
+    "submitted_at": "2026-10-03T10:37:02Z",
+    "state": "APPROVED",
+    "commit_id": "d5be29104ed30a01e8e79327b253b5d6f0fb51cb",
+    "pull_request": 118
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/120#pullrequestreview-5400734230",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5400734230,
+    "submitted_at": "2026-10-03T12:23:50Z",
+    "state": "COMMENTED",
+    "commit_id": "e3f6682eb0a9d00c2750524c6911e522581eb79a",
+    "pull_request": 120
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/120#pullrequestreview-5400930849",
+    "body": "",
+    "id": 5400930849,
+    "submitted_at": "2026-10-03T13:08:40Z",
+    "state": "APPROVED",
+    "commit_id": "c4458ca4794c35ca386ec9ef63fba97a8bd205fb",
+    "pull_request": 120
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/121#pullrequestreview-5401043023",
+    "body": "",
+    "id": 5401043023,
+    "submitted_at": "2026-10-03T13:35:10Z",
+    "state": "APPROVED",
+    "commit_id": "eee14c4162d1bf3695d2ca0d9f06361384d1023b",
+    "pull_request": 121
+  },
+  {
+    "author": "Francis-Lee-210",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/108#pullrequestreview-5401106533",
+    "body": "Reviewed head eb5b4184ba960254b7aea71fc8bb1b4230522319 against main 6435e4b and Issue #106.\n\n## Standards\n\nThe three initial blockers are resolved: exact anonymous review payloads, endpoint-appropriate floor cursor validation, and the documented CI lifecycle/resource boundaries. The additional database/browser runner has an explicit bounded resource rationale. Latest main navigation, sign-out state and existing protections are preserved; no unresolved standards blocker remains.\n\n## Spec\n\nThe four initial blockers are resolved: account/resource draft isolation, visitor reviews, retained failed floor edits, and reusable numeric floor pagination. Further verification covers live ranking eligibility/aggregates and preserves unsaved review text during voting. Both actual PostgreSQL browser journeys passed, including keyboard input, session loss, recommendation withdrawal/restoration and review update/removal/republishing, with zero pageerrors and 12 screenshots.\n\nValidation: local full check (Web 774, API unit 29, Contracts 76), real PostgreSQL integration 102, CI policy 54, and Chromium/WebKit routing/responsive checks passed. All three current-head remote workflows passed, including Mobile analysis/tests and the fresh PostgreSQL community regressions. No unresolved review conversations were found.\n\nDetailed fixes, source hashes, exact commands, failure limitations and actual UI evidence: docs/evidence/2026-10-04-pr108-review/README.md. Review and corrections were Codex-assisted; no new third-party source/assets were introduced.\n\nInitial findings: Standards 3 (worst P1 visitor parsing), Spec 4 (worst P1 draft isolation); all resolved, zero remaining blockers per axis. Approved for squash merge.",
+    "id": 5401106533,
+    "submitted_at": "2026-10-03T13:54:04Z",
+    "state": "APPROVED",
+    "commit_id": "eb5b4184ba960254b7aea71fc8bb1b4230522319",
+    "pull_request": 108
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/124#pullrequestreview-5401242269",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5401242269,
+    "submitted_at": "2026-10-03T14:32:38Z",
+    "state": "COMMENTED",
+    "commit_id": "12020eaa9568e14b8f21b07b7da0201ad95a1b15",
+    "pull_request": 124
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/110#pullrequestreview-5401519486",
+    "body": "",
+    "id": 5401519486,
+    "submitted_at": "2026-10-03T15:50:55Z",
+    "state": "APPROVED",
+    "commit_id": "56e2a76a8354c1f71b9898abae8e88848aed336e",
+    "pull_request": 110
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/125#pullrequestreview-5401592137",
+    "body": "",
+    "id": 5401592137,
+    "submitted_at": "2026-10-03T16:10:48Z",
+    "state": "APPROVED",
+    "commit_id": "ea32af071f24c728af2a130056e9d5f1aee98d2e",
+    "pull_request": 125
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/126#pullrequestreview-5402255073",
+    "body": "",
+    "id": 5402255073,
+    "submitted_at": "2026-10-03T18:53:47Z",
+    "state": "APPROVED",
+    "commit_id": "c9e683da00e65d15ddfde2fdb161c54652adb69e",
+    "pull_request": 126
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/127#pullrequestreview-5403870278",
+    "body": "",
+    "id": 5403870278,
+    "submitted_at": "2026-10-04T02:08:43Z",
+    "state": "APPROVED",
+    "commit_id": "0359acb8a401b79fab4a4cb0c2100c0444abd31f",
+    "pull_request": 127
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/134#pullrequestreview-5404294068",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5404294068,
+    "submitted_at": "2026-10-04T04:12:32Z",
+    "state": "COMMENTED",
+    "commit_id": "4d163388a9075bd84c756f6a8c70a29266633f11",
+    "pull_request": 134
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/134#pullrequestreview-5404325288",
+    "body": "",
+    "id": 5404325288,
+    "submitted_at": "2026-10-04T04:24:39Z",
+    "state": "APPROVED",
+    "commit_id": "4d163388a9075bd84c756f6a8c70a29266633f11",
+    "pull_request": 134
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/135#pullrequestreview-5404416043",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5404416043,
+    "submitted_at": "2026-10-04T05:04:05Z",
+    "state": "COMMENTED",
+    "commit_id": "ee9ce405cc69ce785d421fd93a9cab8dbf9494db",
+    "pull_request": 135
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/135#pullrequestreview-5404438185",
+    "body": "",
+    "id": 5404438185,
+    "submitted_at": "2026-10-04T05:15:04Z",
+    "state": "APPROVED",
+    "commit_id": "ee9ce405cc69ce785d421fd93a9cab8dbf9494db",
+    "pull_request": 135
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/124#pullrequestreview-5404438833",
+    "body": "",
+    "id": 5404438833,
+    "submitted_at": "2026-10-04T05:15:23Z",
+    "state": "APPROVED",
+    "commit_id": "36305729a92c3a472b70350492832a566a4c7c33",
+    "pull_request": 124
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/138#pullrequestreview-5404496218",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5404496218,
+    "submitted_at": "2026-10-04T05:42:47Z",
+    "state": "COMMENTED",
+    "commit_id": "084492a7d86974bcb06868d0a5a4bb3ac846f95a",
+    "pull_request": 138
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/135#pullrequestreview-5404502814",
+    "body": "",
+    "id": 5404502814,
+    "submitted_at": "2026-10-04T05:45:30Z",
+    "state": "APPROVED",
+    "commit_id": "a49347a9513ea1765d40d67a06c119c71a826184",
+    "pull_request": 135
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/138#pullrequestreview-5404522800",
+    "body": "",
+    "id": 5404522800,
+    "submitted_at": "2026-10-04T05:53:46Z",
+    "state": "APPROVED",
+    "commit_id": "084492a7d86974bcb06868d0a5a4bb3ac846f95a",
+    "pull_request": 138
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/136#pullrequestreview-5404835291",
+    "body": "",
+    "id": 5404835291,
+    "submitted_at": "2026-10-04T07:20:51Z",
+    "state": "APPROVED",
+    "commit_id": "ab5f07560763826b90a38aaa3630850bcf9c503b",
+    "pull_request": 136
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/136#pullrequestreview-5404870379",
+    "body": "",
+    "id": 5404870379,
+    "submitted_at": "2026-10-04T07:36:52Z",
+    "state": "APPROVED",
+    "commit_id": "ab5f07560763826b90a38aaa3630850bcf9c503b",
+    "pull_request": 136
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/139#pullrequestreview-5404872745",
+    "body": "",
+    "id": 5404872745,
+    "submitted_at": "2026-10-04T07:37:54Z",
+    "state": "APPROVED",
+    "commit_id": "76f686176db668571bb6f155ef96f33a71618f82",
+    "pull_request": 139
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/141#pullrequestreview-5405019289",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5405019289,
+    "submitted_at": "2026-10-04T08:19:24Z",
+    "state": "COMMENTED",
+    "commit_id": "b7ae3682c1d32b137210322911e621af69f77c09",
+    "pull_request": 141
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/141#pullrequestreview-5405069825",
+    "body": "",
+    "id": 5405069825,
+    "submitted_at": "2026-10-04T08:35:32Z",
+    "state": "APPROVED",
+    "commit_id": "b7ae3682c1d32b137210322911e621af69f77c09",
+    "pull_request": 141
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/144#pullrequestreview-5405080753",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5405080753,
+    "submitted_at": "2026-10-04T08:40:00Z",
+    "state": "COMMENTED",
+    "commit_id": "1b4d6bd94a3d2a932fae052e6ae46dd22a7354d7",
+    "pull_request": 144
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/143#pullrequestreview-5405093818",
+    "body": "",
+    "id": 5405093818,
+    "submitted_at": "2026-10-04T08:43:22Z",
+    "state": "APPROVED",
+    "commit_id": "bdfddb7c9fde1dc1c9905bfd77ddc1978eb78c16",
+    "pull_request": 143
+  },
+  {
+    "author": "copilot-pull-request-reviewer[bot]",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/145#pullrequestreview-5405254154",
+    "body": "Copilot was unable to review this pull request because the user who requested the review has reached their quota limit.",
+    "id": 5405254154,
+    "submitted_at": "2026-10-04T09:27:50Z",
+    "state": "COMMENTED",
+    "commit_id": "8a20550362aad682a1899b0986ee191ab4567d9b",
+    "pull_request": 145
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/144#pullrequestreview-5405314921",
+    "body": "",
+    "id": 5405314921,
+    "submitted_at": "2026-10-04T09:37:10Z",
+    "state": "APPROVED",
+    "commit_id": "101e725f2a031f35ba2f1a5dfee357e6c0743327",
+    "pull_request": 144
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/145#pullrequestreview-5405397936",
+    "body": "",
+    "id": 5405397936,
+    "submitted_at": "2026-10-04T09:52:49Z",
+    "state": "APPROVED",
+    "commit_id": "8a20550362aad682a1899b0986ee191ab4567d9b",
+    "pull_request": 145
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/144#pullrequestreview-5405402618",
+    "body": "Didn't pass the test, will solve in the next commit",
+    "id": 5405402618,
+    "submitted_at": "2026-10-04T09:54:09Z",
+    "state": "CHANGES_REQUESTED",
+    "commit_id": "101e725f2a031f35ba2f1a5dfee357e6c0743327",
+    "pull_request": 144
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/142#pullrequestreview-5405493211",
+    "body": "",
+    "id": 5405493211,
+    "submitted_at": "2026-10-04T10:21:19Z",
+    "state": "APPROVED",
+    "commit_id": "d779e17dab0fd118928bd5ec4fb00bdb0a13d2be",
+    "pull_request": 142
+  },
+  {
+    "author": "jvan809",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/142#pullrequestreview-5405500324",
+    "body": "Retested manually all working as in premerge",
+    "id": 5405500324,
+    "submitted_at": "2026-10-04T10:23:56Z",
+    "state": "APPROVED",
+    "commit_id": "d779e17dab0fd118928bd5ec4fb00bdb0a13d2be",
+    "pull_request": 142
+  },
+  {
+    "author": "RIOne1",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/145#pullrequestreview-5405531994",
+    "body": "",
+    "id": 5405531994,
+    "submitted_at": "2026-10-04T10:33:11Z",
+    "state": "APPROVED",
+    "commit_id": "206fce52af83337238e80b20291ed7ef9b404fd3",
+    "pull_request": 145
+  },
+  {
+    "author": "FakeReality666",
+    "source_url": "https://github.com/UOA-CS734-S2-2026/project-implementation-journalocracy/pull/131#pullrequestreview-5405563873",
+    "body": "",
+    "id": 5405563873,
+    "submitted_at": "2026-10-04T10:45:17Z",
+    "state": "APPROVED",
+    "commit_id": "a801021c27dab6b0d382b7cda501d9956a720bb0",
+    "pull_request": 131
+  }
+]
