@@ -1,6 +1,6 @@
 [focused_capture]
 Scope: current evidence pass
-Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ALPINE_CAPTURE_DIR=/tmp/alpine-accepted-captures SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/alpine test/campaign/alpine_campaign_test.dart test/campaign/campaign_widget_test.dart test/campaign/campaign_layout_test.dart
+Command: SWAYBOUND_FLUTTER_SDK=$HOME/flutter ALPINE_CAPTURE_DIR=/tmp/alpine-accepted-captures SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/alpine test/campaign/alpine_campaign_test.dart test/campaign/campaign_widget_test.dart test/campaign/campaign_layout_test.dart
 Result: 42 passed
 
 00:00 +0: loading <repository>/apps/mobile/test/alpine/art_lifecycle_test.dart
@@ -51,7 +51,7 @@ Result: 42 passed
 
 [final_menu_capture]
 Scope: current evidence pass after the bounded art-load capture hook
-Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart
+Command: SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart
 Result: 5 passed
 
 00:00 +0: loading <repository>/apps/mobile/test/campaign/campaign_widget_test.dart
@@ -66,7 +66,7 @@ Result: 5 passed
 
 [analysis]
 Scope: current evidence pass
-Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+Command: SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
 Result: No issues found
 
 Analyzing mobile...
@@ -74,7 +74,7 @@ No issues found! (ran in 1.0s)
 
 [asset_consistency]
 Scope: current evidence pass
-Command: SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:alpine
+Command: SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:alpine
 Result: passed
 
 > @journalocracy/root@0.0.0 check:alpine
@@ -99,7 +99,7 @@ PASS: 128 immutable hashes; 13 P1 images; 19 previous campaign entries and 4 cha
 
 [full_mobile]
 Scope: preceding implementation pass, before final painter ordering and capture-only test changes; affected scenes and menus were subsequently rechecked
-Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
+Command: SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
 Result: 878 passed, 1 existing skip
 
 00:53 +877 ~1: <repository>/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
@@ -108,7 +108,7 @@ Result: 878 passed, 1 existing skip
 
 [root_check]
 Scope: preceding final implementation pass; runtime source unchanged since
-Command: SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check
+Command: SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check
 Result: 185 Web, 8 API, 47 contracts tests; lint, types, generated assets and builds passed
 
 > @journalocracy/root@0.0.0 check
@@ -384,7 +384,7 @@ Prisma schema loaded from prisma/schema.prisma.
 
 [desktop_runtime]
 Scope: preceding implementation pass; shared mechanics unchanged since; later presentation ordering checked by root suite and scene capture
-Command: SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
+Command: SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
 Result: 36 Dart checks and compiled JavaScript bridge passed
 
 > @journalocracy/web@0.0.0 test:desktop-playtest
@@ -435,7 +435,7 @@ PASS four bounded alpine snapshots through compiled JavaScript bridge
 
 [ios_build]
 Scope: preceding final implementation pass; this bundle was installed and launched
-Command: SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+Command: SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 Result: Built Runner.app (262.7MB)
 
 Building nz.ac.auckland.cs734.swaybound for device (ios-profile)...

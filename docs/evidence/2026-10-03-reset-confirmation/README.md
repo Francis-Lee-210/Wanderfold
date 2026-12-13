@@ -51,7 +51,7 @@ Browser commands used `PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/playwright"` and
 | `node apps/web/scripts/auth-browser-check.mjs` | Chromium and WebKit passed real registration, mail, verification, sign-in, sign-out, reset, persistent confirmation and new-password sign-in. |
 | `npm run test:project-navigation --workspace @journalocracy/web` | Chromium and WebKit passed, including editor recovery, cancellation and explicit leave. |
 | `npm run test:routing --workspace @journalocracy/web` | Chromium and WebKit passed, including Profile/navigation and delayed sign-out scenarios. |
-| `VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | Passed: 375 Web, 11 API unit, 63 Contracts and 7 local-services tests, lint, types, asset/fixture checks and all workspace builds. Existing bundle-size warning remains. |
+| `VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | Passed: 375 Web, 11 API unit, 63 Contracts and 7 local-services tests, lint, types, asset/fixture checks and all workspace builds. Existing bundle-size warning remains. |
 | `git diff --check` | Passed. |
 
 These results are local checks. The new GitHub runs must be checked on the

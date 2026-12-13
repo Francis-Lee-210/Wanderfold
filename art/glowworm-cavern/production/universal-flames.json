@@ -1,7 +1,7 @@
 {
   "id": "universal-flames-v1",
   "file": "universal-flames-v1.png",
-  "source": "/Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/art/round-door-journey/production/masters/flame-frames-v1.png",
+  "source": "$HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/art/round-door-journey/production/masters/flame-frames-v1.png",
   "prompt": "prompts/universal-flames-v1.txt",
   "tool": "byte-identical source reuse",
   "model": null,

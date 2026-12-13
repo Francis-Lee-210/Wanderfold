@@ -40,8 +40,8 @@ prompt paragraphs or any image bytes.
 From `apps/mobile`:
 
 ```bash
-/Users/rione1/flutter/bin/flutter analyze --no-pub
-/Users/rione1/flutter/bin/flutter test --no-pub
+$HOME/flutter/bin/flutter analyze --no-pub
+$HOME/flutter/bin/flutter test --no-pub
 ```
 
 Analysis reports no issues. The full suite passes **992 tests**, with three
@@ -56,8 +56,8 @@ source has not changed since the 992-test run and successful user playtest.
 From the root, with the pinned runtimes:
 
 ```bash
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 bash scripts/node-tool.sh npm run check
 ```
 
@@ -72,17 +72,17 @@ The render capture uses the same existing scene test:
 
 ```bash
 SWAYBOUND_SENSOR_CAPTURE=/private/tmp/cameo-yarn-stills \
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 CAMEO_CAPTURE_DIR=/private/tmp/cameo-yarn-stills \
 CAMEO_MEETING_MOTION_DIR=/private/tmp/cameo-yarn-frames \
-/Users/rione1/flutter/bin/flutter test --no-pub --timeout 3m \
+$HOME/flutter/bin/flutter test --no-pub --timeout 3m \
   test/easter_eggs/scene_capture_test.dart
 ```
 
 The full app builds with:
 
 ```bash
-/Users/rione1/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
+$HOME/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict build/ios/iphoneos/Runner.app
 ```
 
@@ -120,11 +120,11 @@ This is a functional regression check, not a rendering-performance benchmark.
 The follow-up validation ran from the root:
 
 ```bash
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin \
 bash scripts/node-tool.sh npm run test --workspace @journalocracy/web -- src/editor/WorkshopBoundary.test.tsx
 
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 bash scripts/node-tool.sh npm run check
 
 git diff --check
@@ -164,7 +164,7 @@ the pinned Node/npm versions, lockfile installation, all checks and the
 10-minute PR limit remain unchanged. No dependency or application source changes.
 
 ```bash
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin \
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin \
 bash scripts/node-tool.sh node --test .github/scripts/ci-scope.test.mjs
 git diff --check
 ```

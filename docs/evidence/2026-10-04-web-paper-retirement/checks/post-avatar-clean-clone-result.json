@@ -20,8 +20,8 @@
     "durationSeconds": 37.4,
     "removedInheritedEnvironmentKeys": [],
     "explicitEnvironment": {
-      "SWAYBOUND_NODE_BIN": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
-      "SWAYBOUND_FLUTTER_SDK": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
+      "SWAYBOUND_NODE_BIN": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
+      "SWAYBOUND_FLUTTER_SDK": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
     }
   },
   "lockfilesBefore": {

@@ -41,7 +41,7 @@
         }
       ],
       "note": "Cool teal short jacket; four matched readability swatches. Swatches are generic palette tests, not approved NZ geography.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-0b8753d3-c815-4317-bfa3-fe826c9fc154.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-0b8753d3-c815-4317-bfa3-fe826c9fc154.png",
       "status": "historical-identity-reference",
       "image": "images/sc-c01-a-teal-traveller-v1.png",
       "prompt": "prompts/sc-c01-a-teal-traveller-v1.txt",
@@ -63,7 +63,7 @@
         }
       ],
       "note": "Warm ochre overshirt and russet vest; same traveller and comparison layout as A.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e88ecafc-e1b3-4070-92fe-4c1eb5dd05c7.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e88ecafc-e1b3-4070-92fe-4c1eb5dd05c7.png",
       "status": "historical-identity-reference",
       "image": "images/sc-c01-b-ochre-traveller-v1.png",
       "prompt": "prompts/sc-c01-b-ochre-traveller-v1.txt",
@@ -91,7 +91,7 @@
       ],
       "note": "Waipoua-inspired giant trees and a continuous supported boardwalk; kiwi walk below the path.",
       "status": "accepted-environment-direction",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-34ae806b-6f47-46df-8fca-e4c02d41a52b.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-34ae806b-6f47-46df-8fca-e4c02d41a52b.png",
       "image": "images/sc-k01-waipoua-forest-v1.png",
       "prompt": "prompts/sc-k01-waipoua-forest-v1.txt",
       "sha256": "9578662a03e252477c99e2aa25149e2d157a97f95207ab11c3bb7ce35db6c3a8",
@@ -118,7 +118,7 @@
       ],
       "note": "Te Paki-inspired prone sandboarding with attached hands/board and ocean reveal.",
       "status": "accepted-environment-direction",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e540bb3d-5144-4526-86d0-fe10954c1d59.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e540bb3d-5144-4526-86d0-fe10954c1d59.png",
       "image": "images/sc-k02-te-paki-sandboard-v1.png",
       "prompt": "prompts/sc-k02-te-paki-sandboard-v1.txt",
       "sha256": "32eed65cf9ef710761d77e15d0691f57a732622b511610149365f550822ad3b1",
@@ -145,7 +145,7 @@
       ],
       "note": "Initial surfing board retained for revision provenance; the unwanted backpack is removed in v2.",
       "status": "superseded-by-v2",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-684de415-0cb1-405a-96a4-fef5ccd49321.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-684de415-0cb1-405a-96a4-fef5ccd49321.png",
       "image": "images/sc-k03-abel-tasman-surf-v1.png",
       "prompt": "prompts/sc-k03-abel-tasman-surf-v1.txt",
       "sha256": "beef65f690673912c18f56348cc60f071c1ff7f5c01690554976dd890eed0253",
@@ -165,7 +165,7 @@
         }
       ],
       "note": "Abel Tasman-inspired surfing; revised to remove the walking backpack. Bay, swell and landing are an artistic composite.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-20d6c87d-6bb3-4c52-9e06-b2850117c5b1.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-20d6c87d-6bb3-4c52-9e06-b2850117c5b1.png",
       "status": "accepted-environment-direction",
       "image": "images/sc-k03-abel-tasman-surf-v2.png",
       "prompt": "prompts/sc-k03-abel-tasman-surf-v2.txt",
@@ -197,7 +197,7 @@
         }
       ],
       "note": "Street-level composition derived from the user's two photographs, expanded sideways without stretching the tower.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-63b453b9-f2bc-49a6-8b0f-a04dfff632d0.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-63b453b9-f2bc-49a6-8b0f-a04dfff632d0.png",
       "status": "accepted-environment-direction",
       "image": "images/sc-k09-auckland-street-fireworks-v1.png",
       "prompt": "prompts/sc-k09-auckland-street-fireworks-v1.txt",
@@ -224,7 +224,7 @@
         }
       ],
       "note": "Provisional enclosed observation-deck mood study. Window layout and stylized city/harbour geography need interior-reference verification before production.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-dd9d50e9-9341-4077-ab52-3e3b64e648cd.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-dd9d50e9-9341-4077-ab52-3e3b64e648cd.png",
       "status": "accepted-environment-direction",
       "image": "images/sc-k09b-auckland-observation-deck-v1.png",
       "prompt": "prompts/sc-k09b-auckland-observation-deck-v1.txt",
@@ -251,7 +251,7 @@
         }
       ],
       "note": "Scene-specific proposals: forest explorer, covered sand clothing and the requested short-sleeve beach shirt with beach shorts.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e68ceb8a-a177-4e68-8500-fe87b009bbd9.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-e68ceb8a-a177-4e68-8500-fe87b009bbd9.png",
       "status": "superseded-by-v2",
       "image": "images/sc-c02-01-forest-dunes-beach-v1.png",
       "prompt": "prompts/sc-c02-01-forest-dunes-beach-v1.txt",
@@ -278,7 +278,7 @@
         }
       ],
       "note": "Accepted clothing and canonical R04/R05 exposed-skin reference. Original image unchanged.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-1e313676-b695-4810-8a06-e1b535f8d531.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-1e313676-b695-4810-8a06-e1b535f8d531.png",
       "status": "accepted-wardrobe-design",
       "image": "images/sc-c02-02-geothermal-napier-queenstown-v1.png",
       "prompt": "prompts/sc-c02-02-geothermal-napier-queenstown-v1.txt",
@@ -304,7 +304,7 @@
         }
       ],
       "note": "Accepted rainwear/life jacket and warm coat. Dark hands are gloves/mittens; original image unchanged.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-c02129fa-3ff3-47ff-973a-40773e002ad2.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-c02129fa-3ff3-47ff-973a-40773e002ad2.png",
       "status": "accepted-wardrobe-design",
       "image": "images/sc-c02-03-milford-tekapo-v1.png",
       "prompt": "prompts/sc-c02-03-milford-tekapo-v1.txt",
@@ -330,7 +330,7 @@
         }
       ],
       "note": "Initial wardrobe sheet retained for revision provenance; v2 removes the inherited hiking gloves and wrist straps from the formal tower outfit.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-fa6cdee8-8fdf-42f2-9643-47c42e2fa179.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-fa6cdee8-8fdf-42f2-9643-47c42e2fa179.png",
       "status": "superseded-by-v2",
       "image": "images/sc-c02-04-auckland-street-formal-v1.png",
       "prompt": "prompts/sc-c02-04-auckland-street-formal-v1.txt",
@@ -355,7 +355,7 @@
         }
       ],
       "note": "Auckland street clothes and the requested slightly formal tower outfit. Revised to remove hiking gloves and wrist straps from the formal look.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-c4f6568e-8d96-40ec-828e-2830a37f84ca.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-c4f6568e-8d96-40ec-828e-2830a37f84ca.png",
       "status": "superseded-by-v3",
       "image": "images/sc-c02-04-auckland-street-formal-v2.png",
       "prompt": "prompts/sc-c02-04-auckland-street-formal-v2.txt",
@@ -387,7 +387,7 @@
         }
       ],
       "note": "First skin correction retained for provenance; accidentally recoloured part of R01 socks, restored in v3.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-1ddd3ffa-c4a0-4f10-9ec2-490371ea7329.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-1ddd3ffa-c4a0-4f10-9ec2-490371ea7329.png",
       "status": "superseded-by-v3",
       "image": "images/sc-c02-01-forest-dunes-beach-v2.png",
       "prompt": "prompts/sc-c02-01-forest-dunes-beach-v2.txt",
@@ -418,7 +418,7 @@
         }
       ],
       "note": "Accepted Auckland street and tower clothing. Bare formal hands match the R04/R05 skin reference; street leather gloves remain dark.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-faca7122-6d7a-4f03-a28e-eb102b244e50.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-faca7122-6d7a-4f03-a28e-eb102b244e50.png",
       "status": "accepted-wardrobe-design",
       "image": "images/sc-c02-04-auckland-street-formal-v3.png",
       "prompt": "prompts/sc-c02-04-auckland-street-formal-v3.txt",
@@ -450,7 +450,7 @@
         }
       ],
       "note": "Accepted forest, dunes and beach clothing with exposed skin matched to R04/R05. Original olive socks and dark leather gloves retained.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-28e89197-2f7c-4d84-9963-0ed36d163ff6.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-28e89197-2f7c-4d84-9963-0ed36d163ff6.png",
       "status": "accepted-wardrobe-design",
       "image": "images/sc-c02-01-forest-dunes-beach-v3.png",
       "prompt": "prompts/sc-c02-01-forest-dunes-beach-v3.txt",
@@ -486,7 +486,7 @@
         }
       ],
       "note": "Six-panel left-to-right foreground wave wipe, full cover, foam-to-mist cover and geothermal reveal. Region and outfit swap happen behind cover. Destination scenery is a transition preview only.",
-      "originalOutput": "/Users/rione1/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-898c778a-0cac-4ee0-8be3-43387b12aae6.png",
+      "originalOutput": "$HOME/.codex/generated_images/01a0f726-cb79-7b23-9087-6dc615d07215/exec-898c778a-0cac-4ee0-8be3-43387b12aae6.png",
       "status": "pending-transition-selection",
       "image": "images/sc-t01-w-wave-to-steam-v1.png",
       "prompt": "prompts/sc-t01-w-wave-to-steam-v1.txt",

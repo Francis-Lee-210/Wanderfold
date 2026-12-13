@@ -12,7 +12,7 @@
   "ios": {
     "device": "iPhone 16e simulator",
     "runtime": "iOS 26.3",
-    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "udid": "<SIMULATOR_ID>",
     "bundleIdentifier": "nz.ac.auckland.cs734.swaybound",
     "command": "SWAYBOUND_FLUTTER_SDK=/tmp/journalocracy-flutter-3.47.2 bash scripts/flutter-tool.sh build ios --simulator --debug --no-pub",
     "xcodeBuildSeconds": 15.3,
@@ -23,7 +23,7 @@
     "device": "Swaybound_API_36",
     "serial": "emulator-5554",
     "package": "nz.ac.auckland.cs734.journalocracy_mobile",
-    "command": "JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" ANDROID_HOME=/Users/LITC/Library/Android/sdk SWAYBOUND_FLUTTER_SDK=/tmp/journalocracy-flutter-3.47.2 bash scripts/flutter-tool.sh build apk --debug --no-pub",
+    "command": "JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" ANDROID_HOME=$HOME/Library/Android/sdk SWAYBOUND_FLUTTER_SDK=/tmp/journalocracy-flutter-3.47.2 bash scripts/flutter-tool.sh build apk --debug --no-pub",
     "gradleBuildSeconds": 23.6,
     "apkSHA256": "50de1aac8c341b0d0c24018a787c6a6619601c84491041da0e18910c996ca979",
     "result": "Build, adb install -r -t and launch passed. Actual taps/swipes opened the 16-stage campaign and independent Pressure Lighthouse, moved the traveller into its station, captured equivalent environment 0, adjusted ballast, balanced at displayed 1.7 tiles, and kept that elevated island in the game. App drawer brand observed. No physical barometer or whole-level Android completion claimed."

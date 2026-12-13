@@ -52,8 +52,8 @@ These are software-rendered widget captures, not physical phone screenshots.
 ## Validation
 
 From the repository root, using Flutter 3.47.2 / Dart 3.13.2 at
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` and Node 24.20.0 at
-`SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin`:
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter` and Node 24.20.0 at
+`SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin`:
 
 ```sh
 bash scripts/flutter-tool.sh analyze --no-pub

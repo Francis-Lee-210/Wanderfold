@@ -22,17 +22,17 @@ Implemented in this milestone:
 - Internal asset/input transitions freeze simulation using the controller's busy state without changing the player's pause state. Save failures remain visible in play. Explicit pause invalidates an unfinished activation, and background/resume remains paused until the player continues.
 - New watermill, sluice, float, barrel and cart art is prepared for the next gameplay milestone; its presence is not evidence that M01/M02 are playable yet.
 
-Checked commands (existing Flutter SDK `/Users/rione1/flutter`, Node 24.20.0):
+Checked commands (existing Flutter SDK `$HOME/flutter`, Node 24.20.0):
 
 | Command | Result |
 | --- | --- |
 | `python3 scripts/round-door/measure-art.py --check` | PASS: 30 byte-identical masters, alpha/anchors and references |
 | `npm run check:round-door` | PASS: art, maps/campaign and audio |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 13 tests |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 891 tests, 1 skipped |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: all art checks, lint, typecheck, tests and builds; Web 216, API 8, contracts 50 |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-feedback-art bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS; rerun after final camera/checkpoint presentation adjustment |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 13 tests |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 891 tests, 1 skipped |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: all art checks, lint, typecheck, tests and builds; Web 216, API 8, contracts 50 |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-feedback-art bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS; rerun after final camera/checkpoint presentation adjustment |
 | `git diff --check` | PASS |
 
 The new lifecycle regression holds an internal transition open, verifies no pause panel, verifies a visible failed-save message, pauses during that transition, then checks that background/resume cannot implicitly continue gameplay. Captures use the real game painter; capture fixtures select a scene time and are separate from normal-input traversal tests. Device acceptance remains pending.
@@ -47,7 +47,7 @@ Local rollback point for Milestone B: `2548958`.
 - Addressed the user's screenshot: restored a full foreground cottage/pergola behind the feast; ropes connect lanterns to its beam. Checkpoint lanterns now have a painted post, hook and stone base. Sources, exact prompts and unchanged generated masters are recorded, including the two new built-in image generation outputs.
 - Pastoral scenery now covers scrolling village views. The costume stays bare throughout the new region and until the threshold gift.
 
-Checks: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` passed with no issues; `... test --no-pub test/round_door --reporter expanded` passed 18 tests; `... test --no-pub --reporter expanded` passed 896 tests with 1 existing skip. `npm run check:round-door` passed. After the additional storage/checkpoint artwork, `python3 scripts/round-door/measure-art.py` validated 32 masters, `node scripts/round-door/build-art.mjs` exported 19 native masters / 94 sprites, and the focused tests and painter capture were rerun. Shared-engine tests verify opt-in bank control, legacy boarding, pause/stale-input stop, neutral rearming, riding, checkpoint restoration and native motion-only capture. Complete normal-input traversal includes the new orchard, without position overrides or altered physics. Captures in `production/review/` include raised water, deliveries and both feast closeups. Physical-device testing is still pending.
+Checks: `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` passed with no issues; `... test --no-pub test/round_door --reporter expanded` passed 18 tests; `... test --no-pub --reporter expanded` passed 896 tests with 1 existing skip. `npm run check:round-door` passed. After the additional storage/checkpoint artwork, `python3 scripts/round-door/measure-art.py` validated 32 masters, `node scripts/round-door/build-art.mjs` exported 19 native masters / 94 sprites, and the focused tests and painter capture were rerun. Shared-engine tests verify opt-in bank control, legacy boarding, pause/stale-input stop, neutral rearming, riding, checkpoint restoration and native motion-only capture. Complete normal-input traversal includes the new orchard, without position overrides or altered physics. Captures in `production/review/` include raised water, deliveries and both feast closeups. Physical-device testing is still pending.
 
 Local rollback point for Milestone C: `7ee58e4`.
 
@@ -81,15 +81,15 @@ Final checked commands, all executed from the repository root with Node 24.20.0 
 | Command | Actual result |
 | --- | --- |
 | `python3 scripts/round-door/measure-art.py --check` | PASS: 34 byte-identical source masters and reference hashes |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 33 focused tests |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 911 tests, 1 existing skip |
-| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-rescue-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-rescue-review SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS after strengthening to actual per-region controller asset sets; 29 scene captures |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/route_test.dart --reporter expanded` | PASS after broadening pursuit arrival offsets to 0 / 30 / 60 / 90 / 120 ticks; 3 tests including full normal-input traversal |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art/level/audio checks, lint/typecheck/build, Web 216 / API 8 / contracts 50 tests |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS on rerun: 38 Dart runtime checks; compiled JS bridge checks 21 V2 maps, 19 stations, 2 vehicles, cavern, 4 Alpine snapshots and all 7 current round-door maps. Initial smoke run exposed obsolete `hobbiton` / `pursuit` fixture names; the test now reads the stage manifest and asserts the current region order. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh` | PASS: rebuilt `apps/mobile/build/round-door-production-web`; temporary wrapper dependency resolution did not change repository lockfiles |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart` | PASS: signed `Runner.app`, 310.5 MB |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 33 focused tests |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 911 tests, 1 existing skip |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-rescue-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-rescue-review SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS after strengthening to actual per-region controller asset sets; 29 scene captures |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/route_test.dart --reporter expanded` | PASS after broadening pursuit arrival offsets to 0 / 30 / 60 / 90 / 120 ticks; 3 tests including full normal-input traversal |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: art/level/audio checks, lint/typecheck/build, Web 216 / API 8 / contracts 50 tests |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | PASS on rerun: 38 Dart runtime checks; compiled JS bridge checks 21 V2 maps, 19 stations, 2 vehicles, cavern, 4 Alpine snapshots and all 7 current round-door maps. Initial smoke run exposed obsolete `hobbiton` / `pursuit` fixture names; the test now reads the stage manifest and asserts the current region order. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh` | PASS: rebuilt `apps/mobile/build/round-door-production-web`; temporary wrapper dependency resolution did not change repository lockfiles |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart` | PASS: signed `Runner.app`, 310.5 MB |
 | `xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app` | PASS: installed `nz.ac.auckland.cs734.swaybound` on RIO’s iPhone 16 Pro |
 | `xcrun devicectl device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound` | NOT VERIFIED RUNNING: iOS rejected launch because the phone was locked. Installation succeeded; the user can unlock and open Swaybound. |
 | `git diff --check` | PASS |
@@ -119,12 +119,12 @@ Milestone E checks (Node 24.20.0, Flutter 3.47.2):
 | Command | Actual result |
 | --- | --- |
 | `python3 scripts/round-door/measure-art.py --check` | PASS: 34 unchanged source masters and references |
-| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-followup ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-followup SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 37 focused tests; 32 real per-region painter captures with fonts |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/capture_test.dart --reporter expanded` | PASS: 3 tests, including the added microphone retry flush assertion |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
-| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-followup ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-followup SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS on final source: 915 tests, 1 existing skip; refreshed all 32 round-door captures |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art/level/audio checks, lint/typecheck/build, Web 216 / API 8 / contracts 50 |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 Dart runtime checks; compiled JS bridge, cavern, four Alpine and seven revised round-door maps |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-followup ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-followup SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 37 focused tests; 32 real per-region painter captures with fonts |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door/capture_test.dart --reporter expanded` | PASS: 3 tests, including the added microphone retry flush assertion |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-followup ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-followup SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS on final source: 915 tests, 1 existing skip; refreshed all 32 round-door captures |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: art/level/audio checks, lint/typecheck/build, Web 216 / API 8 / contracts 50 |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 Dart runtime checks; compiled JS bridge, cavern, four Alpine and seven revised round-door maps |
 | `git diff --check` | PASS |
 
 The initial sandboxed Flutter/root-build attempts could not write the external SDK cache; the authorized escalated checks above completed successfully. No repository dependency or toolchain upgrade was made. Physical voice sensitivity, motion comfort and sustained frame timing remain device acceptance, not inferred from fake sensor readings or these captures.
@@ -133,8 +133,8 @@ Local rollback point for Milestone E: `6182633` (`fix(round-door): address follo
 
 ### Follow-up build and iPhone handoff
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS. The rebuilt preview stage bytes match the current source. Browser interaction was not retried after the prior access denial.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS, signed `Runner.app` (310.6 MB).
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh`: PASS. The rebuilt preview stage bytes match the current source. Browser interaction was not retried after the prior access denial.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS, signed `Runner.app` (310.6 MB).
 - Read back the iOS bundle: stage JSON, companions map, art manifest and foreground cottage match source SHA-256 bytes.
 - `xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS on RIO’s iPhone 16 Pro.
 - `xcrun devicectl device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS, application launched. This supersedes the earlier locked-phone launch failure; it does not establish a completed human playthrough.
@@ -158,11 +158,11 @@ Checks (Node 24.20.0, Flutter 3.47.2; no toolchain/dependency updates):
 | `python3 scripts/round-door/measure-art.py --check` | PASS: 36 byte-identical generation masters and references |
 | `node scripts/round-door/build-art.mjs --check` | PASS: 22 native masters / 102 sprites; 7 Web masters / 38 sprites |
 | `node scripts/round-door/build-level.mjs --check` | PASS: seven regions, two workshop examples and campaign entry |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS on final source, no issues |
-| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-final-revision ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-final-revision SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 919 tests, 1 existing skip |
-| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-final-revision ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-final-revision SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS on final source after small painter/follower-hop polish: 41 tests, 38 real per-region painter captures |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: Web 216 / API 8 / contracts 50, lint, typecheck, builds and generated asset checks |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 runtime checks and compiled JavaScript smoke coverage, including old cavern/Alpine and seven round-door maps |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS on final source, no issues |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-final-revision ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-final-revision SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 919 tests, 1 existing skip |
+| `SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-final-revision ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-final-revision SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS on final source after small painter/follower-hop polish: 41 tests, 38 real per-region painter captures |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: Web 216 / API 8 / contracts 50, lint, typecheck, builds and generated asset checks |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 runtime checks and compiled JavaScript smoke coverage, including old cavern/Alpine and seven round-door maps |
 | `git diff --check` | PASS |
 
 The first focused run exposed the old narrow checkpoint capture behind the enlarged crank. The corrected explicit reach is now covered by restore/closure tests; ordinary zero-reach semantics are also checked. Dart style diagnostics were fixed before the successful final analysis. No failing check was waived.
@@ -173,8 +173,8 @@ The first focused run exposed the old narrow checkpoint capture behind the enlar
 
 Local implementation rollback point: `4671228` (`fix(round-door): refine sound rescue and final brush handoff`).
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS. Read-back checks confirm the stage, companions/feast maps, art manifest and selected brush atlas match source bytes. Browser interaction was not retried.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS, signed `Runner.app` (312.6 MB).
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh`: PASS. Read-back checks confirm the stage, companions/feast maps, art manifest and selected brush atlas match source bytes. Browser interaction was not retried.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS, signed `Runner.app` (312.6 MB).
 - Read-back of `Runner.app/Frameworks/App.framework/flutter_assets`: stage, companions map, feast map, art manifest and `hero-brush-raise-v2.png` all match the source byte-for-byte.
 - `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS on RIO’s iPhone 16 Pro.
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; the installed app launched successfully.
@@ -197,21 +197,21 @@ Verified commands (Node 24.20.0 / Flutter 3.47.2):
 | `python3 scripts/round-door/measure-art.py --check` | PASS: 40 preserved generation masters, prompt/reference hashes |
 | `node scripts/round-door/build-art.mjs --check` | PASS: 24 native masters / 106 sprites; 7 Web masters / 38 sprites |
 | `node scripts/round-door/build-level.mjs --check` | PASS: seven regions, two workshop maps and campaign hash |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-spacing-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-spacing-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 924 tests, 1 existing skip; includes 46 round-door checks and 42 real painter frames |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: Web 216, API 8, contracts 51; lint, typecheck, builds and generated checks. Final table export was rechecked afterward. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 runtime checks plus compiled JavaScript smoke, old cavern/Alpine regressions, bounded round-door maps and rejection of the official long map by the public bridge |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-spacing-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-spacing-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 924 tests, 1 existing skip; includes 46 round-door checks and 42 real painter frames |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: Web 216, API 8, contracts 51; lint, typecheck, builds and generated checks. Final table export was rechecked afterward. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 runtime checks plus compiled JavaScript smoke, old cavern/Alpine regressions, bounded round-door maps and rejection of the official long map by the public bridge |
 | `git diff --check` | PASS |
 
-Updated hard-coded sensor/fire capture positions for the longer authored route. The first regression run exposed stale coordinates and the former 128-cell assumption; those fixtures now read course metadata. A new parser test initially expected the wrong exception type and now checks `LevelFormatException`. Static-analysis style feedback was corrected. Painter review also caught a paused crumble screenshot fixture; it now advances the real world and asserts partial/complete collapse. The final `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-spacing-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-spacing-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` passed all 46 checks and refreshed 42 frames after that fixture correction. No failing check was waived.
+Updated hard-coded sensor/fire capture positions for the longer authored route. The first regression run exposed stale coordinates and the former 128-cell assumption; those fixtures now read course metadata. A new parser test initially expected the wrong exception type and now checks `LevelFormatException`. Static-analysis style feedback was corrected. Painter review also caught a paused crumble screenshot fixture; it now advances the real world and asserts partial/complete collapse. The final `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-spacing-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-spacing-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` passed all 46 checks and refreshed 42 frames after that fixture correction. No failing check was waived.
 
 `production/review/` contains refreshed 42-frame painter evidence. Manual inspection covered upward wind on dark terrain, irregular lava, both refuge lanes, consecutive crumble phases, the separated fire/crank approach, closing bridge, and the low grounded table. Browser interaction remains unverified after the earlier access denial; no retry or workaround. Synthetic traversal and fake microphone samples do not establish physical microphone sensitivity or handheld tilt feel. Device delivery is recorded separately below. No push, PR or merge.
 
 
 Milestone G delivery checks:
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; isolated preview rebuilt. Selected maps, manifest, wind and table assets match source bytes.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed 313.9 MB Runner.app. The preview entry point retains isolated saves; existing campaign progression is not cleared. Layout hashes change, so old 5-3 in-progress checkpoints do not resume against different terrain.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh`: PASS; isolated preview rebuilt. Selected maps, manifest, wind and table assets match source bytes.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed 313.9 MB Runner.app. The preview entry point retains isolated saves; existing campaign progression is not cleared. Layout hashes change, so old 5-3 in-progress checkpoints do not resume against different terrain.
 - `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS; installed the new build on the paired iPhone. Bundled maps, manifest and selected wind/table images match repository bytes.
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; installed application launched. This confirms process launch, not a complete human playthrough or device frame-time acceptance.
 
@@ -232,12 +232,12 @@ Verification (2026-10-01):
 | --- | --- |
 | `python3 scripts/round-door/measure-art.py` | PASS: 42 unchanged masters and reference hashes; metadata only. |
 | `node scripts/round-door/build-art.mjs` | PASS: generated reproducible native/Web manifests and unchanged source PNG copies. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues after final import cleanup. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-h-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-h-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 929 tests, 1 existing skip; 49 round-door painter captures. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 51 tests after strengthening the cue test to use calibrated native-equivalent capture. |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | Art/audio/map checks, lint, typecheck and Web 216 / API 8 / contracts 51 tests passed. The build step encountered a sandbox denial writing Dart's telemetry file. |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | PASS when rerun with normal SDK/cache access; includes compiled Dart desktop runtime and Web/API/contracts builds. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/alpine --reporter expanded` | PASS: 33 tests after final import cleanup. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues after final import cleanup. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-h-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-h-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 929 tests, 1 existing skip; 49 round-door painter captures. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 51 tests after strengthening the cue test to use calibrated native-equivalent capture. |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | Art/audio/map checks, lint, typecheck and Web 216 / API 8 / contracts 51 tests passed. The build step encountered a sandbox denial writing Dart's telemetry file. |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build` | PASS when rerun with normal SDK/cache access; includes compiled Dart desktop runtime and Web/API/contracts builds. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/alpine --reporter expanded` | PASS: 33 tests after final import cleanup. |
 | `git diff --check` | PASS. |
 
 Focused coverage includes bell/mute configuration, preloaded-route reuse, cancellation of pending/queued playback on pause, non-blocking output failure, self-pulse and delayed-sequence rejection, subsequent voice activation, unchanged native session counts and the removed HUD overlay. Painter review covered ground contact with both deliveries directly in front of their refuges, the threshold mound/door, upward fine particles, all four closeup walk poses and held-brush left/jump/fall views. The production review directory contains the 49 current captures.
@@ -246,8 +246,8 @@ An initial focused run found a test trying to instantiate the native audio plugi
 
 Milestone H local rollback point: **`5a2f520`**. Delivery preparation:
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; local author preview rebuilt.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **316.9 MB** iPhone Profile package.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh`: PASS; local author preview rebuilt.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **316.9 MB** iPhone Profile package.
 - Byte comparison of 12 selected source files (all eight round-door level/stage files, manifest, new brush atlas, mound and bell) against both preview and iPhone asset bundles: PASS.
 - The first install attempt could not locate the previously available paired phone. A fresh CoreDevice listing showed it as **unavailable**. The new build is ready; installation and launch are not yet confirmed. No browser interaction was attempted.
 
@@ -277,10 +277,10 @@ Checks (2026-10-01), run from repository root:
 | `python3 scripts/round-door/measure-art.py` | PASS: 43 unchanged original PNGs and their reference hashes. |
 | `node scripts/round-door/build-art.mjs` | PASS: 26 native masters / 111 sprites; 7 Web masters / 38 sprites. |
 | `node scripts/round-door/build-level.mjs` | PASS: regenerated seven official regions, stage/campaign hashes; workshop examples unchanged. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-i-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-i-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 54 tests; 52 painter captures. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 932 tests, 1 existing skip. |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art/audio/map reproducibility, lint, typecheck, Web 216 / API 8 / contracts 51 tests and all production builds including compiled Dart desktop runtime. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-i-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-i-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 54 tests; 52 painter captures. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 932 tests, 1 existing skip. |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: art/audio/map reproducibility, lint, typecheck, Web 216 / API 8 / contracts 51 tests and all production builds including compiled Dart desktop runtime. |
 | `git diff --check` | PASS. |
 
 New regression checks cover safe waiting at both independently spaced orchard checkpoints for longer than a delivery cycle, clear collision space above the final fire with the upper shelf retained, and all four falls retaining the full warning then travelling 300 units in one second. Complete ordinary-input route traversal, pursuit hesitation variants and existing lava/bridge/checkpoint scenarios all pass. Refreshed painter evidence shows both checkpoint approaches, raised/pressed plates, NPC reuse and the unobstructed fire. Actual phone feel and user artwork acceptance remain separate from these automated results.
@@ -289,8 +289,8 @@ The branch remains `feat/66-hobbiton-mordor-journey-stage-5-3`. No push, PR or m
 
 Milestone I rollback point: **`cf271f1`**. Delivery completed on 2026-10-01:
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; preview updated.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **318.2 MB** Profile package.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh`: PASS; preview updated.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **318.2 MB** Profile package.
 - Byte comparison of 11 selected source files (new pressure-plate PNG, manifest, campaign and all eight round-door map/stage files) against both preview and iPhone bundles: PASS.
 - `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS.
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS.
@@ -313,11 +313,11 @@ Checks on 2026-10-01, from repository root:
 | `python3 scripts/round-door/measure-art.py` | PASS: 45 unchanged source masters and prompt/reference hashes; metadata only. |
 | `node scripts/round-door/build-art.mjs` | PASS: 28/113 native masters/sprites; 7/38 generic Web masters/sprites. |
 | `node scripts/round-door/build-level.mjs` | PASS: seven official regions, stage/campaign hashes; workshop examples unchanged. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-j-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-j-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 59 focused tests and 60 painter captures. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 937 tests, 1 existing skip, including older chapter regressions. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-j-review bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS: final capture-only refinement selects a real visible active vent during the flight, without setting its state; all 60 frames refreshed. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues, rerun after the final capture-only edit. |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: generated consistency checks, lint, typecheck, Web 216 / API 8 / contracts 51 tests, production builds and compiled Dart desktop runtime. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-j-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-j-review bash scripts/flutter-tool.sh test --no-pub test/round_door --reporter expanded` | PASS: 59 focused tests and 60 painter captures. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 937 tests, 1 existing skip, including older chapter regressions. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-j-review bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS: final capture-only refinement selects a real visible active vent during the flight, without setting its state; all 60 frames refreshed. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues, rerun after the final capture-only edit. |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: generated consistency checks, lint, typecheck, Web 216 / API 8 / contracts 51 tests, production builds and compiled Dart desktop runtime. |
 | `git diff --check` | PASS. |
 
 Initial checks caught an over-strict exact-pixel landing assertion (shared ground support allows a 0.5-unit probe) and a contracts fixture still expecting the old 176-cell rescue map. Both were corrected before the passing runs. The map generator also initially used an unsupported generic spike identifier; the final content uses the existing version-2 `spikeUp` component with its standard one-cell geometry. The normal-input complete journey, pursuit hesitation, three return-flight arrival phases, full companion fire-clearance arc, dangerous early release/retry, cellar support margins and completed/skipped/restored thank-you positions all pass. Painter inspection confirms the complete fire, grounded cellars, stable NPC endpoints, active lower vents, visible spike beds and grounded square portal.
@@ -326,8 +326,8 @@ Implementation is local to `feat/66-hobbiton-mordor-journey-stage-5-3`. No push,
 
 Milestone J rollback point: **`eacb8b8`**. Delivery completed on 2026-10-01:
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh`: PASS; isolated preview rebuilt.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **322.2 MB** Profile app.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh`: PASS; isolated preview rebuilt.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed **322.2 MB** Profile app.
 - Byte comparison of 12 current source files (all eight round-door map/stage files, campaign, manifest and both new PNGs) against preview and iPhone bundles: PASS. The app bundle identifier was also verified.
 - `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS; installed on the paired iPhone 16 Pro.
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS; installed app launched.
@@ -342,18 +342,18 @@ Checks on 2026-10-01 from repository root:
 
 | Exact command | Result |
 | --- | --- |
-| `/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/round_door/round_door_scene.dart apps/mobile/test/round_door/scene_capture_test.dart` | PASS. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-k-review bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS: 64 painter frames. The first standalone capture lacked production review fonts; the full run below regenerated those frames with fonts. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-k-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-k-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 937 tests, 1 existing skip; 64 stage frames with production review fonts. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh` | PASS: refreshed local preview. |
+| `$HOME/flutter/bin/dart format apps/mobile/lib/gameplay/round_door/round_door_scene.dart apps/mobile/test/round_door/scene_capture_test.dart` | PASS. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-k-review bash scripts/flutter-tool.sh test --no-pub test/round_door/scene_capture_test.dart --reporter expanded` | PASS: 64 painter frames. The first standalone capture lacked production review fonts; the full run below regenerated those frames with fonts. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-k-review ROUND_DOOR_CAPTURE_DIR=/tmp/round-door-k-review bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 937 tests, 1 existing skip; 64 stage frames with production review fonts. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh` | PASS: refreshed local preview. |
 | `git diff --check` | PASS. |
 
 Visual review covered both ditches at the shoreline, two times 0.75 seconds apart, reduced motion, and the raised watermill. Read-only pixel comparison in the first ditch's water rectangle found 6,693 changed pixels between the two times and zero changed pixels between reduced motion and the frozen initial time. Twelve orchard captures were refreshed; other stage captures remain from the prior milestone. Original generated pixels remain unmodified. Root Web/API/contracts checks were not rerun for this mobile-painter-only change; their last full result is Milestone J. Actual animation feel on the phone remains user acceptance.
 
 Milestone K device delivery on 2026-10-01:
 
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed 322.2 MB Profile package.
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/round_door_main.dart`: PASS; signed 322.2 MB Profile package.
 - Compared all eight round-door map/stage files, campaign, art manifest and the reused water master with both preview and iPhone bundles: all 11 files match source bytes. No content hash or checkpoint migration is introduced.
 - `xcrun devicectl --timeout 60 device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app`: PASS.
 - `xcrun devicectl --timeout 45 device process launch --device <paired-iPhone> --terminate-existing nz.ac.auckland.cs734.swaybound`: PASS.

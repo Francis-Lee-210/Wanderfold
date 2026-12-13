@@ -1,3 +1,3 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart
 00:00 +0: leaving public detail during a grant request cannot open the cancelled run
 00:00 +1: All tests passed!

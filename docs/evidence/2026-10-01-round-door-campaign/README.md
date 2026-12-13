@@ -32,10 +32,10 @@ Commands ran from the repository root with the installed Flutter SDK:
 
 | Command | Result |
 | --- | --- |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-campaign-integration bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart test/campaign/round_door_campaign_test.dart test/round_door/page_test.dart --reporter expanded` | PASS: 10 tests. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub` | PASS: no issues. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 938 tests, 1 existing skip. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart` | PASS: signed 325.3 MB Profile application. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/round-door-campaign-integration bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart test/campaign/round_door_campaign_test.dart test/round_door/page_test.dart --reporter expanded` | PASS: 10 tests. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub` | PASS: no issues. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 938 tests, 1 existing skip. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart` | PASS: signed 325.3 MB Profile application. |
 | `git diff --check` | PASS. |
 
 The generated Xcode configuration now records `FLUTTER_TARGET=lib/main.dart`.

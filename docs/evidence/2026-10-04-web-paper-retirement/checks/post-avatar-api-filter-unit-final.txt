@@ -1,7 +1,7 @@
 Command: bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- vitest run test/web-paper-list-filter.test.ts test/community-input.test.ts --maxWorkers=1
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/api
 
 
  Test Files  2 passed (2)

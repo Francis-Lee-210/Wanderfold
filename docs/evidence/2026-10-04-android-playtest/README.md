@@ -73,7 +73,7 @@ These are production-widget renders with test-owned progress, not phone captures
 ## Verification
 
 Commands run from the repository root with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`:
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter`:
 
 ```sh
 bash scripts/flutter-tool.sh test test/sensors/sensor_features_test.dart --no-pub --reporter expanded

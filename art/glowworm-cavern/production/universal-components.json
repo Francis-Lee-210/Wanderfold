@@ -1,7 +1,7 @@
 {
   "id": "universal-components-v1",
   "file": "universal-components-v1.png",
-  "source": "/Users/LITC/.codex/generated_images/01a10439-98a0-7f53-91e6-f4e50544a736/exec-afd2c377-e963-463b-b163-d227137d9bac.png",
+  "source": "$HOME/.codex/generated_images/01a10439-98a0-7f53-91e6-f4e50544a736/exec-afd2c377-e963-463b-b163-d227137d9bac.png",
   "prompt": "prompts/universal-components-v1.txt",
   "tool": "image_gen.imagegen",
   "model": null,

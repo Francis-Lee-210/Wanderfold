@@ -33,7 +33,7 @@ git diff --check -- apps/api
 All exited 0. An initial typecheck caught a test-only assertion on an inferred indexed DTO property; the assertion was changed to an object matcher and the typecheck rerun passed. No source diagnostic remained.
 
 ```sh
-SWAYBOUND_TEST_ENV_FILE='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' bash scripts/node-tool.sh node docs/evidence/2026-10-04-universal-components/checks/db-runner.mjs npm run test:integration --workspace @journalocracy/api -- test/integration/web-paper-retirement.test.ts > docs/evidence/2026-10-04-web-paper-retirement/checks/api-integration-first.log 2>&1
+SWAYBOUND_TEST_ENV_FILE='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' bash scripts/node-tool.sh node docs/evidence/2026-10-04-universal-components/checks/db-runner.mjs npm run test:integration --workspace @journalocracy/api -- test/integration/web-paper-retirement.test.ts > docs/evidence/2026-10-04-web-paper-retirement/checks/api-integration-first.log 2>&1
 ```
 
 Passed: 1 file, 5 tests, 2.27 seconds; exit 0. The parent coordinated exclusive use of the dedicated loopback test database. Fixture cleanup is scoped to the synthetic users and captured ranking snapshots. No local environment values or authentication credentials are included in the log.

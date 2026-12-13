@@ -21,7 +21,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > tsc -p tsconfig.json
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 
  ❯ test/integration/publications.test.ts (14 tests | 14 skipped) 338ms
  ❯ test/integration/public-play.test.ts (11 tests | 11 skipped) 290ms
@@ -446,8 +446,8 @@ Error {
 
 npm error Lifecycle script `test:integration` failed with error:
 npm error code 1
-npm error path /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+npm error path $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 npm error workspace @journalocracy/api@0.0.0
-npm error location /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+npm error location $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 npm error command failed
 npm error command sh -c npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts

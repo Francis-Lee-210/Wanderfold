@@ -2,42 +2,42 @@
   {
     "id": "cg02-page01",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s02-bookshop-gift-v1.png"
     ],
     "prompt": "Use case: precise-object-edit. Prepare the supplied approved concept page as final production artwork for a phone-landscape story cinematic. Keep the selected style, characters, poses, background geography, camera and full wide aspect ratio. No redesign. No sample codes, concept headers, watermarks or new dialogue. Keep printed textures sharp and natural. Use expressive irregular American comic panel edges, very slightly slanted internal gutters in the SAME existing layout, keeping all four shot locations and reading order. Preserve bookshop entrance, owner greeting, complete unobstructed cover handover, and 12 empty wells in TWO ROWS OF SIX. Keep the painted diamond-hood traveller on the cover, owner face and ochre apron, exact comic student. Remove ONLY sample label S02 at top left; no new header. Preserve small existing readable shop signage. Return the full finished landscape page."
   },
   {
     "id": "cg02-page02",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v4-reader-orientation.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s03-comic-to-gouache-v4-reader-orientation.png"
     ],
     "prompt": "Use case: precise-object-edit. Prepare the supplied approved concept page as final production artwork for a phone-landscape story cinematic. Keep the selected style, characters, poses, background geography, camera and full wide aspect ratio. No redesign. No sample codes, concept headers, watermarks or new dialogue. Keep printed textures sharp and natural. Remove sample label S03 at top left. Keep four shot regions and exact positions. Preserve upside-down-to-camera printed book artwork, thin lifted leaf connected at actual central spine V. Every visible empty palette must have exactly 12 wells in two rows of six, no extra rows or holes. Preserve the bright pasture destination, paint flow, airborne student carrying palette, traveller transformation and FWOOSH lettering. Return the full finished landscape page."
   },
   {
     "id": "cg03-page01",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s04-cyan-first-colour-v1.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s04-cyan-first-colour-v1.png"
     ],
     "prompt": "Use case: precise-object-edit. Prepare the supplied approved concept page as final production artwork for a phone-landscape story cinematic. Keep the selected style, characters, poses, background geography, camera and full wide aspect ratio. No redesign. No sample codes, concept headers, watermarks or new dialogue. Keep printed textures sharp and natural. Remove S04-CYAN concept label and naturally repaint that small cave-background patch. Preserve shore, ferry, warm exit light, three soft gouache vignette positions, traveller identity. CRITICAL: every palette, including the central hands closeup and small left image, must have exactly TWELVE distinct wells arranged TWO ROWS OF SIX. In left establishing vignette all are empty; central glowing light enters the top-left first well only; right proof has cyan in top-left first well only and all eleven remaining wells empty ivory. No extra small inset duplicate hero in the big close-up. Keep palette sage case and ivory interior, real supporting hands, same perspective and light. Return the full finished landscape page."
   },
   {
     "id": "cg04-page01",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s04-white-second-colour-v1.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s04-white-second-colour-v1.png"
     ],
     "prompt": "Use case: precise-object-edit. Prepare the supplied approved concept page as final production artwork for a phone-landscape story cinematic. Keep the selected style, characters, poses, background geography, camera and full wide aspect ratio. No redesign. No sample codes, concept headers, watermarks or new dialogue. Keep printed textures sharp and natural. Remove S04-WHITE label and naturally repaint its sky patch. Preserve three soft gouache vignette positions, summit sunrise, diamond-hood traveller's exact ochre mountaineering outfit and dark gloves. Every palette must contain exactly TWELVE wells in TWO ROWS OF SIX. Left and central vignette: cyan in first top-left well only, next well empty, one snowflake approaches second top-row well. Right final closeup: cyan first, opaque raised white paint second, all ten others empty ivory. No third row and no extra holes; preserve hands and ridge of white paint. Return the full finished landscape page."
   },
   {
     "id": "cg05-page01",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s05-tower-full-palette-v2.png"
     ],
     "prompt": "Use case: precise-object-edit. Prepare the supplied approved concept page as final production artwork for a phone-landscape story cinematic. Keep the selected style, characters, poses, background geography, camera and full wide aspect ratio. No redesign. No sample codes, concept headers, watermarks or new dialogue. Keep printed textures sharp and natural. Remove S05 label at upper left and continue the painted ceiling naturally. Keep the approved full palette, exact TWELVE wells in TWO ROWS OF SIX with cyan then white first. Same sky-tower diamond hood, navy suit, grey waistcoat and burgundy bow tie, no backpack or gloves. Keep memory wash, quiet right-edge orchard hint, all composition and positions. This is departure from Sky Tower, not completion of the orchard. Return the full finished landscape page."
   },
   {
     "id": "cg06-page01",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s06-your-own-story-v2.png"
     ],
     "prompt": "Use case: precise-object-edit. Prepare the supplied approved concept page as final production artwork for a phone-landscape story cinematic. Keep the selected style, characters, poses, background geography, camera and full wide aspect ratio. No redesign. No sample codes, concept headers, watermarks or new dialogue. Keep printed textures sharp and natural. Remove S06 label at upper left. Refine the American-comic panel language with subtly diagonal gutters in the SAME layout: four small sequential left panels, narrow full-height stretch panel, giant final-book panel on right. Keep clear order and shot locations. Preserve completely BLANK LEFT AND RIGHT pages in the second left panel, full 2-by-6 palette and slender teal brush with copper ferrule as the proof, progressive first strokes followed by painting, then stretch, then both complete final painted pages. Preserve gouache INSIDE the comic book, all Chapter5 journey motifs, cyan/white first palette wells, and exact lowercase 'to be continued' at lower-right of final spread. No second continuation caption. Keep book/spine geometry and room/character identity. Return the full finished landscape page."
   }

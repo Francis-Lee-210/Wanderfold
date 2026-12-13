@@ -27,7 +27,7 @@
     "apps/api/.env": false
   },
   "toolchains": {
-    "nodeBin": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
-    "flutterSdk": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
+    "nodeBin": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
+    "flutterSdk": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
   }
 }

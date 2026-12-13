@@ -21,9 +21,9 @@ merging is not part of this delivery.
 
 ## Final checks
 
-Flutter commands use `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` (Flutter
+Flutter commands use `SWAYBOUND_FLUTTER_SDK=$HOME/flutter` (Flutter
 3.47.2 / Dart 3.13.2). Node commands use
-`SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin`
+`SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin`
 (Node 24.20.0 / npm 11.19.0).
 
 | Command / scenario | Result |

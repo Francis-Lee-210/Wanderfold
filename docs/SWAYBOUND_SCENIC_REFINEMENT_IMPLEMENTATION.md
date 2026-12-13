@@ -54,9 +54,9 @@ The old exact scenic content hash can migrate to the same scene's safe entrance.
 Validation for this milestone:
 
 ```bash
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/scenic/build-level.mjs
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic test/campaign
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/scenic/build-level.mjs
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic test/campaign
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
 git diff --check
 ```
 
@@ -92,7 +92,7 @@ All ten transition themes now use generated opaque four-frame atlases. The wave 
 
 Further Milford feedback identified that the previous static near/wide check did not establish proper deck contact. The bench and standing traveller now use the actual deck contact height. A shared mooring coordinate keeps the boat immediately beside the pier before and after boarding. The hull is lowered into the water and its bottom is occluded by the existing painted water. The three-second pullback and rightward-only motion remain intact. Entry, moored, boarded and wide shots were inspected again at the landscape phone viewport.
 
-Checks at this checkpoint: `python3 scripts/scenic/build-art.py --check` passed (67 unchanged masters, 279 named sprites); `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic` passed all 27 tests; `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub` reported no issues; `git diff --check` passed. The new timed regression verifies the complete three-digit countdown, pause freezing, actual inclusion of the original painting, local climax and afterglow, and no early skip on extra Interact presses. Visual tests render every outgoing curtain and the incoming reveal after loading the next region, as well as all fireworks beats. Complete-suite, continuous-video and device delivery results follow separately.
+Checks at this checkpoint: `python3 scripts/scenic/build-art.py --check` passed (67 unchanged masters, 279 named sprites); `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic` passed all 27 tests; `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub` reported no issues; `git diff --check` passed. The new timed regression verifies the complete three-digit countdown, pause freezing, actual inclusion of the original painting, local climax and afterglow, and no early skip on extra Interact presses. Visual tests render every outgoing curtain and the incoming reveal after loading the next region, as well as all fireworks beats. Complete-suite, continuous-video and device delivery results follow separately.
 
 ## Correction-pass delivery
 

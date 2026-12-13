@@ -109,12 +109,12 @@ summary wording.
 ## Validation and reproduction
 
 The pinned installed environment is Flutter 3.47.2, Dart 3.13.2. Preparation used
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh pub get --enforce-lockfile`;
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh pub get --enforce-lockfile`;
 the tracked lockfile did not change. Newer package notices were not upgrades.
 Commands below run from the repository root, with that SDK exported:
 
 ```sh
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
 python3 scripts/campus-comic/freeze-baseline.py --check
 SWAYBOUND_CAMPUS_CAPTURE=/tmp/swaybound-campus-p0-new \
   bash scripts/flutter-tool.sh test --no-pub \

@@ -11,7 +11,7 @@
     {
       "id": "C01-A",
       "slug": "c01-a-alpine-traveller-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-caa3cc98-cd9d-4a57-90f3-f31adf7b6c93.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-caa3cc98-cd9d-4a57-90f3-f31adf7b6c93.png",
       "role": "Hero outfit candidate A: teal field shell",
       "refs": [
         "art/glowworm-cavern/p1/images/c01-a-traveller-v1.png",
@@ -50,7 +50,7 @@
     {
       "id": "C01-B",
       "slug": "c01-b-alpine-traveller-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-350f912a-17d7-4718-85c1-f26cf2dd9813.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-350f912a-17d7-4718-85c1-f26cf2dd9813.png",
       "role": "Hero outfit candidate B: ochre short parka",
       "refs": [
         "art/alpine-ascent/p1/images/c01-a-alpine-traveller-v1.png",
@@ -91,7 +91,7 @@
     {
       "id": "K01",
       "slug": "k01-rainy-foothills-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3a94bcab-24f0-4c90-8185-c8b5d8b27939.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3a94bcab-24f0-4c90-8185-c8b5d8b27939.png",
       "role": "Rainy foothill direction; provisional hero A to be updated",
       "refs": [
         "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
@@ -130,7 +130,7 @@
     {
       "id": "N01",
       "slug": "n01-sherpa-mountaineer-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1ee6903b-728d-4b85-9fc7-11a613b94f3c.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1ee6903b-728d-4b85-9fc7-11a613b94f3c.png",
       "role": "NPC candidate and contact studies",
       "refs": [
         "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
@@ -171,7 +171,7 @@
     {
       "id": "K02",
       "slug": "k02-snowline-torch-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8035fafb-0fb9-486d-93be-de06bc601a0f.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8035fafb-0fb9-486d-93be-de06bc601a0f.png",
       "role": "Snowy mid-slope and torch candidate",
       "refs": [
         "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
@@ -212,7 +212,7 @@
     {
       "id": "K03",
       "slug": "k03-warm-camp-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-caf5be49-66ca-403b-a3cb-b56fba0efc79.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-caf5be49-66ca-403b-a3cb-b56fba0efc79.png",
       "role": "Tent camp environment candidate",
       "refs": [
         "art/glowworm-cavern/p1/images/k01-pasture-entrance-v3.png",
@@ -263,7 +263,7 @@
         "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
         "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1be27def-f990-4244-b0a2-c0be701ebd6c.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1be27def-f990-4244-b0a2-c0be701ebd6c.png",
       "status": "selected-art-direction",
       "title": "Shelter and resistance",
       "subtitle": "上部攀登 · 雪崩与暴风雪",
@@ -304,7 +304,7 @@
         "art/alpine-ascent/p1/images/c01-b-alpine-traveller-v1.png",
         "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c3d14f24-f9b4-441f-81cf-dacb9f98bad0.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c3d14f24-f9b4-441f-81cf-dacb9f98bad0.png",
       "status": "superseded-rope",
       "title": "A secure ascent",
       "subtitle": "峭壁 · 固定钉与安全绳",
@@ -338,7 +338,7 @@
     {
       "id": "K01",
       "slug": "k01-rainy-foothills-v2",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-f223d2a9-c18f-47d7-8740-3d7977164cdc.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-f223d2a9-c18f-47d7-8740-3d7977164cdc.png",
       "role": "Rainy bare-rock foothills with selected hero B",
       "refs": [
         "art/alpine-ascent/p1/images/k01-rainy-foothills-v1.png",
@@ -379,7 +379,7 @@
     {
       "id": "K05",
       "slug": "k05-protected-cliff-v2",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5816aa37-8b6e-42d8-b543-1aa233b0817e.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5816aa37-8b6e-42d8-b543-1aa233b0817e.png",
       "role": "Cliff protection with explicit rope-to-harness connection",
       "refs": [
         "art/alpine-ascent/p1/images/k05-protected-cliff-v1.png"
@@ -415,7 +415,7 @@
     {
       "id": "S01",
       "slug": "s01-camp-hospitality-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1ab55201-19d3-461d-8eba-59548cf7370e.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1ab55201-19d3-461d-8eba-59548cf7370e.png",
       "role": "Camp interaction sequence: greeting, tea and route guidance",
       "refs": [
         "art/alpine-ascent/p1/images/k03-warm-camp-v1.png",
@@ -461,7 +461,7 @@
     {
       "id": "K06/S02",
       "slug": "k06-s02-summit-sunrise-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-f57a750d-a46c-43e5-aad1-c2d356e57227.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-f57a750d-a46c-43e5-aad1-c2d356e57227.png",
       "role": "Summit sunrise keyframe and three-stage light progression",
       "refs": [
         "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
@@ -500,7 +500,7 @@
     {
       "id": "T01",
       "slug": "t01-terrain-materials-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ed8474c1-92b3-41d4-8e7e-78faf16682fe.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ed8474c1-92b3-41d4-8e7e-78faf16682fe.png",
       "role": "Rain-rock to snow-rock material and terrain join studies",
       "refs": [
         "art/alpine-ascent/p1/images/k01-rainy-foothills-v2.png",
@@ -541,7 +541,7 @@
     {
       "id": "H01",
       "slug": "h01-reused-mechanisms-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-bcc54fe8-acc8-4151-a540-cf1883023d94.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-bcc54fe8-acc8-4151-a540-cf1883023d94.png",
       "role": "Reused bridge, optical bridge, fragile ledge and torch state studies",
       "refs": [
         "art/alpine-ascent/p1/images/k02-snowline-torch-v1.png",
@@ -582,7 +582,7 @@
     {
       "id": "H02",
       "slug": "h02-hazards-protection-v1",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3b8a5864-b0c3-4cb6-80f4-ac9295706764.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3b8a5864-b0c3-4cb6-80f4-ac9295706764.png",
       "role": "Rockfall, avalanche, piton protection and wind-response studies",
       "refs": [
         "art/alpine-ascent/p1/images/k04-avalanche-blizzard-v1.png",
@@ -626,7 +626,7 @@
     {
       "id": "H02",
       "slug": "h02-hazards-protection-v2",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1a968708-eba1-4435-9d03-37665aaeb5a1.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1a968708-eba1-4435-9d03-37665aaeb5a1.png",
       "role": "Hazard states with distinct avalanche warning, active and cleared states",
       "refs": [
         "art/alpine-ascent/p1/images/h02-hazards-protection-v1.png"
@@ -662,7 +662,7 @@
     {
       "id": "K06/S02",
       "slug": "k06-s02-summit-sunrise-v2",
-      "source": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-86603eb1-5edd-4280-a0f5-02d682b548d7.png",
+      "source": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-86603eb1-5edd-4280-a0f5-02d682b548d7.png",
       "role": "Summit sunrise and storyboard with explicit final look back",
       "refs": [
         "art/alpine-ascent/p1/images/k06-s02-summit-sunrise-v1.png"

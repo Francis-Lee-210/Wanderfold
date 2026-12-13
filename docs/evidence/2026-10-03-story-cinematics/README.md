@@ -89,9 +89,9 @@ Use Flutter 3.47.2 / Dart 3.13.2. Commands run from repository root:
 
 ```bash
 python3 scripts/story-cg/build-art.py --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
-STORY_CAPTURE_DIR="$PWD/art/story-cg/production/review" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
+STORY_CAPTURE_DIR="$PWD/art/story-cg/production/review" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
 git diff --check
 ```
 
@@ -143,7 +143,7 @@ These checkpoints preceded the final user-approved refinements and publication.
 Built from code checkpoint `935e440` with the regular entry:
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 ```
 
 Result: signed `build/ios/iphoneos/Runner.app`, 719.0 MB, version 1.0.0 (1),

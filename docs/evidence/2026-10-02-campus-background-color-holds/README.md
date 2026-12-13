@@ -44,7 +44,7 @@ repository. Intermediate generation references are excluded from the runtime.
 ## Verification
 
 Commands were run from the repository root with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`. Earlier solid-matte renders are
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter`. Earlier solid-matte renders are
 superseded by the final `campus-cmyk-bleed` captures.
 
 | Command | Result |
@@ -54,7 +54,7 @@ superseded by the final `campus-cmyk-bleed` captures.
 | `SWAYBOUND_CAMPUS_ART_CAPTURE=/tmp/campus-cmyk-bleed-capture bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart test/campaign/campus_backdrop_test.dart` | 11 passed; 56 entry renders across four phone profiles. Composition containment, full screen coverage, aspect ratio and camera-travel invariants passed. |
 | `bash scripts/flutter-tool.sh analyze --no-pub` | No issues. |
 | `bash scripts/flutter-tool.sh test --no-pub` | 936 passed, 3 existing/opt-in skips. |
-| `SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run check` | Passed; Web 355, API 11, contracts 63 and local-services 7 tests; asset checks, lint, types and production builds passed. Existing Web bundle-size warning remains. |
+| `SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/node-tool.sh npm run check` | Passed; Web 355, API 11, contracts 63 and local-services 7 tests; asset checks, lint, types and production builds passed. Existing Web bundle-size warning remains. |
 | `bash scripts/build-desktop-playtest.sh --test` | 38 runtime checks, JavaScript compilation and compiled bridge smoke checks passed. |
 | `git diff --check` | Passed. |
 
@@ -82,7 +82,7 @@ and real-phone gameplay/performance acceptance.
 
 ## Native bundle and repository state
 
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --release --no-pub`
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --release --no-pub`
 passed: signed iOS Release, Xcode 26.6 seconds, application 352.8 MB. The built
 bundle's manifest and all 14 active PNG hashes match the current exports, with
 no superseded campus PNGs present. After the local gallery review, the user

@@ -53,15 +53,15 @@ setting; no test timeout, quarantine or skip was introduced.
 
 ```sh
 VITEST_MAX_WORKERS=2 \
-PRISMA_SCHEMA_ENGINE_BINARY='/Users/LITC/.cache/prisma/master/0edf323efd1d98336f3f0a68684b56f689b900d3/darwin-arm64/schema-engine' \
+PRISMA_SCHEMA_ENGINE_BINARY='$HOME/.cache/prisma/master/0edf323efd1d98336f3f0a68684b56f689b900d3/darwin-arm64/schema-engine' \
 bash scripts/node-tool.sh npm run check
 
 bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web
 
-PRISMA_SCHEMA_ENGINE_BINARY='/Users/LITC/.cache/prisma/master/0edf323efd1d98336f3f0a68684b56f689b900d3/darwin-arm64/schema-engine' \
+PRISMA_SCHEMA_ENGINE_BINARY='$HOME/.cache/prisma/master/0edf323efd1d98336f3f0a68684b56f689b900d3/darwin-arm64/schema-engine' \
 VITEST_MAX_WORKERS=2 \
 bash scripts/node-tool.sh node \
-  --env-file='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' \
+  --env-file='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' \
   docs/evidence/2026-10-04-deployment-integration/checks/db-runner.mjs \
   run test:integration --workspace @journalocracy/api
 

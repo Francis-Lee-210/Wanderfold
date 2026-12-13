@@ -49,7 +49,7 @@ dist/assets/index-BiCoqjoj.js                    907.28 kB │ gzip: 261.34 kB
 
 Loaded Prisma config from prisma.config.ts.
 
-Error: EPERM: operation not permitted, utime '/Users/LITC/.cache/prisma/master/0edf323efd1d98336f3f0a68684b56f689b900d3/darwin-arm64/schema-engine'
+Error: EPERM: operation not permitted, utime '$HOME/.cache/prisma/master/0edf323efd1d98336f3f0a68684b56f689b900d3/darwin-arm64/schema-engine'
 npm error Lifecycle script `db:generate` failed with error:
 npm error code 1
 npm error path /private/tmp/swaybound-deployment-clean-source-kp4ou5ja/apps/api

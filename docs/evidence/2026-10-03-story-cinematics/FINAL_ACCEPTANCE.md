@@ -46,8 +46,8 @@ Commands run from the repository root with Flutter 3.47.2 / Dart 3.13.2 and
 Node 24.20.0 / npm 11.19.0:
 
 ```bash
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
-export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
+export SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin
 python3 scripts/story-cg/build-art.py --check
 python3 scripts/campus-comic/build-art.py --check
 python3 scripts/scenic/build-art.py --check

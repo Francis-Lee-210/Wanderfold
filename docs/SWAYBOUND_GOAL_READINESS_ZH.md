@@ -223,7 +223,7 @@ for that local work. A goal should state outcomes, constraints and evidence.
 [Recorded OpenAI goal reference](https://learn.chatgpt.com/docs/long-running-work).
 
 > On `feat/swaybound-complete-project` in
-> `/Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound`, implement and verify
+> `$HOME/Documents/COMPSCI 734/3-Assignment/swaybound`, implement and verify
 > Swaybound locally according to `docs/SWAYBOUND_MASTER_PLAN_ZH.md` and
 > `docs/SWAYBOUND_GOAL_READINESS_ZH.md`. Preserve the mobile foundation,
 > uncommitted plan and existing iOS identity edits. Deliver the mobile platform

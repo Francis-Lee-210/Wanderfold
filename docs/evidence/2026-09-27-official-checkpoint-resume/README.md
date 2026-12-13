@@ -95,9 +95,9 @@ Shared engine commands run from the repository root, using the existing Flutter
 3.47.2 / Dart 3.13.2 and Node 24.20.0 installations:
 
 ```sh
-/Users/rione1/flutter/bin/cache/dart-sdk/bin/dart --packages=apps/mobile/.dart_tool/package_config.json apps/web/desktop-runtime/engine_test.dart
-/Users/rione1/flutter/bin/cache/dart-sdk/bin/dart compile js -O2 --csp --no-source-maps --packages=apps/mobile/.dart_tool/package_config.json -o apps/web/public/desktop-playtest/runtime.js apps/web/desktop-runtime/main.dart
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node apps/web/desktop-runtime/bridge-smoke.mjs
+$HOME/flutter/bin/cache/dart-sdk/bin/dart --packages=apps/mobile/.dart_tool/package_config.json apps/web/desktop-runtime/engine_test.dart
+$HOME/flutter/bin/cache/dart-sdk/bin/dart compile js -O2 --csp --no-source-maps --packages=apps/mobile/.dart_tool/package_config.json -o apps/web/public/desktop-playtest/runtime.js apps/web/desktop-runtime/main.dart
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node apps/web/desktop-runtime/bridge-smoke.mjs
 ```
 
 All **34** engine checks passed. JavaScript compilation and bridge checks passed:
@@ -132,7 +132,7 @@ Generate the actual widget/Flame screenshots directly in this evidence directory
 from `apps/mobile` on this Mac:
 
 ```sh
-SWAYBOUND_SENSOR_CAPTURE="$PWD/../../docs/evidence/2026-09-27-official-checkpoint-resume" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter flutter test --no-pub --reporter expanded test/campaign/checkpoint_resume_widget_test.dart
+SWAYBOUND_SENSOR_CAPTURE="$PWD/../../docs/evidence/2026-09-27-official-checkpoint-resume" SWAYBOUND_FLUTTER_SDK=$HOME/flutter flutter test --no-pub --reporter expanded test/campaign/checkpoint_resume_widget_test.dart
 ```
 
 `firstlight-checkpoint-*.png` shows the actual bundled map and full campaign

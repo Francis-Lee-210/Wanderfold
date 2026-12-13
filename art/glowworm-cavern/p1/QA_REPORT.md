@@ -53,7 +53,7 @@
 实际执行命令 1 / Executed command 1:
 
 ~~~sh
-/Users/rione1/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<'PY'
+$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 - <<'PY'
 from pathlib import Path
 from PIL import Image
 import hashlib,json

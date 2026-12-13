@@ -32,9 +32,9 @@ Run from repository root with Flutter 3.47.2 / Dart 3.13.2:
 
 ```bash
 python3 scripts/story-cg/build-art.py --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
-STORY_CAPTURE_DIR="$PWD/art/story-cg/production/review" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
+STORY_CAPTURE_DIR="$PWD/art/story-cg/production/review" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
 git diff --check
 ```
 
@@ -59,7 +59,7 @@ iPhone. The ordinary `lib/main.dart` application was built and installed without
 uninstalling the app, replacing saves or resetting the journey:
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app
 xcrun devicectl device process launch --device <paired-iPhone> nz.ac.auckland.cs734.swaybound
 ```
@@ -87,8 +87,8 @@ Revalidation of those intermediate timings passed:
 
 ```bash
 python3 scripts/story-cg/build-art.py --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
 git diff --check
 ```
 
@@ -108,7 +108,7 @@ backfill cannot mark the CGs as already seen. Subsequent CGs retain normal locks
 until their real gameplay boundaries. No production trigger logic was changed.
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/.tmp/cg_first_play_profile_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/.tmp/cg_first_play_profile_test.dart
 ```
 
 The local fixture check passed, including codec roundtrips, storage loading and
@@ -148,7 +148,7 @@ byte with `2071374` and matched. `python3 scripts/story-cg/build-art.py --check`
 passed. The full CG test group passed all 20 tests with:
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/story
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/story
 ```
 
 ## Content-width title bar — local only
@@ -168,10 +168,10 @@ were visually inspected. The current review gallery contains the updated images;
 the original comparison captures and report remain in `.tmp/cg-title-width/`.
 
 ```bash
-STORY_CAPTURE_DIR="$PWD/.tmp/cg-title-width/before" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
-STORY_CAPTURE_DIR="$PWD/art/story-cg/production/review" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-/Users/rione1/flutter/bin/cache/dart-sdk/bin/dart format --output=none --set-exit-if-changed apps/mobile/lib/story/story_player_page.dart
+STORY_CAPTURE_DIR="$PWD/.tmp/cg-title-width/before" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
+STORY_CAPTURE_DIR="$PWD/art/story-cg/production/review" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/story/story_widget_test.dart --plain-name 'production artwork and controls'
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+$HOME/flutter/bin/cache/dart-sdk/bin/dart format --output=none --set-exit-if-changed apps/mobile/lib/story/story_player_page.dart
 git diff --check
 ```
 
@@ -182,7 +182,7 @@ and have not been installed on the iPhone.
 The final full suite also passed:
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
 ```
 
 Result: 1002 passed, 3 existing skips (1001 repository tests plus the temporary
@@ -202,7 +202,7 @@ also includes the compact title badge, restored 2.6-second overview, sleeve repa
 and Chapter 4-only Before 5-1 replay entry.
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app
 xcrun devicectl device process launch --device <paired-iPhone> nz.ac.auckland.cs734.swaybound
 ```
@@ -236,8 +236,8 @@ Validation commands from the repository root:
 
 ```bash
 python3 scripts/story-cg/build-art.py --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=4
 git diff --check
 ```
 
@@ -254,7 +254,7 @@ All 38 bundled image hashes match the export manifest. The 2.6-second page previ
 0.9-second transition and compact title badge are retained.
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 xcrun devicectl device install app --device <paired-iPhone> apps/mobile/build/ios/iphoneos/Runner.app
 xcrun devicectl device process launch --device <paired-iPhone> nz.ac.auckland.cs734.swaybound
 ```

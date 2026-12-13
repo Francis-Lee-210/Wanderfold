@@ -1,19 +1,19 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_mechanisms_test.dart: the actual folding campaign renders upright, moving and collidable states on its real replay
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +8: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +9: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:01 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:02 +11: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
-00:02 +12: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
-00:02 +13: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: folding equivalent controls preserves held input and the visible stop action clears it
-00:02 +14: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
-00:03 +15: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
-00:03 +16: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: (tearDownAll)
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_mechanisms_test.dart: the actual folding campaign renders upright, moving and collidable states on its real replay
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +6: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +7: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +8: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +9: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:01 +10: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:02 +11: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
+00:02 +12: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
+00:02 +13: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: folding equivalent controls preserves held input and the visible stop action clears it
+00:02 +14: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
+00:03 +15: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
+00:03 +16: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: (tearDownAll)
 00:03 +16: All tests passed!

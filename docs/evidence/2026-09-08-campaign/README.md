@@ -12,7 +12,7 @@ Flutter commands used `/tmp/journalocracy-flutter-3.47.2/bin/flutter` (Flutter
 `/tmp/swaybound-campaign-clean.ncmyyny8/apps/mobile` with tracked baseline Xcode
 identity, rather than the personal signing edit. Android used
 `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'` and
-`ANDROID_HOME='/Users/LITC/Library/Android/sdk'`.
+`ANDROID_HOME='$HOME/Library/Android/sdk'`.
 
 | Check | Main checkout | Source-only copy |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ teaching intent and modification entry points.
 ## Actual iOS simulator observations
 
 Device: iPhone 16e, iOS 26.3, UDID
-`AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`.
+`<SIMULATOR_ID>`.
 Installed the final main-checkout simulator app and launched
 `nz.ac.auckland.cs734.swaybound` as PID **40086**.
 

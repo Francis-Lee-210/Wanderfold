@@ -56,7 +56,7 @@ flutter test --no-pub --reporter expanded
 From the repository root:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
 node --test .github/scripts/ci-scope.test.mjs
 git diff --check
 ```
@@ -70,7 +70,7 @@ Reproduce the six screenshots from `apps/mobile`:
 
 ```sh
 SWAYBOUND_SENSOR_CAPTURE=/tmp/swaybound-checkpoint-ui \
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 flutter test --no-pub --reporter expanded test/gameplay/level_recovery_test.dart
 ```
 

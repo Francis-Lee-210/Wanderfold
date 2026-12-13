@@ -26,8 +26,8 @@ changed by this resolution. The installed Glowworm stage hash remains
 
 ## Validation recorded before the merge commit
 
-Commands use Flutter `/Users/rione1/flutter` and Node
-`/Users/rione1/.nvm/versions/node/v24.20.0/bin` through the repository wrappers.
+Commands use Flutter `$HOME/flutter` and Node
+`$HOME/.nvm/versions/node/v24.20.0/bin` through the repository wrappers.
 
 - `bash scripts/flutter-tool.sh analyze --no-pub`: no issues.
 - `bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded test/glowworm/official_slide_isolation_test.dart test/gameplay/directional_slide_test.dart test/glowworm/cave_slide_native_test.dart test/glowworm/terrain_layout_test.dart`: 33 passed before the additional ordering guard.

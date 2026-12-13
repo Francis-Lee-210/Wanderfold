@@ -1,4 +1,4 @@
-00:00 +0: loading /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/mobile/test/gameplay/universal_theme_traversal_test.dart
+00:00 +0: loading $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/mobile/test/gameplay/universal_theme_traversal_test.dart
 00:00 +0: (setUpAll)
 00:00 +0: glowworm-outdoor paints all nine traversal kinds and defers unrelated new art
 00:05 +1: glowworm-outdoor compass preview changes the painted lock without changing live state
@@ -31,4 +31,4 @@
 02:31 +22 -1: Some tests failed.
 
 Failing tests:
-  /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/mobile/test/gameplay/universal_theme_traversal_test.dart: alpine-storm paints all nine traversal kinds and defers unrelated new art
+  $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/mobile/test/gameplay/universal_theme_traversal_test.dart: alpine-storm paints all nine traversal kinds and defers unrelated new art

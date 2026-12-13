@@ -11,8 +11,8 @@
   "durationSeconds": 37.4,
   "removedInheritedEnvironmentKeys": [],
   "explicitEnvironment": {
-    "SWAYBOUND_NODE_BIN": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
-    "SWAYBOUND_FLUTTER_SDK": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
+    "SWAYBOUND_NODE_BIN": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin",
+    "SWAYBOUND_FLUTTER_SDK": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter"
   },
   "output": "\nadded 561 packages, and audited 565 packages in 37s\n\n127 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n"
 }

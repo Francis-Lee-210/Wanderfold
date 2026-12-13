@@ -71,7 +71,7 @@ displayed its matching outfit and **The sky city** scene title.
 | `npm run lint --workspace @journalocracy/web` | Passed after final labels |
 | `VITEST_MAX_WORKERS=2 npm run test --workspace @journalocracy/web` | Passed: 80 files / 790 tests after illustration and scale changes, before final label-only edits |
 | `VITEST_MAX_WORKERS=2 npm run test --workspace @journalocracy/web -- src/home/TravellerWardrobe.test.tsx src/home/JourneyHome.test.tsx` | Passed after final labels: 2 files / 7 tests |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build --workspace @journalocracy/web` | Passed after final labels, including TypeScript and shared Dart runtime; existing Vite chunk-size advisory |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build --workspace @journalocracy/web` | Passed after final labels, including TypeScript and shared Dart runtime; existing Vite chunk-size advisory |
 | Read-only comparison of Web location + title with mobile section `label` | All 10 represented 5-3 locations match |
 | `git diff --check` | Passed |
 

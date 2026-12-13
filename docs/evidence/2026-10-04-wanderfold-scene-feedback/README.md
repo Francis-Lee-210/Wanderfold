@@ -74,8 +74,8 @@ custom-map packs and unrelated application assets are preserved.
 
 ## Validation commands
 
-Run from the repository root with `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`
-and `SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin` as needed:
+Run from the repository root with `SWAYBOUND_FLUTTER_SDK=$HOME/flutter`
+and `SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin` as needed:
 
 ```sh
 bash scripts/flutter-tool.sh analyze --no-pub

@@ -12,7 +12,7 @@ required; merging and branch deletion are not part of this handoff.
 Open this worktree in VS Code from Terminal:
 
 ```bash
-code "/Users/rione1/.codex/worktrees/1650/project-implementation-journalocracy"
+code "$HOME/.codex/worktrees/1650/project-implementation-journalocracy"
 ```
 
 From the worktree root, run the normal campaign with the configured Flutter SDK:

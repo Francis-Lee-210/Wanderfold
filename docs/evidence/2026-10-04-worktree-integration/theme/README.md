@@ -5,7 +5,7 @@ The final run passed **20/20 scenarios**: ten in Chromium and ten in WebKit. It 
 ## Reproduce
 
 ```bash
-SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' THEME_AUTHORING_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/docs/evidence/2026-10-04-worktree-integration/theme' bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs
+SWAYBOUND_NODE_BIN='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' THEME_AUTHORING_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/99e2/project-implementation-journalocracy/docs/evidence/2026-10-04-worktree-integration/theme' bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs
 ```
 
 The harness also passed `bash scripts/node-tool.sh node --check apps/web/scripts/theme-authoring-browser-check.mjs`. Both generated source fixtures and both expected editable copies were independently parsed with the built contracts before the browser run.

@@ -1,8 +1,8 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: (setUpAll)
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +0 -1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
-00:00 +0 -1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate [E]
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: (setUpAll)
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +0 -1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +0 -1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate [E]
   Expected: <false>
     Actual: <true>
   An unaided jump reached the far shore at takeoff delay 19.
@@ -11,7 +11,7 @@
   package:flutter_test/src/widget_tester.dart 473:18  expect
   test/campaign/prism_crossing_test.dart 122:9        main.<fn>
 
-00:00 +0 -1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+00:00 +0 -1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
 Expected: exactly one matching candidate
@@ -19,7 +19,7 @@ Expected: exactly one matching candidate
    Which: means none were found but one was expected
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///Users/LITC/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart:59:7)
+#4      main.<anonymous closure> (file://$HOME/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart:59:7)
 <asynchronous suspension>
 #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
 <asynchronous suspension>
@@ -29,16 +29,16 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///Users/LITC/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart line 59
+  file://$HOME/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart line 59
 The test description was:
   a locked folding bridge replaces the tilt action with a crossing cue until Retry
 ════════════════════════════════════════════════════════════════════════════════════════════════════
-00:00 +0 -2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry [E]
+00:00 +0 -2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry [E]
   Test failed. See exception logs above.
   The test description was: a locked folding bridge replaces the tilt action with a crossing cue until Retry
 
 00:00 +0 -2: Some tests failed.
 
 Failing tests:
-  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
-  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry
+  $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+  $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: a locked folding bridge replaces the tilt action with a crossing cue until Retry

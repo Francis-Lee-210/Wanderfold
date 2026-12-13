@@ -1,11 +1,11 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (setUpAll)
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (setUpAll)
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (setUpAll)
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: editor-authored Firstlight Quay supports a grounded route across obstacles and one-way ledges
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: Firstlight hazards really kill and the authored lantern restores a short retry
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: shore station commits the rail and all normalized input origins support the same two-jump crossing
-00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: Windridge needs an updraft for the first ledge and every input origin supports the authored climb
-00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (tearDownAll)
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (setUpAll)
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (setUpAll)
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (setUpAll)
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: editor-authored Firstlight Quay supports a grounded route across obstacles and one-way ledges
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: Firstlight hazards really kill and the authored lantern restores a short retry
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: shore station commits the rail and all normalized input origins support the same two-jump crossing
+00:00 +6: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: Windridge needs an updraft for the first ledge and every input origin supports the authored climb
+00:00 +7: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_maps_test.dart: (tearDownAll)
 00:00 +7: All tests passed!

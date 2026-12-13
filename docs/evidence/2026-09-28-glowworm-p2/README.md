@@ -10,7 +10,7 @@ From the repository root / 从项目根目录执行：
 
 ```sh
 cd apps/mobile
-/Users/rione1/flutter/bin/flutter run --profile --no-pub -t lib/glowworm_p2_main.dart -d 00008140-001474A13E7B001C
+$HOME/flutter/bin/flutter run --profile --no-pub -t lib/glowworm_p2_main.dart -d <DEVICE_ID>
 ```
 
 The entry point is separate from `lib/main.dart`; ordinary campaign loading, map contracts, art pack registration, and completion records are unchanged. Release mode refuses the experimental entry. / 独立入口，不接入正式关卡菜单，不修改正式地图合同、美术包注册或完成记录；Release 模式拒绝实验入口。
@@ -18,7 +18,7 @@ The entry point is separate from `lib/main.dart`; ordinary campaign loading, map
 Optional desktop author preview / 可选桌面作者预览：
 
 ```sh
-/Users/rione1/flutter/bin/flutter run --no-pub -t lib/glowworm_p2_main.dart -d chrome
+$HOME/flutter/bin/flutter run --no-pub -t lib/glowworm_p2_main.dart -d chrome
 ```
 
 Web author controls are explicitly labelled and cannot establish native microphone, tilt, or phone performance acceptance. / Web 的作者控制明确标记，不能作为原生麦克风、倾斜或手机性能验收证据。
@@ -44,11 +44,11 @@ All commands below ran from `apps/mobile`, using the existing installed SDK and 
 
 | Command / 命令 | Result / 结果 |
 |---|---|
-| `/Users/rione1/flutter/bin/flutter analyze --no-pub` | No issues / 无问题。 See `analyze.log`. |
-| `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded` | **752 passed, 1 skipped** / 752 通过、1 跳过。 See `full-mobile-tests.log`. |
-| `/Users/rione1/flutter/bin/flutter test --no-pub test/prototypes/glowworm test/sensors/media_sensor_device_test.dart --reporter expanded` | **28 passed** / 28 通过。 See `focused-tests.log`. |
+| `$HOME/flutter/bin/flutter analyze --no-pub` | No issues / 无问题。 See `analyze.log`. |
+| `$HOME/flutter/bin/flutter test --no-pub --reporter expanded` | **752 passed, 1 skipped** / 752 通过、1 跳过。 See `full-mobile-tests.log`. |
+| `$HOME/flutter/bin/flutter test --no-pub test/prototypes/glowworm test/sensors/media_sensor_device_test.dart --reporter expanded` | **28 passed** / 28 通过。 See `focused-tests.log`. |
 | `git diff --check` | Passed / 通过。 |
-| `/Users/rione1/flutter/bin/flutter devices` | iPhone 16 Pro, iOS 26.6.1 detected wirelessly; macOS and Chrome also available. / 无线检测到 iPhone 16 Pro、iOS 26.6.1。 |
+| `$HOME/flutter/bin/flutter devices` | iPhone 16 Pro, iOS 26.6.1 detected wirelessly; macOS and Chrome also available. / 无线检测到 iPhone 16 Pro、iOS 26.6.1。 |
 | Profile run command above / 上方 Profile 运行命令 | Xcode build succeeded in 35.9 s; install/launch succeeded and VM service connected. / Xcode 构建成功，35.9 秒；安装启动成功，VM service 已连接。 |
 
 The 21 added tests cover ramp following, slide/arch clearance, jump release, gap crossing, deaths, threads, light timing/occlusion, ferry phases, invalid resumes, concurrent capture cleanup, interrupted start, no hidden permission prompts, opt-in audio processing, small-screen UI and lifecycle pause. Existing tests prove default microphone configuration remains unchanged. / 新增 21 项测试覆盖坡面、低拱、跳跃、跳坑、死亡、细丝、光照、船状态、非法恢复、并行输入释放、启动中断、权限、音频开关、小屏界面和生命周期；旧默认采集配置保持不变有测试验证。
@@ -87,7 +87,7 @@ A held-walk/multitouch-jump Widget regression test was added after the passing s
 
 The user subsequently confirmed the buttons work. A regression reproduced a valid audio onset being blocked by tilt calibration (expected 1 accepted pulse, got 0). The prototype now samples each source independently every fixed step; calibrating/degraded channels contribute no usable values but no longer freeze other channels or touch movement. Terminal failures, denied permissions and stale streams still pause/release capture. / 用户随后确认按钮可用。回归测试复现有效音频脉冲被倾斜校准阻塞（期望接受 1 次，实际 0 次）；修复后每个固定步独立读取输入，校准/信号不可靠的通道不提供有效值，但不再冻结其他通道及触屏。终止性错误、拒绝授权、过期数据仍暂停并释放采集。
 
-Verification after the fix: `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded` passed **755 tests, 1 skipped** (`sound-fix-full-tests.log`); `/Users/rione1/flutter/bin/flutter analyze --no-pub` reported no issues (`sound-fix-analyze.log`). The previously unrun held-walk/multitouch test also passes in this suite. The new cases exercise the actual SensorSession feature pipeline with controlled gravity/audio readings, including refreshing both lights during a continuous tilt slide. / 修复后完整回归 755 通过、1 跳过，静态分析无问题；此前未运行的触摸测试也已通过，新增用例通过真实 SensorSession 特征处理路径注入可控重力/声音样本，验证连续倾斜滑行中的灯光刷新。
+Verification after the fix: `$HOME/flutter/bin/flutter test --no-pub --reporter expanded` passed **755 tests, 1 skipped** (`sound-fix-full-tests.log`); `$HOME/flutter/bin/flutter analyze --no-pub` reported no issues (`sound-fix-analyze.log`). The previously unrun held-walk/multitouch test also passes in this suite. The new cases exercise the actual SensorSession feature pipeline with controlled gravity/audio readings, including refreshing both lights during a continuous tilt slide. / 修复后完整回归 755 通过、1 跳过，静态分析无问题；此前未运行的触摸测试也已通过，新增用例通过真实 SensorSession 特征处理路径注入可控重力/声音样本，验证连续倾斜滑行中的灯光刷新。
 
 The corrected Profile build was installed and launched successfully on the same iPhone: Xcode build 15.6 s, install/launch 4.5 s, VM service connected. Physical retest is pending. / 修复版 Profile 已成功安装并启动：构建 15.6 秒，安装启动 4.5 秒，VM service 连接成功；等待用户真机复测。
 
@@ -107,7 +107,7 @@ Following the user's suggestion, cave and scenic rooms now use a new original 32
 
 Source and provenance: [P2 audio](../../../art/glowworm-cavern/p2-audio/README.md). Exact regeneration check, independent Python WAV decode, SHA-256/RMS verification and no-clipping validation passed. Source-level maximum 50 ms RMS rise is about 1.88 dB above its median; this does not establish microphone echo rejection. / 来源与制作见链接；精确重生成、独立 WAV 解码、哈希/RMS 和无削波验证通过；素材自身 50ms RMS 增幅约 1.88dB，不代表真机回声抑制通过。
 
-Validation: `/Users/rione1/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_page_test.dart --reporter expanded` passed 7 tests and refreshed screenshots (`water-widget-tests.log`); the full suite passed 755 tests / 1 skipped (`water-full-tests.log`); `flutter analyze --no-pub` found no issues (`water-analyze.log`). / 验证：7 项界面测试通过并更新截图；完整套件 755 通过、1 跳过，静态分析无问题。
+Validation: `$HOME/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_page_test.dart --reporter expanded` passed 7 tests and refreshed screenshots (`water-widget-tests.log`); the full suite passed 755 tests / 1 skipped (`water-full-tests.log`); `flutter analyze --no-pub` found no issues (`water-analyze.log`). / 验证：7 项界面测试通过并更新截图；完整套件 755 通过、1 跳过，静态分析无问题。
 
 The water audition Profile build launched on the iPhone successfully (15.9 s Xcode build, 4.3 s install/launch, VM service connected). Actual listening and detector retest remain pending. / 水声试听版已在 iPhone 成功启动（构建 15.9 秒、安装启动 4.3 秒、VM service 已连接）；实际听感和检测器复测待用户反馈。
 
@@ -130,9 +130,9 @@ Provisional v2 rules, not final tuning / 第二版原型参数，尚非最终调
 
 Validation commands, run from `apps/mobile` / 验证命令：
 
-- `/Users/rione1/flutter/bin/flutter test --no-pub test/prototypes/glowworm test/sensors/sensor_session_test.dart --reporter expanded`: **58 passed**, `envelope-focused-tests.log`.
-- `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded`: **766 passed / 1 skipped**, `envelope-full-tests.log`.
-- `/Users/rione1/flutter/bin/flutter analyze --no-pub`: **no issues**, `envelope-analyze.log`.
+- `$HOME/flutter/bin/flutter test --no-pub test/prototypes/glowworm test/sensors/sensor_session_test.dart --reporter expanded`: **58 passed**, `envelope-focused-tests.log`.
+- `$HOME/flutter/bin/flutter test --no-pub --reporter expanded`: **766 passed / 1 skipped**, `envelope-full-tests.log`.
+- `$HOME/flutter/bin/flutter analyze --no-pub`: **no issues**, `envelope-analyze.log`.
 - `git diff --check`: passed / 通过。
 
 Fixtures cover steady water/drip peaks, isolated sharp transients, short sound acceptance, silence, clipping, stale/duplicate data, reorientation, continued slide input and startup cancellation. These are controlled feature sequences, not recordings of the user's phone speaker; no guarantee of real-world echo rejection is claimed. / 测试覆盖水声峰值、单次尖峰、短声、静音、削波、过期/重复数据、旋转、持续滑行和启动取消；这是受控特征序列，不是真机扬声器录音，不能宣称已完成真实回声抑制。
@@ -164,7 +164,7 @@ do not use author-input bypasses. / 声音验收通过后，下一步保持现�
 Focused command from `apps/mobile` / 在 `apps/mobile` 执行专项命令：
 
 ```sh
-/Users/rione1/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_lifecycle_test.dart --reporter expanded
+$HOME/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_lifecycle_test.dart --reporter expanded
 ```
 
 Result: **5 passed**, `lifecycle-focused-tests.log`. These verify application
@@ -174,11 +174,11 @@ provide separate hardware evidence. / **5 项通过**；日志见上述文件。
 
 Full validation from `apps/mobile` / 同目录完整验证：
 
-- `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded`:
+- `$HOME/flutter/bin/flutter test --no-pub --reporter expanded`:
   **771 passed / 1 skipped**, `lifecycle-full-tests.log`.
-- `/Users/rione1/flutter/bin/flutter analyze --no-pub`:
+- `$HOME/flutter/bin/flutter analyze --no-pub`:
   **no issues / 无问题**, `lifecycle-analyze.log`.
-- `/Users/rione1/flutter/bin/flutter devices --device-timeout 15`:
+- `$HOME/flutter/bin/flutter devices --device-timeout 15`:
   iPhone 16 Pro, iOS 26.6.1 detected wirelessly / 无线检测成功。
 
 | Phone action / 手机操作 | Expected / 预期 |
@@ -218,7 +218,7 @@ instance is not proof of an actual iOS process restart. / 本轮沿用已安装�
 Command from `apps/mobile` / 在 `apps/mobile` 执行：
 
 ```sh
-/Users/rione1/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_store_test.dart test/prototypes/glowworm/prototype_world_test.dart --reporter expanded
+$HOME/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_store_test.dart test/prototypes/glowworm/prototype_world_test.dart --reporter expanded
 ```
 
 Result: **18 passed**, `boat-focused-tests.log` (5 storage + 13 existing world
@@ -226,8 +226,8 @@ tests). / **18 项通过**，含 5 项存档及 13 项既有世界逻辑测试�
 
 Full validation from `apps/mobile` / 同目录完整验证：
 
-- `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded`: **776 passed / 1 skipped**, `boat-full-tests.log`.
-- `/Users/rione1/flutter/bin/flutter analyze --no-pub`: **no issues / 无问题**, `boat-analyze.log`.
+- `$HOME/flutter/bin/flutter test --no-pub --reporter expanded`: **776 passed / 1 skipped**, `boat-full-tests.log`.
+- `$HOME/flutter/bin/flutter analyze --no-pub`: **no issues / 无问题**, `boat-analyze.log`.
 - `git diff --check`: passed / 通过。
 
 
@@ -290,7 +290,7 @@ detector and sound thresholds are unchanged. / 原页面在每个船阶段变化
 Focused validation from `apps/mobile` / 在 `apps/mobile` 执行专项验证：
 
 ```sh
-/Users/rione1/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_lifecycle_test.dart test/prototypes/glowworm/prototype_capture_test.dart test/prototypes/glowworm/prototype_world_test.dart test/prototypes/glowworm/prototype_store_test.dart --reporter expanded
+$HOME/flutter/bin/flutter test --no-pub test/prototypes/glowworm/prototype_lifecycle_test.dart test/prototypes/glowworm/prototype_capture_test.dart test/prototypes/glowworm/prototype_world_test.dart test/prototypes/glowworm/prototype_store_test.dart --reporter expanded
 ```
 
 **29 passed**, `boat-audio-focused-tests.log`. The new Widget test checks tilt
@@ -303,8 +303,8 @@ performance report remains explicitly from the pre-fix build. / **29 项通过**
 
 Full validation from `apps/mobile` / 同目录完整验证：
 
-- `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded`: **777 passed / 1 skipped**, `boat-audio-full-tests.log`.
-- `/Users/rione1/flutter/bin/flutter analyze --no-pub`: **no issues / 无问题**, `boat-audio-analyze.log`.
+- `$HOME/flutter/bin/flutter test --no-pub --reporter expanded`: **777 passed / 1 skipped**, `boat-audio-full-tests.log`.
+- `$HOME/flutter/bin/flutter analyze --no-pub`: **no issues / 无问题**, `boat-audio-analyze.log`.
 
 The fixed Profile build installed and launched on the same iPhone (Xcode 14.2 s,
 install/launch 4.1 s, VM service connected). Flutter then reported a lost device

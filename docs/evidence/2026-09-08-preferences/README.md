@@ -4,7 +4,7 @@ This milestone follows `e2295d7` on `feat/swaybound-complete-project`. [verifica
 
 ## Automated and build checks
 
-Flutter commands used `/tmp/journalocracy-flutter-3.47.2/bin/flutter` (Flutter 3.47.2 / Dart 3.13.2). Main commands ran from `apps/mobile`; clean commands ran from `/tmp/swaybound-preferences-clean.btoe3qwn/apps/mobile`. Android used `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'` and `ANDROID_HOME='/Users/LITC/Library/Android/sdk'`.
+Flutter commands used `/tmp/journalocracy-flutter-3.47.2/bin/flutter` (Flutter 3.47.2 / Dart 3.13.2). Main commands ran from `apps/mobile`; clean commands ran from `/tmp/swaybound-preferences-clean.btoe3qwn/apps/mobile`. Android used `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'` and `ANDROID_HOME='$HOME/Library/Android/sdk'`.
 
 | Check | Main | Source-only copy |
 |---|---|---|
@@ -23,7 +23,7 @@ Detailed local outputs are `/tmp/swaybound-preferences-{focused,analyze,tests,io
 
 ## Actual iOS UI and persistence
 
-Installed the main build on iPhone 16e / iOS 26.3, simulator `AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`, bundle `nz.ac.auckland.cs734.swaybound`. Initial process **34021** was intentionally terminated and relaunched as **34682** for the persistence check. All UI actions and visual inspection used CUA. JPEG files preserve the screenshot API bytes without editing.
+Installed the main build on iPhone 16e / iOS 26.3, simulator `<SIMULATOR_ID>`, bundle `nz.ac.auckland.cs734.swaybound`. Initial process **34021** was intentionally terminated and relaunched as **34682** for the persistence check. All UI actions and visual inspection used CUA. JPEG files preserve the screenshot API bytes without editing.
 
 1. Home → Settings. Changed all nine preferences through the UI: tap-to-hold on, Large, jump left, side inset 16, lift 24, reduced camera motion on, haptics off, sensitivity 50%, native initial station input. **Saved on this device** appeared. [Layout screenshot](ios-layout-settings.jpg) is an intermediate profile; [final sensor settings](ios-sensor-settings.jpg) and [full AX](ios-sensor-settings.txt) record the completed profile.
 2. Cold restart → Settings. All nine values were restored: [screenshot](ios-restored-settings.jpg), [full AX](ios-restored-settings.txt). Read-only inspection of the app-support `swaybound/preferences.v1.json` corroborated the same profile. The restart, rather than the earlier save label alone, is the persistence evidence.

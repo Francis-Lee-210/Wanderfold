@@ -61,7 +61,7 @@ movement between those captures uses normal input.
 Run from the repository root using Flutter 3.47.2 / Dart 3.13.2:
 
 ```bash
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
 bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_page_test.dart --plain-name 'Sky Tower touch travel' --reporter expanded
 SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/tower-fix/before" bash scripts/flutter-tool.sh test --no-pub test/scenic/scene_capture_test.dart --plain-name 'walking across a composed city view' --reporter expanded
 SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/tower-fix/after" bash scripts/flutter-tool.sh test --no-pub test/scenic --concurrency=2 --reporter expanded

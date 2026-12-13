@@ -1,4 +1,4 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart
 00:00 +0: (setUpAll)
 00:00 +0: holding full right tilt locks the flat bridge and survives releasing input
 00:00 +0 -1: holding full right tilt locks the flat bridge and survives releasing input [E]
@@ -13,4 +13,4 @@
 00:00 +0 -1: Some tests failed.
 
 Failing tests:
-  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: holding full right tilt locks the flat bridge and survives releasing input
+  $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: holding full right tilt locks the flat bridge and survives releasing input

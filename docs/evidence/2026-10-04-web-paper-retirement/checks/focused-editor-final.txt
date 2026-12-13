@@ -1,5 +1,5 @@
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 
  ❯ src/editor/WorkshopNovice.test.tsx (8 tests | 1 failed) 17417ms
      × shows each reviewed theme palette and excludes components outside that theme 6214ms

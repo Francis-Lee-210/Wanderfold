@@ -131,7 +131,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-6ba923bd-1442-4607-87ee-e2e47a15c9d6.png",
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-6ba923bd-1442-4607-87ee-e2e47a15c9d6.png",
       "latestRevisionPrompt": "phone/prompts/s01-a-remove-teacher.txt"
     },
     {
@@ -147,7 +147,7 @@
       "prompt": "prompts/s01-b-initial.txt",
       "references": [
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
           "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
           "role": "identity, scene, or prop reference; see exact prompt"
         },
@@ -245,7 +245,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-11890f68-54cc-4c11-be61-34a4807c20df.png",
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-11890f68-54cc-4c11-be61-34a4807c20df.png",
       "latestRevisionPrompt": "phone/prompts/s01-b-remove-teacher.txt"
     },
     {
@@ -322,7 +322,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png"
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png"
     },
     {
       "id": "S03",
@@ -337,12 +337,12 @@
       "prompt": "prompts/s03-initial.txt",
       "references": [
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
           "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
           "role": "identity, scene, or prop reference; see exact prompt"
         },
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
           "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
           "role": "identity, scene, or prop reference; see exact prompt"
         },
@@ -381,7 +381,7 @@
               "sha256": "81e74007b2cbfb4420905a0ea27d59d56324d6a75090b5517f391e4b13eed52e"
             }
           ],
-          "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-b9a8f727-a62c-451d-a7f2-0140934d3bda.png"
+          "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-b9a8f727-a62c-451d-a7f2-0140934d3bda.png"
         }
       ],
       "frames": [
@@ -434,7 +434,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-7359f7bc-e62d-4054-b3ce-669e5d362521.png",
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-7359f7bc-e62d-4054-b3ce-669e5d362521.png",
       "latestRevisionPrompt": "phone/prompts/s03-overview-v4-reader-orientation.txt",
       "latestRevisionReferences": [
         {
@@ -466,7 +466,7 @@
           "role": "identity, scene, or prop reference; see exact prompt"
         },
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
           "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
           "role": "identity, scene, or prop reference; see exact prompt"
         }
@@ -510,7 +510,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-0300ad15-1e76-432c-a305-65782a578b03.png"
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-0300ad15-1e76-432c-a305-65782a578b03.png"
     },
     {
       "id": "S04-WHITE",
@@ -535,7 +535,7 @@
           "role": "identity, scene, or prop reference; see exact prompt"
         },
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
           "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
           "role": "identity, scene, or prop reference; see exact prompt"
         }
@@ -579,7 +579,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9a5688c5-d3e5-4600-ab42-e6cd0b35ccb0.png"
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9a5688c5-d3e5-4600-ab42-e6cd0b35ccb0.png"
     },
     {
       "id": "S05",
@@ -604,7 +604,7 @@
           "role": "identity, scene, or prop reference; see exact prompt"
         },
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
           "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
           "role": "identity, scene, or prop reference; see exact prompt"
         },
@@ -672,7 +672,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9c620011-ff22-4bef-8d78-bc01ae9098a7.png"
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-9c620011-ff22-4bef-8d78-bc01ae9098a7.png"
     },
     {
       "id": "S06",
@@ -687,12 +687,12 @@
       "prompt": "prompts/s06-initial.txt",
       "references": [
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-1b361deb-4a32-471f-aa20-9e3977bd28ba.png",
           "sha256": "0d63da21666f98c89125ddcd64ae2fb219fc7584ae2ff9a84dc849e60760c08a",
           "role": "identity, scene, or prop reference; see exact prompt"
         },
         {
-          "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
+          "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-80292729-6511-4987-a92a-d64d9e844e6e.png",
           "sha256": "f5a1c741939478430b93b5fa544a5059b27c0dd441c793c2bbf546250fc8c5aa",
           "role": "identity, scene, or prop reference; see exact prompt"
         },
@@ -784,7 +784,7 @@
           "objectPosition": "50% 50%"
         }
       ],
-      "originalGenerationPath": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-0ce4ec6d-202b-46a1-ba9a-cff9f88a215e.png"
+      "originalGenerationPath": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-0ce4ec6d-202b-46a1-ba9a-cff9f88a215e.png"
     }
   ],
   "phoneExpansionManifest": "phone/manifest.json",

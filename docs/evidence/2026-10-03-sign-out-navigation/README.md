@@ -39,7 +39,7 @@ Flutter 3.47.2 / Dart 3.13.2 and Playwright 1.63.0. Browser commands used
 | Exact command, excluding the shared browser environment above | Result |
 | --- | --- |
 | `npm run test --workspace @journalocracy/web -- src/router.test.tsx src/community/CommunityApp.test.tsx src/projects/ProjectEditor.navigation.test.tsx` | 24 passed / 3 files |
-| `VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | Passed: 373 Web tests / 50 files, 11 API unit tests / 7 files, 63 Contracts tests, 7 local-services tests; lint, type checks, generated-art checks and all workspace builds |
+| `VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | Passed: 373 Web tests / 50 files, 11 API unit tests / 7 files, 63 Contracts tests, 7 local-services tests; lint, type checks, generated-art checks and all workspace builds |
 | `npm run test:routing --workspace @journalocracy/web` | Chromium and WebKit passed |
 | `npm run test:project-navigation --workspace @journalocracy/web` | Chromium and WebKit passed |
 | `npm run test:authorization --workspace @journalocracy/web` | Chromium and WebKit passed |

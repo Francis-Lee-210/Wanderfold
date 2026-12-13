@@ -1,31 +1,31 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Later wind stages keep live equivalent wind through their first ledge
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: native
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: native
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge weak or expired station wind returns to the safe floor
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: native
-00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge first ledge accepts a strong updraft and a brief aiming pause
-00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: native
-00:00 +8: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: equivalent
-00:00 +9: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: equivalent
-00:00 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: equivalent
-00:00 +11: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: equivalent
-00:00 +12: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: replay
-00:00 +13: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: replay
-00:00 +14: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: replay
-00:00 +15: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: replay
-00:00 +16: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: synthetic
-00:00 +17: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: synthetic
-00:00 +18: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: synthetic
-00:00 +19: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: synthetic
-00:00 +20: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour rejects a missing/wrong/unsaturated colour before any updraft
-00:00 +21: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour needs upward wind and preserves the colour after a missed ridge jump
-00:00 +22: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot bypass heading or the separate prism with wrong input
-00:00 +23: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot jump an uncharged bridge, and expiry can be recharged safely
-00:00 +24: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles needs two spaced beats before tilt can move the rail
-00:00 +25: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles restores the rhythm but requires positioning after a missed launch
-00:00 +26: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light cannot reach its first high station without upward tilt
-00:00 +27: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Every later Homeward station remains a necessary prerequisite after earlier successes
-00:00 +28: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward final lantern preserves every completed station for a real gap retry
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Later wind stages keep live equivalent wind through their first ledge
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: native
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: native
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge weak or expired station wind returns to the safe floor
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: native
+00:00 +6: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge first ledge accepts a strong updraft and a brief aiming pause
+00:00 +7: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: native
+00:00 +8: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: equivalent
+00:00 +9: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: equivalent
+00:00 +10: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: equivalent
+00:00 +11: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: equivalent
+00:00 +12: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: replay
+00:00 +13: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: replay
+00:00 +14: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: replay
+00:00 +15: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: replay
+00:00 +16: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour traverses the colour-gated updraft and stepped ridge: synthetic
+00:00 +17: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk locks heading and rotation, charges and crosses the timed bridge: synthetic
+00:00 +18: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles plays two beats before positioning and crossing the rail: synthetic
+00:00 +19: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light actually requires and traverses all five station families: synthetic
+00:00 +20: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour rejects a missing/wrong/unsaturated colour before any updraft
+00:00 +21: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Wind and Colour needs upward wind and preserves the colour after a missed ridge jump
+00:00 +22: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot bypass heading or the separate prism with wrong input
+00:00 +23: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Needle Walk cannot jump an uncharged bridge, and expiry can be recharged safely
+00:00 +24: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles needs two spaced beats before tilt can move the rail
+00:00 +25: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Resonant Isles restores the rhythm but requires positioning after a missed launch
+00:00 +26: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward Light cannot reach its first high station without upward tilt
+00:00 +27: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Every later Homeward station remains a necessary prerequisite after earlier successes
+00:00 +28: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/homeward_light_test.dart: Homeward final lantern preserves every completed station for a real gap retry
 00:00 +29: All tests passed!

@@ -1,10 +1,10 @@
-file:///Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs:15
+file://$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs:15
 const check = (condition, label) => { if (!condition) { const error = new Error(label); error.name = 'AcceptanceFailure'; throw error } }
                                                                       ^
 
 AcceptanceFailure: Only 127.0.0.1:55437/swaybound_test is allowed
-    at check (file:///Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs:15:71)
-    at file:///Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs:18:1
+    at check (file://$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs:15:71)
+    at file://$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs:18:1
     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
     at async node:internal/modules/esm/loader:647:26

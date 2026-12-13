@@ -45,7 +45,7 @@ All final commands completed successfully. Repository and database suites ran se
   match the recorded sources and checksums.
 - `npm run db:migrate:test --workspace @journalocracy/api` — passed: latest main's
   migrations applied only to the dedicated loopback `swaybound_test` database.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh pub get --offline --enforce-lockfile`
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh pub get --offline --enforce-lockfile`
   — passed: restored this worktree's existing locked dependencies for the Web
   desktop runtime build, without a lockfile change.
 - `node apps/web/scripts/account-avatar-browser-check.mjs` — passed against the

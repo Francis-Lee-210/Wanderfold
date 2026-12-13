@@ -76,7 +76,7 @@ verification.
 Final command, after both product fixes and browser-script updates:
 
 ```sh
-VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
+VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
 ```
 
 Exit 0. Local-service tests: 7 passed. Art, Alpine and Round Door checks passed.

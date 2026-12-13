@@ -40,7 +40,7 @@
       "install": "passed over existing app data",
       "launchPid": 6345,
       "device": "iPhone 16e / iOS 26.3 Simulator",
-      "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "udid": "<SIMULATOR_ID>",
       "bundleId": "nz.ac.auckland.cs734.swaybound",
       "executableSha256": "aca1acf39fe4b05ddf3ab53f195af2747db8873a075d877f14464ce6df6449fc",
       "actualInteraction": "Fixed public link, validated 925-tick replay, normal game-loop completion, server receipt, exit to details/home/settings; no audio-stop error observed."

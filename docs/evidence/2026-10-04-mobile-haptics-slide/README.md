@@ -57,7 +57,7 @@ lighting; it is not a phone screenshot.
 
 ## Verification
 
-All Flutter commands use `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`.
+All Flutter commands use `SWAYBOUND_FLUTTER_SDK=$HOME/flutter`.
 
 - `bash scripts/flutter-tool.sh test --no-pub test/sensors/media_sensor_device_test.dart test/gameplay/feedback_test.dart test/glowworm/production_capture_test.dart test/gameplay/audio/game_audio_test.dart --concurrency=2 --timeout=2m`: 34 passed.
 - `bash scripts/flutter-tool.sh test --no-pub test/glowworm/cave_slide_native_test.dart test/glowworm/device_feedback_test.dart test/glowworm/sectioned_run_test.dart test/glowworm/authored_route_test.dart --concurrency=2 --timeout=2m`: 23 passed.

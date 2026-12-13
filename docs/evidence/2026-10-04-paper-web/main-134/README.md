@@ -46,11 +46,11 @@ policy are retained. No artwork was regenerated. The signed-in home stays at
 
 ## Validation
 
-Node 24.20.0, npm 11.19.0, existing Flutter SDK at `/Users/rione1/flutter`.
+Node 24.20.0, npm 11.19.0, existing Flutter SDK at `$HOME/flutter`.
 
 | Exact command | Result |
 | --- | --- |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter VITEST_MAX_WORKERS=2 npm run check` | Passed: resource checks, lint, typecheck, 7 local-service checks, Web 86 files / 826 tests, API units 11 files / 38 tests, contracts 76 tests, shared Dart runtime and production builds |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter VITEST_MAX_WORKERS=2 npm run check` | Passed: resource checks, lint, typecheck, 7 local-service checks, Web 86 files / 826 tests, API units 11 files / 38 tests, contracts 76 tests, shared Dart runtime and production builds |
 | `npm run lint --workspace @journalocracy/web` | Passed after final browser-script adapters |
 | `VITEST_MAX_WORKERS=2 npm run test --workspace @journalocracy/web -- src/community/CommunityNavigation.test.tsx src/community/CommunityDiscovery.test.tsx` | Passed: 2 files / 19 tests, including floor-edit focus |
 | `TEST_DATABASE_URL=postgresql://paper_test@127.0.0.1:55438/swaybound_test npm run db:migrate:test --workspace @journalocracy/api` | Passed: all 10 migrations, including report evidence, on a new task-only PostgreSQL 16 cluster |

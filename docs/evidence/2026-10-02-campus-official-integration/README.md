@@ -59,8 +59,8 @@ merge; this record does not claim those human reviews occurred.
 Commands ran from the repository root using:
 
 ```sh
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
-export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
+export SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin
 ```
 
 | Command | Result |

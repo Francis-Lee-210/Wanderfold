@@ -6,8 +6,8 @@
   "sourceBasis": "Final working-tree files audited after successful capture; implementation commit should be attached only after these hashes match it.",
   "headAtAudit": "a4adbad4e895f4e5a02213f3724e7ef2756a727f",
   "implementationCommit": "9ac8d076ecbeb7984ad9b322ff40c55318280bb5",
-  "captureCommand": "SWAYBOUND_FLUTTER_SDK='/Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/.cache/toolchains/flutter' UNIVERSAL_SCENE_CAPTURE_DIR='/Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/docs/evidence/2026-10-04-universal-transports-reach-art/flutter' bash scripts/flutter-tool.sh test --no-pub test/gameplay/universal_theme_traversal_test.dart --name 'shared transport fixture|cave ferry feedback'",
-  "captureWorkingDirectory": "/Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy",
+  "captureCommand": "SWAYBOUND_FLUTTER_SDK='$HOME/.codex/worktrees/c736/project-implementation-journalocracy/.cache/toolchains/flutter' UNIVERSAL_SCENE_CAPTURE_DIR='$HOME/.codex/worktrees/c736/project-implementation-journalocracy/docs/evidence/2026-10-04-universal-transports-reach-art/flutter' bash scripts/flutter-tool.sh test --no-pub test/gameplay/universal_theme_traversal_test.dart --name 'shared transport fixture|cave ferry feedback'",
+  "captureWorkingDirectory": "$HOME/.codex/worktrees/c736/project-implementation-journalocracy",
   "captureResult": {
     "testsPassed": 2,
     "images": 18,

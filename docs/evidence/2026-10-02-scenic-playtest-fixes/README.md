@@ -28,11 +28,11 @@ Commands ran from the repository root:
 ```bash
 python3 scripts/scenic/build-art.py --check
 python3 scripts/scenic/build-audio.py --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
-SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/playtest-fixes/visual-second" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
-SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/playtest-fixes/story-frames" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_journey_capture_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
+SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/playtest-fixes/visual-second" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
+SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/playtest-fixes/story-frames" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_journey_capture_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict apps/mobile/build/ios/iphoneos/Runner.app
 git diff --check
 ```

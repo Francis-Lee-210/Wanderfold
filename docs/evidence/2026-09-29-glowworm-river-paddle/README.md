@@ -54,10 +54,10 @@ existing 105-second cruise. The confirmed cove remains intact.
 From `apps/mobile`:
 
 ```sh
-/Users/rione1/flutter/bin/dart format lib/gameplay/glowworm/gouache_paddle.dart lib/gameplay/glowworm/gouache_scene.dart lib/gameplay/glowworm/gouache_scenery.dart test/glowworm/river_scenery_paddle_test.dart
-GLOWWORM_CAPTURE_DIR="$PWD/build/river-paddle-captures" SWAYBOUND_SENSOR_CAPTURE="$PWD/build/river-paddle-captures" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter /Users/rione1/flutter/bin/flutter test --no-pub test/glowworm test/prototypes/glowworm/prototype_sound_features_test.dart --reporter expanded
-/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded
-/Users/rione1/flutter/bin/flutter analyze --no-pub
+$HOME/flutter/bin/dart format lib/gameplay/glowworm/gouache_paddle.dart lib/gameplay/glowworm/gouache_scene.dart lib/gameplay/glowworm/gouache_scenery.dart test/glowworm/river_scenery_paddle_test.dart
+GLOWWORM_CAPTURE_DIR="$PWD/build/river-paddle-captures" SWAYBOUND_SENSOR_CAPTURE="$PWD/build/river-paddle-captures" SWAYBOUND_FLUTTER_SDK=$HOME/flutter $HOME/flutter/bin/flutter test --no-pub test/glowworm test/prototypes/glowworm/prototype_sound_features_test.dart --reporter expanded
+$HOME/flutter/bin/flutter test --no-pub --reporter expanded
+$HOME/flutter/bin/flutter analyze --no-pub
 ```
 
 - Focused suite: **68 passed**.
@@ -73,10 +73,10 @@ GLOWWORM_CAPTURE_DIR="$PWD/build/river-paddle-captures" SWAYBOUND_SENSOR_CAPTURE
 From the repository root:
 
 ```sh
-PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
+PATH=$HOME/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
 python3 scripts/glowworm/verify-legacy.py
 git diff --check
 ```
@@ -108,9 +108,9 @@ visual acceptance or measured performance.
 
 ```sh
 # From apps/mobile:
-/Users/rione1/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
-xcrun devicectl device install app --device 00008140-001474A13E7B001C --timeout 60 --quiet --json-output /private/tmp/glowworm-paddle-install.json build/ios/iphoneos/Runner.app
+$HOME/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
+xcrun devicectl device install app --device <DEVICE_ID> --timeout 60 --quiet --json-output /private/tmp/glowworm-paddle-install.json build/ios/iphoneos/Runner.app
 # From the repository root:
-xcrun devicectl device process launch --device 00008140-001474A13E7B001C --timeout 30 --quiet --json-output /private/tmp/glowworm-paddle-launch.json nz.ac.auckland.cs734.swaybound
-xcrun devicectl device info processes --device 00008140-001474A13E7B001C --timeout 20 --quiet --json-output /private/tmp/glowworm-paddle-processes.json
+xcrun devicectl device process launch --device <DEVICE_ID> --timeout 30 --quiet --json-output /private/tmp/glowworm-paddle-launch.json nz.ac.auckland.cs734.swaybound
+xcrun devicectl device info processes --device <DEVICE_ID> --timeout 20 --quiet --json-output /private/tmp/glowworm-paddle-processes.json
 ```

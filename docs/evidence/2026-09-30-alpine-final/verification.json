@@ -108,7 +108,7 @@
   "checks": [
     {
       "id": "focused_capture",
-      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter ALPINE_CAPTURE_DIR=/tmp/alpine-accepted-captures SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/alpine test/campaign/alpine_campaign_test.dart test/campaign/campaign_widget_test.dart test/campaign/campaign_layout_test.dart",
+      "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter ALPINE_CAPTURE_DIR=/tmp/alpine-accepted-captures SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/alpine test/campaign/alpine_campaign_test.dart test/campaign/campaign_widget_test.dart test/campaign/campaign_layout_test.dart",
       "cwd": "repository root",
       "scope": "current evidence pass",
       "result": "42 passed",
@@ -117,7 +117,7 @@
     },
     {
       "id": "final_menu_capture",
-      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart",
+      "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-accepted-captures bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart",
       "cwd": "repository root",
       "scope": "current evidence pass after the bounded art-load capture hook",
       "result": "5 passed",
@@ -126,7 +126,7 @@
     },
     {
       "id": "analysis",
-      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub",
+      "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub",
       "cwd": "repository root",
       "scope": "current evidence pass",
       "result": "No issues found",
@@ -135,7 +135,7 @@
     },
     {
       "id": "asset_consistency",
-      "command": "SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:alpine",
+      "command": "SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:alpine",
       "cwd": "repository root",
       "scope": "current evidence pass",
       "result": "passed",
@@ -153,7 +153,7 @@
     },
     {
       "id": "full_mobile",
-      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub",
+      "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub",
       "cwd": "repository root",
       "scope": "preceding implementation pass, before final painter ordering and capture-only test changes; affected scenes and menus were subsequently rechecked",
       "result": "878 passed, 1 existing skip",
@@ -162,7 +162,7 @@
     },
     {
       "id": "root_check",
-      "command": "SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check",
+      "command": "SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check",
       "cwd": "repository root",
       "scope": "preceding final implementation pass; runtime source unchanged since",
       "result": "185 Web, 8 API, 47 contracts tests; lint, types, generated assets and builds passed",
@@ -171,7 +171,7 @@
     },
     {
       "id": "desktop_runtime",
-      "command": "SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
+      "command": "SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
       "cwd": "repository root",
       "scope": "preceding implementation pass; shared mechanics unchanged since; later presentation ordering checked by root suite and scene capture",
       "result": "36 Dart checks and compiled JavaScript bridge passed",
@@ -180,7 +180,7 @@
     },
     {
       "id": "ios_build",
-      "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart",
+      "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart",
       "cwd": "repository root",
       "scope": "preceding final implementation pass; this bundle was installed and launched",
       "result": "Built Runner.app (262.7MB)",

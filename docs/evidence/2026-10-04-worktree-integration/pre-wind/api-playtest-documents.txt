@@ -25,7 +25,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run test/playtest-documents.test.ts
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api
 
 
  Test Files  1 passed (1)

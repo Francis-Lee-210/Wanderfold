@@ -49,11 +49,11 @@ physical-device playtesting are separate from these test-rendered captures.
 Executed from the repository root with the installed Flutter SDK:
 
 ```bash
-/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_page.dart apps/mobile/lib/gameplay/scenic/scenic_controller.dart apps/mobile/test/scenic/scenic_menu_test.dart apps/mobile/test/scenic/scenic_controller_test.dart apps/mobile/test/scenic/scenic_page_test.dart apps/mobile/test/campaign/campaign_widget_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_page_test.dart test/scenic/scenic_menu_test.dart test/scenic/scenic_controller_test.dart
-SWAYBOUND_SENSOR_CAPTURE="$PWD/.tmp/issue-91/chapter-ui/captures" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
+$HOME/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_page.dart apps/mobile/lib/gameplay/scenic/scenic_controller.dart apps/mobile/test/scenic/scenic_menu_test.dart apps/mobile/test/scenic/scenic_controller_test.dart apps/mobile/test/scenic/scenic_page_test.dart apps/mobile/test/campaign/campaign_widget_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_page_test.dart test/scenic/scenic_menu_test.dart test/scenic/scenic_controller_test.dart
+SWAYBOUND_SENSOR_CAPTURE="$PWD/.tmp/issue-91/chapter-ui/captures" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_widget_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
 git diff --check
 ```
 
@@ -72,7 +72,7 @@ decoding the final scene instead of awaiting fake-scheduler audio futures inside
 ## Integrated iOS build
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict apps/mobile/build/ios/iphoneos/Runner.app
 ```
 

@@ -47,16 +47,16 @@ pending. No push, pull request or merge is authorized or performed.
 | `apps/mobile` | `flutter test --no-pub test/glowworm/device_feedback_test.dart --reporter expanded` | All 6 passed, including the added slide-transition regression |
 | `apps/mobile` | `GLOWWORM_CAPTURE_DIR=<capture-directory> flutter test --no-pub --reporter expanded` | Final full suite: 810 passed, 1 existing skipped |
 | `apps/mobile` | `flutter analyze --no-pub` | No issues |
-| Repository root | `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | 35 Dart adapter checks; compiled JS: 46 maps, 19 stations, 2 vehicles and cavern live-input/pause passed |
+| Repository root | `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | 35 Dart adapter checks; compiled JS: 46 maps, 19 stations, 2 vehicles and cavern live-input/pause passed |
 | Repository root | `python3 scripts/glowworm/verify-legacy.py` | 128 hashes, 13 P1 images, 19 old campaign entries and 4 chapter labels unchanged |
 | Repository root | `git diff --check` | Passed |
 
-SDK executable: `/Users/rione1/flutter/bin/flutter`. This revision changes
+SDK executable: `$HOME/flutter/bin/flutter`. This revision changes
 Flutter rendering and the shared Dart core; root TypeScript/API checks were
 not repeated. The shared desktop runtime was explicitly recompiled and tested.
 
 ### Build and handoff / 编译与交接
 
-- Repository root: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/glowworm/build-preview.sh` passed (17.9 s Web compile). The browser output is refreshed; no new browser interaction acceptance is claimed.
-- `apps/mobile`: `flutter run --profile --no-pub --target lib/glowworm_main.dart -d 00008140-001474A13E7B001C` passed Xcode compilation (17.0 s), installed/launched (5.1 s), and connected a Dart VM service on iPhone 16 Pro. Process remains attached for retest.
+- Repository root: `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/glowworm/build-preview.sh` passed (17.9 s Web compile). The browser output is refreshed; no new browser interaction acceptance is claimed.
+- `apps/mobile`: `flutter run --profile --no-pub --target lib/glowworm_main.dart -d <DEVICE_ID>` passed Xcode compilation (17.0 s), installed/launched (5.1 s), and connected a Dart VM service on iPhone 16 Pro. Process remains attached for retest.
 - 真机新版已启动，默认全亮；可在暂停菜单关闭 **Full cave lighting · test only** 检查光源。实际滑铲手感与新版画面验收待用户反馈。

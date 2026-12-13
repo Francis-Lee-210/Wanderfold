@@ -104,16 +104,16 @@
 从 `apps/mobile` 执行 / Run from `apps/mobile`:
 
 ```sh
-/Users/rione1/flutter/bin/flutter analyze --no-pub
-/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded
-/Users/rione1/flutter/bin/cache/dart-sdk/bin/dart run tool/record_route_replays.dart --check
+$HOME/flutter/bin/flutter analyze --no-pub
+$HOME/flutter/bin/flutter test --no-pub --reporter expanded
+$HOME/flutter/bin/cache/dart-sdk/bin/dart run tool/record_route_replays.dart --check
 ```
 
 从仓库根目录执行 / Run from repository root:
 
 ```sh
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run test --workspace @journalocracy/contracts
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:art
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run test --workspace @journalocracy/contracts
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:art
 python3 docs/evidence/2026-09-28-glowworm-p0/verify_baseline.py
 ```
 

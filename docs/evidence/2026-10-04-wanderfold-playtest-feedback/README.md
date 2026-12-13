@@ -39,12 +39,12 @@ Commands run from the repository root. The installed SDK paths below were
 verified locally; other machines should use their documented pinned toolchains.
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:chapter-audio
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/gameplay/feedback_test.dart test/glowworm/production_capture_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh bash scripts/build-desktop-playtest.sh --test
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run check:chapter-audio
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/gameplay/feedback_test.dart test/glowworm/production_capture_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh bash scripts/build-desktop-playtest.sh --test
 ```
 
 - Complete Mobile suite: **1038 passed, 3 conditional skips**, exit 0.
@@ -106,8 +106,8 @@ slide zone in each current authored region. It changes neither maps nor gameplay
 Both final native builds succeeded after the checkpoint-score correction:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict --verbose=2 apps/mobile/build/ios/iphoneos/Runner.app
 ```
 

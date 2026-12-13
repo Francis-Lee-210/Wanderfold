@@ -21,7 +21,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > tsc -p tsconfig.json
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
 
 (node:85505) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
@@ -52,8 +52,8 @@ AssertionError: expected [ …(107) ] to have a length of 128 but got 107
 
 npm error Lifecycle script `test:integration` failed with error:
 npm error code 1
-npm error path /Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
+npm error path $HOME/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
 npm error workspace @journalocracy/api@0.0.0
-npm error location /Users/LITC/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
+npm error location $HOME/.codex/worktrees/c736/project-implementation-journalocracy/apps/api
 npm error command failed
 npm error command sh -c npm run prepare:source && node scripts/with-test-db.mjs vitest run --config vitest.integration.config.ts

@@ -36,7 +36,7 @@
     "fixtures": "Web qrcode@1.5.4 PNG pixels independently decoded by Dart zxing2@0.2.4; native camera not claimed"
   },
   "iosRuntime": {
-    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "udid": "<SIMULATOR_ID>",
     "appPid": 20601,
     "bundleIdentifier": "nz.ac.auckland.cs734.swaybound",
     "verifiedUi": [

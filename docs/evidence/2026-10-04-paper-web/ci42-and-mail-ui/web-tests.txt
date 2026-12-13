@@ -11,7 +11,7 @@
 > vitest run --maxWorkers=1
 
 
- RUN  v4.1.11 /Users/rione1/.codex/worktrees/41f2/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/41f2/project-implementation-journalocracy/apps/web
 
 Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package

@@ -91,7 +91,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /private/var/folders/l7/pqp6snh538xfwnhgzf0900d40000gn/T/swaybound-final-source-74yagzel/apps/web
+ RUN  v4.1.11 $TMPDIR/swaybound-final-source-74yagzel/apps/web
 
 
  Test Files  16 passed (16)
@@ -136,7 +136,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /private/var/folders/l7/pqp6snh538xfwnhgzf0900d40000gn/T/swaybound-final-source-74yagzel/apps/api
+ RUN  v4.1.11 $TMPDIR/swaybound-final-source-74yagzel/apps/api
 
 
  Test Files  5 passed (5)

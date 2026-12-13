@@ -9,8 +9,8 @@ This record separates automated checks, diagnostic rendering, browser inspection
 Commands run from the repository root with:
 
 ```bash
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
-export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
+export SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin
 ```
 
 | Command | Result |

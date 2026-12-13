@@ -16,7 +16,7 @@ From the repository root, using the repository's prepared toolchain:
 bash scripts/flutter-tool.sh run --profile --target lib/main.dart -d <device-id>
 ```
 
-This workstation also has compatible Flutter at `/Users/rione1/flutter`; prefix the command with `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` when using that installation. Obtain the device identifier with `bash scripts/flutter-tool.sh devices` (with the same override if needed). Codex can build and launch on the connected device when requested; physical playtesting and acceptance belong to the user.
+This workstation also has compatible Flutter at `$HOME/flutter`; prefix the command with `SWAYBOUND_FLUTTER_SDK=$HOME/flutter` when using that installation. Obtain the device identifier with `bash scripts/flutter-tool.sh devices` (with the same override if needed). Codex can build and launch on the connected device when requested; physical playtesting and acceptance belong to the user.
 
 For isolated native inspection, substitute `lib/alpine_main.dart` above.
 For the Web author inspection build:

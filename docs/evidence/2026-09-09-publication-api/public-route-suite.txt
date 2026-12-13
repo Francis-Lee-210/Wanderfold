@@ -1,20 +1,20 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart: loopback transport refuses foreign origins, arbitrary paths and bearer forwarding
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/protocol_test.dart: shared public V1/V2 maps, grant and canonical completion match TypeScript
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/result_queue_test.dart: lost acknowledgement survives restart and retries the exact immutable payload
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart: real loopback HTTP sets only scoped headers and refuses redirects without forwarding grants
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart: real loopback HTTP sets only scoped headers and refuses redirects without forwarding grants
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/result_queue_test.dart: write-before-send and uncertain receipt writes preserve pending results
-00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/protocol_test.dart: strict fixed identity, supported components and grant lifetime checked before run
-00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
-00:00 +8: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
-00:01 +9: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
-00:01 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
-00:01 +11: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
-00:02 +12: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
-00:02 +13: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/result_queue_test.dart: two independent disk copies recover a corrupt latest write and reject stale writers
-00:02 +14: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
-00:02 +15: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: Prism replay uses normal game loop and reports replay provenance only after actual goal
-00:02 +16: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: hash mismatch or a hidden version never starts game; public browsing has empty and refresh states
-00:03 +17: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: cold public link opens fixed detail without granting; Home exposes published stages
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart: loopback transport refuses foreign origins, arbitrary paths and bearer forwarding
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/protocol_test.dart: shared public V1/V2 maps, grant and canonical completion match TypeScript
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/result_queue_test.dart: lost acknowledgement survives restart and retries the exact immutable payload
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart: real loopback HTTP sets only scoped headers and refuses redirects without forwarding grants
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/transport_test.dart: real loopback HTTP sets only scoped headers and refuses redirects without forwarding grants
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/result_queue_test.dart: write-before-send and uncertain receipt writes preserve pending results
+00:00 +6: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/protocol_test.dart: strict fixed identity, supported components and grant lifetime checked before run
+00:00 +7: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:00 +8: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:01 +9: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:01 +10: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:01 +11: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:02 +12: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+00:02 +13: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/result_queue_test.dart: two independent disk copies recover a corrupt latest write and reject stale writers
+00:02 +14: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: public fixed-version entry obtains grant then real keyboard completion survives an uncertain receipt
+00:02 +15: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: Prism replay uses normal game loop and reports replay provenance only after actual goal
+00:02 +16: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: hash mismatch or a hidden version never starts game; public browsing has empty and refresh states
+00:03 +17: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: cold public link opens fixed detail without granting; Home exposes published stages
 00:03 +18: All tests passed!

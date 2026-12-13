@@ -33,13 +33,13 @@ Normal app: **Play official levels → Chapter 5 → 5-3** after clearing 5-2. N
 Isolated native inspection (debug/profile only; separate storage):
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh run --profile -t lib/round_door_main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh run --profile -t lib/round_door_main.dart
 ```
 
 Browser inspection (equivalent tilt/rotation, session-only saves):
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh
 python3 -m http.server 8771 --bind 127.0.0.1 --directory apps/mobile/build/round-door-production-web
 ```
 
@@ -47,18 +47,18 @@ Open `http://127.0.0.1:8771/`. The pause menu offers a stage guide and **Inspect
 
 ## Verification ledger
 
-The commands below were run on this checkout with Flutter SDK `/Users/rione1/flutter` and Node 24.20.0. Environment prefixes select existing toolchains; no package upgrade was requested.
+The commands below were run on this checkout with Flutter SDK `$HOME/flutter` and Node 24.20.0. Environment prefixes select existing toolchains; no package upgrade was requested.
 
 | Command | Result |
 | --- | --- |
 | `python3 scripts/round-door/measure-art.py --check` | PASS: 14 masters, alpha metadata and references |
 | `npm run check:round-door` | PASS: original-byte art exports, seven regions, campaign manifest, two examples and audio |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 890 passed, 1 skipped |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 Dart runtime checks plus compiled JavaScript bridge checks, including all seven round-door maps and every fire phase |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | PASS: art checks, lint, typecheck, Web 216 tests, API 8 tests, contracts 50 tests, fixture checks and all builds |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh` | PASS: isolated full-stage Web build |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --debug --no-codesign --no-pub` | PASS: normal-entry `build/ios/iphoneos/Runner.app`, unsigned and not installed |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze` | PASS: no issues |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | PASS: 890 passed, 1 skipped |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | PASS: 38 Dart runtime checks plus compiled JavaScript bridge checks, including all seven round-door maps and every fire phase |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | PASS: art checks, lint, typecheck, Web 216 tests, API 8 tests, contracts 50 tests, fixture checks and all builds |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh` | PASS: isolated full-stage Web build |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --debug --no-codesign --no-pub` | PASS: normal-entry `build/ios/iphoneos/Runner.app`, unsigned and not installed |
 | `git diff --check` | PASS |
 
 The 12 focused round-door tests are part of the mobile total and were rerun after the final responsive camera adjustment. The compiled bridge smoke test was also rerun after adding the seven round-door maps. They cover a complete seven-region traversal using normal movement and synthetic sensor frames (no teleport, state edits or scene skips in that traversal), a one-second pursuit hesitation, contact/retry/pause, scene skips and restores, gift timing, final-only completion, saved aid-bridge state, flame boundaries, two phone-size menu flows, and all region/gift renders. Capture-only fixtures may position actors or select scene times; they are distinct from the normal-input traversal test.

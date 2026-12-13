@@ -77,7 +77,7 @@ loaded test fonts, including a desktop stand-in for the device title font.
 Run from the repository root with the documented Flutter/Node overrides:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 ALPINE_CAPTURE_DIR=/tmp/alpine-final-captures \
 SWAYBOUND_SENSOR_CAPTURE=/tmp/alpine-final-captures \
 bash scripts/flutter-tool.sh test --no-pub test/alpine \

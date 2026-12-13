@@ -45,10 +45,10 @@ These are actual Flutter widget renders at 844 × 390, with test sensors/audio. 
 Commands were run from the repository root with the existing Flutter SDK; no dependencies or toolchains were changed.
 
 ```sh
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
 bash scripts/flutter-tool.sh analyze --no-pub
 bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m --reporter expanded
-PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH npm run check:art
+PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH npm run check:art
 bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
 ```
@@ -64,7 +64,7 @@ bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
 The focused entry regression command also passed all 12 tests:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded test/campaign/audio_notice_test.dart test/campaign/campaign_widget_test.dart test/campaign/campus_campaign_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded test/campaign/audio_notice_test.dart test/campaign/campaign_widget_test.dart test/campaign/campus_campaign_test.dart
 ```
 
 An initial full run caught three new test assertions at exactly the animation's two-second endpoint. The pinned Flutter animation simulation completes on the next frame (`time > duration`). The tests now assert the notice is present at 1,999 ms and gone by 2,016 ms, including background/resume and reduced-motion cases. Existing Home journey tests explicitly wait for the new notice; their navigation, story, progress and input assertions are retained. The final complete suite above passed after these test corrections.
@@ -72,7 +72,7 @@ An initial full run caught three new test assertions at exactly the animation's 
 To reproduce the widget captures:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/wanderfold-130-captures bash scripts/flutter-tool.sh test --no-pub --concurrency=2 test/campaign/audio_notice_test.dart test/round_door/page_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_SENSOR_CAPTURE=/tmp/wanderfold-130-captures bash scripts/flutter-tool.sh test --no-pub --concurrency=2 test/campaign/audio_notice_test.dart test/round_door/page_test.dart
 ```
 
 The failure was first reproduced using `test/round_door/regional_assets_test.dart` before the loader fix: `companions at x=1824.0 failed to paint: Null check operator used on a null value`. The same test then passed after the fix and is included in the final full run.
@@ -109,7 +109,7 @@ The owner subsequently requested three additional presentation changes:
 The follow-up validation used the same installed SDK and production entry point:
 
 ```sh
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
 bash scripts/flutter-tool.sh analyze --no-pub
 bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m --reporter expanded
 bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart

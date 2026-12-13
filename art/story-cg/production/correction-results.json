@@ -1,22 +1,22 @@
 [
   {
     "id": "cg03-page01-v2",
-    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-88ceba25-f284-468e-96cc-c0230e0ada55.png",
+    "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-88ceba25-f284-468e-96cc-c0230e0ada55.png",
     "master": "art/story-cg/production/masters/cg03/cg03-page01-v2.png"
   },
   {
     "id": "cg04-page01-v2",
-    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-2570a2de-6f0d-4740-b213-66b400c1d94b.png",
+    "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-2570a2de-6f0d-4740-b213-66b400c1d94b.png",
     "master": "art/story-cg/production/masters/cg04/cg04-page01-v2.png"
   },
   {
     "id": "cg03-light-v2",
-    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-3b787b46-c243-4581-972b-cd6857056ecb.png",
+    "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-3b787b46-c243-4581-972b-cd6857056ecb.png",
     "master": "art/story-cg/production/masters/cg03/cg03-light-v2.png"
   },
   {
     "id": "cg06-blank-v2",
-    "path": "/Users/rione1/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-308088f6-c66c-4f39-9655-e7e9df298461.png",
+    "path": "$HOME/.codex/generated_images/01a0fbf7-d83b-79a3-9f42-9e578145b024/exec-308088f6-c66c-4f39-9655-e7e9df298461.png",
     "master": "art/story-cg/production/masters/cg06/cg06-blank-v2.png"
   }
 ]

@@ -38,7 +38,7 @@ masters; conversion details and source/output hashes are in
 
 ## Validation
 
-Node 24.20.0, npm 11.19.0; existing Flutter 3.47.2 at `/Users/rione1/flutter`.
+Node 24.20.0, npm 11.19.0; existing Flutter 3.47.2 at `$HOME/flutter`.
 
 | Command | Result |
 | --- | --- |
@@ -49,7 +49,7 @@ Node 24.20.0, npm 11.19.0; existing Flutter 3.47.2 at `/Users/rione1/flutter`.
 | `npm run lint` | Passed, all workspaces |
 | `npm run typecheck` | Passed, all workspaces |
 | `VITEST_MAX_WORKERS=2 npm run test` | Passed: Web 78 files / 786 tests; API 11 files / 36 tests; contracts 76 tests |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | Passed: production Web/API/contracts and existing shared Dart runtime compilation |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build` | Passed: production Web/API/contracts and existing shared Dart runtime compilation |
 | `git diff --check` | Passed |
 
 The first root check stopped on a TypeScript-only mistake in a new test's matcher
@@ -63,7 +63,7 @@ options, fieldset disabling, modal portal/focus/Escape, outside/Tab dismissal,
 signed-in home, functional destinations, scroll frame updates, system/manual
 reduced motion and failed sign-out.
 
-After the final CSS adapters and forum brand label, `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build --workspace @journalocracy/web` also passed. After adapting the browser harnesses, `npm run lint --workspace @journalocracy/web` passed. Vite still reports its main-chunk size advisory (959.64 kB, 274.97 kB gzip); production build succeeds.
+After the final CSS adapters and forum brand label, `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build --workspace @journalocracy/web` also passed. After adapting the browser harnesses, `npm run lint --workspace @journalocracy/web` passed. Vite still reports its main-chunk size advisory (959.64 kB, 274.97 kB gzip); production build succeeds.
 
 The standalone Chromium/WebKit browser harnesses have been adapted for paper
 selects and restored layouts but were **not executed** in this run. Real API/database,

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "command": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' THEME_AUTHORING_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/docs/evidence/2026-10-04-worktree-integration/theme' bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
+  "command": "SWAYBOUND_NODE_BIN='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' THEME_AUTHORING_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/99e2/project-implementation-journalocracy/docs/evidence/2026-10-04-worktree-integration/theme' bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
   "exitCode": 0,
   "startedAt": "2026-10-03T12:16:33.288Z",
   "finishedAt": "2026-10-03T12:16:56.968Z",

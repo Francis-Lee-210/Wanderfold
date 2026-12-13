@@ -27,7 +27,7 @@ From the repository root:
 
 ```sh
 npm run test --workspace @journalocracy/web -- src/editor/Workshop.test.tsx src/editor/core/editor-model.test.ts src/editor/view/MapCanvas.test.tsx src/editor/view/paper-renderer.test.ts
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
 git diff --cached --check
 ```
 

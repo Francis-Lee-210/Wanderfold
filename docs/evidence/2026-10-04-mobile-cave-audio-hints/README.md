@@ -28,7 +28,7 @@ included. The separate unsolicited Take a breath investigation remains open.
 ## Focused verification
 
 Commands run from the repository root with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`:
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter`:
 
 ```sh
 bash scripts/flutter-tool.sh test test/glowworm/production_capture_test.dart test/gameplay/audio/game_audio_test.dart test/round_door/echo_chime_test.dart test/gameplay/gameplay_hints_layout_test.dart test/gameplay/live_microphone_gameplay_test.dart test/gameplay/folding_bridge_controls_layout_test.dart --no-pub --concurrency=2 --reporter expanded
@@ -67,9 +67,9 @@ GPU rendering and phone gameplay acceptance are distinct from these tests.
 ## Final validation
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m --reporter expanded
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
 git diff --check
 ```
 

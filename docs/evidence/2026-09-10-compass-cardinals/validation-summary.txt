@@ -17,10 +17,10 @@ Analyzing mobile...
 No issues found! (ran in 2.8s)
 
 TESTS
-00:27 +462: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_terrain_test.dart: bottom-grounded paper reaches the viewport without filling authored pits
-00:27 +463: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
-00:27 +464: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
-00:27 +465: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_hazards_test.dart: version 2 paints continuous teeth through the former backing half
+00:27 +462: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_terrain_test.dart: bottom-grounded paper reaches the viewport without filling authored pits
+00:27 +463: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:27 +464: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: small landscape supports briefing, explicit reset cancellation and visible save failure
+00:27 +465: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/presentation/paper_hazards_test.dart: version 2 paints continuous teeth through the former backing half
 00:27 +466: All tests passed!
 
 VISUAL

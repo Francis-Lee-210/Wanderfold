@@ -37,7 +37,7 @@ captures. All commands below returned exit 0.
 
 | Command | Observed result |
 | --- | --- |
-| `VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | 373 Web tests / 50 files, 11 API unit tests / 7 files, 63 Contracts tests and 7 local-services tests passed; lint, types, generated-art/fixture checks and all workspace builds passed. |
+| `VITEST_MAX_WORKERS=2 SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | 373 Web tests / 50 files, 11 API unit tests / 7 files, 63 Contracts tests and 7 local-services tests passed; lint, types, generated-art/fixture checks and all workspace builds passed. |
 | `npm run test:routing --workspace @journalocracy/web` | Chromium and WebKit passed cross-page/history/profile/filter/hash, direct-entry/refresh, invalid-link, delayed sign-out and failure/recovery checks; verified session cleanup/broadcast. |
 | `npm run test:project-navigation --workspace @journalocracy/web` | Chromium and WebKit passed project/history/recovery, cancellation, explicit leave, account denial and retained editor checks. |
 | `npm run test:authorization --workspace @journalocracy/web` | Chromium and WebKit passed anonymous/author/admin, role change and expired-session checks. |

@@ -1,276 +1,276 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
-00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_channel_processor_test.dart: overexposure and a camera gap discard the old brightness baseline
-00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
-00:00 +8: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
-00:00 +9: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
-00:00 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
-00:00 +11: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
-00:00 +12: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
-00:00 +13: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
-00:00 +14: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
-00:00 +15: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: camera confidence and saturation reach the world frame unchanged
-00:00 +16: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
-00:00 +17: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
-00:00 +18: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
-00:00 +19: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
-00:00 +20: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
-00:00 +21: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
-00:00 +22: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +23: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +24: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +25: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +26: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +27: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +28: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +29: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +30: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +31: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +32: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +33: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +34: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +35: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
-00:00 +36: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: pressure uses a stationary environmental sample, and light uses real lux units
-00:00 +37: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: a broken event stream stops capture and keeps the app usable
-00:00 +38: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: a broken event stream stops capture and keeps the app usable
-00:00 +39: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: required or denied media access is not silently requested by start
-00:00 +40: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: zero gravity and stale attitude dependencies fail closed without NaN
-00:00 +41: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: zero gravity and stale attitude dependencies fail closed without NaN
-00:00 +42: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
-00:00 +43: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
-00:00 +44: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
-00:00 +45: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: stop immediately disposes a recorder whose startup is still pending
-00:00 +46: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: stop during camera initialization never starts a late stream or preview
-00:00 +47: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: background releases both resources; foreground never restarts capture
-00:00 +48: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: audio interruption and oversized buffers stop capture without forwarding raw data
-00:00 +49: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_test.dart: preferences round trip with strict version, fields and bounded values
-00:00 +50: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
-00:00 +51: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
-00:00 +52: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
-00:00 +53: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
-00:00 +54: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_test.dart: failed reads prohibit implicit writes until explicit defaults restoration
-00:00 +55: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: odd byte boundaries and multi-window packets preserve stream timing
-00:00 +56: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: odd byte boundaries and multi-window packets preserve stream timing
-00:00 +57: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: DC offset does not become loudness, silence readiness or a pitch
-00:00 +58: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: clipping, white noise and out-of-range tones do not claim a reliable pitch
-00:00 +59: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: reset and rejected oversized PCM chunks discard a partial old window
-00:00 +60: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: camera centre ROI ignores the surrounding colour and row padding
-00:00 +61: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: circular hue handles the red wrap while mixed opposite colours degrade
-00:00 +62: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: camera black, white and grey stay distinct from a confident colour
-00:00 +63: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: strided planar YUV and packed NV21 represent the same approximate red
-00:00 +64: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: malformed camera layouts fail before any pixel read
-00:00 +65: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
-00:01 +66: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
-00:01 +67: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
-00:01 +68: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
-00:01 +69: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
-00:01 +70: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: independent Web PNG decodes to the exact restricted link
-00:01 +71: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
-00:01 +72: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
-00:01 +73: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
-00:01 +74: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: rotation, lower contrast, row padding and BGRA conversion decode
-00:01 +75: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +76: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +77: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +78: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +79: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +80: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +81: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +82: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +83: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
-00:01 +84: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:01 +85: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:01 +86: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +87: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +88: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +89: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +90: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +91: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +92: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +93: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +94: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +95: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
-00:02 +96: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
-00:02 +97: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
-00:02 +98: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: two file writers cannot both replace the same generation, including path aliases
-00:03 +99: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: terminal rejection with disk failure remains pending and preserves its rejection after retry
-00:03 +100: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: a completion that outlives its grant is preserved locally without sending
-00:03 +101: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: file queue persists and recovers one corrupted copy while preserving two corrupt copies
-00:03 +102: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
-00:03 +103: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
-00:03 +104: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
-00:03 +105: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
-00:03 +106: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
-00:03 +107: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
-00:03 +108: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
-00:03 +109: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
-00:03 +110: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
-00:03 +111: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
-00:03 +112: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
-00:04 +113: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
-00:04 +114: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +115: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +116: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +117: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +118: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +119: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +120: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +121: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +122: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +123: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +124: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +125: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +126: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +127: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +128: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +129: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +130: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +131: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +132: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +133: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +134: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +135: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +136: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +137: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +138: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +139: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
-00:04 +140: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
-00:04 +141: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
-00:04 +142: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
-00:04 +143: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
-00:04 +144: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
-00:04 +145: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.android)
-00:04 +146: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.android)
-00:04 +147: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.android)
-00:04 +148: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
-00:04 +149: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
-00:05 +150: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.iOS)
-00:05 +151: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.iOS)
-00:05 +152: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: background links wait for resume and do not start network work (variant: TargetPlatform.iOS)
-00:05 +153: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +154: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +155: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +156: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +157: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +158: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +159: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +160: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +161: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
-00:05 +162: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.iOS)
-00:05 +163: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +164: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +165: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +166: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +167: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +168: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +169: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +170: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +171: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +172: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +173: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +174: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +175: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +176: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +177: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +178: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +179: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +180: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +181: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +182: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +183: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +184: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +185: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +186: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +187: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +188: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
-00:05 +189: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
-00:06 +190: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
-00:06 +191: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: horizontal movement ground deceleration stops the player in about 0.09 seconds
-00:06 +192: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: horizontal movement neutral opposite intent does not accelerate
-00:06 +193: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: gravity and jumping solid ground stops falling and establishes grounded state
-00:06 +194: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: gravity and jumping permits one Ground Jump and rejects a second air press
-00:06 +195: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: gravity and jumping jump release produces a shorter jump than holding
-00:06 +196: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +197: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +198: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +199: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +200: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +201: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +202: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +203: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +204: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +205: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +206: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
-00:06 +207: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
-00:06 +208: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: empty and far-away queries return no solids
-00:06 +209: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
-00:06 +210: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
-00:07 +211: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/flame/movement_test_layout_test.dart: test room retains its accepted dimensions and floor height
-00:07 +212: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
-00:07 +213: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
-00:07 +214: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
-00:07 +215: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: Flame adapter advances the controller at a fixed 120 Hz
-00:07 +216: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +217: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +218: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +219: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +220: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +221: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +222: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +223: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +224: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +225: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +226: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +227: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +228: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +229: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +230: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
-00:07 +231: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:07 +232: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:07 +233: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +234: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +235: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +236: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +237: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +238: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +239: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +240: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +241: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +242: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +243: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +244: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +245: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +246: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:08 +247: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +248: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +249: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +250: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +251: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +252: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +253: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +254: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:09 +255: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:09 +256: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:09 +257: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:09 +258: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:09 +259: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:09 +260: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:10 +261: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:10 +262: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:10 +263: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:10 +264: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
-00:10 +265: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:10 +266: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:10 +267: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:10 +268: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:10 +269: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:10 +270: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
-00:11 +271: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
-00:11 +272: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
-00:11 +273: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_channel_processor_test.dart: audio first calibrates, then produces a rearmed onset rather than repeated pulses
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: single region result survives slow combined media startup without a fresh timestamp
+00:00 +6: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_channel_processor_test.dart: overexposure and a camera gap discard the old brightness baseline
+00:00 +7: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
+00:00 +8: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: location needs explicit access and allows a bounded single-fix wait
+00:00 +9: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +10: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +11: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +12: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +13: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +14: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: all fifteen channels map to the nine real hardware families
+00:00 +15: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: camera confidence and saturation reach the world frame unchanged
+00:00 +16: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +17: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +18: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +19: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +20: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +21: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: tilt requires a steady calibration window and has the same screen sign in both landscapes
+00:00 +22: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +23: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +24: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +25: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +26: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +27: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +28: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +29: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +30: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +31: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +32: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +33: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +34: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +35: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: probe and explicit permission request never create media resources
+00:00 +36: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: pressure uses a stationary environmental sample, and light uses real lux units
+00:00 +37: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: a broken event stream stops capture and keeps the app usable
+00:00 +38: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_session_test.dart: a broken event stream stops capture and keeps the app usable
+00:00 +39: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: required or denied media access is not silently requested by start
+00:00 +40: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: zero gravity and stale attitude dependencies fail closed without NaN
+00:00 +41: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_features_test.dart: zero gravity and stale attitude dependencies fail closed without NaN
+00:00 +42: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +43: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +44: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: PCM feature packets carry derived values and mapped receipt time
+00:00 +45: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: stop immediately disposes a recorder whose startup is still pending
+00:00 +46: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: stop during camera initialization never starts a late stream or preview
+00:00 +47: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: background releases both resources; foreground never restarts capture
+00:00 +48: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_sensor_device_test.dart: audio interruption and oversized buffers stop capture without forwarding raw data
+00:00 +49: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_test.dart: preferences round trip with strict version, fields and bounded values
+00:00 +50: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
+00:00 +51: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
+00:00 +52: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
+00:00 +53: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: PCM estimates clean tones across the supported humming range
+00:00 +54: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_test.dart: failed reads prohibit implicit writes until explicit defaults restoration
+00:00 +55: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: odd byte boundaries and multi-window packets preserve stream timing
+00:00 +56: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: odd byte boundaries and multi-window packets preserve stream timing
+00:00 +57: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: DC offset does not become loudness, silence readiness or a pitch
+00:00 +58: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: clipping, white noise and out-of-range tones do not claim a reliable pitch
+00:00 +59: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: reset and rejected oversized PCM chunks discard a partial old window
+00:00 +60: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: camera centre ROI ignores the surrounding colour and row padding
+00:00 +61: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: circular hue handles the red wrap while mixed opposite colours degrade
+00:00 +62: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: camera black, white and grey stay distinct from a confident colour
+00:00 +63: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: strided planar YUV and packed NV21 represent the same approximate red
+00:00 +64: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/media_features_test.dart: malformed camera layouts fail before any pixel read
+00:00 +65: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +66: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +67: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/sensors/sensor_lab_page_test.dart: stationary studio is readable at Size(844.0, 390.0) and absent hardware never says available
+00:01 +68: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:01 +69: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: large raised controls leave the traveller visible on a narrow safe-area screen
+00:01 +70: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: independent Web PNG decodes to the exact restricted link
+00:01 +71: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
+00:01 +72: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
+00:01 +73: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: mirrored large controls keep their layout, simultaneous jump and pointer roles
+00:01 +74: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: rotation, lower contrast, row padding and BGRA conversion decode
+00:01 +75: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +76: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +77: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +78: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +79: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +80: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +81: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +82: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +83: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: changing preferences pauses the same run and clears held input; tap mode stays active
+00:01 +84: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:01 +85: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:01 +86: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +87: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +88: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +89: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +90: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +91: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +92: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +93: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +94: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +95: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/qr_test.dart: entering never captures; background stops; returning needs Start
+00:02 +96: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:02 +97: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/preferences/preferences_widget_test.dart: Home opens functional settings and a new app restores the same preferences
+00:02 +98: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: two file writers cannot both replace the same generation, including path aliases
+00:03 +99: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: terminal rejection with disk failure remains pending and preserves its rejection after retry
+00:03 +100: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: a completion that outlives its grant is preserved locally without sending
+00:03 +101: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: file queue persists and recovers one corrupted copy while preserving two corrupt copies
+00:03 +102: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:03 +103: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:03 +104: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:03 +105: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/services_test.dart: one app queue retries with backoff, pauses scheduling in background and resumes identical reports
+00:03 +106: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
+00:03 +107: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/result_queue_test.dart: stale file generations and oversized queues cannot replace durable entries
+00:03 +108: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
+00:03 +109: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
+00:03 +110: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
+00:03 +111: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
+00:03 +112: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: invalid credentials and mismatched snapshot never open a game
+00:04 +113: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: cold link establishes Home and prefills without resolving or starting capture (variant: TargetPlatform.android)
+00:04 +114: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +115: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +116: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +117: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +118: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +119: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +120: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +121: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +122: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +123: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +124: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +125: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +126: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +127: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +128: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +129: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +130: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +131: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +132: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +133: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +134: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +135: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +136: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +137: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +138: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +139: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: renders the Swaybound entrance
+00:04 +140: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:04 +141: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:04 +142: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:04 +143: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:04 +144: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: actual gameplay queues one exact result and lost replies retry without replacing the run
+00:04 +145: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.android)
+00:04 +146: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: warm links coalesce until Back and a later delivery may reopen (variant: TargetPlatform.android)
+00:04 +147: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.android)
+00:04 +148: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:04 +149: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/playtest_page_test.dart: failed local save blocks restart and exit until the same completion is saved
+00:05 +150: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.iOS)
+00:05 +151: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/widget_test.dart: opens and exits the debug movement test room (variant: TargetPlatform.iOS)
+00:05 +152: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: background links wait for resume and do not start network work (variant: TargetPlatform.iOS)
+00:05 +153: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +154: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +155: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +156: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +157: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +158: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +159: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +160: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +161: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.android)
+00:05 +162: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: system links preserve scanner and manually entered PIN until returning Home (variant: TargetPlatform.iOS)
+00:05 +163: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +164: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +165: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +166: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +167: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +168: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +169: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +170: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +171: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +172: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +173: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +174: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +175: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +176: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +177: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +178: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +179: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +180: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +181: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +182: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +183: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +184: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +185: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +186: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +187: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +188: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.android)
+00:05 +189: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
+00:06 +190: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/playtests/link_entry_test.dart: explicit Load verifies the snapshot; later links retain the actual game until exit (variant: TargetPlatform.iOS)
+00:06 +191: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: horizontal movement ground deceleration stops the player in about 0.09 seconds
+00:06 +192: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: horizontal movement neutral opposite intent does not accelerate
+00:06 +193: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: gravity and jumping solid ground stops falling and establishes grounded state
+00:06 +194: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: gravity and jumping permits one Ground Jump and rejects a second air press
+00:06 +195: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/player_movement_controller_test.dart: gravity and jumping jump release produces a shorter jump than holding
+00:06 +196: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +197: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +198: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +199: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +200: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +201: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +202: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +203: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +204: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +205: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +206: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query excludes edge contact and includes small boundary overlaps
+00:06 +207: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: query matches a full-scan reference across sparse signed grids
+00:06 +208: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement/solid_collision_world_test.dart: empty and far-away queries return no solids
+00:06 +209: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:06 +210: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: actual movement completes the room and Play again starts a fresh attempt
+00:07 +211: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/flame/movement_test_layout_test.dart: test room retains its accepted dimensions and floor height
+00:07 +212: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
+00:07 +213: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
+00:07 +214: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_screen_test.dart: pause stops time, releases touch, and background requires deliberate resume
+00:07 +215: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/flame/movement_test_game_test.dart: Flame adapter advances the controller at a fixed 120 Hz
+00:07 +216: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +217: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +218: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +219: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +220: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +221: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +222: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +223: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +224: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +225: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +226: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +227: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +228: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +229: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +230: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/movement_test_room_screen_test.dart: focus clearing cuts a held jump once with no stale adapter release
+00:07 +231: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:07 +232: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:07 +233: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +234: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +235: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +236: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +237: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +238: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +239: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +240: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +241: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +242: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +243: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +244: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +245: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +246: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:08 +247: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +248: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +249: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +250: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +251: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +252: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +253: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +254: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:09 +255: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:09 +256: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:09 +257: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:09 +258: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:09 +259: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:09 +260: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:10 +261: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:10 +262: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:10 +263: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:10 +264: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/campaign_widget_test.dart: real offline campaign completion unlocks the next stage and restores through a new app owner
+00:10 +265: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:10 +266: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:10 +267: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:10 +268: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:10 +269: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:10 +270: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
+00:11 +271: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
+00:11 +272: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
+00:11 +273: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
 00:11 +274: All tests passed!

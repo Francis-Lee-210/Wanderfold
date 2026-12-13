@@ -129,7 +129,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web
 
 
  Test Files  54 passed (54)
@@ -164,7 +164,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/api
 
 
  Test Files  7 passed (7)

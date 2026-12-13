@@ -818,7 +818,7 @@ dart run tool/record_route_replays.dart --check
 
 **English:** The primary reference is the user's file, whose minified storyboards are on physical HTML line 3. This local link is provenance, not a runtime dependency. Its SHA-256 is a64c4f43f72b51036ee2fec82f052617a126ec26939841892ec078631ae48f27.
 
-[用户提供的 HTML / User-provided HTML](</Users/rione1/Downloads/Swaybound-Mechanism-Design-Preview-EN.html>)
+[用户提供的 HTML / User-provided HTML](<$HOME/Downloads/Swaybound-Mechanism-Design-Preview-EN.html>)
 
 **中文：** 采用 M01 Sway Ferry & Twin Berths、M04 Folding Bridge & Dovetail Catch、M05 Compass Disc Bridge、M07 Paper Mirror & Light Bridge 的相关行为，以及 M09-A Wake the Paper Bird 的短声唤醒灵感。M09-A 在该参考中是较早的备选，M09-B 吹灭火焰是另一关较新的选择；本关明确采用 A 的灵感，不因此更改原关卡。M02 Tilt Elevator 保留为备选，不是当前必须新增的内容。HTML 是设计故事板，不是全部已经实现的证明。
 

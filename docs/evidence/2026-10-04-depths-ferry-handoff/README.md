@@ -36,8 +36,8 @@ existing branch after runtime `339487f` (documentation head `1882fdc`).
 
 Flutter 3.47.2 / Dart 3.13.2; Node 24.20.0 / npm 11.19.0. Commands below ran from
 repository root unless indicated, with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` and
-`SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin`.
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter` and
+`SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin`.
 
 | Command | Result |
 | --- | --- |

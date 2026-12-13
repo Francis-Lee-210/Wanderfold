@@ -140,7 +140,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
 
 Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
@@ -187,7 +187,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 
 
  Test Files  13 passed (13)

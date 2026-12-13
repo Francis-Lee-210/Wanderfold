@@ -8,7 +8,7 @@
   "sources": [
     {
       "id": "student-locomotion-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f6c4e4d2-db27-4890-95a1-880eed4fe303.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f6c4e4d2-db27-4890-95a1-880eed4fe303.png",
       "master": "masters/student-locomotion-v1.png",
       "prompt": "prompts/student-locomotion-v1.txt",
       "references": [
@@ -31,7 +31,7 @@
     },
     {
       "id": "student-actions-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-e22dc9f8-1fb6-4af8-9019-73b69e32aa9c.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-e22dc9f8-1fb6-4af8-9019-73b69e32aa9c.png",
       "master": "masters/student-actions-v1.png",
       "prompt": "prompts/student-actions-v1.txt",
       "references": [
@@ -54,7 +54,7 @@
     },
     {
       "id": "courtyard-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-15fec13b-6aca-4bbf-8429-b032c71d7203.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-15fec13b-6aca-4bbf-8429-b032c71d7203.png",
       "master": "masters/courtyard-backdrop-v1.png",
       "prompt": "prompts/courtyard-backdrop-v1.txt",
       "references": [
@@ -75,7 +75,7 @@
     },
     {
       "id": "clocktower-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-765e93aa-fa09-43bb-be25-6e73a827c13c.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-765e93aa-fa09-43bb-be25-6e73a827c13c.png",
       "master": "masters/clocktower-backdrop-v1.png",
       "prompt": "prompts/clocktower-backdrop-v1.txt",
       "references": [
@@ -96,7 +96,7 @@
     },
     {
       "id": "city-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9113e361-5c11-4707-ac5b-1d3b653aa863.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9113e361-5c11-4707-ac5b-1d3b653aa863.png",
       "master": "masters/city-backdrop-v1.png",
       "prompt": "prompts/city-backdrop-v1.txt",
       "references": [
@@ -117,7 +117,7 @@
     },
     {
       "id": "harbour-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-400d1477-ef96-40fe-871d-d1611f4f4328.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-400d1477-ef96-40fe-871d-d1611f4f4328.png",
       "master": "masters/harbour-backdrop-v1.png",
       "prompt": "prompts/harbour-backdrop-v1.txt",
       "references": [
@@ -138,7 +138,7 @@
     },
     {
       "id": "interiors-backdrops-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4c3379c4-51e8-4f60-be15-4802a4036db9.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4c3379c4-51e8-4f60-be15-4802a4036db9.png",
       "master": "masters/interiors-backdrops-v1.png",
       "prompt": "prompts/interiors-backdrops-v1.txt",
       "references": [
@@ -159,7 +159,7 @@
     },
     {
       "id": "campus-materials-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f460ee1f-330b-4515-bd33-539431e511cb.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f460ee1f-330b-4515-bd33-539431e511cb.png",
       "master": "masters/campus-materials-v1.png",
       "prompt": "prompts/campus-materials-v1.txt",
       "references": [
@@ -180,7 +180,7 @@
     },
     {
       "id": "campus-props-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-5e900be5-4a31-4034-9f05-726b2a6a5c8e.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-5e900be5-4a31-4034-9f05-726b2a6a5c8e.png",
       "master": "masters/campus-props-v1.png",
       "prompt": "prompts/campus-props-v1.txt",
       "references": [
@@ -201,7 +201,7 @@
     },
     {
       "id": "hiwa-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-16d86823-d2fd-42ae-801e-e25e6de5b5bb.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-16d86823-d2fd-42ae-801e-e25e6de5b5bb.png",
       "master": "masters/hiwa-backdrop-v2.png",
       "prompt": "prompts/hiwa-backdrop-v2.txt",
       "references": [
@@ -224,7 +224,7 @@
     },
     {
       "id": "hiwa-backdrop-v1-superseded",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9c94c8f9-a96b-44d6-a270-f1215d873888.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9c94c8f9-a96b-44d6-a270-f1215d873888.png",
       "master": "masters/hiwa-backdrop-v1.png",
       "prompt": "prompts/hiwa-backdrop-v1.txt",
       "references": [
@@ -247,7 +247,7 @@
     },
     {
       "id": "campus-mechanisms-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-93ec5dd6-4243-4eb5-9574-8b8ce70a48ae.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-93ec5dd6-4243-4eb5-9574-8b8ce70a48ae.png",
       "master": "masters/campus-mechanisms-v1.png",
       "prompt": "prompts/campus-mechanisms-v1.txt",
       "references": [
@@ -270,7 +270,7 @@
     },
     {
       "id": "campus-clock-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-773531ec-8587-4fac-ae20-3f874d35c8ea.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-773531ec-8587-4fac-ae20-3f874d35c8ea.png",
       "master": "masters/campus-clock-v1.png",
       "prompt": "prompts/campus-clock-v1.txt",
       "references": [
@@ -293,7 +293,7 @@
     },
     {
       "id": "courtyard-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-1c5bc7a1-65d4-47e0-ae7d-2c08680b5a87.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-1c5bc7a1-65d4-47e0-ae7d-2c08680b5a87.png",
       "master": "masters/courtyard-backdrop-v2.png",
       "prompt": "prompts/courtyard-backdrop-v2.txt",
       "references": [
@@ -316,7 +316,7 @@
     },
     {
       "id": "courtyard-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-7c14cf97-5b09-4bac-9dde-7eb51385d805.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-7c14cf97-5b09-4bac-9dde-7eb51385d805.png",
       "master": "masters/courtyard-backdrop-v3.png",
       "prompt": "prompts/courtyard-backdrop-v3.txt",
       "references": [
@@ -339,7 +339,7 @@
     },
     {
       "id": "hiwa-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-6c1ab63e-7234-4e3f-9d31-463d7d27f8fe.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-6c1ab63e-7234-4e3f-9d31-463d7d27f8fe.png",
       "master": "masters/hiwa-backdrop-v3.png",
       "prompt": "prompts/hiwa-backdrop-v3.txt",
       "references": [
@@ -362,7 +362,7 @@
     },
     {
       "id": "clocktower-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-b1ab68b7-eab4-4575-bc0b-67df6ff4afbb.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-b1ab68b7-eab4-4575-bc0b-67df6ff4afbb.png",
       "master": "masters/clocktower-backdrop-v2.png",
       "prompt": "prompts/clocktower-backdrop-v2.txt",
       "references": [
@@ -385,7 +385,7 @@
     },
     {
       "id": "harbour-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-96711531-4653-4b38-ab89-e646822b5548.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-96711531-4653-4b38-ab89-e646822b5548.png",
       "master": "masters/harbour-backdrop-v2.png",
       "prompt": "prompts/harbour-backdrop-v2.txt",
       "references": [
@@ -408,7 +408,7 @@
     },
     {
       "id": "city-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9220e8f9-d758-42d6-866d-aba343275ffe.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9220e8f9-d758-42d6-866d-aba343275ffe.png",
       "master": "masters/city-backdrop-v2.png",
       "prompt": "prompts/city-backdrop-v2.txt",
       "references": [
@@ -431,7 +431,7 @@
     },
     {
       "id": "interiors-backdrops-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-462e89f8-9451-409a-8989-7c307899a0ef.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-462e89f8-9451-409a-8989-7c307899a0ef.png",
       "master": "masters/interiors-backdrops-v2.png",
       "prompt": "prompts/interiors-backdrops-v2.txt",
       "references": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "workshop-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-8c866bf8-2e10-4fb5-aed8-457e5a7ba44d.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-8c866bf8-2e10-4fb5-aed8-457e5a7ba44d.png",
       "master": "masters/workshop-backdrop-v1.png",
       "prompt": "prompts/workshop-backdrop-v1.txt",
       "references": [
@@ -477,7 +477,7 @@
     },
     {
       "id": "library-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-2a18b130-bfe4-4ba4-be29-d543a24e6306.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-2a18b130-bfe4-4ba4-be29-d543a24e6306.png",
       "master": "masters/library-backdrop-v1.png",
       "prompt": "prompts/library-backdrop-v1.txt",
       "references": [
@@ -500,7 +500,7 @@
     },
     {
       "id": "theatre-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4f246b31-12dc-47d1-96b3-83f2f7e322ae.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-4f246b31-12dc-47d1-96b3-83f2f7e322ae.png",
       "master": "masters/theatre-backdrop-v1.png",
       "prompt": "prompts/theatre-backdrop-v1.txt",
       "references": [
@@ -523,7 +523,7 @@
     },
     {
       "id": "courtyard-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f3f82c18-1392-40e8-91b2-40b9496cf784.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-f3f82c18-1392-40e8-91b2-40b9496cf784.png",
       "master": "masters/courtyard-backdrop-v4.png",
       "prompt": "prompts/courtyard-backdrop-v4.txt",
       "references": [
@@ -544,7 +544,7 @@
     },
     {
       "id": "hiwa-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-fee3edfc-ee6c-4f79-be11-a9d840eb5b18.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-fee3edfc-ee6c-4f79-be11-a9d840eb5b18.png",
       "master": "masters/hiwa-backdrop-v4.png",
       "prompt": "prompts/hiwa-backdrop-v4.txt",
       "references": [
@@ -565,7 +565,7 @@
     },
     {
       "id": "clocktower-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-6c8cb0df-2fc9-4237-b550-3ea050a50308.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-6c8cb0df-2fc9-4237-b550-3ea050a50308.png",
       "master": "masters/clocktower-backdrop-v3.png",
       "prompt": "prompts/clocktower-backdrop-v3.txt",
       "references": [
@@ -586,7 +586,7 @@
     },
     {
       "id": "harbour-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9cde7c48-3969-4b26-8522-c3b3b1be161e.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-9cde7c48-3969-4b26-8522-c3b3b1be161e.png",
       "master": "masters/harbour-backdrop-v3.png",
       "prompt": "prompts/harbour-backdrop-v3.txt",
       "references": [
@@ -607,7 +607,7 @@
     },
     {
       "id": "city-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-8c2511b1-5b13-40f2-94f2-4e4b3f741de5.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-8c2511b1-5b13-40f2-94f2-4e4b3f741de5.png",
       "master": "masters/city-backdrop-v3.png",
       "prompt": "prompts/city-backdrop-v3.txt",
       "references": [
@@ -628,7 +628,7 @@
     },
     {
       "id": "workshop-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-95acb9e0-df76-45be-a1d5-0544c88a4b9a.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-95acb9e0-df76-45be-a1d5-0544c88a4b9a.png",
       "master": "masters/workshop-backdrop-v2.png",
       "prompt": "prompts/workshop-backdrop-v2.txt",
       "references": [
@@ -649,7 +649,7 @@
     },
     {
       "id": "library-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-7d7b89cf-7823-46fc-b3c3-fd41027e79bb.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-7d7b89cf-7823-46fc-b3c3-fd41027e79bb.png",
       "master": "masters/library-backdrop-v2.png",
       "prompt": "prompts/library-backdrop-v2.txt",
       "references": [
@@ -670,7 +670,7 @@
     },
     {
       "id": "theatre-backdrop-v1",
-      "generation": "/Users/rione1/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-edb2367c-b6b3-47f1-b58c-39473b74cd03.png",
+      "generation": "$HOME/.codex/generated_images/01a0f725-b7ec-7e31-a272-36ab6d3c86f1/exec-edb2367c-b6b3-47f1-b58c-39473b74cd03.png",
       "master": "masters/theatre-backdrop-v2.png",
       "prompt": "prompts/theatre-backdrop-v2.txt",
       "references": [

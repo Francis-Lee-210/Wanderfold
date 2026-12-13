@@ -37,7 +37,7 @@
     "analysis": "flutter analyze",
     "fullTests": "flutter test --reporter expanded",
     "iosBuild": "flutter build ios --simulator --debug",
-    "androidBuild": "env JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='/Users/LITC/Library/Android/sdk' flutter build apk --debug",
+    "androidBuild": "env JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='$HOME/Library/Android/sdk' flutter build apk --debug",
     "cleanResolve": "flutter pub get --offline"
   },
   "validation": {
@@ -82,7 +82,7 @@
   "ios": {
     "device": "iPhone 16e",
     "os": "iOS 26.3",
-    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "udid": "<SIMULATOR_ID>",
     "bundleId": "nz.ac.auckland.cs734.swaybound",
     "initialPid": 34021,
     "coldRestartPid": 34682,

@@ -103,7 +103,7 @@ verification below is recorded separately.
 
 ## Validation
 
-Run from `apps/mobile` using `/Users/rione1/flutter/bin/flutter`:
+Run from `apps/mobile` using `$HOME/flutter/bin/flutter`:
 
 - `flutter analyze --no-pub` — no issues.
 - `flutter test --no-pub --reporter expanded` — **731 passed, 1 skipped**.

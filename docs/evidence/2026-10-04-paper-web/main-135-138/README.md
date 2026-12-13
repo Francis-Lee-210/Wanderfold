@@ -43,12 +43,12 @@ do not establish production API, deployment or physical-phone acceptance.
 | `npm run test --workspace @journalocracy/contracts` | 81 tests passed; generated V2 artifacts, canonical public fixtures and nine universal-component fixtures verified. |
 | `npm run lint` | Passed across workspaces. |
 | `npm run typecheck` | Passed across workspaces. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | Passed across workspaces, including compilation of the shared desktop runtime. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build` | Passed across workspaces, including compilation of the shared desktop runtime. |
 | `PLAYWRIGHT_BROWSERS_PATH=/tmp/wanderfold-paper-browsers UI_POLISH_EVIDENCE_DIRECTORY="$PWD/docs/evidence/2026-10-04-paper-web/main-135-138/ui" node apps/web/scripts/ui-polish-browser-check.mjs` | Passed in Chromium/WebKit: 88 layout records, keyboard, dialogs, narrow action visibility, palette space, save-and-continue and role fixtures. |
 | `PLAYWRIGHT_BROWSERS_PATH=/tmp/wanderfold-paper-browsers THEME_AUTHORING_PREVIEWS_ONLY=1 THEME_AUTHORING_EVIDENCE_DIRECTORY="$PWD/docs/evidence/2026-10-04-paper-web/main-135-138/previews" node apps/web/scripts/theme-authoring-browser-check.mjs` | All 6 scenarios passed: eight scene previews, saved maps/metadata, hash and fetch failure/retry, cache reuse, account isolation and artwork failure/retry across both browsers. |
 | `PLAYWRIGHT_BROWSERS_PATH=/tmp/wanderfold-paper-browsers AVALANCHE_HELP_EVIDENCE_DIRECTORY="$PWD/docs/evidence/2026-10-04-paper-web/main-135-138/avalanche" node apps/web/scripts/avalanche-help-browser-check.mjs` | Passed: 18 figure/surface/viewport cases, guest navigation, guide focus return and runtime pause/resume lifecycle. |
 | `PLAYWRIGHT_BROWSERS_PATH=/tmp/wanderfold-paper-browsers UNIVERSAL_COMPONENTS_EVIDENCE_DIRECTORY="$PWD/docs/evidence/2026-10-04-paper-web/main-135-138/mechanisms" node apps/web/scripts/universal-components-browser-check.mjs` | All 18 scene/browser cases passed: placement, parameters, undo/redo, theme conversion, default Both slides, themed Canvas art and real compiled-runtime traversal probes. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build --workspace @journalocracy/web` | Final Web build rerun after the short-window and tooltip CSS corrections. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build --workspace @journalocracy/web` | Final Web build rerun after the short-window and tooltip CSS corrections. |
 
 The first default-concurrency Web run exposed an obsolete native-select test
 interaction and four timeouts under concurrent validation. The selector test

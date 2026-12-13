@@ -1,17 +1,17 @@
 [
   {
     "name": "analyze",
-    "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub",
+    "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub",
     "exitCode": 0
   },
   {
     "name": "focused",
-    "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign test/gameplay --reporter expanded",
+    "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign test/gameplay --reporter expanded",
     "exitCode": 0
   },
   {
     "name": "full",
-    "command": "SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded",
+    "command": "SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded",
     "exitCode": 0
   }
 ]

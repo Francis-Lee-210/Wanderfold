@@ -1,5 +1,5 @@
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 
 
  Test Files  3 passed (3)

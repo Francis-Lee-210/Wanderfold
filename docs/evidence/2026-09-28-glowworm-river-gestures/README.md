@@ -73,11 +73,11 @@ NPC scale, hull masking and ceiling roots were visually checked.
 From `apps/mobile`:
 
 ```sh
-/Users/rione1/flutter/bin/dart format lib/gameplay/glowworm/scenic_ferry.dart lib/gameplay/glowworm/sectioned_run.dart lib/gameplay/glowworm/gouache_scene.dart lib/gameplay/glowworm/gouache_scenery.dart test/glowworm/scenic_ferry_test.dart
-GLOWWORM_CAPTURE_DIR="$PWD/build/river-gesture-captures" SWAYBOUND_SENSOR_CAPTURE="$PWD/build/river-gesture-captures" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter /Users/rione1/flutter/bin/flutter test --no-pub test/glowworm test/prototypes/glowworm/prototype_sound_features_test.dart --reporter expanded
-/Users/rione1/flutter/bin/flutter analyze --no-pub
-/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded
-/Users/rione1/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
+$HOME/flutter/bin/dart format lib/gameplay/glowworm/scenic_ferry.dart lib/gameplay/glowworm/sectioned_run.dart lib/gameplay/glowworm/gouache_scene.dart lib/gameplay/glowworm/gouache_scenery.dart test/glowworm/scenic_ferry_test.dart
+GLOWWORM_CAPTURE_DIR="$PWD/build/river-gesture-captures" SWAYBOUND_SENSOR_CAPTURE="$PWD/build/river-gesture-captures" SWAYBOUND_FLUTTER_SDK=$HOME/flutter $HOME/flutter/bin/flutter test --no-pub test/glowworm test/prototypes/glowworm/prototype_sound_features_test.dart --reporter expanded
+$HOME/flutter/bin/flutter analyze --no-pub
+$HOME/flutter/bin/flutter test --no-pub --reporter expanded
+$HOME/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
 ```
 
 Focused suite **65 passed**. Full mobile suite **835 passed, one existing skip**.
@@ -89,10 +89,10 @@ Existing tests retain total-duration, final-on-foot and audio-lifecycle coverage
 From the repository root:
 
 ```sh
-PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
+PATH=$HOME/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
 python3 scripts/glowworm/verify-legacy.py
 git diff --check
 ```
@@ -130,6 +130,6 @@ successful native launch or visual/performance acceptance is claimed here.
 
 ```sh
 # Install from apps/mobile; launch from the repository root.
-xcrun devicectl device install app --device 00008140-001474A13E7B001C --timeout 60 --quiet --json-output /private/tmp/glowworm-gesture-install.json build/ios/iphoneos/Runner.app
-xcrun devicectl device process launch --device 00008140-001474A13E7B001C --timeout 30 --quiet --json-output /private/tmp/glowworm-gesture-launch.json nz.ac.auckland.cs734.swaybound
+xcrun devicectl device install app --device <DEVICE_ID> --timeout 60 --quiet --json-output /private/tmp/glowworm-gesture-install.json build/ios/iphoneos/Runner.app
+xcrun devicectl device process launch --device <DEVICE_ID> --timeout 30 --quiet --json-output /private/tmp/glowworm-gesture-launch.json nz.ac.auckland.cs734.swaybound
 ```

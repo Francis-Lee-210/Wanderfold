@@ -442,7 +442,7 @@
     "loopback": true
   },
   "cleanupReceipt": {
-    "scratch": "/var/folders/l7/pqp6snh538xfwnhgzf0900d40000gn/T/swaybound-issue87-mfiDDl",
+    "scratch": "$TMPDIR/swaybound-issue87-mfiDDl",
     "apiPid": 18177
   },
   "listeners": {

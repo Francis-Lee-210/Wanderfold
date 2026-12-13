@@ -74,7 +74,7 @@ still pending. Original normal campaign assets and map identities are retained.
 
 Revision map hash: `5560e9347d776b7d438ea7b38eb93e8e633d2db3dde2d60f77a3d854deabce3f`.
 
-Commands below were run with `/Users/rione1/flutter/bin` and Node 24.20.0.
+Commands below were run with `$HOME/flutter/bin` and Node 24.20.0.
 `GLOWWORM_CAPTURE_DIR` was set to this evidence directory for the Flutter tests.
 
 | Working directory | Exact command (SDK on PATH) | Observed result |
@@ -83,11 +83,11 @@ Commands below were run with `/Users/rione1/flutter/bin` and Node 24.20.0.
 | `apps/mobile` | `flutter test --no-pub --reporter expanded` | 807 passed; 1 existing skipped |
 | `apps/mobile` | `flutter analyze --no-pub` | No issues |
 | Repository root | `npm run check` | Passed lint, typecheck, Web 136 tests, API 8 tests, builds |
-| Repository root | `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | 35 Dart adapter checks; compiled JS: 46 maps, 19 stations, 2 vehicles, cavern live tilt/sound/pause passed |
+| Repository root | `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | 35 Dart adapter checks; compiled JS: 46 maps, 19 stations, 2 vehicles, cavern live tilt/sound/pause passed |
 | Repository root | `node scripts/glowworm/build-art.mjs --check` | 14 images / 61 sprite rectangles checked in both clients |
 | Repository root | `node scripts/glowworm/build-level.mjs --check` | All 25 sections and manifest valid |
 | Repository root | `python3 scripts/glowworm/verify-legacy.py` | 128 hashes, 13 P1 images, 19 older campaign entries and 4 chapter labels unchanged |
-| Repository root | `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/glowworm/build-preview.sh` | Independent browser preview compiled |
+| Repository root | `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/glowworm/build-preview.sh` | Independent browser preview compiled |
 | Repository root | `git diff --check` | Passed |
 
 The desktop cavern scenarios were updated from the old exit coordinate and
@@ -123,7 +123,7 @@ local milestone; renewed user acceptance and device performance remain pending.
 
 ### Native handoff / 真机交接
 
-`flutter run --profile --no-pub --target lib/glowworm_main.dart -d 00008140-001474A13E7B001C`
+`flutter run --profile --no-pub --target lib/glowworm_main.dart -d <DEVICE_ID>`
 from `apps/mobile`: Xcode build passed (17.5 s); install/launch completed (8.3 s),
 and a Dart VM service connected on the paired iPhone 16 Pro. This confirms build
 and startup only. User retest, physical gesture reliability, perceived animation

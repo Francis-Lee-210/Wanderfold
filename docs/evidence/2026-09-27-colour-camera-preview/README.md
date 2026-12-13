@@ -56,7 +56,7 @@ uses 844 × 390 at normal text size and 568 × 320 at text scale 1.8.
 Regenerate from `apps/mobile`:
 
 ```sh
-SWAYBOUND_SENSOR_CAPTURE="$PWD/../../docs/evidence/2026-09-27-colour-camera-preview" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter flutter test --no-pub --reporter expanded test/gameplay/live_colour_camera_test.dart
+SWAYBOUND_SENSOR_CAPTURE="$PWD/../../docs/evidence/2026-09-27-colour-camera-preview" SWAYBOUND_FLUTTER_SDK=$HOME/flutter flutter test --no-pub --reporter expanded test/gameplay/live_colour_camera_test.dart
 ```
 
 On an iPhone, approach an unfinished colour lens, tap Start aiming and grant

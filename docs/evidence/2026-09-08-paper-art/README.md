@@ -30,7 +30,7 @@ dart format lib/gameplay lib/presentation test/campaign test/presentation
 flutter analyze --no-pub
 flutter test --no-pub
 flutter build ios --simulator --debug --no-pub
-JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='/Users/LITC/Library/Android/sdk' flutter build apk --debug --no-pub
+JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='$HOME/Library/Android/sdk' flutter build apk --debug --no-pub
 ```
 
 Formatting made no changes after the final lint corrections. Analysis passed;
@@ -66,7 +66,7 @@ same full canonical hash as the bundled campaign asset before play began:
 | Windridge Walk | 2 | `408e62b54c7a82893d43207d1a7135179b5fe7ec57fcbe960d02c5b9738b4591` |
 
 Windridge was newly painted, saved and exported through the editor. Its bundled
-bytes match `/Users/LITC/Downloads/1-3-Windridge-Walk.v2.json`. The first two map
+bytes match `$HOME/Downloads/1-3-Windridge-Walk.v2.json`. The first two map
 documents remain unchanged. There are no per-map artwork files or gameplay
 exceptions. Native launch succeeded as PID **51527**. The six original JPEG
 captures below show actual app/browser windows; they are not concept renders.

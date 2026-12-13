@@ -11,7 +11,7 @@
 > vitest run src/editor src/art/paper src/desktop-playtest/renderer.test.ts src/desktop-playtest/paper-prefabs.test.ts src/desktop-playtest/SensorControls.test.tsx src/desktop-playtest/sensor-feedback.test.ts src/projects/remote-draft.test.ts src/versions/SavedVersionsPanel.test.tsx src/learn/tilt-rail-example.test.ts
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/web
 
 
  Test Files  34 passed (34)

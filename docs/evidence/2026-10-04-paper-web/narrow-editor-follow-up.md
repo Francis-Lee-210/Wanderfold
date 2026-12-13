@@ -22,7 +22,7 @@ PR, push, merge or deployment was performed.
 | `npm run lint --workspace @journalocracy/web` | Passed |
 | `npm run typecheck --workspace @journalocracy/web` | Passed |
 | `VITEST_MAX_WORKERS=2 npm run test --workspace @journalocracy/web` | Passed: 80 files, 790 tests |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build --workspace @journalocracy/web` | Passed; existing Vite chunk-size advisory |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build --workspace @journalocracy/web` | Passed; existing Vite chunk-size advisory |
 | `node --check apps/web/scripts/responsive-browser-check.mjs` | Passed |
 | `node --check apps/web/scripts/ui-polish-browser-check.mjs` | Passed |
 | `git diff --check` | Passed |

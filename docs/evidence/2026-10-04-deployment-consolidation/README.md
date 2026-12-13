@@ -19,7 +19,7 @@ live acceptance boundaries.
 | Francis's `f1c892a` | Cherry-picked with `-x` as `037ef24`, preserving original author/date and all evidence files. GUIDE conflict retains both histories. |
 | Current conflict resolution and remaining browser ports | Use the compatible PR #122 UI integration; `a1c1f8a` and `fe153ab` include Francis's verified `Co-authored-by` trailer. |
 
-Keep `Co-authored-by: Francis <tianchunli@outlook.com>` in the eventual squash
+Keep `Co-authored-by: Francis <[email removed]>` in the eventual squash
 commit so GitHub attribution survives the repository's squash workflow.
 No PR is merged by this consolidation. The original PR #122 history remains
 available for review. Independent non-author review is still required.
@@ -70,7 +70,7 @@ outside its 121-path deployment delta.
 ## Current verification
 
 Pinned tools: Node 24.20.0, npm 11.19.0, Flutter 3.47.2, Dart 3.13.2.
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` selects the pinned SDK locally;
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter` selects the pinned SDK locally;
 `VITEST_MAX_WORKERS=2` follows main's documented bounded-worker policy. Database
 and mail acceptance use a dedicated loopback `swaybound_test` database and
 fictional accounts; no production accounts or provider credentials are used.

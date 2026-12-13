@@ -1,4 +1,4 @@
-$ env EVIDENCE_DIR='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/routing' bash scripts/node-tool.sh node apps/web/scripts/router-browser-check.mjs
+$ env EVIDENCE_DIR='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/routing' bash scripts/node-tool.sh node apps/web/scripts/router-browser-check.mjs
 
 Chromium: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, Community sign-in return, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, 6 direct-entry/refresh routes and invalid-link guards passed
 WebKit: client-only account/community/profile/fixed-version/Learn navigation, filter/hash Back/Forward, Community sign-in return, delayed sign-out stay/leave/failure/recovery, session cleanup/broadcast, 6 direct-entry/refresh routes and invalid-link guards passed

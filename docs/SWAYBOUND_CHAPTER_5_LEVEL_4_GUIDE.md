@@ -103,11 +103,11 @@ From the repository root, with Flutter 3.47.2 / Dart 3.13.2 and Node 24.20.0:
 ```bash
 python3 scripts/round-door/measure-art.py --check
 npm run check:round-door
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/round-door/build-preview.sh
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/round-door/build-preview.sh
 ```
 
 The isolated debug/profile target is `lib/round_door_main.dart`; it uses separate preview save storage and does not pre-clear the campaign. The normal target remains `lib/main.dart`, with 5-4 unlocked by completion of scenic 5-3 for new saves. Browser inspection can select `?section=0` through `?section=6`; it is not a normal progression shortcut.

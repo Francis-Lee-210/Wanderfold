@@ -21,7 +21,7 @@ AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
 - '/community'
              ^
 
-    at file:///Users/rione1/.codex/worktrees/d1b5/project-implementation-journalocracy/apps/web/scripts/router-browser-check.mjs:148:18 {
+    at file://$HOME/.codex/worktrees/d1b5/project-implementation-journalocracy/apps/web/scripts/router-browser-check.mjs:148:18 {
   generatedMessage: true,
   code: 'ERR_ASSERTION',
   actual: '/community/authoring',
@@ -33,8 +33,8 @@ AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
 Node.js v24.20.0
 npm error Lifecycle script `test:routing` failed with error:
 npm error code 1
-npm error path /Users/rione1/.codex/worktrees/d1b5/project-implementation-journalocracy/apps/web
+npm error path $HOME/.codex/worktrees/d1b5/project-implementation-journalocracy/apps/web
 npm error workspace @journalocracy/web@0.0.0
-npm error location /Users/rione1/.codex/worktrees/d1b5/project-implementation-journalocracy/apps/web
+npm error location $HOME/.codex/worktrees/d1b5/project-implementation-journalocracy/apps/web
 npm error command failed
 npm error command sh -c node scripts/router-browser-check.mjs

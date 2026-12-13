@@ -1,28 +1,28 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: (setUpAll)
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/folding_bridge_test.dart: shared additive folding fixture and swept-area rejections agree with TypeScript
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
-00:00 +6: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/folding_bridge_test.dart: left folding uses smooth signed input, stable lock and collision only after locking
-00:00 +7: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: holding full right tilt locks the flat bridge and survives releasing input
-00:00 +8: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: missing, wrong, brief and cancelled samples do not form a crossing
-00:00 +9: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: an early fall restores the safe shore; a later checkpoint preserves the locked bridge; Retry resets it
-00:00 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: (tearDownAll)
-00:01 +10: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: folding bridge target areas include full tilt in either direction
-00:02 +11: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: a one-tick strike remains confirmable and interruption restores the original door preview
-00:02 +12: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
-00:05 +13: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
-00:06 +14: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
-00:06 +15: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 640px station keeps the live object and control visible
-00:06 +16: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:07 +17: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
-00:08 +18: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
-00:08 +19: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
-00:08 +20: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: folding equivalent controls preserves held input and the visible stop action clears it
-00:08 +21: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
-00:08 +22: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
-00:09 +23: /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: (tearDownAll)
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: (setUpAll)
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: the river itself requires the folding bridge without an extra gate
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/folding_bridge_test.dart: shared additive folding fixture and swept-area rejections agree with TypeScript
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: a safe folding lesson reaches the goal for every supported input origin without a countdown
+00:00 +6: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/world/folding_bridge_test.dart: left folding uses smooth signed input, stable lock and collision only after locking
+00:00 +7: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: holding full right tilt locks the flat bridge and survives releasing input
+00:00 +8: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: missing, wrong, brief and cancelled samples do not form a crossing
+00:00 +9: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: an early fall restores the safe shore; a later checkpoint preserves the locked bridge; Retry resets it
+00:00 +10: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/prism_crossing_test.dart: (tearDownAll)
+00:01 +10: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: folding bridge target areas include full tilt in either direction
+00:02 +11: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: a one-tick strike remains confirmable and interruption restores the original door preview
+00:02 +12: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:05 +13: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 844px station keeps the live object and control visible
+00:06 +14: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: Back cancels a live station preview before returning to the room
+00:06 +15: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/station_feedback_widget_test.dart: the 640px station keeps the live object and control visible
+00:06 +16: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:07 +17: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: safe-station UI records equivalent input, replays it and applies only the confirmed result
+00:08 +18: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: bundled workshop bytes retain browser export identity and finish through the game surface
+00:08 +19: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: equivalent slider drives a mechanism without moving or jumping and pause clears it
+00:08 +20: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: folding equivalent controls preserves held input and the visible stop action clears it
+00:08 +21: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: tap-to-hold is explicit, changes direction, releases on pause and can finish with touch semantics
+00:08 +22: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: landscape floor and traveller remain above the physical control overlay
+00:09 +23: $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/gameplay/level_v2_screen_test.dart: (tearDownAll)
 00:09 +23: All tests passed!

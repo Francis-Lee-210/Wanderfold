@@ -98,8 +98,8 @@ The unchanged full suite then passed with two workers in 5m27s (1,163 passed,
 three skipped):
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=1 test/round_door/scene_capture_test.dart test/gameplay/motion_mechanisms_native_gameplay_test.dart --reporter expanded
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=1 test/round_door/scene_capture_test.dart test/gameplay/motion_mechanisms_native_gameplay_test.dart --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded
 ```
 
 CI and the manual release workflow now use `--concurrency=2`. No Mobile source,

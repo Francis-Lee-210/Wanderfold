@@ -139,7 +139,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
 
 Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
 Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
@@ -272,9 +272,9 @@ AssertionError: expected [] to deeply equal [ 'legacy-spike' ]
 
 npm error Lifecycle script `test` failed with error:
 npm error code 1
-npm error path /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
+npm error path $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
 npm error workspace @journalocracy/web@0.0.0
-npm error location /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
+npm error location $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web
 npm error command failed
 npm error command sh -c vitest run
 
@@ -315,7 +315,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 
  ❯ test/playtest-documents.test.ts (4 tests | 1 failed) 131ms
    × supports both rail and pressure versions without expanding vehicle publication support 62ms
@@ -349,9 +349,9 @@ undefined
 
 npm error Lifecycle script `test` failed with error:
 npm error code 1
-npm error path /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+npm error path $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 npm error workspace @journalocracy/api@0.0.0
-npm error location /Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
+npm error location $HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/api
 npm error command failed
 npm error command sh -c vitest run
 

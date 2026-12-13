@@ -4,7 +4,7 @@
 
 **验收依据 / Acceptance source:** 用户直接确认“P1验收通过”；见 [验收记录](selections/2026-09-28-p1-acceptance.md)。 / Direct user confirmation; see the [acceptance record](selections/2026-09-28-p1-acceptance.md).
 
-**来源 / Source:** 最新提交为 [第三份选择记录](selections/2026-09-28-user-selection-03.md)，原件是 `/Users/rione1/Downloads/glowworm-p1-selection (3).md`；[第二份](selections/2026-09-28-user-selection-02.md) 与 [首次记录](selections/2026-09-28-user-selection.md) 保留原文。 / The latest source is the [third selection record](selections/2026-09-28-user-selection-03.md); the [second](selections/2026-09-28-user-selection-02.md) and [initial](selections/2026-09-28-user-selection.md) records are preserved unchanged.
+**来源 / Source:** 最新提交为 [第三份选择记录](selections/2026-09-28-user-selection-03.md)，原件是 `$HOME/Downloads/glowworm-p1-selection (3).md`；[第二份](selections/2026-09-28-user-selection-02.md) 与 [首次记录](selections/2026-09-28-user-selection.md) 保留原文。 / The latest source is the [third selection record](selections/2026-09-28-user-selection-03.md); the [second](selections/2026-09-28-user-selection-02.md) and [initial](selections/2026-09-28-user-selection.md) records are preserved unchanged.
 
 ## 已提交的选择 / Submitted choices
 

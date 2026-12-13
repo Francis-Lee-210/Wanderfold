@@ -87,7 +87,7 @@
       "installed": false
     },
     {
-      "command": "THEME_AUTHORING_EVIDENCE_DIRECTORY=\"/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/docs/evidence/2026-10-04-shared-theme-mechanisms/browser\" bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
+      "command": "THEME_AUTHORING_EVIDENCE_DIRECTORY=\"$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/docs/evidence/2026-10-04-shared-theme-mechanisms/browser\" bash scripts/node-tool.sh node apps/web/scripts/theme-authoring-browser-check.mjs",
       "exitCode": 0,
       "passed": 36,
       "browsers": [

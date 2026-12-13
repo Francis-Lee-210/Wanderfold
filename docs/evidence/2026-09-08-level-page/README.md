@@ -1,6 +1,6 @@
 # First integrated Swaybound level page
 
-Captured from the actual iPhone 16e simulator, iOS 26.3, device `AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`, on 2026-09-08. The source is included in the same local commit as this record. This is an initial V1 integration room, not campaign or completed-product acceptance.
+Captured from the actual iPhone 16e simulator, iOS 26.3, device `<SIMULATOR_ID>`, on 2026-09-08. The source is included in the same local commit as this record. This is an initial V1 integration room, not campaign or completed-product acceptance.
 
 ## Observed
 

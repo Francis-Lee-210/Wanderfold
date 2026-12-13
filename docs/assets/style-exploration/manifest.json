@@ -6,7 +6,7 @@
     {
       "id": "A",
       "title": "A — Watercolour Sky",
-      "source": "/Users/LITC/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-d36d1e87-c52b-4c03-b0ce-732061507faf.png",
+      "source": "$HOME/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-d36d1e87-c52b-4c03-b0ce-732061507faf.png",
       "target": "docs/assets/style-exploration/a-watercolour-sky.png",
       "tool": "built-in image_gen",
       "status": "concept reference; not selected production art"
@@ -14,7 +14,7 @@
     {
       "id": "B",
       "title": "B — Paper Theatre",
-      "source": "/Users/LITC/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-0ed76f08-6e7a-4c92-ad1c-077d250274f1.png",
+      "source": "$HOME/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-0ed76f08-6e7a-4c92-ad1c-077d250274f1.png",
       "target": "docs/assets/style-exploration/b-paper-theatre.png",
       "tool": "built-in image_gen",
       "status": "concept reference; not selected production art"
@@ -22,7 +22,7 @@
     {
       "id": "C",
       "title": "C — Neon Observatory",
-      "source": "/Users/LITC/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-bf76a8fa-cd3a-4d0a-b3e2-b0e9306f2204.png",
+      "source": "$HOME/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-bf76a8fa-cd3a-4d0a-b3e2-b0e9306f2204.png",
       "target": "docs/assets/style-exploration/c-neon-observatory.png",
       "tool": "built-in image_gen",
       "status": "concept reference; not selected production art"
@@ -30,7 +30,7 @@
     {
       "id": "D",
       "title": "D — Clay Miniature",
-      "source": "/Users/LITC/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-4f8e1c74-562f-46e1-b1ea-271c595b9afd.png",
+      "source": "$HOME/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-4f8e1c74-562f-46e1-b1ea-271c595b9afd.png",
       "target": "docs/assets/style-exploration/d-clay-miniature.png",
       "tool": "built-in image_gen",
       "status": "concept reference; not selected production art"
@@ -38,7 +38,7 @@
     {
       "id": "E",
       "title": "E — Pixel Ruins",
-      "source": "/Users/LITC/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-972fd6a5-1e43-4adb-907a-9f3a652184c4.png",
+      "source": "$HOME/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-972fd6a5-1e43-4adb-907a-9f3a652184c4.png",
       "target": "docs/assets/style-exploration/e-pixel-ruins.png",
       "tool": "built-in image_gen",
       "status": "concept reference; not selected production art"
@@ -46,7 +46,7 @@
     {
       "id": "F",
       "title": "F — Ink and Light",
-      "source": "/Users/LITC/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-08a601df-b754-4fd2-9b1a-f04969ed1e35.png",
+      "source": "$HOME/.codex/generated_images/01a07b23-c7d5-7582-bcf6-257c8101426e/exec-08a601df-b754-4fd2-9b1a-f04969ed1e35.png",
       "target": "docs/assets/style-exploration/f-ink-light.png",
       "tool": "built-in image_gen",
       "status": "concept reference; not selected production art"

@@ -9,7 +9,7 @@
       "xcrun",
       "simctl",
       "launch",
-      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "<SIMULATOR_ID>",
       "nz.ac.auckland.cs734.swaybound"
     ],
     "exitCode": 0,
@@ -17,7 +17,7 @@
   },
   {
     "command": [
-      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "$HOME/Library/Android/sdk/platform-tools/adb",
       "-s",
       "emulator-5554",
       "install",
@@ -30,7 +30,7 @@
   },
   {
     "command": [
-      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "$HOME/Library/Android/sdk/platform-tools/adb",
       "-s",
       "emulator-5554",
       "shell",
@@ -43,7 +43,7 @@
   },
   {
     "command": [
-      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "$HOME/Library/Android/sdk/platform-tools/adb",
       "-s",
       "emulator-5554",
       "shell",
@@ -60,7 +60,7 @@
       "xcrun",
       "simctl",
       "openurl",
-      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "<SIMULATOR_ID>",
       "swaybound://play/publications/aaa39541-7bae-4fe8-8305-5be0c062bb48/versions/1"
     ],
     "exitCode": 0,
@@ -68,7 +68,7 @@
   },
   {
     "command": [
-      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "$HOME/Library/Android/sdk/platform-tools/adb",
       "-s",
       "emulator-5554",
       "shell",
@@ -89,7 +89,7 @@
       "xcrun",
       "simctl",
       "io",
-      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "<SIMULATOR_ID>",
       "screenshot",
       "/tmp/swaybound-final-route-ios.png"
     ],

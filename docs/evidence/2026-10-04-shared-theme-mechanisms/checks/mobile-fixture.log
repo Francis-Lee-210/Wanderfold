@@ -1,8 +1,8 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart
-00:00 +0: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart: QR/PIN and fixed public grants support all explicit scenes with exact canonical identity
-00:00 +1: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/wind_runtime_test.dart: wind versions keep their identity in all reviewed theme packs
-00:00 +2: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/wind_runtime_test.dart: wind versions keep their identity in all reviewed theme packs
-00:00 +3: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +4: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart: all six shared mechanisms retain exact QR and fixed public snapshot identity in eight scenes
-00:00 +5: /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart: unsupported background versions provide an explicit update instruction
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart
+00:00 +0: $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart: QR/PIN and fixed public grants support all explicit scenes with exact canonical identity
+00:00 +1: $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/wind_runtime_test.dart: wind versions keep their identity in all reviewed theme packs
+00:00 +2: $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/wind_runtime_test.dart: wind versions keep their identity in all reviewed theme packs
+00:00 +3: $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +4: $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart: all six shared mechanisms retain exact QR and fixed public snapshot identity in eight scenes
+00:00 +5: $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/mobile/test/playtests/theme_runtime_test.dart: unsupported background versions provide an explicit update instruction
 00:00 +6: All tests passed!

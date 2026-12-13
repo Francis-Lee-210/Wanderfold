@@ -25,14 +25,14 @@ behaviour. Chapter order, QR scanning, gameplay, and unlock rules are unchanged.
 ## Validation
 
 Commands ran from the repository root with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`.
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter`.
 
 | Command | Result |
 | --- | --- |
 | `bash scripts/flutter-tool.sh test --no-pub test/campaign/progress_v3_compatibility_test.dart test/campaign/campus_colour_retirement_test.dart test/campaign/checkpoint_resume_test.dart` with `SWAYBOUND_PROGRESS_DIAGNOSTIC=/tmp/swaybound-progress-diagnostic` | 26 passed. Both private diagnostic copies loaded through the campaign controller and re-encoded to exactly the original JSON, including every completion and continuation. |
 | `bash scripts/flutter-tool.sh analyze --no-pub` | No issues. |
 | `bash scripts/flutter-tool.sh test --no-pub` | 930 passed, 3 skipped (two existing skips and the opt-in private diagnostic). |
-| `SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh bash scripts/build-desktop-playtest.sh --test` | 38 Dart runtime checks passed; compiled bridge passed 20 V2 maps, 17 mechanism stations, 2 vehicles, cavern, Alpine and seven round-door maps. |
+| `SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh bash scripts/build-desktop-playtest.sh --test` | 38 Dart runtime checks passed; compiled bridge passed 20 V2 maps, 17 mechanism stations, 2 vehicles, cavern, Alpine and seven round-door maps. |
 
 Synthetic fixtures cover v3 file read/write, subsequent enter/save/complete,
 both legacy-flag values, merging v2/v3 sessions, absent-stage preservation,

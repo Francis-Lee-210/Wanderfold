@@ -11,7 +11,7 @@
 > vitest run --maxWorkers=1 src/editor/WorkshopBoundary.test.tsx src/editor/WorkshopConnection.test.tsx src/ui/SiteHeader.test.tsx
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 
 
  Test Files  3 passed (3)

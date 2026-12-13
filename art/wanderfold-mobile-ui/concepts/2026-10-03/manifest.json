@@ -9,7 +9,7 @@
   "status": "selected by owner on 3 October 2026",
   "image": "images/home-scene-v1.png",
   "prompt": "prompts/home-scene-v1.txt",
-  "sourceOutput": "/Users/rione1/.codex/generated_images/01a1010b-f59e-7062-b18f-30677c943e49/exec-a3839377-92f2-487a-a7a7-274558d6cae4.png",
+  "sourceOutput": "$HOME/.codex/generated_images/01a1010b-f59e-7062-b18f-30677c943e49/exec-a3839377-92f2-487a-a7a7-274558d6cae4.png",
   "width": 1672,
   "height": 941,
   "format": "PNG",

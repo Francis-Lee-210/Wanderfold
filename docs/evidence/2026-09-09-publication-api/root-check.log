@@ -82,7 +82,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/web
+ RUN  v4.1.11 $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/web
 
 
  Test Files  10 passed (10)
@@ -117,7 +117,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/api
+ RUN  v4.1.11 $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/api
 
 
  Test Files  5 passed (5)

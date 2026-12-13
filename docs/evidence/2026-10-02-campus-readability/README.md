@@ -51,8 +51,8 @@ drives mechanism status and instructional cues.
 ## Commands and results
 
 Commands ran from the repository root. Environment:
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`,
-`SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin`.
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter`,
+`SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin`.
 
 | Command | Result |
 | --- | --- |
@@ -67,7 +67,7 @@ Commands ran from the repository root. Environment:
 ## iPhone installation
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --release --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --release --no-pub
 xcrun devicectl device install app --device E5D44812-63A6-5ED8-800B-9E7EF1DB6A3C apps/mobile/build/ios/iphoneos/Runner.app --json-output /tmp/campus-readability-install.json
 xcrun devicectl device process launch --device E5D44812-63A6-5ED8-800B-9E7EF1DB6A3C --terminate-existing nz.ac.auckland.cs734.swaybound --json-output /tmp/campus-readability-launch.json
 ```

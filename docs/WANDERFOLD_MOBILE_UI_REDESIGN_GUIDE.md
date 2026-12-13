@@ -746,8 +746,8 @@ Commands below were run from the repository root using these explicit local SDKs
 the wrapper changes into Mobile. Replace local SDK paths on another machine.
 
 ```sh
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
-export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
+export SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin
 bash scripts/flutter-tool.sh pub get
 bash scripts/node-tool.sh npm ci
 bash scripts/flutter-tool.sh analyze --no-pub
@@ -850,7 +850,7 @@ but they represent its earlier settings; do not delete v3 or campaign/story save
 Open the current implementation in VS Code from Terminal:
 
 ```sh
-code "/Users/rione1/.codex/worktrees/7202/project-implementation-journalocracy"
+code "$HOME/.codex/worktrees/7202/project-implementation-journalocracy"
 ```
 
 ## Owner iPhone feedback pass — 4 October 2026

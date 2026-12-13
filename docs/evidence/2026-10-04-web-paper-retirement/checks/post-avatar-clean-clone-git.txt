@@ -7,7 +7,7 @@
       "--single-branch",
       "--branch",
       "feat/137-web-paper-retirement",
-      "/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy",
+      "$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy",
       "/private/tmp/pr137-clean-clone-ppyayae9/project-implementation-journalocracy"
     ],
     "exitCode": 0,

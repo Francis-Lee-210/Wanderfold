@@ -1,4 +1,4 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart
 00:00 +0: leaving public detail during a grant request cannot open the cancelled run
 ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
 The following TestFailure was thrown running a test:
@@ -9,7 +9,7 @@ Expected: no matching candidates
    Which: means one was found but none were expected
 
 When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///Users/LITC/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart:169:7)
+#4      main.<anonymous closure> (file://$HOME/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart:169:7)
 <asynchronous suspension>
 #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
 <asynchronous suspension>
@@ -19,7 +19,7 @@ When the exception was thrown, this was the stack:
 (elided one frame from package:stack_trace)
 
 This was caught by the test expectation on the following line:
-  file:///Users/LITC/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart line 169
+  file://$HOME/Documents/COMPSCI%20734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart line 169
 The test description was:
   leaving public detail during a grant request cannot open the cancelled run
 ════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -30,4 +30,4 @@ The test description was:
 00:01 +0 -1: Some tests failed.
 
 Failing tests:
-  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run
+  $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/public_play/public_play_page_test.dart: leaving public detail during a grant request cannot open the cancelled run

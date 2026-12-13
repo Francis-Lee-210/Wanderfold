@@ -4,27 +4,27 @@
     {
       "pid": 11149,
       "ppid": 11119,
-      "command": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node"
+      "command": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin/node"
     },
     {
       "pid": 11150,
       "ppid": 11149,
-      "command": "/Users/LITC/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      "command": "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
     },
     {
       "pid": 11151,
       "ppid": 11150,
-      "command": "/Users/LITC/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      "command": "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
     },
     {
       "pid": 11152,
       "ppid": 11150,
-      "command": "/Users/LITC/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      "command": "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
     },
     {
       "pid": 12069,
       "ppid": 11150,
-      "command": "/Users/LITC/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+      "command": "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"
     }
   ],
   "action": "SIGINT to the owned retirement Node harness only; independent runner continues",

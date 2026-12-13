@@ -72,7 +72,7 @@ the scene and Start/Keep actions remain available.
 ## Native simulator check
 
 The built app was installed into the existing iPhone 16e / iOS 26.3 simulator
-(`AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`) and launched as process 2085, using
+(`<SIMULATOR_ID>`) and launched as process 2085, using
 `xcrun simctl terminate`, `install` and `launch`. No uninstall or data reset was
 performed. The journey still showed **11 / 16** story stages cleared. Both
 preference files kept their exact pre-install hashes. The retained progress

@@ -2,49 +2,49 @@
   {
     "id": "rain-face-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1fed669a-f951-4aa4-928d-34ad93f89c38.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1fed669a-f951-4aa4-928d-34ad93f89c38.png",
     "prompt": "prompts/rain-face-0.txt",
     "original": "originals/rain-face-0.png"
   },
   {
     "id": "rain-face-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-24365fdc-65ff-4999-996a-7d721b373d3e.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-24365fdc-65ff-4999-996a-7d721b373d3e.png",
     "prompt": "prompts/rain-face-1.txt",
     "original": "originals/rain-face-1.png"
   },
   {
     "id": "rain-face-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6ee9c790-bc46-452d-9583-5c177c14b1ef.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6ee9c790-bc46-452d-9583-5c177c14b1ef.png",
     "prompt": "prompts/rain-face-2.txt",
     "original": "originals/rain-face-2.png"
   },
   {
     "id": "snow-face-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8f953155-6c59-4a0e-a10c-742ebb54ff0b.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8f953155-6c59-4a0e-a10c-742ebb54ff0b.png",
     "prompt": "prompts/snow-face-0.txt",
     "original": "originals/snow-face-0.png"
   },
   {
     "id": "snow-face-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-4c1d1511-9209-47de-8d8a-f7eba46cf80e.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-4c1d1511-9209-47de-8d8a-f7eba46cf80e.png",
     "prompt": "prompts/snow-face-1.txt",
     "original": "originals/snow-face-1.png"
   },
   {
     "id": "snow-face-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b66e9d59-eebd-4e61-a39f-0b48f4ed2eb6.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b66e9d59-eebd-4e61-a39f-0b48f4ed2eb6.png",
     "prompt": "prompts/snow-face-2.txt",
     "original": "originals/snow-face-2.png"
   },
   {
     "id": "rain-left-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1d3217cf-8325-4291-9d96-796c44b7a8b5.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1d3217cf-8325-4291-9d96-796c44b7a8b5.png",
     "prompt": "prompts/rain-left-0.txt",
     "original": "originals/rain-left-0.png",
     "guide": "guides/rain-left-0-guide.png"
@@ -52,7 +52,7 @@
   {
     "id": "rain-right-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-69995107-3791-4452-8056-2940da3fd080.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-69995107-3791-4452-8056-2940da3fd080.png",
     "prompt": "prompts/rain-right-0.txt",
     "original": "originals/rain-right-0.png",
     "guide": "guides/rain-right-0-guide.png"
@@ -60,7 +60,7 @@
   {
     "id": "rain-left-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6a00fb1b-77a4-4960-9dcf-c0fc17216ff7.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6a00fb1b-77a4-4960-9dcf-c0fc17216ff7.png",
     "prompt": "prompts/rain-left-1.txt",
     "original": "originals/rain-left-1.png",
     "guide": "guides/rain-left-1-guide.png"
@@ -68,7 +68,7 @@
   {
     "id": "rain-right-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2363d4be-f86f-4a75-a5a4-40f525c9d84c.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2363d4be-f86f-4a75-a5a4-40f525c9d84c.png",
     "prompt": "prompts/rain-right-1.txt",
     "original": "originals/rain-right-1.png",
     "guide": "guides/rain-right-1-guide.png"
@@ -76,7 +76,7 @@
   {
     "id": "rain-left-3-v2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ebab2e14-41f8-4629-9a23-b7f11ff7d883.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ebab2e14-41f8-4629-9a23-b7f11ff7d883.png",
     "prompt": "prompts/rain-left-3-v2.txt",
     "original": "originals/rain-left-3-v2.png",
     "guide": "guides/rain-left-3-guide.png"
@@ -84,7 +84,7 @@
   {
     "id": "rain-right-3-v2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a82e97ef-c52a-473a-b759-9d5e40014388.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a82e97ef-c52a-473a-b759-9d5e40014388.png",
     "prompt": "prompts/rain-right-3-v2.txt",
     "original": "originals/rain-right-3-v2.png",
     "guide": "guides/rain-right-3-guide.png"
@@ -92,7 +92,7 @@
   {
     "id": "rain-left-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cdc25ad5-c3f0-4211-af35-9106dfa73b52.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cdc25ad5-c3f0-4211-af35-9106dfa73b52.png",
     "prompt": "prompts/rain-left-2.txt",
     "original": "originals/rain-left-2.png",
     "guide": "guides/rain-left-2-guide.png"
@@ -100,7 +100,7 @@
   {
     "id": "rain-right-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-28cc10ac-02c3-488e-b8c3-c84de1fe6a1e.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-28cc10ac-02c3-488e-b8c3-c84de1fe6a1e.png",
     "prompt": "prompts/rain-right-2.txt",
     "original": "originals/rain-right-2.png",
     "guide": "guides/rain-right-2-guide.png"
@@ -108,7 +108,7 @@
   {
     "id": "rain-left-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a27012ea-41b2-4bda-b437-bc597f8e3c10.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a27012ea-41b2-4bda-b437-bc597f8e3c10.png",
     "prompt": "prompts/rain-left-4.txt",
     "original": "originals/rain-left-4.png",
     "guide": "guides/rain-left-4-guide.png"
@@ -116,7 +116,7 @@
   {
     "id": "rain-right-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-75a0e6f4-4a03-4265-9e88-67ccc050d33b.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-75a0e6f4-4a03-4265-9e88-67ccc050d33b.png",
     "prompt": "prompts/rain-right-4.txt",
     "original": "originals/rain-right-4.png",
     "guide": "guides/rain-right-4-guide.png"
@@ -124,7 +124,7 @@
   {
     "id": "rain-left-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c23f917f-d009-4486-8dee-a36885370961.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c23f917f-d009-4486-8dee-a36885370961.png",
     "prompt": "prompts/rain-left-5.txt",
     "original": "originals/rain-left-5.png",
     "guide": "guides/rain-left-5-guide.png"
@@ -132,7 +132,7 @@
   {
     "id": "rain-right-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-72db424a-1a9e-4a3a-b2dc-1b6661a94e5b.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-72db424a-1a9e-4a3a-b2dc-1b6661a94e5b.png",
     "prompt": "prompts/rain-right-5.txt",
     "original": "originals/rain-right-5.png",
     "guide": "guides/rain-right-5-guide.png"
@@ -140,7 +140,7 @@
   {
     "id": "snow-left-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cfb06aff-e004-4a03-8c34-5d2f98d43c32.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cfb06aff-e004-4a03-8c34-5d2f98d43c32.png",
     "prompt": "prompts/snow-left-0.txt",
     "original": "originals/snow-left-0.png",
     "guide": "guides/snow-left-0-guide.png"
@@ -148,7 +148,7 @@
   {
     "id": "snow-right-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ba0b5432-ca0f-4344-a328-3ee7a3314b96.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ba0b5432-ca0f-4344-a328-3ee7a3314b96.png",
     "prompt": "prompts/snow-right-0.txt",
     "original": "originals/snow-right-0.png",
     "guide": "guides/snow-right-0-guide.png"
@@ -156,7 +156,7 @@
   {
     "id": "snow-left-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0b046eca-ef57-4c5a-ae5a-ae06d424e657.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0b046eca-ef57-4c5a-ae5a-ae06d424e657.png",
     "prompt": "prompts/snow-left-1.txt",
     "original": "originals/snow-left-1.png",
     "guide": "guides/snow-left-1-guide.png"
@@ -164,7 +164,7 @@
   {
     "id": "snow-right-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ecb89fb8-9d37-4d6d-83ba-4fca1ced15b6.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ecb89fb8-9d37-4d6d-83ba-4fca1ced15b6.png",
     "prompt": "prompts/snow-right-1.txt",
     "original": "originals/snow-right-1.png",
     "guide": "guides/snow-right-1-guide.png"
@@ -172,7 +172,7 @@
   {
     "id": "snow-left-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2d7c0168-f4a2-45f4-bfc8-5d515f9a32d6.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2d7c0168-f4a2-45f4-bfc8-5d515f9a32d6.png",
     "prompt": "prompts/snow-left-2.txt",
     "original": "originals/snow-left-2.png",
     "guide": "guides/snow-left-2-guide.png"
@@ -180,7 +180,7 @@
   {
     "id": "snow-right-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3a91d59f-feb8-47ce-8486-683043f582a2.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-3a91d59f-feb8-47ce-8486-683043f582a2.png",
     "prompt": "prompts/snow-right-2.txt",
     "original": "originals/snow-right-2.png",
     "guide": "guides/snow-right-2-guide.png"
@@ -188,7 +188,7 @@
   {
     "id": "snow-left-3",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5c161fe0-2f95-4d5c-ba79-70e1a3bb41aa.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-5c161fe0-2f95-4d5c-ba79-70e1a3bb41aa.png",
     "prompt": "prompts/snow-left-3.txt",
     "original": "originals/snow-left-3.png",
     "guide": "guides/snow-left-3-guide.png"
@@ -196,7 +196,7 @@
   {
     "id": "snow-right-3",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6f6c9ab0-320a-4127-a91e-4ba9629d320d.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6f6c9ab0-320a-4127-a91e-4ba9629d320d.png",
     "prompt": "prompts/snow-right-3.txt",
     "original": "originals/snow-right-3.png",
     "guide": "guides/snow-right-3-guide.png"
@@ -204,7 +204,7 @@
   {
     "id": "snow-left-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-251788e4-8852-4813-a33d-d491f441b4c2.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-251788e4-8852-4813-a33d-d491f441b4c2.png",
     "prompt": "prompts/snow-left-4.txt",
     "original": "originals/snow-left-4.png",
     "guide": "guides/snow-left-4-guide.png"
@@ -212,7 +212,7 @@
   {
     "id": "snow-right-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-dc6dc4a2-125e-4a87-ac9a-d01298790993.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-dc6dc4a2-125e-4a87-ac9a-d01298790993.png",
     "prompt": "prompts/snow-right-4.txt",
     "original": "originals/snow-right-4.png",
     "guide": "guides/snow-right-4-guide.png"
@@ -220,7 +220,7 @@
   {
     "id": "snow-left-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2775efac-49d1-4923-be8a-405858a63b9f.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2775efac-49d1-4923-be8a-405858a63b9f.png",
     "prompt": "prompts/snow-left-5.txt",
     "original": "originals/snow-left-5.png",
     "guide": "guides/snow-left-5-guide.png"
@@ -228,7 +228,7 @@
   {
     "id": "snow-right-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cc943a07-3346-497b-9b1c-3dd660ef65ac.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-cc943a07-3346-497b-9b1c-3dd660ef65ac.png",
     "prompt": "prompts/snow-right-5.txt",
     "original": "originals/snow-right-5.png",
     "guide": "guides/snow-right-5-guide.png"
@@ -236,7 +236,7 @@
   {
     "id": "upper-left-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-592b43d4-0a7d-4527-b077-4918cede1734.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-592b43d4-0a7d-4527-b077-4918cede1734.png",
     "prompt": "prompts/upper-left-0.txt",
     "original": "originals/upper-left-0.png",
     "guide": "guides/upper-left-0-guide.png"
@@ -244,7 +244,7 @@
   {
     "id": "upper-right-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-96dd9555-e15c-4b46-b7c5-c7cb3fbc12a0.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-96dd9555-e15c-4b46-b7c5-c7cb3fbc12a0.png",
     "prompt": "prompts/upper-right-0.txt",
     "original": "originals/upper-right-0.png",
     "guide": "guides/upper-right-0-guide.png"
@@ -252,7 +252,7 @@
   {
     "id": "upper-left-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ae3f2f05-50b4-4b95-a1f5-fd16054afa0f.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ae3f2f05-50b4-4b95-a1f5-fd16054afa0f.png",
     "prompt": "prompts/upper-left-1.txt",
     "original": "originals/upper-left-1.png",
     "guide": "guides/upper-left-1-guide.png"
@@ -260,7 +260,7 @@
   {
     "id": "upper-right-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a5a09dd3-a0e4-4cd1-a489-648e2507d936.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a5a09dd3-a0e4-4cd1-a489-648e2507d936.png",
     "prompt": "prompts/upper-right-1.txt",
     "original": "originals/upper-right-1.png",
     "guide": "guides/upper-right-1-guide.png"
@@ -268,7 +268,7 @@
   {
     "id": "upper-left-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a15226bf-be4f-44dc-9b60-c1a97d9c7978.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a15226bf-be4f-44dc-9b60-c1a97d9c7978.png",
     "prompt": "prompts/upper-left-2.txt",
     "original": "originals/upper-left-2.png",
     "guide": "guides/upper-left-2-guide.png"
@@ -276,7 +276,7 @@
   {
     "id": "upper-right-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b2e42365-fe15-45d1-a514-f6a95a336ff9.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b2e42365-fe15-45d1-a514-f6a95a336ff9.png",
     "prompt": "prompts/upper-right-2.txt",
     "original": "originals/upper-right-2.png",
     "guide": "guides/upper-right-2-guide.png"
@@ -284,7 +284,7 @@
   {
     "id": "cliff-left-3",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-d35d956b-6c23-443b-9e39-3d28630cfc87.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-d35d956b-6c23-443b-9e39-3d28630cfc87.png",
     "prompt": "prompts/cliff-left-3.txt",
     "original": "originals/cliff-left-3.png",
     "guide": "guides/cliff-left-3-guide.png"
@@ -292,7 +292,7 @@
   {
     "id": "cliff-right-3",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-dd6cffae-9e72-4b16-9860-fab09abce57d.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-dd6cffae-9e72-4b16-9860-fab09abce57d.png",
     "prompt": "prompts/cliff-right-3.txt",
     "original": "originals/cliff-right-3.png",
     "guide": "guides/cliff-right-3-guide.png"
@@ -300,7 +300,7 @@
   {
     "id": "cliff-left-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b1c094e2-8c05-44d7-b5ac-9181491116ef.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-b1c094e2-8c05-44d7-b5ac-9181491116ef.png",
     "prompt": "prompts/cliff-left-4.txt",
     "original": "originals/cliff-left-4.png",
     "guide": "guides/cliff-left-4-guide.png"
@@ -308,7 +308,7 @@
   {
     "id": "cliff-right-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-58f7bd43-49c2-4945-96cd-e7940a9e95dd.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-58f7bd43-49c2-4945-96cd-e7940a9e95dd.png",
     "prompt": "prompts/cliff-right-4.txt",
     "original": "originals/cliff-right-4.png",
     "guide": "guides/cliff-right-4-guide.png"
@@ -316,7 +316,7 @@
   {
     "id": "cliff-left-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ed241d11-0d67-4714-bca6-d147ef5f8359.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-ed241d11-0d67-4714-bca6-d147ef5f8359.png",
     "prompt": "prompts/cliff-left-5.txt",
     "original": "originals/cliff-left-5.png",
     "guide": "guides/cliff-left-5-guide.png"
@@ -324,7 +324,7 @@
   {
     "id": "cliff-right-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6d1acc19-2b62-40a3-ae5f-d29c32658b0a.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6d1acc19-2b62-40a3-ae5f-d29c32658b0a.png",
     "prompt": "prompts/cliff-right-5.txt",
     "original": "originals/cliff-right-5.png",
     "guide": "guides/cliff-right-5-guide.png"
@@ -332,7 +332,7 @@
   {
     "id": "upper-left-3",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6bc4b7e6-3ddb-49db-9a0f-8b7480a3d9ec.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-6bc4b7e6-3ddb-49db-9a0f-8b7480a3d9ec.png",
     "prompt": "prompts/upper-left-3.txt",
     "original": "originals/upper-left-3.png",
     "guide": "guides/upper-left-3-guide.png"
@@ -340,7 +340,7 @@
   {
     "id": "upper-right-3",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c82a7803-dd6b-4775-84d5-633491bee35a.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c82a7803-dd6b-4775-84d5-633491bee35a.png",
     "prompt": "prompts/upper-right-3.txt",
     "original": "originals/upper-right-3.png",
     "guide": "guides/upper-right-3-guide.png"
@@ -348,7 +348,7 @@
   {
     "id": "upper-left-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c6587ea7-90dd-429b-8b8b-3d8f563e2930.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c6587ea7-90dd-429b-8b8b-3d8f563e2930.png",
     "prompt": "prompts/upper-left-4.txt",
     "original": "originals/upper-left-4.png",
     "guide": "guides/upper-left-4-guide.png"
@@ -356,7 +356,7 @@
   {
     "id": "upper-right-4",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-70ba2f2e-09a5-4f8d-a473-2bd865016e22.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-70ba2f2e-09a5-4f8d-a473-2bd865016e22.png",
     "prompt": "prompts/upper-right-4.txt",
     "original": "originals/upper-right-4.png",
     "guide": "guides/upper-right-4-guide.png"
@@ -364,7 +364,7 @@
   {
     "id": "upper-left-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2a30347d-1935-4332-b02f-ad9eb4f9dcff.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2a30347d-1935-4332-b02f-ad9eb4f9dcff.png",
     "prompt": "prompts/upper-left-5.txt",
     "original": "originals/upper-left-5.png",
     "guide": "guides/upper-left-5-guide.png"
@@ -372,7 +372,7 @@
   {
     "id": "upper-right-5",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1cbb82d7-696a-44d3-a7f3-e7698d4c7c34.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-1cbb82d7-696a-44d3-a7f3-e7698d4c7c34.png",
     "prompt": "prompts/upper-right-5.txt",
     "original": "originals/upper-right-5.png",
     "guide": "guides/upper-right-5-guide.png"
@@ -380,7 +380,7 @@
   {
     "id": "cliff-left-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c783c3aa-5a7d-4368-a4ed-24042452d77d.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-c783c3aa-5a7d-4368-a4ed-24042452d77d.png",
     "prompt": "prompts/cliff-left-0.txt",
     "original": "originals/cliff-left-0.png",
     "guide": "guides/cliff-left-0-guide.png"
@@ -388,7 +388,7 @@
   {
     "id": "cliff-right-0",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0f992df5-5b0d-4d14-bb99-78ad3b6309b0.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-0f992df5-5b0d-4d14-bb99-78ad3b6309b0.png",
     "prompt": "prompts/cliff-right-0.txt",
     "original": "originals/cliff-right-0.png",
     "guide": "guides/cliff-right-0-guide.png"
@@ -396,7 +396,7 @@
   {
     "id": "cliff-left-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a6ff768f-04e2-4c39-8cce-a5dd84cc2f9e.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-a6ff768f-04e2-4c39-8cce-a5dd84cc2f9e.png",
     "prompt": "prompts/cliff-left-1.txt",
     "original": "originals/cliff-left-1.png",
     "guide": "guides/cliff-left-1-guide.png"
@@ -404,7 +404,7 @@
   {
     "id": "cliff-right-1",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2ef143b5-c3d6-4b5d-b944-849d309eed2c.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-2ef143b5-c3d6-4b5d-b944-849d309eed2c.png",
     "prompt": "prompts/cliff-right-1.txt",
     "original": "originals/cliff-right-1.png",
     "guide": "guides/cliff-right-1-guide.png"
@@ -412,7 +412,7 @@
   {
     "id": "cliff-left-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-e3bce2f6-2454-4278-9381-762c38eb9942.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-e3bce2f6-2454-4278-9381-762c38eb9942.png",
     "prompt": "prompts/cliff-left-2.txt",
     "original": "originals/cliff-left-2.png",
     "guide": "guides/cliff-left-2-guide.png"
@@ -420,7 +420,7 @@
   {
     "id": "cliff-right-2",
     "tool": "built-in image_gen",
-    "generated": "/Users/rione1/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8000da4d-0f71-43c9-b31c-1d17c3795586.png",
+    "generated": "$HOME/.codex/generated_images/01a0e891-164d-7cc1-9000-5a36a7a7b00c/exec-8000da4d-0f71-43c9-b31c-1d17c3795586.png",
     "prompt": "prompts/cliff-right-2.txt",
     "original": "originals/cliff-right-2.png",
     "guide": "guides/cliff-right-2-guide.png"

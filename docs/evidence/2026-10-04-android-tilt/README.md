@@ -53,7 +53,7 @@ tilt, matching the lift's upward command.
 Commands run from the repository root unless a directory is noted:
 
 ```sh
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
 # From apps/mobile/android, using the installed Android Studio JDK:
 JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ./gradlew :swaybound_sensors:testDebugUnitTest --console=plain
 # From the repository root:
@@ -61,7 +61,7 @@ bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --reporter expanded t
 bash scripts/flutter-tool.sh analyze --no-pub
 bash scripts/flutter-tool.sh test --no-pub --concurrency=2 --timeout=2m --reporter expanded
 bash scripts/flutter-tool.sh build apk --debug --no-pub --target lib/main.dart
-/Users/rione1/flutter/bin/dart format --output=none --set-exit-if-changed apps/mobile/test/sensors/platform_orientation_test.dart
+$HOME/flutter/bin/dart format --output=none --set-exit-if-changed apps/mobile/test/sensors/platform_orientation_test.dart
 git diff --check
 ```
 

@@ -8,7 +8,7 @@ From the repository root after the parent releases the database slot:
 
 ```sh
 bash scripts/node-tool.sh npm run build --workspace @journalocracy/api
-SWAYBOUND_TEST_ENV_FILE='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' bash scripts/node-tool.sh node docs/evidence/2026-10-04-universal-components/checks/db-runner.mjs node docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs > docs/evidence/2026-10-04-web-paper-retirement/http/run.log 2>&1
+SWAYBOUND_TEST_ENV_FILE='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' bash scripts/node-tool.sh node docs/evidence/2026-10-04-universal-components/checks/db-runner.mjs node docs/evidence/2026-10-04-web-paper-retirement/http/acceptance.mjs > docs/evidence/2026-10-04-web-paper-retirement/http/run.log 2>&1
 ```
 
 The private environment file supplies `TEST_DATABASE_URL`; its values are never printed. The harness repeats the guard, including the exact test port. It opens its own loopback API listener on port 3019 (override with `SWAYBOUND_RETIREMENT_HTTP_PORT` if needed), not the application database or an existing API process. `results.json` records only scene names, synthetic fixed-document hashes, booleans, counts and HTTP statuses. No account IDs, email addresses, PINs, tokens, cookies or result grants are recorded. The real API throttles remain enabled; bounded waits are recorded.

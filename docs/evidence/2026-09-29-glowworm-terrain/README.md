@@ -86,10 +86,10 @@ terrain shape/material parity, not full scene or authoring-flow equivalence.
 From `apps/mobile`:
 
 ```sh
-GLOWWORM_CAPTURE_DIR="$PWD/build/terrain-theme-captures" SWAYBOUND_SENSOR_CAPTURE="$PWD/build/terrain-theme-captures" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter /Users/rione1/flutter/bin/flutter test --no-pub test/glowworm test/prototypes/glowworm/prototype_sound_features_test.dart --reporter expanded
-/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded
-/Users/rione1/flutter/bin/flutter analyze --no-pub
-/Users/rione1/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
+GLOWWORM_CAPTURE_DIR="$PWD/build/terrain-theme-captures" SWAYBOUND_SENSOR_CAPTURE="$PWD/build/terrain-theme-captures" SWAYBOUND_FLUTTER_SDK=$HOME/flutter $HOME/flutter/bin/flutter test --no-pub test/glowworm test/prototypes/glowworm/prototype_sound_features_test.dart --reporter expanded
+$HOME/flutter/bin/flutter test --no-pub --reporter expanded
+$HOME/flutter/bin/flutter analyze --no-pub
+$HOME/flutter/bin/flutter build ios --profile --no-pub --target lib/main.dart
 ```
 
 - Focused suite: **71 passed**; full Mobile: **841 passed, one existing skip**.
@@ -103,10 +103,10 @@ GLOWWORM_CAPTURE_DIR="$PWD/build/terrain-theme-captures" SWAYBOUND_SENSOR_CAPTUR
 From the repository root:
 
 ```sh
-PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
+PATH=$HOME/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
 python3 scripts/glowworm/verify-legacy.py
 git diff --check
 ```
@@ -141,8 +141,8 @@ visual acceptance or performance. 新版已安装并启动，保留应用数据�
 
 ```sh
 # From apps/mobile:
-xcrun devicectl device install app --device 00008140-001474A13E7B001C --timeout 60 --quiet --json-output /private/tmp/glowworm-terrain-install.json build/ios/iphoneos/Runner.app
+xcrun devicectl device install app --device <DEVICE_ID> --timeout 60 --quiet --json-output /private/tmp/glowworm-terrain-install.json build/ios/iphoneos/Runner.app
 # From the repository root:
-xcrun devicectl device process launch --device 00008140-001474A13E7B001C --timeout 30 --quiet --json-output /private/tmp/glowworm-terrain-launch.json nz.ac.auckland.cs734.swaybound
-xcrun devicectl device info processes --device 00008140-001474A13E7B001C --timeout 20 --quiet --json-output /private/tmp/glowworm-terrain-processes.json
+xcrun devicectl device process launch --device <DEVICE_ID> --timeout 30 --quiet --json-output /private/tmp/glowworm-terrain-launch.json nz.ac.auckland.cs734.swaybound
+xcrun devicectl device info processes --device <DEVICE_ID> --timeout 20 --quiet --json-output /private/tmp/glowworm-terrain-processes.json
 ```

@@ -2,7 +2,7 @@
 
 Historical evidence: the bundled workshop sample was removed on 2026-10-04. Its original browser export remains at `../2026-09-08-editor/authored-map.v2.json` for regression checks.
 
-Local iPhone 16e simulator, iOS 26.3, UDID `AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`. The Flutter iOS simulator debug build was installed and launched through `simctl`; UI actions and screenshots used the CUA Simulator app interface. No physical device or signed-device installation was used.
+Local iPhone 16e simulator, iOS 26.3, UDID `<SIMULATOR_ID>`. The Flutter iOS simulator debug build was installed and launched through `simctl`; UI actions and screenshots used the CUA Simulator app interface. No physical device or signed-device installation was used.
 
 ## Map identity and observed journey
 
@@ -36,4 +36,4 @@ flutter build ios --simulator --debug --no-pub
 flutter build apk --debug --no-pub
 ```
 
-The actual run used `/tmp/journalocracy-flutter-3.47.2/bin/flutter`; Android used the Android Studio bundled JDK and `/Users/LITC/Library/Android/sdk`. Mobile analysis passed, **102 tests passed**, iOS simulator build passed, and Android debug APK build passed. These are local verification results only.
+The actual run used `/tmp/journalocracy-flutter-3.47.2/bin/flutter`; Android used the Android Studio bundled JDK and `$HOME/Library/Android/sdk`. Mobile analysis passed, **102 tests passed**, iOS simulator build passed, and Android debug APK build passed. These are local verification results only.

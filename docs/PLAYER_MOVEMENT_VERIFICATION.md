@@ -58,7 +58,7 @@ availability. The subsequent verification-note commit changes documentation only
 ## Runtime evidence
 
 ```sh
-flutter run -d AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49 --debug --no-pub
+flutter run -d <SIMULATOR_ID> --debug --no-pub
 ```
 
 The iOS debug build succeeded and ran on an iPhone 16e simulator with iOS 26.3.

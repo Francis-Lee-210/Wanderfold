@@ -75,8 +75,8 @@ by the repository integration fixture; no real recipient received an email.
 | `node apps/api/scripts/mail-browser-check.mjs` | Passed, 10 fictional browser scenarios; screenshots and `browser-observations.json` are alongside this record. |
 | `node --check apps/api/scripts/preview-mail.mjs` and `node --check apps/api/scripts/mail-browser-check.mjs` | Passed. |
 | `node .cache/check-mail-viewer.mjs` | Passed a disposable actual-viewer smoke: preview route, original action URL, Web image origin, 404 and foreign-Origin rejection. The temporary helper is not a repository dependency. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter VITEST_MAX_WORKERS=2 npm run check` | Artwork checks, lint, type-check and unit tests passed: 7 local-services, 1,258 Web, 62 API and 81 Contracts tests. Overall command initially exited 1 because the Web production build hit the sandbox's Dart telemetry-file write restriction. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | Passed outside that restriction: Web/shared Dart runtime, API and Contracts production builds. The existing Vite large-chunk advisory remains. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter VITEST_MAX_WORKERS=2 npm run check` | Artwork checks, lint, type-check and unit tests passed: 7 local-services, 1,258 Web, 62 API and 81 Contracts tests. Overall command initially exited 1 because the Web production build hit the sandbox's Dart telemetry-file write restriction. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build` | Passed outside that restriction: Web/shared Dart runtime, API and Contracts production builds. The existing Vite large-chunk advisory remains. |
 | `git diff --check` | Passed. |
 
 The successful production Web build contains both `/mail/*.png` files with the

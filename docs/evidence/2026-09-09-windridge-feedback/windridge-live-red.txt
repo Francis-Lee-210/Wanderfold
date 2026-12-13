@@ -1,4 +1,4 @@
-00:00 +0: loading /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
+00:00 +0: loading $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart
 00:00 +0: Windridge live equivalent wind remains usable through the first long jump
 00:00 +0 -1: Windridge live equivalent wind remains usable through the first long jump [E]
   Expected: empty
@@ -21,4 +21,4 @@
 00:00 +1 -1: Some tests failed.
 
 Failing tests:
-  /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump
+  $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/mobile/test/campaign/windridge_walk_test.dart: Windridge live equivalent wind remains usable through the first long jump

@@ -29,10 +29,10 @@ Commands run from the repository root with Flutter 3.47.2 / Dart 3.13.2:
 
 ```sh
 python3 scripts/campus-comic/build-art.py --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_CAMPUS_ART_CAPTURE=../../art/campus-comic/production/review/p2 bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart --reporter expanded
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_layout_test.dart test/campaign/campaign_widget_test.dart --reporter expanded
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_CAMPUS_ART_CAPTURE=../../art/campus-comic/production/review/p2 bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campaign_layout_test.dart test/campaign/campaign_widget_test.dart --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded
 ```
 
 - Export validation: 10 original masters / 38 named regions, all hashes valid.
@@ -74,14 +74,14 @@ channel and complete route remain covered.
 Additional commands and results:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_colour_retirement_test.dart test/campaign/homeward_light_test.dart test/campaign/echo_theatre_test.dart test/campaign/checkpoint_resume_test.dart --reporter expanded
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm ci
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run build --workspace @journalocracy/contracts
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/generate-campaign-levels.mjs --check
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_colour_retirement_test.dart test/campaign/homeward_light_test.dart test/campaign/echo_theatre_test.dart test/campaign/checkpoint_resume_test.dart --reporter expanded
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm ci
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh npm run build --workspace @journalocracy/contracts
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/generate-campaign-levels.mjs --check
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/node-tool.sh npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub --reporter expanded
 git diff --check
 ```
 
@@ -109,10 +109,10 @@ or inspect a commit in a separate worktree; avoid discarding later unrelated wor
 ## Native build and launch checks
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --simulator --debug --no-pub
-xcrun simctl install 08CFE468-074B-454F-89EF-B5789C15E585 apps/mobile/build/ios/iphonesimulator/Runner.app
-xcrun simctl launch 08CFE468-074B-454F-89EF-B5789C15E585 nz.ac.auckland.cs734.swaybound
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --simulator --debug --no-pub
+xcrun simctl install <SIMULATOR_ID> apps/mobile/build/ios/iphonesimulator/Runner.app
+xcrun simctl launch <SIMULATOR_ID> nz.ac.auckland.cs734.swaybound
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build apk --debug --no-pub
 ```
 
 - iOS build: passed (Xcode build 77.5 seconds). iPhone 17 Pro / iOS 26.5

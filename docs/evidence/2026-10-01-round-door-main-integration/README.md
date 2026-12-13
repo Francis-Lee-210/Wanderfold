@@ -36,8 +36,8 @@ content and the official campaign/shared UI work remain intact.
 ## Verification
 
 All commands ran from the repository root. Node commands used the installed
-pinned toolchain via `SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin`;
-Flutter/Dart commands used `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`.
+pinned toolchain via `SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin`;
+Flutter/Dart commands used `SWAYBOUND_FLUTTER_SDK=$HOME/flutter`.
 
 | Command | Result |
 | --- | --- |

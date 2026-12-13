@@ -11,7 +11,7 @@
 > vitest run src/editor/Workshop.test.tsx src/editor/WorkshopNovice.test.tsx src/editor/WorkshopPalette.test.tsx src/editor/WorkshopConnection.test.tsx src/editor/view/Inspector.test.tsx src/desktop-playtest/DesktopPlaytest.test.tsx
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 
  ❯ src/desktop-playtest/DesktopPlaytest.test.tsx (24 tests | 1 failed) 3414ms
      × offers one live author panel and keeps optional paused previews separate from the E shortcut 345ms
@@ -1638,8 +1638,8 @@ expected document not to contain element, found <button
 
 npm error Lifecycle script `test` failed with error:
 npm error code 1
-npm error path /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error path $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 npm error workspace @journalocracy/web@0.0.0
-npm error location /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error location $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 npm error command failed
 npm error command sh -c vitest run src/editor/Workshop.test.tsx src/editor/WorkshopNovice.test.tsx src/editor/WorkshopPalette.test.tsx src/editor/WorkshopConnection.test.tsx src/editor/view/Inspector.test.tsx src/desktop-playtest/DesktopPlaytest.test.tsx

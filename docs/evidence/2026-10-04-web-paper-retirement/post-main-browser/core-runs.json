@@ -5,7 +5,7 @@
   "runs": [
     {
       "name": "retirement",
-      "command": "env WEB_PAPER_RETIREMENT_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/retirement' bash scripts/node-tool.sh node apps/web/scripts/web-paper-retirement-browser-check.mjs",
+      "command": "env WEB_PAPER_RETIREMENT_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/retirement' bash scripts/node-tool.sh node apps/web/scripts/web-paper-retirement-browser-check.mjs",
       "startedAt": "2026-10-04T08:56:57.199Z",
       "pid": 11149,
       "exitCode": 1,
@@ -14,7 +14,7 @@
     },
     {
       "name": "routing",
-      "command": "env EVIDENCE_DIR='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/routing' bash scripts/node-tool.sh node apps/web/scripts/router-browser-check.mjs",
+      "command": "env EVIDENCE_DIR='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/routing' bash scripts/node-tool.sh node apps/web/scripts/router-browser-check.mjs",
       "startedAt": "2026-10-04T08:59:04.583Z",
       "pid": 12155,
       "exitCode": 0,
@@ -23,7 +23,7 @@
     },
     {
       "name": "project-navigation",
-      "command": "env PROJECT_NAVIGATION_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/project-navigation' bash scripts/node-tool.sh node apps/web/scripts/project-navigation-browser-check.mjs",
+      "command": "env PROJECT_NAVIGATION_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/project-navigation' bash scripts/node-tool.sh node apps/web/scripts/project-navigation-browser-check.mjs",
       "startedAt": "2026-10-04T08:59:33.934Z",
       "pid": 12427,
       "exitCode": 0,
@@ -32,7 +32,7 @@
     },
     {
       "name": "ui-polish",
-      "command": "env UI_POLISH_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/ui-polish' bash scripts/node-tool.sh node apps/web/scripts/ui-polish-browser-check.mjs",
+      "command": "env UI_POLISH_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/ui-polish' bash scripts/node-tool.sh node apps/web/scripts/ui-polish-browser-check.mjs",
       "startedAt": "2026-10-04T08:59:45.975Z",
       "pid": 12473,
       "exitCode": 0,

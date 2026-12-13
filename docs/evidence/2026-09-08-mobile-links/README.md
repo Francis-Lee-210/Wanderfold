@@ -4,7 +4,7 @@ This milestone follows `edebb43` on `feat/swaybound-complete-project`. Source an
 
 ## Automated and build checks
 
-All Flutter commands used `/tmp/journalocracy-flutter-3.47.2/bin/flutter` (Flutter 3.47.2 / Dart 3.13.2). Main commands ran from `apps/mobile`; source-only commands ran from `/tmp/swaybound-links-clean.rk47kw5s/apps/mobile`. Android used `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'` and `ANDROID_HOME='/Users/LITC/Library/Android/sdk'`.
+All Flutter commands used `/tmp/journalocracy-flutter-3.47.2/bin/flutter` (Flutter 3.47.2 / Dart 3.13.2). Main commands ran from `apps/mobile`; source-only commands ran from `/tmp/swaybound-links-clean.rk47kw5s/apps/mobile`. Android used `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'` and `ANDROID_HOME='$HOME/Library/Android/sdk'`.
 
 | Check | Main workspace | Source-only copy |
 |---|---|---|
@@ -23,7 +23,7 @@ Detailed local command outputs remain in `/tmp/swaybound-links-{focused,analyze,
 
 ## Actual iOS UI
 
-The installed main build ran on iPhone 16e / iOS 26.3, simulator `AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`, bundle `nz.ac.auckland.cs734.swaybound`, final observed PID `27446`. Each action was operated and inspected through CUA. The screenshot API returned JPEG bytes; these files preserve them without edits.
+The installed main build ran on iPhone 16e / iOS 26.3, simulator `<SIMULATOR_ID>`, bundle `nz.ac.auckland.cs734.swaybound`, final observed PID `27446`. Each action was operated and inspected through CUA. The screenshot API returned JPEG bytes; these files preserve them without edits.
 
 1. Terminated only the old app process, installed the new simulator build, then invoked `xcrun simctl openurl` with the public A fixture. iOS displayed its Open confirmation. After confirming, the app showed the correct prefilled link and **Load playtest**, with no automatic game or camera start: [cold screenshot](ios-cold-prefill.jpg), [accessibility state](ios-cold-prefill.txt).
 2. Returned Home and opened **Begin · The first fold**. While the actual level was visible, delivered the public B fixture through `simctl openurl`. The same game page stayed visible instead of a playtest route: [retained game](ios-game-retained.jpg), [accessibility state](ios-game-retained.txt).

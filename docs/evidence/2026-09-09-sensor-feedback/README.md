@@ -70,7 +70,7 @@ Roboto and Material Icons fonts; it also passed all four feedback tests.
 ## Simulator observations
 
 Device: existing iPhone 16e, iOS 26.3,
-`AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`.
+`<SIMULATOR_ID>`.
 The update used `simctl install`, without uninstalling or resetting app data.
 
 1. Before and after updating, the journey showed **11 / 16** cleared and

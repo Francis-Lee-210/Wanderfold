@@ -19,7 +19,7 @@ Six formal screenshots were visually inspected: account, editor and playtest for
 
 ## Reproduce and boundary
 
-[commands.txt](commands.txt) contains the exact executed command. The private environment is loaded with Node `--env-file`; the harness overrides it with `NODE_ENV=test`, captured mail, random test auth/PIN keys and the dedicated `127.0.0.1:55438/swaybound_test` database. Existing installed browsers came from `/Users/LITC/Library/Caches/ms-playwright`; the suggested primary `.cache/playwright` directory did not exist, and nothing was installed.
+[commands.txt](commands.txt) contains the exact executed command. The private environment is loaded with Node `--env-file`; the harness overrides it with `NODE_ENV=test`, captured mail, random test auth/PIN keys and the dedicated `127.0.0.1:55438/swaybound_test` database. Existing installed browsers came from `$HOME/Library/Caches/ms-playwright`; the suggested primary `.cache/playwright` directory did not exist, and nothing was installed.
 
 The exact observation wrapper is retained with the private traces as `observe-deployment.executed.mjs`. It imported the unchanged repository harness, recorded traces, blocked external browser requests and hashed the actually fetched runtime; it did not intercept API responses or modify application state. To repeat the public application check without recording credentials, use the same environment options from commands.txt and run `apps/web/scripts/deployment-browser-check.mjs` directly instead of the temporary observer path.
 

@@ -11,7 +11,7 @@
 > vitest run src/editor/Workshop.test.tsx src/editor/WorkshopConnection.test.tsx src/learn/WorkshopGuide.test.tsx
 
 
- RUN  v4.1.11 /Users/LITC/.codex/worktrees/947e/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/.codex/worktrees/947e/project-implementation-journalocracy/apps/web
 
 
  Test Files  3 passed (3)

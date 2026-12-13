@@ -86,7 +86,7 @@ system insets. They are widget captures, not phone screenshots.
 
 ## Verification
 
-All Flutter commands use `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`.
+All Flutter commands use `SWAYBOUND_FLUTTER_SDK=$HOME/flutter`.
 
 - `bash scripts/flutter-tool.sh analyze --no-pub`: no issues.
 - `bash scripts/flutter-tool.sh test --no-pub test/campaign/audio_notice_test.dart`:

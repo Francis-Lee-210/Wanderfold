@@ -81,7 +81,7 @@ dart run tool/record_route_replays.dart --check
 flutter analyze --no-pub
 flutter test --no-pub
 flutter build ios --simulator --debug --no-pub
-JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='/Users/LITC/Library/Android/sdk' flutter build apk --debug --no-pub
+JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ANDROID_HOME='$HOME/Library/Android/sdk' flutter build apk --debug --no-pub
 ```
 
 Analysis passed and **285 mobile tests passed**. Tests mount each route at

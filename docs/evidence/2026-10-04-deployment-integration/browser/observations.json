@@ -9,7 +9,7 @@
     "databaseName": "swaybound_test",
     "mail": "capture"
   },
-  "browserCache": "/Users/LITC/Library/Caches/ms-playwright",
+  "browserCache": "$HOME/Library/Caches/ms-playwright",
   "sourceSha256": {
     "apps/web/scripts/deployment-browser-check.mjs": "f0c563f911683b06480b124b188cff4fa2d81bc3229276b9000559bf09939dd6",
     "apps/web/scripts/issue50-browser-utils.mjs": "0a048bd55787ae963ea84029fbe30733f36ef57567e448fecc34a778d3a1513c",

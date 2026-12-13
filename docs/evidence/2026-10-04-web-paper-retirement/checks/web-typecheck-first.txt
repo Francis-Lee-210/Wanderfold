@@ -13,8 +13,8 @@
 src/editor/core/editor-model.test.ts(497,41): error TS2704: The operand of a 'delete' operator cannot be a read-only property.
 npm error Lifecycle script `typecheck` failed with error:
 npm error code 2
-npm error path /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error path $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 npm error workspace @journalocracy/web@0.0.0
-npm error location /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error location $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 npm error command failed
 npm error command sh -c tsc -b --pretty false

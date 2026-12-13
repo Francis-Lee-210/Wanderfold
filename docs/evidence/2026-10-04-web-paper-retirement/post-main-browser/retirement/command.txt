@@ -1,4 +1,4 @@
-$ env WEB_PAPER_RETIREMENT_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/retirement' bash scripts/node-tool.sh node apps/web/scripts/web-paper-retirement-browser-check.mjs
+$ env WEB_PAPER_RETIREMENT_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/retirement' bash scripts/node-tool.sh node apps/web/scripts/web-paper-retirement-browser-check.mjs
 
 chromium paper-direct-editor: passed
 chromium paper-direct-public: passed
@@ -47,9 +47,9 @@ node:internal/modules/run_main:107
     ^
 
 browserContext.close: Target page, context or browser has been closed
-    at async run (/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:62:13)
-    at async checkBrowser (/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:145:36)
-    at async file:///Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:199:78 {
+    at async run ($HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:62:13)
+    at async checkBrowser ($HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:145:36)
+    at async file://$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/scripts/web-paper-retirement-browser-check.mjs:199:78 {
   log: []
 }
 

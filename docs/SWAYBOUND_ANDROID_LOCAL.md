@@ -13,7 +13,7 @@ change an APK's compiled endpoint. For ordinary public testing, follow the
 ## Installed environment
 
 Verified on this Mac on 2026-09-08: Android SDK at
-`/Users/LITC/Library/Android/sdk`, Android Studio JDK 21, command-line tools 22.0,
+`$HOME/Library/Android/sdk`, Android Studio JDK 21, command-line tools 22.0,
 emulator 36.6.11.0, `system-images;android-36;default;arm64-v8a` revision 2.
 The image uses already accepted SDK licensing; no Google APIs/Play image or new
 license acceptance was needed.
@@ -37,7 +37,7 @@ feature flags to conceal this error.
 Set `ANDROID_HOME` and `JAVA_HOME` to your installed SDK and JDK. On this Mac:
 
 ```bash
-export ANDROID_HOME='/Users/LITC/Library/Android/sdk'
+export ANDROID_HOME='$HOME/Library/Android/sdk'
 export JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'
 "$ANDROID_HOME/cmdline-tools/22.0/bin/avdmanager" list target
 "$ANDROID_HOME/cmdline-tools/22.0/bin/avdmanager" list avd

@@ -1,7 +1,7 @@
 [
   {
     "command": [
-      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "$HOME/Library/Android/sdk/platform-tools/adb",
       "-s",
       "emulator-5554",
       "shell",
@@ -14,7 +14,7 @@
   },
   {
     "command": [
-      "/Users/LITC/Library/Android/sdk/platform-tools/adb",
+      "$HOME/Library/Android/sdk/platform-tools/adb",
       "-s",
       "emulator-5554",
       "shell",

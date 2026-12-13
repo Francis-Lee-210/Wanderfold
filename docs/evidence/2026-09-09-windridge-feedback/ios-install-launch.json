@@ -4,7 +4,7 @@
       "xcrun",
       "simctl",
       "install",
-      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "<SIMULATOR_ID>",
       "apps/mobile/build/ios/iphonesimulator/Runner.app"
     ],
     "exitCode": 0,
@@ -15,7 +15,7 @@
       "xcrun",
       "simctl",
       "launch",
-      "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+      "<SIMULATOR_ID>",
       "nz.ac.auckland.cs734.swaybound"
     ],
     "exitCode": 0,

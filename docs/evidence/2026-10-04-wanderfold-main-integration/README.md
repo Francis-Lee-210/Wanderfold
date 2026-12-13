@@ -53,8 +53,8 @@ that obsolete expectation.
 ## Verification
 
 Commands run from the repository root with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter` and
-`SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin`.
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter` and
+`SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin`.
 
 ```sh
 bash scripts/node-tool.sh npm ci --prefer-offline --no-audit

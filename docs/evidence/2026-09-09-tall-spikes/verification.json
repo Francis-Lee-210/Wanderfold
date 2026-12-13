@@ -7,7 +7,7 @@
   "contractTests": 32,
   "simulator": {
     "device": "iPhone 16e",
-    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "udid": "<SIMULATOR_ID>",
     "bundle": "nz.ac.auckland.cs734.swaybound",
     "launchPid": 50211,
     "pausedMapPrefix": "b4026d21dc0d",

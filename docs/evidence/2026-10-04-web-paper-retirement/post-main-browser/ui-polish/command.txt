@@ -1,4 +1,4 @@
-$ env UI_POLISH_EVIDENCE_DIRECTORY='/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/ui-polish' bash scripts/node-tool.sh node apps/web/scripts/ui-polish-browser-check.mjs
+$ env UI_POLISH_EVIDENCE_DIRECTORY='$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/docs/evidence/2026-10-04-web-paper-retirement/post-main-browser/ui-polish' bash scripts/node-tool.sh node apps/web/scripts/ui-polish-browser-check.mjs
 
 chromium: layout, contrast, keyboard, dialogs and isolated role checks passed
 webkit: layout, contrast, keyboard, dialogs and isolated role checks passed

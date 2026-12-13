@@ -20,12 +20,12 @@ The visual suite renders the actual production painter at 874 × 402 and 1194 ×
 Executed from the repository root:
 
 ```bash
-/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_scene.dart
-/Users/rione1/flutter/bin/dart format apps/mobile/test/scenic/scenic_first_person_test.dart apps/mobile/test/scenic/scenic_visual_test.dart
-SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/polish-2/visual" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+$HOME/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_scene.dart
+$HOME/flutter/bin/dart format apps/mobile/test/scenic/scenic_first_person_test.dart apps/mobile/test/scenic/scenic_visual_test.dart
+SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/polish-2/visual" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict apps/mobile/build/ios/iphoneos/Runner.app
 git diff --check
 ```

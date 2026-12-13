@@ -97,7 +97,7 @@
   "ios": {
     "device": "iPhone 16e",
     "runtime": "iOS 26.3",
-    "udid": "AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49",
+    "udid": "<SIMULATOR_ID>",
     "firstPid": 40086,
     "coldRestartPid": 41795,
     "observedProgress": {

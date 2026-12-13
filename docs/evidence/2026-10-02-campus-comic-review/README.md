@@ -23,11 +23,11 @@ foot anchors and character scale are preserved.
 
 - `python3 scripts/campus-comic/build-art.py --check`: 12 original masters / 45
   regions, byte-identical exports and provenance hashes verified.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub`:
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub`:
   no issues.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub`:
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub`:
   **957 passed, 2 opt-in captures skipped**.
-- `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_CAMPUS_ART_CAPTURE=<absolute evidence directory> bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart`:
+- `SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_CAMPUS_ART_CAPTURE=<absolute evidence directory> bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart`:
   entry/character captures generated; the added mechanism case initially ran the
   ferry all the way to its berth before asserting motion. After shortening that
   capture interval, the focused case and full suite passed. No simulation fix was
@@ -80,12 +80,12 @@ is a separate source and remains available on supported hardware.
 Commands ran from the repository root:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/playtests/qr_test.dart --reporter expanded
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SWAYBOUND_CAMPUS_ART_CAPTURE=/Users/rione1/.codex/worktrees/576e/project-implementation-journalocracy/docs/evidence/2026-10-02-campus-comic-review bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh npm run check
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/node-tool.sh bash scripts/build-desktop-playtest.sh --test
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/playtests/qr_test.dart --reporter expanded
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter SWAYBOUND_CAMPUS_ART_CAPTURE=$HOME/.codex/worktrees/576e/project-implementation-journalocracy/docs/evidence/2026-10-02-campus-comic-review bash scripts/flutter-tool.sh test --no-pub test/campaign/campus_art_test.dart
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/node-tool.sh npm run check
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/node-tool.sh bash scripts/build-desktop-playtest.sh --test
 python3 scripts/campus-comic/build-art.py --check
 git diff --check
 ```
@@ -112,7 +112,7 @@ git diff --check
 ### iPhone installation
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --release --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --release --no-pub
 xcrun devicectl device install app --device E5D44812-63A6-5ED8-800B-9E7EF1DB6A3C apps/mobile/build/ios/iphoneos/Runner.app --json-output /tmp/campus-camera-iphone-install.json
 xcrun devicectl device process launch --device E5D44812-63A6-5ED8-800B-9E7EF1DB6A3C --terminate-existing nz.ac.auckland.cs734.swaybound --json-output /tmp/campus-camera-iphone-launch.json
 ```

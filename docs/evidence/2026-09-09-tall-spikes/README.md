@@ -55,7 +55,7 @@ not claims of physical sensor use or manual simulator jumping.
 - The Flutter wrapper with `build ios --simulator --debug --no-pub`:
   [passed](ios-build.txt), final cached Xcode build 10.2 seconds.
 - `xcrun simctl install` then `launch` on iPhone 16e
-  `AD6D9C31-ED62-4BF8-AE35-FFCE7D839D49`: installed over existing app data,
+  `<SIMULATOR_ID>`: installed over existing app data,
   launch PID 50211. The observed journey retained 2 cleared stages; Firstlight
   correctly displayed its updated-map notice. Windridge visibly showed the tall
   teeth in the [native screenshot](ios-windridge.png), then Pause showed

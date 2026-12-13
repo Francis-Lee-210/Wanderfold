@@ -1,7 +1,7 @@
 {
   "id": "shared-mechanisms-v1",
   "file": "shared-mechanisms-v1.png",
-  "source": "/Users/LITC/.codex/generated_images/01a1028d-6919-7631-b97b-d8cba7be2677/exec-56e0867b-7f33-4df9-91b2-d527d6b07d48.png",
+  "source": "$HOME/.codex/generated_images/01a1028d-6919-7631-b97b-d8cba7be2677/exec-56e0867b-7f33-4df9-91b2-d527d6b07d48.png",
   "prompt": "prompts/shared-mechanisms-v1.txt",
   "tool": "image_gen.imagegen",
   "model": null,

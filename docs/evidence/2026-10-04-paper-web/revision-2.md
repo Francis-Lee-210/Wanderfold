@@ -51,12 +51,12 @@ pixels, the 14 sheets are 1536 × 1024, all source/Web hashes match, and the reu
 
 | Exact command | Result |
 | --- | --- |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter VITEST_MAX_WORKERS=2 npm run check` | Local-services 7 tests, art, alpine and round-door checks passed. Initial run found invalid test matcher options; next run reached three outdated Learn title assertions. Both corrected. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter VITEST_MAX_WORKERS=2 sh -c 'npm run lint && npm run typecheck && npm run test && npm run build'` | Lint/typecheck passed across workspaces. Web: 80 files / 790 tests. API: 11 files / 36 tests. Contracts: 76 tests. Build reached a sandbox-denied Dart telemetry log write. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build` | Passed after allowing existing SDK cache/log access; no source fix required. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter VITEST_MAX_WORKERS=2 npm run check` | Local-services 7 tests, art, alpine and round-door checks passed. Initial run found invalid test matcher options; next run reached three outdated Learn title assertions. Both corrected. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter VITEST_MAX_WORKERS=2 sh -c 'npm run lint && npm run typecheck && npm run test && npm run build'` | Lint/typecheck passed across workspaces. Web: 80 files / 790 tests. API: 11 files / 36 tests. Contracts: 76 tests. Build reached a sandbox-denied Dart telemetry log write. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build` | Passed after allowing existing SDK cache/log access; no source fix required. |
 | `VITEST_MAX_WORKERS=2 npm run test --workspace @journalocracy/web -- src/learn/LearnPage.test.tsx src/learn/GuideSidebar.test.tsx src/router.test.tsx` | Passed: 3 files / 25 tests after final chapter-toggle accessible label refinement. |
 | `npm run lint --workspace @journalocracy/web` | Passed after final refinement. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build --workspace @journalocracy/web` | Passed after final refinement. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build --workspace @journalocracy/web` | Passed after final refinement. |
 | `git diff --check` | Passed. |
 
 Vite retains the existing >500 kB chunk advisory (main bundle about 967 kB,

@@ -29,28 +29,28 @@
   ],
   "checks": [
     {
-      "command": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- vitest run test/config.test.ts test/resend.test.ts test/web.test.ts",
+      "command": "SWAYBOUND_NODE_BIN='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' bash scripts/node-tool.sh npm exec --workspace @journalocracy/api -- vitest run test/config.test.ts test/resend.test.ts test/web.test.ts",
       "testFiles": 3,
       "passed": 8,
       "exitCode": 0,
       "log": "api-unit.txt"
     },
     {
-      "command": "SWAYBOUND_FLUTTER_SDK='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' XDG_CONFIG_HOME='/private/tmp/integration-flutter-config' bash scripts/flutter-tool.sh test --no-pub test/workshop_endpoint_test.dart test/playtests/transport_test.dart test/public_play/transport_test.dart test/playtests/protocol_test.dart test/public_play/protocol_test.dart test/playtests/theme_runtime_test.dart test/playtests/moving_runtime_test.dart test/playtests/wind_runtime_test.dart test/playtests/rotating_bridge_protocol_test.dart",
+      "command": "SWAYBOUND_FLUTTER_SDK='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' XDG_CONFIG_HOME='/private/tmp/integration-flutter-config' bash scripts/flutter-tool.sh test --no-pub test/workshop_endpoint_test.dart test/playtests/transport_test.dart test/public_play/transport_test.dart test/playtests/protocol_test.dart test/public_play/protocol_test.dart test/playtests/theme_runtime_test.dart test/playtests/moving_runtime_test.dart test/playtests/wind_runtime_test.dart test/playtests/rotating_bridge_protocol_test.dart",
       "testFiles": 9,
       "passed": 27,
       "exitCode": 0,
       "log": "mobile-focused.txt"
     },
     {
-      "command": "SWAYBOUND_FLUTTER_SDK='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' XDG_CONFIG_HOME='/private/tmp/integration-flutter-config' bash scripts/flutter-tool.sh test --no-pub --dart-define=SWAYBOUND_API_ORIGIN=https://workshop.example.test test/workshop_endpoint_test.dart",
+      "command": "SWAYBOUND_FLUTTER_SDK='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' XDG_CONFIG_HOME='/private/tmp/integration-flutter-config' bash scripts/flutter-tool.sh test --no-pub --dart-define=SWAYBOUND_API_ORIGIN=https://workshop.example.test test/workshop_endpoint_test.dart",
       "testFiles": 1,
       "passed": 4,
       "exitCode": 0,
       "log": "mobile-hosted-build.txt"
     },
     {
-      "command": "SWAYBOUND_NODE_BIN='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' bash scripts/node-tool.sh node --import tsx /private/tmp/deployment-api-mobile-integration/tls-config-reproducer.mjs",
+      "command": "SWAYBOUND_NODE_BIN='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/node-v24.20.0-darwin-arm64/bin' bash scripts/node-tool.sh node --import tsx /private/tmp/deployment-api-mobile-integration/tls-config-reproducer.mjs",
       "network": "none",
       "result": "valid single TLS mode accepted; repeated modes and .localhost rejected",
       "log": "tls-after.json"

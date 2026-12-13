@@ -139915,7 +139915,7 @@
         "playerDraws": 51
       },
       "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ResizeObserver loop completed with undelivered notifications.'\n+ ]\n- []\n",
-      "errorStack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ResizeObserver loop completed with undelivered notifications.'\n+ ]\n- []\n\n    at runScene (file:///Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web/scripts/universal-components-browser-check.mjs:203:53)\n    at async file:///Users/LITC/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web/scripts/universal-components-browser-check.mjs:213:96",
+      "errorStack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'ResizeObserver loop completed with undelivered notifications.'\n+ ]\n- []\n\n    at runScene (file://$HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web/scripts/universal-components-browser-check.mjs:203:53)\n    at async file://$HOME/.codex/worktrees/universal-traversal-components/project-implementation-journalocracy/apps/web/scripts/universal-components-browser-check.mjs:213:96",
       "errors": [
         "ResizeObserver loop completed with undelivered notifications."
       ],

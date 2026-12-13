@@ -22,7 +22,7 @@
       "file": "k02-cave-lighting-v1.png",
       "prompt": "Use case: stylized-concept. Create ONE polished landscape 16:9 concept keyframe for Swaybound chapter 5-1, a 2D side-scrolling mobile adventure inspired by New Zealand glowworm caves. This is K02, the provisional visual style master for a whole coherent art set.\nART MEDIUM: cinematic hand-painted opaque gouache storybook illustration, broad confident painted shapes, restrained watercolor bleeding, very fine subtle paper grain, natural handmade edges, matte surfaces, no black cartoon outlines. Warm-hearted adventure and wonder, gentle tension, never horror. NOT photorealistic, not 3D, not vector paper cutout, not pixel art. Rocks have substantial simplified limestone forms; distant scenery is softer and lower contrast.\nCAMERA AND COMPOSITION: a strict SIDE-ON gameplay plane, left-to-right traversal. Wide cavern cutaway, layered rock depth behind a legible horizontal sequence of ledges and a dangerous gap. A tiny provisional hooded traveler, about 8% of image height, stands on a safe ledge in the lower left facing right, wearing cream and muted teal. The character is a scale placeholder, not the final selected character. Foreground footing and the next landing must be readable; no isometric ground or path receding into the screen.\nLIGHTING IS THE MAIN DESIGN TEST: deep midnight indigo #101B2D and desaturated teal rock #294653 with restrained wet-rock accents #658083. The traveler's head-mounted lamp casts a SMALL warm cream #F1D9AB cone, extending about one quarter of the image width and lighting only the feet, immediate rock and first edge. Farther right a SMALL loose cluster of fictional cyan guiding lights #68CEC6 flies in an arc toward a safe landing; this swarm illuminates a substantially broader region including the gap rim, several hanging threads and the far landing. These two light sources must visibly differ in range, warmth and softness. Most of the cavern remains dark, with selected readable forms and controlled tiny bright cores #D4F3DB. No full-scene neon glow, no gigantic lamp beam.\nGLOWWORM ECOLOGY SHAPES: sparse real glowworm colonies are tiny cyan light points ATTACHED to the ceiling, separate from the airborne fictional guiding swarm. A few fine, vertical sticky feeding threads of different lengths hang from those attached colonies; delicate bead-like highlights make their dangerous lower tips readable. They are hanging strands, NOT spiderwebs, vines, or thick glowing ropes. Keep at least one short safe passage underneath; background strands are softer and lower contrast.\nSCENE: limestone arches and stalactites, a dark stream below the gap with a few restrained horizontal reflections, rocks blocking some light naturally. A clear silhouette route, atmospheric depth, beauty through restraint. No extra characters, monsters, UI, labels, letters, symbols, arrows, watermark or border. One single finished composition.",
       "references": [],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-dc91a809-56ca-40cc-a72a-b84f9e1239ad.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-dc91a809-56ca-40cc-a72a-b84f9e1239ad.png",
       "review": "Warm local headlamp and wider cyan swarm are distinct; attached ceiling points and long beaded threads read separately. Approved as a provisional style reference. Gap is conceptual, not measured gameplay geometry.",
       "promptFile": "prompts/k02.txt",
       "imageFile": "images/k02-cave-lighting-v1.png",
@@ -41,7 +41,7 @@
       "references": [
         "images/k02-cave-lighting-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-3443355b-833b-42c1-807b-5cc93f28f905.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-3443355b-833b-42c1-807b-5cc93f28f905.png",
       "review": "Strong elevation, sheep, pasture-to-cave mood and medium consistency. Traversal path has a slight three-quarter appearance and slide gaps are under-expressed; retain as atmosphere candidate and refine the gameplay-plane version.",
       "promptFile": "prompts/k01.txt",
       "imageFile": "images/k01-pasture-entrance-v1.png",
@@ -61,7 +61,7 @@
         "images/k02-cave-lighting-v1.png",
         "../../../docs/evidence/2026-09-09-campaign/paper-runtime/traveller-frames-contact.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-8949d5c2-1da5-4555-98b3-6f1d01074a33.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-8949d5c2-1da5-4555-98b3-6f1d01074a33.png",
       "review": "Retains cream angular hood, teal flared cloak, gold accent and tiny dark face. New lamp, pack and boots coherent in main views; belt lantern is unlit. Lower insets are illustrative scale tests, not extracted final sprites.",
       "promptFile": "prompts/c01-a.txt",
       "imageFile": "images/c01-a-traveller-v1.png",
@@ -81,7 +81,7 @@
       "references": [
         "images/c01-a-traveller-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-01880b32-bed0-4827-bbc6-c5bb189223ca.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-01880b32-bed0-4827-bbc6-c5bb189223ca.png",
       "review": "Rounded hood, short coat and two visible legs clearly differ from A; sheet layout and inset environments closely match. Character and art style remain coherent. Selection pending.",
       "promptFile": "prompts/c01-b.txt",
       "imageFile": "images/c01-b-new-explorer-v1.png",
@@ -102,7 +102,7 @@
         "images/c01-a-traveller-v1.png",
         "images/k02-cave-lighting-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-a400830f-6d02-4289-8f14-1652e612fb4e.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-a400830f-6d02-4289-8f14-1652e612fb4e.png",
       "review": "Same low timber boat and guide across empty/occupied/boarding views. Exactly two occupants in occupied views. Usable conceptual deck and shore relationship; precise hull dimensions, seated/standing pose heights and foot contacts need production-sheet alignment after selection.",
       "promptFile": "prompts/b01.txt",
       "imageFile": "images/b01-ferry-guide-v1.png",
@@ -123,7 +123,7 @@
         "images/k02-cave-lighting-v1.png",
         "images/b01-ferry-guide-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-abc61917-ecfe-43e2-8afa-24aa9ff0327e.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-abc61917-ecfe-43e2-8afa-24aa9ff0327e.png",
       "review": "Cohesive cave medium, immense luminous ceiling, layered halls, small two-person boat, pointing guide, waterfall, ripples and warm exit dock. No lethal hazards on the water route. The voyage duration/animation is not validated by this still.",
       "promptFile": "prompts/k03.txt",
       "imageFile": "images/k03-glowworm-hall-v1.png",
@@ -142,7 +142,7 @@
       "references": [
         "images/k01-pasture-entrance-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-37e9e325-8fec-49ad-afd8-0980e3586033.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-37e9e325-8fec-49ad-afd8-0980e3586033.png",
       "review": "Clearer side-elevation ascent, ridge, interrupted descent and separated bridges; preferred terrain-reference candidate. Mechanism drawing is still a concept silhouette, not an engineering or collision specification.",
       "promptFile": "prompts/k01-v2.txt",
       "imageFile": "images/k01-pasture-entrance-v2.png",
@@ -163,7 +163,7 @@
         "images/k02-cave-lighting-v1.png",
         "images/c01-a-traveller-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-d5964c36-f668-4298-a0b7-a3064ce15173.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-d5964c36-f668-4298-a0b7-a3064ce15173.png",
       "review": "Eight material cells share brushwork; dry/wet rock, grass, cream/teal cloth, timber, silk and water are distinct. Silk tips are stylized luminous accents; actual production strands need subtler bead scale and runtime readability review.",
       "promptFile": "prompts/m01.txt",
       "imageFile": "images/m01-material-studies-v1.png",
@@ -183,7 +183,7 @@
         "images/m01-material-studies-v1.png",
         "images/k02-cave-lighting-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-b389ad64-2d68-4e7a-91c7-94c1a04a3165.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-b389ad64-2d68-4e7a-91c7-94c1a04a3165.png",
       "review": "Eight study cells complete. Compass correctly uses a full screen-plane ring, perpendicular pointer and lower latch; headings must be drawn separately in runtime. Folding catch readable; mirror-beam angles and low-arch clearance remain conceptual. Lateral water is visually distinct from scenic waterfall.",
       "promptFile": "prompts/h01.txt",
       "imageFile": "images/h01-mechanisms-hazards-v1.png",
@@ -204,7 +204,7 @@
         "images/c01-a-traveller-v1.png",
         "images/k02-cave-lighting-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-746cb5e2-068e-4923-a719-20876aa9f643.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-746cb5e2-068e-4923-a719-20876aa9f643.png",
       "review": "Two complete three-state visual transitions; warm flecks vs low blue-gray wash distinct from cyan swarm. No old red paper shards. A is a proxy only; timing and final character adaptation remain pending.",
       "promptFile": "prompts/d01.txt",
       "imageFile": "images/d01-failure-effects-v1.png",
@@ -225,7 +225,7 @@
         "images/k01-pasture-entrance-v2.png",
         "images/h01-mechanisms-hazards-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-e03f2ad4-7552-44bf-931a-6c3196694a85.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-e03f2ad4-7552-44bf-931a-6c3196694a85.png",
       "review": "Preferred corrected outdoor candidate: side-elevation terrain and full vertical compass ring. Generated edit also enlarged ring support and slightly changed adjacent bank, so exact level spacing remains to be authored. v1 is atmosphere-only and v2 is superseded for compass appearance.",
       "promptFile": "prompts/k01-v3.txt",
       "imageFile": "images/k01-pasture-entrance-v3.png",
@@ -245,7 +245,7 @@
       "references": [
         "images/h01-mechanisms-hazards-v1.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-5ba388ce-59e0-48bc-8af8-6800bec566d2.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-5ba388ce-59e0-48bc-8af8-6800bec566d2.png",
       "review": "Lower-row third cell now uses an irregular natural rock outlet and low horizontal surge with dry ledges. The other seven visual studies are retained in composition; no pixel-identity claim. User review pending.",
       "promptFile": "prompts/h01-v2.txt",
       "imageFile": "images/h01-mechanisms-hazards-v2.png",
@@ -265,7 +265,7 @@
       "references": [
         "images/h01-mechanisms-hazards-v2.png"
       ],
-      "source": "/Users/rione1/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-875d9dbe-d8ab-4f5b-b671-39964ae365d6.png",
+      "source": "$HOME/.codex/generated_images/01a0e200-133d-7c41-af1a-6761f1372529/exec-875d9dbe-d8ab-4f5b-b671-39964ae365d6.png",
       "review": "Rightward natural current retained; lower water now has a visible rock bed, short connected drop and level receiving pool. Other seven studies retain their visual structure. User accepted the revision in selection record 03.",
       "promptFile": "prompts/h01-v3.txt",
       "imageFile": "images/h01-mechanisms-hazards-v3.png",

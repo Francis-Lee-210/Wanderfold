@@ -7,7 +7,7 @@
   "checks": [
     {
       "command": "bash scripts/node-tool.sh npm run check",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
       "exitCode": 0,
       "result": {
         "webTests": 637,
@@ -20,7 +20,7 @@
     },
     {
       "command": "bash scripts/node-tool.sh npm run test:desktop-playtest --workspace @journalocracy/web",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
       "exitCode": 0,
       "result": {
         "dartRuntimeChecks": 50,
@@ -32,7 +32,7 @@
     },
     {
       "command": "bash scripts/flutter-tool.sh analyze --no-pub",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
       "exitCode": 0,
       "result": {
         "issues": 0
@@ -42,7 +42,7 @@
     },
     {
       "command": "bash scripts/flutter-tool.sh test --no-pub",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
       "exitCode": 0,
       "result": {
         "passed": 1059,
@@ -54,7 +54,7 @@
     },
     {
       "command": "bash scripts/node-tool.sh node apps/web/scripts/folded-wind-browser-check.mjs",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy",
       "exitCode": 0,
       "result": {
         "journeys": 8,
@@ -66,7 +66,7 @@
     },
     {
       "command": "bash '../project-implementation-journalocracy/scripts/node-tool.sh' node scripts/verify-capture-images.mjs",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
       "exitCode": 0,
       "result": {
         "imagesVerified": 886,
@@ -78,7 +78,7 @@
     },
     {
       "command": "python3 scripts/build-atlas.py",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
       "exitCode": 0,
       "result": {
         "sourceFilesChecked": 172,
@@ -90,7 +90,7 @@
     },
     {
       "command": "bash '../project-implementation-journalocracy/scripts/node-tool.sh' node scripts/verify-current-atlas.mjs",
-      "workingDirectory": "/Users/LITC/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
+      "workingDirectory": "$HOME/Documents/COMPSCI 734/3-Assignment/Swaybound-Material-Atlas",
       "exitCode": 0,
       "result": {
         "chromiumChecks": 8,

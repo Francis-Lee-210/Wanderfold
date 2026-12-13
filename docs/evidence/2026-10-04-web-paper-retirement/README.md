@@ -91,8 +91,8 @@ coordinated complete check uses that existing CI worker budget:
 
 ```sh
 VITEST_MAX_WORKERS=2 \
-SWAYBOUND_TEST_ENV_FILE='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' \
-PATH='/Users/LITC/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin:'"$PATH" \
+SWAYBOUND_TEST_ENV_FILE='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.env.local' \
+PATH='$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin:'"$PATH" \
   bash scripts/node-tool.sh node docs/evidence/2026-10-04-universal-components/checks/db-runner.mjs npm run check
 ```
 

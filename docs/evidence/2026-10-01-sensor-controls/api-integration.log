@@ -21,7 +21,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > tsc -p tsconfig.json
 
 
- RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/apps/api
 
 
  Test Files  7 passed (7)

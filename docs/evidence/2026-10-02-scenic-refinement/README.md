@@ -49,14 +49,14 @@ Commands ran from the repository root, using Flutter 3.47.2 / Dart 3.13.2:
 ```bash
 python3 scripts/scenic/build-art.py --check
 python3 scripts/scenic/build-audio.py --check
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/scenic/build-level.mjs --check
-SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/round-door/build-level.mjs --check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic test/campaign
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/gameplay/audio/game_audio_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/refinement/visual-latest" SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/refinement/story-frames-final" bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_visual_test.dart test/scenic/scenic_journey_capture_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/scenic/build-level.mjs --check
+SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin bash scripts/node-tool.sh node scripts/round-door/build-level.mjs --check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic test/campaign
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/gameplay/audio/game_audio_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/refinement/visual-latest" SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/refinement/story-frames-final" bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_visual_test.dart test/scenic/scenic_journey_capture_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict apps/mobile/build/ios/iphoneos/Runner.app
 git diff --check
 ```

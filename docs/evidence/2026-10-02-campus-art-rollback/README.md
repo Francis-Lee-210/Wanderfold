@@ -20,7 +20,7 @@ in `93e97ba` is unchanged.
 ## Verification
 
 Commands run from the repository root with
-`SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter`:
+`SWAYBOUND_FLUTTER_SDK=$HOME/flutter`:
 
 - `python3 scripts/campus-comic/build-art.py --check`: 12 masters / 45 regions,
   original-byte export and provenance/crop checks passed.
@@ -45,7 +45,7 @@ dependencies or toolchain changes were made in this selective visual rollback.
 ## iPhone
 
 ```sh
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --release --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --release --no-pub
 xcrun devicectl device install app --device E5D44812-63A6-5ED8-800B-9E7EF1DB6A3C apps/mobile/build/ios/iphoneos/Runner.app --json-output /tmp/campus-sign-only-install.json
 xcrun devicectl device process launch --device E5D44812-63A6-5ED8-800B-9E7EF1DB6A3C --terminate-existing nz.ac.auckland.cs734.swaybound --json-output /tmp/campus-sign-only-launch.json
 ```

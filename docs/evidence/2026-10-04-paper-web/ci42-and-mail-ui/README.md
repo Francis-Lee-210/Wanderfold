@@ -57,7 +57,7 @@ A fresh task-only PostgreSQL database named `swaybound_test` ran on
 | `npm run test --workspace @journalocracy/web -- --maxWorkers=1` | Full suite passed: 100 files / 1272 tests. |
 | `npm run lint --workspace @journalocracy/web` | Passed. |
 | `npm run typecheck --workspace @journalocracy/web` | Passed. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run build --workspace @journalocracy/web` | Passed; existing large-chunk advisory remains. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run build --workspace @journalocracy/web` | Passed; existing large-chunk advisory remains. |
 
 The first full two-worker Web test attempt hit timeouts while the host was
 running other Flutter suites and using roughly 14 GiB of swap; that attempt

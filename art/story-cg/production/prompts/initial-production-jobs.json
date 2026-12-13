@@ -2,21 +2,21 @@
   {
     "id": "cg01-page01",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png"
     ],
     "prompt": "Use case: precise-object-edit. Production comic page, no concept label, no S01-B text, no sample annotations. Use the supplied approved S01-B image as exact character, clothing, ink/CMYK/Ben-Day texture and irregular panel grammar reference. Make a full landscape 21:9 comic page containing ONLY the first THREE story beats: 1 left broad angled panel (about x0-.42), student walking through University of Auckland campus; 2 narrow diagonal middle panel (x.42-.66), receiving ordinary takeaway coffee at a cafe; 3 right wide angled panel (x.66-1), sitting taking lecture notes among students. All panels extend full page height with expressive diagonal white gutters, not a rigid grid. No dorm, yawn or moon here; these belong to the next page. Same cream hood, short black hair, teal jacket, brown backpack, charcoal trousers and teal slim high-tops, ambiguous gender. Classroom: camera faces the students from the FRONT of the classroom. Behind the protagonist are ONLY receding rows of seated students, the rear wall and side windows. Absolutely NO teacher, lectern, stage/platform, projector screen, whiteboard, blackboard or teaching area behind the student. The unseen teaching area is behind the camera. Handwriting abstract short marks, no gibberish captions. Preserve exact bilingual campus sign UNIVERSITY OF AUCKLAND with Waipapa Taumata Rau below if readable. Small TAP by coffee cup only. Polished final ink and controlled halftone, no white sticker outline. Wide 21:9 output, target 3840 by 1646, no extra title or overlay."
   },
   {
     "id": "cg01-page02",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/images/s01-b-campus-expressive-v3-no-teacher.png"
     ],
     "prompt": "Use case: precise-object-edit. Produce a finished 21:9 landscape American comic page from the approved reference. Use ONLY the last THREE story beats, enlarged/recomposed into three full-height irregular panels: left x0-.33 the same student doing late homework at the established dorm desk, narrow slanted central x.33-.54 tired student yawning with clean YAAAWN lettering, broad right x.54-1 quiet back/side view of student looking toward the moon through the window, hesitant about the future. Reuse exact character identity, hood, teal jacket and brown backpack, desk/lamp/books/window/bed layout, evening colors, CMYK offset and Ben-Day dots. Coffee and campus/lecture belong to the preceding page and must not appear as extra panels. No magical book, palette or paintbrush on the desk yet. Intentional diagonal gutters and contrasting widths, clear left-to-right reading order. No sample label S01-B, no heading, no captions besides YAAAWN, no watermarks, no white character outline. Full finished page, target 3840 by 1646."
   },
   {
     "id": "cg01-lecture",
     "references": [
-      "/Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/phone/images/s01-03-lecture-phone-v1.png"
+      "$HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/art/story-cg/concepts/2026-10-03/phone/images/s01-03-lecture-phone-v1.png"
     ],
     "prompt": "Use case: precise-object-edit. Edit the supplied approved wide classroom image into final production artwork. Keep the protagonist, face, hands, cream hood, teal jacket, brown backpack, desk, classmates, side windows, sunlight, 21:9 framing, CMYK registration and Ben-Day texture unchanged. Correct ONLY the classroom rear geography: remove the projector screen/teaching wall, teacher platform and lectern/teaching area behind the student. The camera is located in the front teaching area looking toward the seated students; behind them must be receding rows of seats, other seated classmates, a plain back wall with acoustic panels/bookshelves and ordinary rear doors. NO teacher, lectern, podium, elevated teaching stage, screen, blackboard or whiteboard anywhere behind these students. Fully paint the removed area as a believable rear lecture hall. No new captions or logos, no white outline. Natural scene extends all the way to both left and right edges. Preserve the original book/hand/student arrangement. Target 3840 by 1646 production landscape."
   }

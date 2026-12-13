@@ -38,7 +38,7 @@ holding the camera composition so the decorative loops are easy to inspect.
 
 ## Checks
 
-From `apps/mobile`, using `/Users/rione1/flutter/bin/flutter` (3.47.2):
+From `apps/mobile`, using `$HOME/flutter/bin/flutter` (3.47.2):
 
 | Command | Result |
 | --- | --- |
@@ -73,7 +73,7 @@ Use fresh directories and the configured SDK:
 ```bash
 cd apps/mobile
 SWAYBOUND_SENSOR_CAPTURE=/tmp/cameo-feedback-stills \
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 CAMEO_CAPTURE_DIR=/tmp/cameo-feedback-stills \
 CAMEO_MOTION_DIR=/tmp/cameo-feedback-orchard \
 CAMEO_MEETING_MOTION_DIR=/tmp/cameo-feedback-meeting \

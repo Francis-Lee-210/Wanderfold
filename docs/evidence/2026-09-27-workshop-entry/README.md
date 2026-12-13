@@ -25,7 +25,7 @@ From `apps/mobile`:
 
 ```sh
 SWAYBOUND_SENSOR_CAPTURE=/tmp/swaybound-workshop-entry-ui \
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter \
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter \
 flutter test --no-pub --reporter expanded test/widget_test.dart
 flutter analyze --no-pub
 flutter test --no-pub --reporter expanded

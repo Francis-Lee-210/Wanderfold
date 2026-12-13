@@ -230,7 +230,7 @@ HTTPS origins remain configurable. The owner requires this behavior on `main`
 after merge. Current main and installed binaries are not changed by local edits.
 
 Validation used Flutter 3.47.2 / Dart 3.13.2. Commands below run from
-`apps/mobile`; the local executable was `/Users/rione1/flutter/bin/flutter`.
+`apps/mobile`; the local executable was `$HOME/flutter/bin/flutter`.
 
 | Command or check | Observed result |
 | --- | --- |
@@ -979,8 +979,8 @@ Fresh checks on the pending mobile/default-origin source passed:
 
 | Command | Result |
 | --- | --- |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub` | No issues. |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/workshop_endpoint_test.dart test/playtests test/public_play --reporter expanded` | 86 passed. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub` | No issues. |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/workshop_endpoint_test.dart test/playtests test/public_play --reporter expanded` | 86 passed. |
 | `git diff --check` | Passed. |
 
 An initial focused command named two nonexistent `api_test.dart` files. The

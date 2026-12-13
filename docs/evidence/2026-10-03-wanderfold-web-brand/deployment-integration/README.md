@@ -31,7 +31,7 @@ Passed: 4 suites, 47 tests.
 From the temporary repository root:
 
 ```sh
-SWAYBOUND_FLUTTER_SDK='/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' bash scripts/node-tool.sh npm run build --workspace @journalocracy/web
+SWAYBOUND_FLUTTER_SDK='$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy/.cache/toolchains/flutter' bash scripts/node-tool.sh npm run build --workspace @journalocracy/web
 ```
 
 Passed: contracts, shared Dart compile, TypeScript, production Vite build.

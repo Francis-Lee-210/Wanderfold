@@ -8,7 +8,7 @@ fields retain their original activation area, input source and trigger behavior.
 ## Baseline and compatibility
 
 Implementation used the author’s current project at
-`/Users/LITC/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy`,
+`$HOME/Documents/COMPSCI 734/3-Assignment/project-implementation-journalocracy`,
 starting from commit `0b97535875d23c8edfafd4a604959f9dfbdc9c2d` and the explicitly
 selected working-tree baseline on `feat/editor-geometry-moving-shores`. Work is
 on `feat/folded-wind-continuous-control`. The chat’s separate Codex worktree was

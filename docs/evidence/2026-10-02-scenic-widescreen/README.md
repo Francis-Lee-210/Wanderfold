@@ -47,9 +47,9 @@ Executed from the repository root:
 ```bash
 python3 scripts/scenic/build-art.py
 python3 scripts/scenic/build-art.py --check
-/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_controller.dart apps/mobile/lib/gameplay/scenic/scenic_scene.dart apps/mobile/lib/gameplay/scenic/scenic_transition.dart apps/mobile/lib/levels/scenic_stage.dart apps/mobile/test/scenic/scenic_controller_test.dart apps/mobile/test/scenic/scenic_visual_test.dart apps/mobile/test/scenic/scenic_media_test.dart
-SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/wide-transitions/visual-final" SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/wide-transitions/story" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
+$HOME/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_controller.dart apps/mobile/lib/gameplay/scenic/scenic_scene.dart apps/mobile/lib/gameplay/scenic/scenic_transition.dart apps/mobile/lib/levels/scenic_stage.dart apps/mobile/test/scenic/scenic_controller_test.dart apps/mobile/test/scenic/scenic_visual_test.dart apps/mobile/test/scenic/scenic_media_test.dart
+SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/wide-transitions/visual-final" SCENIC_STORY_FRAMES="$PWD/.tmp/issue-91/wide-transitions/story" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
 git diff --check
 ```
 
@@ -67,7 +67,7 @@ These are desktop decoded-image measurements, not total iPhone process memory
 or GPU/frame-time profiling. Rowing in this recording uses the explicit author
 fallback; it is not physical-device sensor evidence.
 
-The full mobile suite also passed: **985 tests passed, one existing Web-only skip**, using `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub`.
+The full mobile suite also passed: **985 tests passed, one existing Web-only skip**, using `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub`.
 
 ## Reproducible export and local checkpoints
 
@@ -94,7 +94,7 @@ The signed profile build uses the integrated `lib/main.dart` entry point.
 Build and signature verification passed:
 
 ```bash
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh build ios --profile --no-pub --target lib/main.dart
 codesign --verify --deep --strict apps/mobile/build/ios/iphoneos/Runner.app
 ```
 
@@ -129,10 +129,10 @@ at phone and tablet sizes; it adds no new animation or character changes.
 Commands run from the repository root:
 
 ```bash
-/Users/rione1/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_scene.dart
-SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/rotorua-rollback/visual" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_visual_test.dart
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh analyze --no-pub
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/flutter-tool.sh test --no-pub
+$HOME/flutter/bin/dart format apps/mobile/lib/gameplay/scenic/scenic_scene.dart
+SCENIC_CAPTURE_DIR="$PWD/.tmp/issue-91/rotorua-rollback/visual" SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub test/scenic/scenic_visual_test.dart
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh analyze --no-pub
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/flutter-tool.sh test --no-pub
 git diff --check
 ```
 

@@ -47,10 +47,10 @@ justify padding the route. / 合成理想通路约 4 分 14 秒，不等于真�
 Commands in `apps/mobile`:
 
 ```sh
-/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded
-/Users/rione1/flutter/bin/flutter analyze --no-pub
-GLOWWORM_CAPTURE_DIR="$PWD/build/glowworm-four-capture" /Users/rione1/flutter/bin/flutter test --no-pub test/glowworm
-SWAYBOUND_SENSOR_CAPTURE="$PWD/build/glowworm-four-capture" SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter /Users/rione1/flutter/bin/flutter test --no-pub test/campaign/campaign_widget_test.dart --plain-name 'normal home opens'
+$HOME/flutter/bin/flutter test --no-pub --reporter expanded
+$HOME/flutter/bin/flutter analyze --no-pub
+GLOWWORM_CAPTURE_DIR="$PWD/build/glowworm-four-capture" $HOME/flutter/bin/flutter test --no-pub test/glowworm
+SWAYBOUND_SENSOR_CAPTURE="$PWD/build/glowworm-four-capture" SWAYBOUND_FLUTTER_SDK=$HOME/flutter $HOME/flutter/bin/flutter test --no-pub test/campaign/campaign_widget_test.dart --plain-name 'normal home opens'
 ```
 
 - Full suite: **818 passed, 1 existing skip**. Analyzer: **no issues**.
@@ -67,10 +67,10 @@ SWAYBOUND_SENSOR_CAPTURE="$PWD/build/glowworm-four-capture" SWAYBOUND_FLUTTER_SD
 Commands from repository root:
 
 ```sh
-PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check
-SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
-/Users/rione1/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
+PATH=$HOME/.nvm/versions/node/v24.20.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check
+SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-level.mjs --check
+$HOME/.nvm/versions/node/v24.20.0/bin/node scripts/glowworm/build-art.mjs --check
 python3 scripts/glowworm/verify-legacy.py
 git diff --check
 ```
@@ -112,7 +112,7 @@ Previously accepted sound behavior and scenic performance are historical
 baseline evidence; they do not certify this new map build.
 
 Native packaging on 2026-09-28: `flutter run --profile --no-pub --target
-lib/main.dart -d 00008140-001474A13E7B001C` completed the signed Xcode build in
+lib/main.dart -d <DEVICE_ID>` completed the signed Xcode build in
 63.4 seconds. The built application contains manifest version 2 with four
 regions. Swaybound is present on the paired iPhone 16 Pro (iOS 26.6.1).
 Direct `devicectl` launch returned `FBSOpenApplicationErrorDomain: Locked`;

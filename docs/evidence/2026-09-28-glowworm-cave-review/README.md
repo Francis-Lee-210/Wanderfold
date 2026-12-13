@@ -29,15 +29,15 @@ optional-detour/current design. 原始设计变更已写回中英文指南。
 
 ## Verification / 验证
 
-Flutter executable: `/Users/rione1/flutter/bin/flutter`. Node executable:
-`/Users/rione1/.nvm/versions/node/v24.20.0/bin/node`.
+Flutter executable: `$HOME/flutter/bin/flutter`. Node executable:
+`$HOME/.nvm/versions/node/v24.20.0/bin/node`.
 
 | Directory | Exact command | Result |
 | --- | --- | --- |
-| `apps/mobile` | `GLOWWORM_CAPTURE_DIR="$PWD/build/glowworm-cave-review-captures" /Users/rione1/flutter/bin/flutter test --no-pub test/glowworm --reporter expanded` | 34 passed; final capture refresh after removing scenic stream outlets |
-| `apps/mobile` | `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded` | 812 passed, 1 existing skip |
-| `apps/mobile` | `/Users/rione1/flutter/bin/flutter analyze --no-pub` | No issues after correcting five test-only brace style warnings |
-| Repository root | `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/build-desktop-playtest.sh --test` | 35 Dart checks; compiled JS: 46 V2 maps, 19 stations, two vehicles, cavern simultaneous input/pause passed |
+| `apps/mobile` | `GLOWWORM_CAPTURE_DIR="$PWD/build/glowworm-cave-review-captures" $HOME/flutter/bin/flutter test --no-pub test/glowworm --reporter expanded` | 34 passed; final capture refresh after removing scenic stream outlets |
+| `apps/mobile` | `$HOME/flutter/bin/flutter test --no-pub --reporter expanded` | 812 passed, 1 existing skip |
+| `apps/mobile` | `$HOME/flutter/bin/flutter analyze --no-pub` | No issues after correcting five test-only brace style warnings |
+| Repository root | `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/build-desktop-playtest.sh --test` | 35 Dart checks; compiled JS: 46 V2 maps, 19 stations, two vehicles, cavern simultaneous input/pause passed |
 | Repository root | `node scripts/glowworm/build-art.mjs --check` | 16 PNGs, 62 named source rectangles, hashes and both client exports match |
 | Repository root | `node scripts/glowworm/build-level.mjs --check` | 25 generated sections match the current stage identity |
 | Repository root | `python3 scripts/glowworm/verify-legacy.py` | 128 immutable hashes; 13 P1 images, 19 old campaign entries and four chapter labels preserved |
@@ -75,10 +75,10 @@ sound and sensor comfort still need the user's test. / 下图来自正式渲染�
 
 ## Native retest / 真机复验
 
-- Repository root: `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/glowworm/build-preview.sh`
+- Repository root: `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/glowworm/build-preview.sh`
   passed; Web compilation took 17.8 s. The existing local server now serves the
   refreshed files. No new browser-interaction acceptance is claimed.
-- `apps/mobile`: `/Users/rione1/flutter/bin/flutter run --profile --no-pub --target lib/glowworm_main.dart -d 00008140-001474A13E7B001C`
+- `apps/mobile`: `$HOME/flutter/bin/flutter run --profile --no-pub --target lib/glowworm_main.dart -d <DEVICE_ID>`
   built in Xcode in 17.1 s, installed/launched in 5.5 s and connected the Dart VM
   service on RIO's iPhone 16 Pro. The process remains attached for user retest.
 - 新版浏览器产物已刷新；iPhone profile 版本已编译、安装并启动，实际体验尚待复验。

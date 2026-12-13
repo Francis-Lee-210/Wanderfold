@@ -38,23 +38,23 @@ Stage hash / 关卡身份:
 ## Checks / 自动检查
 
 Commands ran in the actual checkout, with Flutter 3.47.2 at
-`/Users/rione1/flutter` and Node/npm from
-`/Users/rione1/.nvm/versions/node/v24.20.0/bin`. Flutter commands ran from
+`$HOME/flutter` and Node/npm from
+`$HOME/.nvm/versions/node/v24.20.0/bin`. Flutter commands ran from
 `apps/mobile`; npm/script commands ran from the repository root.
 
 | Command | Result |
 | --- | --- |
-| `/Users/rione1/flutter/bin/flutter analyze --no-pub` | No issues |
-| `/Users/rione1/flutter/bin/flutter test --no-pub --reporter expanded` | 799 passed, 1 skipped |
-| `/Users/rione1/flutter/bin/flutter test --no-pub test/glowworm --reporter expanded` | 21 passed; repeated after final presentation/input-provenance polish |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run check` | Art check, lint, typecheck, tests and builds passed; Web 136, API 8, contracts 44 tests |
-| `PATH=/Users/rione1/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run test:desktop-playtest --workspace @journalocracy/web` | 35 Dart checks; compiled JavaScript bridge runs 46 maps, 19 stations and 2 vehicles; simultaneous cavern tilt/sound/clearance check passed |
+| `$HOME/flutter/bin/flutter analyze --no-pub` | No issues |
+| `$HOME/flutter/bin/flutter test --no-pub --reporter expanded` | 799 passed, 1 skipped |
+| `$HOME/flutter/bin/flutter test --no-pub test/glowworm --reporter expanded` | 21 passed; repeated after final presentation/input-provenance polish |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run check` | Art check, lint, typecheck, tests and builds passed; Web 136, API 8, contracts 44 tests |
+| `PATH=$HOME/.nvm/versions/node/v24.20.0/bin:$PATH SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run test:desktop-playtest --workspace @journalocracy/web` | 35 Dart checks; compiled JavaScript bridge runs 46 maps, 19 stations and 2 vehicles; simultaneous cavern tilt/sound/clearance check passed |
 | `node scripts/glowworm/build-level.mjs --check` | All 25 generated maps and manifest match |
 | `node scripts/glowworm/build-art.mjs --check` | 11 image hashes/dimensions and 51 rectangles match both clients |
 | `python3 scripts/glowworm/verify-legacy.py` | 128 immutable content hashes, 13 P1 images, 19 prior entries and 4 chapter labels preserved |
-| `/Users/rione1/flutter/bin/flutter build ios --profile --no-codesign --no-pub --target lib/glowworm_main.dart` | Direct-entry target built, 59.7 MB at that build |
-| `/Users/rione1/flutter/bin/flutter build ios --profile --no-codesign --no-pub --target lib/main.dart` | Official campaign target built, 62.5 MB |
-| `SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter bash scripts/glowworm/build-preview.sh` | Isolated Web author preview built; project dependencies/platforms not changed |
+| `$HOME/flutter/bin/flutter build ios --profile --no-codesign --no-pub --target lib/glowworm_main.dart` | Direct-entry target built, 59.7 MB at that build |
+| `$HOME/flutter/bin/flutter build ios --profile --no-codesign --no-pub --target lib/main.dart` | Official campaign target built, 62.5 MB |
+| `SWAYBOUND_FLUTTER_SDK=$HOME/flutter bash scripts/glowworm/build-preview.sh` | Isolated Web author preview built; project dependencies/platforms not changed |
 | `git diff --check` | No whitespace errors |
 
 These iOS builds were unsigned compilation checks, not installs or device tests.
@@ -97,7 +97,7 @@ production report with the stage hash, counters and frame p95 values.
 From `apps/mobile`, with the phone attached / 连接手机后在移动端目录执行:
 
 ```sh
-/Users/rione1/flutter/bin/flutter run --profile --target lib/glowworm_main.dart -d <device-id>
+$HOME/flutter/bin/flutter run --profile --target lib/glowworm_main.dart -d <device-id>
 ```
 
 This inspection target uses a separate two-slot save directory

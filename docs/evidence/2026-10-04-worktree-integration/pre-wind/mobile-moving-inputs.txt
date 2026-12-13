@@ -1,58 +1,58 @@
-00:00 +0: loading /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart
-00:00 +0: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +1: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +2: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +3: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +4: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +5: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +6: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +7: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +8: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +9: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +10: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
-00:00 +11: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
-00:00 +12: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
-00:00 +13: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
-00:00 +14: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
-00:01 +15: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 reentry waits for Use platform and fresh capture
-00:01 +16: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: railPlatform v2 keeps native ownership through an airborne jump
-00:01 +17: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v1 retains automatic capture on reentry
-00:01 +18: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: ferryPlatform v2 keeps native ownership through an airborne jump
-00:01 +19: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
-00:01 +20: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
-00:01 +21: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
-00:01 +22: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
-00:01 +23: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
-00:01 +24: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: two overlapping prisms can be selected independently without pausing
-00:01 +25: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 blur requires a new Use operation
-00:01 +26: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 background requires a new Use operation
-00:01 +27: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 death requires a new Use operation
-00:02 +28: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 restart requires a new Use operation
-00:02 +29: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 reentry waits for Use platform and fresh capture
-00:02 +30: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v1 retains automatic capture on reentry
-00:02 +31: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 pause requires a new Use operation
-00:02 +32: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 blur requires a new Use operation
-00:02 +33: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 background requires a new Use operation
-00:02 +34: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 death requires a new Use operation
-00:02 +35: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 restart requires a new Use operation
-00:02 +36: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 reentry waits for Use platform and fresh capture
-00:02 +37: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v1 retains automatic capture on reentry
-00:02 +38: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 pause requires a new Use operation
-00:02 +39: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 blur requires a new Use operation
-00:03 +40: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 background requires a new Use operation
-00:03 +41: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 death requires a new Use operation
-00:03 +42: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 restart requires a new Use operation
-00:03 +43: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 reentry waits for Use platform and fresh capture
-00:03 +44: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v1 retains automatic capture on reentry
-00:03 +45: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 pause requires a new Use operation
-00:03 +46: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 blur requires a new Use operation
-00:03 +47: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 background requires a new Use operation
-00:03 +48: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 death requires a new Use operation
-00:03 +49: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 restart requires a new Use operation
-00:03 +50: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=false, background=false)
-00:03 +51: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=false, background=true)
-00:03 +52: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=true, background=false)
-00:04 +53: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=true, background=true)
-00:04 +54: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: overlapping moving and fixed targets keep one native source owner
-00:04 +55: /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: (tearDownAll)
+00:00 +0: loading $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart
+00:00 +0: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +1: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +2: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +3: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +4: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +5: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +6: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +7: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +8: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +9: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +10: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/playtests/moving_runtime_test.dart: moving platform v2 is accepted only in the reviewed theme union
+00:00 +11: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
+00:00 +12: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
+00:00 +13: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
+00:00 +14: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: an overlapping world action can be selected instead of a grounded station
+00:01 +15: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 reentry waits for Use platform and fresh capture
+00:01 +16: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: railPlatform v2 keeps native ownership through an airborne jump
+00:01 +17: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v1 retains automatic capture on reentry
+00:01 +18: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: ferryPlatform v2 keeps native ownership through an airborne jump
+00:01 +19: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
+00:01 +20: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
+00:01 +21: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
+00:01 +22: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
+00:01 +23: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 pause requires a new Use operation
+00:01 +24: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/selected_mechanism_input_test.dart: two overlapping prisms can be selected independently without pausing
+00:01 +25: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 blur requires a new Use operation
+00:01 +26: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 background requires a new Use operation
+00:01 +27: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 death requires a new Use operation
+00:02 +28: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: railPlatform v2 restart requires a new Use operation
+00:02 +29: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 reentry waits for Use platform and fresh capture
+00:02 +30: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v1 retains automatic capture on reentry
+00:02 +31: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 pause requires a new Use operation
+00:02 +32: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 blur requires a new Use operation
+00:02 +33: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 background requires a new Use operation
+00:02 +34: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 death requires a new Use operation
+00:02 +35: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressureLift v2 restart requires a new Use operation
+00:02 +36: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 reentry waits for Use platform and fresh capture
+00:02 +37: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v1 retains automatic capture on reentry
+00:02 +38: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 pause requires a new Use operation
+00:02 +39: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 blur requires a new Use operation
+00:03 +40: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 background requires a new Use operation
+00:03 +41: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 death requires a new Use operation
+00:03 +42: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: ferryPlatform v2 restart requires a new Use operation
+00:03 +43: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 reentry waits for Use platform and fresh capture
+00:03 +44: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v1 retains automatic capture on reentry
+00:03 +45: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 pause requires a new Use operation
+00:03 +46: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 blur requires a new Use operation
+00:03 +47: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 background requires a new Use operation
+00:03 +48: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 death requires a new Use operation
+00:03 +49: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: tiltElevator v2 restart requires a new Use operation
+00:03 +50: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=false, background=false)
+00:03 +51: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=false, background=true)
+00:03 +52: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=true, background=false)
+00:04 +53: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: pressure operation handles a late access alert (chooser=true, background=true)
+00:04 +54: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: overlapping moving and fixed targets keep one native source owner
+00:04 +55: $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/gameplay/moving_shore_native_input_test.dart: (tearDownAll)
 00:04 +55: All tests passed!

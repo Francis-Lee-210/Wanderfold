@@ -83,7 +83,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/web
+ RUN  v4.1.11 $HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/web
 
 
  Test Files  21 passed (21)
@@ -128,7 +128,7 @@ Prisma schema loaded from prisma/schema.prisma.
 > vitest run
 
 
- RUN  v4.1.11 /Users/rione1/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/api
+ RUN  v4.1.11 $HOME/Downloads/COMSCI734 Project/project-implementation-journalocracy/apps/api
 
 
  Test Files  6 passed (6)

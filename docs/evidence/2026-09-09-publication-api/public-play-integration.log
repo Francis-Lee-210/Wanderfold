@@ -18,7 +18,7 @@
 > tsc -p tsconfig.json
 
 
- RUN  v4.1.11 /Users/LITC/Documents/COMPSCI 734/3-Assignment/swaybound/apps/api
+ RUN  v4.1.11 $HOME/Documents/COMPSCI 734/3-Assignment/swaybound/apps/api
 
 
  Test Files  4 passed (4)

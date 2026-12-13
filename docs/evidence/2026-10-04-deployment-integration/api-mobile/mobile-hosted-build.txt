@@ -1,4 +1,4 @@
-00:00 +0: loading /Users/LITC/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/workshop_endpoint_test.dart
+00:00 +0: loading $HOME/.codex/worktrees/99e2/project-implementation-journalocracy/apps/mobile/test/workshop_endpoint_test.dart
 00:00 +0: default transports use the configured build origin
 00:00 +1: hosted build configuration requires an exact HTTPS origin
 00:00 +2: local test origins cannot be combined with a hosted endpoint

@@ -74,7 +74,7 @@ Verified 29 background assets across 30 routes; target -46.0 LUFS, First Snow tr
 > eslint .
 
 
-/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/desktop-playtest/PlaytestDialog.tsx
+$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/desktop-playtest/PlaytestDialog.tsx
   42:57  error  Error: Calling setState synchronously within an effect can trigger cascading renders
 
 Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
@@ -83,7 +83,7 @@ Effects are intended to synchronize state between React and external systems suc
 
 Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
 
-/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/desktop-playtest/PlaytestDialog.tsx:42:57
+$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/desktop-playtest/PlaytestDialog.tsx:42:57
   40 |     let cancelled = false
   41 |     let current: DesktopSession | undefined
 > 42 |     try { assertWebAvailable(level) } catch (failure) { setError(failure instanceof Error ? failure.message : 'This map is unavailable on Web.'); return }
@@ -92,16 +92,16 @@ Calling setState synchronously within an effect body causes cascading renders th
   44 |       if (cancelled) return
   45 |       current = new DesktopSession(create(level)); setSession(current)  react-hooks/set-state-in-effect
 
-/Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/editor/authoring-policy.ts
+$HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web/src/editor/authoring-policy.ts
   19:38  error  '_pack' is defined but never used  @typescript-eslint/no-unused-vars
 
 ✖ 2 problems (2 errors, 0 warnings)
 
 npm error Lifecycle script `lint` failed with error:
 npm error code 1
-npm error path /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error path $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 npm error workspace @journalocracy/web@0.0.0
-npm error location /Users/LITC/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
+npm error location $HOME/.codex/worktrees/web-paper-retirement/project-implementation-journalocracy/apps/web
 npm error command failed
 npm error command sh -c eslint .
 

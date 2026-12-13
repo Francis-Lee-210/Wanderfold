@@ -24,7 +24,7 @@ All four encounters, left exits and the traveller's rightward route are visible.
 Environment: Flutter 3.47.2, Dart 3.13.2, Node 24.20.0, npm 11.19.0, Python 3,
 Pillow 12.2.0. No dependency or lockfile versions changed.
 
-From `apps/mobile`, using `/Users/rione1/flutter/bin/flutter`:
+From `apps/mobile`, using `$HOME/flutter/bin/flutter`:
 
 | Command | Result |
 | --- | --- |
@@ -46,8 +46,8 @@ From the repository root, with the pinned Node binary on PATH:
 | Command | Result |
 | --- | --- |
 | `npm ci --ignore-scripts` | Passed; installed the lockfile graph without changing it |
-| `SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin npm run check` | Passed; generated art, lint, types, tests and builds; Web 355, API 11, contracts 63, local service helpers 7 |
-| `SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter npm run test:desktop-playtest --workspace @journalocracy/web` | Passed; 38 runtime checks and compiled JavaScript bridge scenarios |
+| `SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin npm run check` | Passed; generated art, lint, types, tests and builds; Web 355, API 11, contracts 63, local service helpers 7 |
+| `SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin SWAYBOUND_FLUTTER_SDK=$HOME/flutter npm run test:desktop-playtest --workspace @journalocracy/web` | Passed; 38 runtime checks and compiled JavaScript bridge scenarios |
 | `node --test .github/scripts/ci-scope.test.mjs` | 53 passed |
 | `python3 scripts/easter-eggs/build-art.py --check` | Passed; 8 unchanged images, 52 measured sprites, prompt/reference hashes |
 | `git diff --check` | Passed |

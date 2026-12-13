@@ -1,4 +1,4 @@
-Working directory: /Users/LITC/.codex/worktrees/6849/project-implementation-journalocracy
+Working directory: $HOME/.codex/worktrees/6849/project-implementation-journalocracy
 Node: v24.20.0
 bash scripts/node-tool.sh node apps/web/scripts/desktop-controls-browser-check.mjs
 Frontend: 127.0.0.1:5197; API: http://127.0.0.1:3008, fully intercepted in-memory

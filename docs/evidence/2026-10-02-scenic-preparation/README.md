@@ -29,8 +29,8 @@ Environment: Flutter 3.47.2, Dart 3.13.2, Node 24.20.0 and npm 11.19.0.
 Commands were run from the repository root with:
 
 ```bash
-export SWAYBOUND_FLUTTER_SDK=/Users/rione1/flutter
-export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
+export SWAYBOUND_FLUTTER_SDK=$HOME/flutter
+export SWAYBOUND_NODE_BIN=$HOME/.nvm/versions/node/v24.20.0/bin
 ```
 
 | Command | Actual result |
@@ -38,7 +38,7 @@ export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
 | `bash scripts/flutter-tool.sh --version` | Confirmed Flutter/Dart versions above. |
 | `bash scripts/flutter-tool.sh pub get --enforce-lockfile` | Passed; lockfile unchanged. |
 | `bash scripts/node-tool.sh npm ci --offline` | Passed using cached dependencies; lockfile unchanged. No new install-script approvals. |
-| `/Users/rione1/flutter/bin/dart format apps/mobile/test/campaign/round_door_campaign_test.dart` | Formatted the changed test file. |
+| `$HOME/flutter/bin/dart format apps/mobile/test/campaign/round_door_campaign_test.dart` | Formatted the changed test file. |
 | `bash scripts/flutter-tool.sh analyze --no-pub` | Passed; no issues. |
 | `bash scripts/flutter-tool.sh test --no-pub test/campaign --reporter expanded` | Passed: 155 tests, including pre-renumbering progress/continuation compatibility and actual journey widgets. |
 | `bash scripts/flutter-tool.sh test --no-pub --reporter expanded` | Passed: 948 tests; one existing `skip: !kIsWeb` browser-entry test skipped on the native test runner. |
@@ -47,7 +47,7 @@ export SWAYBOUND_NODE_BIN=/Users/rione1/.nvm/versions/node/v24.20.0/bin
 | `git diff --check` | Passed. |
 
 The campaign test command additionally used
-`SWAYBOUND_SENSOR_CAPTURE=/Users/rione1/.codex/worktrees/a01e/project-implementation-journalocracy/.tmp/issue-91/campaign-captures`
+`SWAYBOUND_SENSOR_CAPTURE=$HOME/.codex/worktrees/a01e/project-implementation-journalocracy/.tmp/issue-91/campaign-captures`
 to capture the real widget tree. Test-owned progress unlocks the earlier stages;
 no personal save was read or changed. Local command logs are under the ignored
 `.tmp/issue-91/` directory.

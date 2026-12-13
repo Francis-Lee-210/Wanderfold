@@ -493,7 +493,7 @@ apps/mobile/lib/alpine_main.dart
 
 ### 12.2 实现阶段命令 / Commands for implementation
 
-**中文：** 第 3 步已运行下列检查，精确工具链、结果与未验证项见 [制作记录](ALPINE_PLAYTEST.md)。本地 SDK 位于 `/Users/rione1/flutter`，需设置 `SWAYBOUND_FLUTTER_SDK`；Node 配置同记录。真机启动由用户执行。
+**中文：** 第 3 步已运行下列检查，精确工具链、结果与未验证项见 [制作记录](ALPINE_PLAYTEST.md)。本地 SDK 位于 `$HOME/flutter`，需设置 `SWAYBOUND_FLUTTER_SDK`；Node 配置同记录。真机启动由用户执行。
 
 **English:** These checks were run for production; the worklog records exact toolchain overrides, results and omissions. Device launch remains with the user.
 
